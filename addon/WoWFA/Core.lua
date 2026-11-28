@@ -63,8 +63,8 @@ function F.Secret(v)
     if v == nil or issecret == nil then
         return false
     end
-    local ok, s = pcall(issecret, v)
-    return (not ok) or s == true
+    -- 1.2.4 (the owner 28 Nov: heavy in crowds): issecretvalue never raises, so no pcall here (F.Usable runs thousands of times a second)
+    return issecret(v) == true
 end
 
 function F.Usable(v)

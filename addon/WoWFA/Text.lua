@@ -451,7 +451,8 @@ end
 -- curly quotes folded to "'", lower case, ONE leading "The " stripped, spaces
 -- collapsed, trimmed. The exporter keys its name tables with the Python twin
 -- name_key(), so "The Barrens" and "The  Barrens" resolve to the same row.
-function T.NameKey(s)
+local NK = { memo = {}, n = 0 }
+function NK.raw(s)
     s = tostring(s or "")
     s = string.gsub(s, "\226\128\152", "'") -- U+2018 left single quote
     s = string.gsub(s, "\226\128\153", "'") -- U+2019 right single quote
@@ -463,6 +464,25 @@ function T.NameKey(s)
     s = string.gsub(s, "^ ", "")
     s = string.gsub(s, " $", "")
     return s
+end
+
+-- 1.2.4 (the owner 28 Nov: heavy in crowds): the key of a name is worked out once (nine string passes), nameplates ask for it all the time
+local issv = issecretvalue
+function T.NameKey(s)
+    if type(s) == "string" and not (issv and issv(s)) then
+        local v = NK.memo[s]
+        if v then
+            return v
+        end
+        v = NK.raw(s)
+        if NK.n >= 3000 then
+            NK.memo, NK.n = {}, 0
+        end
+        NK.memo[s] = v
+        NK.n = NK.n + 1
+        return v
+    end
+    return NK.raw(s)
 end
 
 -- full pipeline for data text (owner = the line's owning TEXT switch, 72-A)

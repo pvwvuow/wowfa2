@@ -420,15 +420,21 @@ local function hook(fs, kind)
     end
 end
 
+-- 1.2.4 (the owner 28 Nov: heavy in crowds): one table per call and no closure (the walk ran this for every frame of the tracker every second)
+local function pack_ok(ok, ...)
+    if ok then
+        return { ... }
+    end
+    return nil
+end
+
 local function walk(frame, kind, depth, budget)
     if budget.n <= 0 or depth > 12 then
         return
     end
     budget.n = budget.n - 1
-    local okr, regions = pcall(function()
-        return { frame:GetRegions() }
-    end)
-    if okr then
+    local regions = pack_ok(pcall(frame.GetRegions, frame))
+    if regions then
         for _, r in ipairs(regions) do
             if type(r) == "table" and r.GetObjectType and r.SetText and r.GetText and r.GetFont then
                 local okt, ot = pcall(r.GetObjectType, r)
@@ -442,10 +448,8 @@ local function walk(frame, kind, depth, budget)
             end
         end
     end
-    local okc, kids = pcall(function()
-        return { frame:GetChildren() }
-    end)
-    if okc then
+    local kids = pack_ok(pcall(frame.GetChildren, frame))
+    if kids then
         for _, k in ipairs(kids) do
             if type(k) == "table" and k.GetRegions then
                 walk(k, kind, depth + 1, budget)
@@ -477,7 +481,7 @@ local function roots_for(kind)
             end
         end
     end
-    if kind == "spell" and UIParent and UIParent.GetChildren then
+    if kind == "spell" and #out == 0 and UIParent and UIParent.GetChildren then
         local okc, kids = pcall(function()
             return { UIParent:GetChildren() }
         end)
@@ -495,6 +499,21 @@ local function roots_for(kind)
         end
     end
     return out
+end
+
+-- which of the windows we walk are shown, as one number (a few IsShown calls, no table)
+function W.ShownBits()
+    local bits, bit = 0, 1
+    for _, list in ipairs({ QUEST_ROOTS, QUESTIE_ROOTS, SPELL_ROOTS }) do
+        for _, n in ipairs(list) do
+            local f = _G[n]
+            if type(f) == "table" and f.IsShown and f:IsShown() then
+                bits = bits + bit
+            end
+            bit = bit * 2
+        end
+    end
+    return bits
 end
 
 function W.Scan()
@@ -590,6 +609,7 @@ end
 -- rc18: scan right after the quest log changed / the map opened (not a second later)
 local pend = false
 local function soon()
+    W.dirty = true -- 1.2.4: the ticker below looks at a quiet list only every 5 s
     if pend then
         return
     end
@@ -639,7 +659,21 @@ function W.Start()
     if W.ticker or not (C_Timer and C_Timer.NewTicker) then
         return
     end
+    W.dirty, W.idle, W.bits = true, 0, -1
     W.ticker = C_Timer.NewTicker(1, function()
+        -- 1.2.4 (the owner 28 Nov: heavy in crowds): the walk over every frame of the tracker cost a second of garbage every
+        -- second. Now: every second only when something changed (a quest event, a window shown or hidden), else every 5 s.
+        local okb, bits = pcall(W.ShownBits)
+        if okb and bits ~= W.bits then
+            W.bits, W.dirty = bits, true
+        end
+        if not W.dirty then
+            W.idle = W.idle + 1
+            if W.idle < 5 then
+                return
+            end
+        end
+        W.dirty, W.idle = false, 0
         local ok, err = pcall(W.Scan)
         if not ok then
             F:LogError("tracker", err)
@@ -685,7 +719,7 @@ do
         -- 1.1.5: twenty times a second, not every frame (the CPU the owner saw, 26 Nov)
         if el then
             acc = acc + el
-            if acc < 0.05 then
+            if acc < 0.1 then -- 1.2.4: ten times a second (was twenty)
                 return
             end
             acc = 0

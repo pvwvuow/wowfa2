@@ -1,0 +1,1 @@
+{"id": "0617-grep-perf2", "kind": "script", "why": "owner 28 Nov: addon heavy in crowds - caches and the perf wrapper (read only)", "args": {"module": "src_grep", "args": {"grep": ["wrapmemo = ", "wcache = ", "perfW", "function T.Once", "function T.NameKey", "function F.Miss", "function F:Miss", "function F.Usable"], "ctx": 14, "limit": 3}}}

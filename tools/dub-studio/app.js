@@ -19,6 +19,7 @@ window.wfaStart = function () {
   function load(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var done = load('wfadub_done', {});
+  var skipG = load('wfadub_skip', {});
   var st = { q: '', ign: true, f: { cat: {}, kind: {}, race: {}, sex: {}, stat: {}, place: {}, fac: {} }, era: 'old', fv: 'on', voc: 'react', sort: 'name', page: 60 };
   var MT = D.M || {};
   var root = null, rootOk = false;
@@ -32,6 +33,15 @@ window.wfaStart = function () {
   L.forEach(function (l, i) { byG[l[1]].push(i); });
   var nat = (window.Intl && Intl.Collator) ? new Intl.Collator('en', { numeric: true, sensitivity: 'base' }) : { compare: function (a, b) { return a < b ? -1 : a > b ? 1 : 0; } };
   byG.forEach(function (a) { a.sort(function (x, y) { return L[x][2] - L[y][2] || nat.compare(L[x][3], L[y][3]); }); });
+  // 1.5: packs the owner marks as "set aside" (no dub needed). Key = name|kind|sex|race, plus the lowest file id when two groups share a key
+  var gKey = G.map(function (g) { return g[0] + '|' + g[1] + '|' + (g[2] || '') + '|' + (g[3] || ''); });
+  (function () {
+    var seen = {}; gKey.forEach(function (k) { seen[k] = (seen[k] || 0) + 1; });
+    gKey = gKey.map(function (k, gi) { if (seen[k] < 2 || !byG[gi].length) return k; var m = 1e12; byG[gi].forEach(function (i) { if (L[i][0] < m) m = L[i][0]; }); return k + '#' + m; });
+  })();
+  function isSk(gi) { return !!skipG[gKey[gi]]; }
+  function setSk(gi, on) { if (on) skipG[gKey[gi]] = 1; else delete skipG[gKey[gi]]; }
+  function skSave() { save('wfadub_skip', skipG); }
 
   var PK = 'wfadub_f2';
   (function () {
@@ -73,7 +83,7 @@ window.wfaStart = function () {
     kind: function (l, g) { return l[8] || g[1]; },
     race: function (l, g) { var r = l[7] || g[3] || ''; return PLAY[r] ? r : '-'; },
     sex: function (l, g) { return l[5] || g[2] || 'u'; },
-    stat: function (l) { return done[l[0]] ? 'done' : 'todo'; },
+    stat: function (l) { return isSk(l[1]) ? 'skip' : done[l[0]] ? 'done' : 'todo'; },
     place: function (l) { var m = MT[l[1]], p = m ? m.p : ''; return p === 'd' ? PL_D : p === 'w' ? PL_W : p === 'b' ? PL_B : PL_U; },
     fac: function (l) { var m = MT[l[1]], f = m ? m.f : ''; return f === 'A' ? FC_A : f === 'H' ? FC_H : f === 'B' ? FC_B : FC_N; }
   };
@@ -142,15 +152,27 @@ window.wfaStart = function () {
     var p = m.p === 'd' ? '\u062f\u0627\u0646\u062c\u0646 \u06cc\u0627 \u0631\u06cc\u06cc\u062f' : m.p === 'b' ? '\u062f\u0627\u0646\u062c\u0646 \u0648 \u062f\u0646\u06cc\u0627\u06cc \u0628\u06cc\u0631\u0648\u0646' : m.p === 'w' ? '\u062f\u0646\u06cc\u0627\u06cc \u0628\u06cc\u0631\u0648\u0646' : '';
     return [f, p, (m.m || []).slice(0, 2).join('\u060c ')].filter(Boolean).join(' \u00b7 ');
   }
-  function cardHTML(v) {
-    var gi = v[0], g = G[gi], t = 0, d = 0;
+  // "d/t" of a group: its lines inside the current scope. When none is inside (e.g. only found by search, or non-Forever) count the whole group, dimmed, instead of 0/0
+  function gcount(gi) {
+    var t = 0, d = 0;
     byG[gi].forEach(function (i) { if (inScope(i)) { t++; if (done[L[i][0]]) d++; } });
+    if (t) return [t, d, 0];
+    byG[gi].forEach(function (i) { t++; if (done[L[i][0]]) d++; });
+    return [t, d, 1];
+  }
+  var SKT = '\u0627\u06cc\u0646 \u067e\u06a9 \u0646\u06cc\u0627\u0632 \u0628\u0647 \u062f\u0648\u0628\u0644\u0647 \u0646\u062f\u0627\u0631\u062f: \u06a9\u0646\u0627\u0631 \u0628\u06af\u0630\u0627\u0631', SKT2 = '\u06a9\u0646\u0627\u0631 \u06af\u0630\u0627\u0634\u062a\u0647 \u0634\u062f\u0647: \u0628\u0631\u06af\u0631\u062f\u0627\u0646 \u0628\u0647 \u0641\u0647\u0631\u0633\u062a \u062f\u0648\u0628\u0644\u0647', OUTT = '\u0627\u06cc\u0646 \u06af\u0631\u0648\u0647 \u0628\u0627 \u0641\u06cc\u0644\u062a\u0631 \u0641\u0639\u0644\u06cc (\u0645\u062b\u0644\u0627 Forever \u06cc\u0627 \u0646\u0648\u0639 \u0635\u062f\u0627) \u0646\u0645\u06cc\u200c\u062e\u0648\u0631\u062f \u0648 \u0641\u0642\u0637 \u0628\u0627 \u062c\u0633\u062a\u200c\u0648\u062c\u0648 \u062f\u06cc\u062f\u0647 \u0645\u06cc\u200c\u0634\u0648\u062f. \u0639\u062f\u062f \u06a9\u0644 \u062e\u0637\u200c\u0647\u0627\u06cc \u06af\u0631\u0648\u0647 \u0627\u0633\u062a';
+  function badge(cc, sk) {
+    var full = cc[0] && cc[1] === cc[0];
+    return [sk ? 'gp skip' : 'gp' + (full ? ' full' : cc[2] ? ' out' : ''), sk ? '\u06a9\u0646\u0627\u0631' : full ? '\u2713' : fa(cc[1]) + '/' + fa(cc[0])];
+  }
+  function cardHTML(v) {
+    var gi = v[0], g = G[gi], cc = gcount(gi), t = cc[0], d = cc[1], sk = isSk(gi);
     var sx = g[2] === 'f' ? '<span class="f">زن</span>' : g[2] === 'm' ? '<span class="m">مرد</span>' : '';
     var meta = [metaOf(gi), sx, g[3] ? (RACE_FA[g[3]] || g[3]) : '', g[1] === 'h' ? 'نژاد بازیکن' : '', fa(v[1].length) + ' خط'].filter(Boolean).join(' \u00b7 ');
     var full = t && d === t;
     var cn = crNames(gi, 3), cnh = cn.list.length ? '<div class="gc">' + cn.list.map(esc).join('\u060c ') + (cn.more ? ' \u0648 ' + fa(cn.more) + ' \u062a\u0627\u06cc \u062f\u06cc\u06af\u0631' : '') + '</div>' : '';
-    return '<details class="g" data-g="' + gi + '"><summary>' + avatar(g) + '<div class="gi"><div class="gn">' + esc(g[0]) + '</div>' + cnh + '<div class="gm">' + meta + '</div></div>' +
-      '<button class="ic" data-act="gplay" title="پخش اولین خط این گروه">\u25b6</button><span class="gp' + (full ? ' full' : '') + '">' + (full ? '\u2713' : fa(d) + '/' + fa(t)) + '</span></summary><div class="rows"></div></details>';
+    return '<details class="g' + (sk ? ' skipped' : '') + '" data-g="' + gi + '"><summary>' + avatar(g) + '<div class="gi"><div class="gn">' + esc(g[0]) + '</div>' + cnh + '<div class="gm">' + meta + '</div></div>' +
+      '<button class="ic" data-act="gplay" title="پخش اولین خط این گروه">\u25b6</button><button class="ic sk' + (sk ? ' on' : '') + '" data-act="gskip" title="' + (sk ? SKT2 : SKT) + '">\u2298</button><span class="' + badge(cc, sk)[0] + '"' + (cc[2] && !sk ? ' title="' + OUTT + '"' : '') + '>' + badge(cc, sk)[1] + '</span></summary><div class="rows"></div></details>';
   }
   function rowHTML(i) {
     var l = L[i];
@@ -183,21 +205,24 @@ window.wfaStart = function () {
   var nums = $('nums');
   function progress() {
     refreshActive();
-    var tot = 0, rec = 0, gs = {};
+    var tot = 0, rec = 0, gs = {}, skl = 0, skg = {};
     for (var i = 0; i < L.length; i++) {
       if (!inScope(i)) continue;
       var l = L[i], d = done[l[0]] ? 1 : 0;
+      if (isSk(l[1])) { skl++; skg[l[1]] = 1; continue; }
       tot++; rec += d;
       var c = gs[l[1]] || (gs[l[1]] = [0, 0]); c[0]++; c[1] += d;
     }
     var gt = 0, gd = 0; for (var k in gs) { gt++; if (gs[k][0] === gs[k][1]) gd++; }
     nums.innerHTML = '<div><b>' + fa(tot) + '</b><span>\u062e\u0637 \u0635\u062f\u0627</span></div><div class="ok"><b>' + fa(rec) + '</b><span>\u0636\u0628\u0637\u200c\u0634\u062f\u0647 \u2713</span></div><div><b>' + fa(tot - rec) + '</b><span>\u0645\u0627\u0646\u062f\u0647</span></div><div><b>' + fa(gd) + ' / ' + fa(gt) + '</b><span>\u06af\u0631\u0648\u0647 \u06a9\u0627\u0645\u0644</span></div><div><b>' + fa(tot ? Math.round(rec * 100 / tot) : 0) + '\u066a</b><span>\u067e\u06cc\u0634\u0631\u0641\u062a</span></div>';
+    if (skl) nums.innerHTML += '<div class="sk"><b>' + fa(skl) + '</b><span>\u06a9\u0646\u0627\u0631 \u06af\u0630\u0627\u0634\u062a\u0647 (' + fa(Object.keys(skg).length) + ' \u067e\u06a9)</span></div>';
     $('pbar').style.width = (tot ? rec * 100 / tot : 0) + '%';
     [].forEach.call(list.querySelectorAll('details.g'), function (el) {
-      var gi = +el.dataset.g, t = 0, dd = 0;
-      byG[gi].forEach(function (j) { if (inScope(j)) { t++; if (done[L[j][0]]) dd++; } });
-      var p = el.querySelector('.gp'), full = t && dd === t;
-      p.className = 'gp' + (full ? ' full' : ''); p.textContent = full ? '\u2713' : fa(dd) + '/' + fa(t);
+      var gi = +el.dataset.g, sk = isSk(gi), cc = gcount(gi), bd = badge(cc, sk);
+      var p = el.querySelector('.gp');
+      p.className = bd[0]; p.textContent = bd[1]; if (cc[2] && !sk) p.title = OUTT; else p.removeAttribute('title');
+      el.classList.toggle('skipped', sk);
+      var kb = el.querySelector('.ic.sk'); if (kb) { kb.classList.toggle('on', sk); kb.title = sk ? SKT2 : SKT; }
     });
   }
   // the whole database at a glance: lines per category, NPC voices and player-race voices, old and all eras, recorded
@@ -256,6 +281,14 @@ window.wfaStart = function () {
       for (var k = 0; k < view.length; k++) if (view[k][0] === gi) { v = view[k]; break; }
       var arr = v ? v[1] : byG[gi]; if (arr.length) playOrig(arr[0]); return;
     }
+    if (act === 'gskip') {
+      e.preventDefault(); e.stopPropagation();
+      var gs0 = +b.closest('.g').dataset.g, now = !isSk(gs0);
+      setSk(gs0, now); skSave();
+      toast((now ? '\u06a9\u0646\u0627\u0631 \u06af\u0630\u0627\u0634\u062a\u0647 \u0634\u062f: ' : '\u0628\u0631\u06af\u0634\u062a \u0628\u0647 \u0641\u0647\u0631\u0633\u062a \u062f\u0648\u0628\u0644\u0647: ') + G[gs0][0]);
+      if (anySel(st.f.stat)) render(); else { progress(); summary(); facets(); chips(); }
+      return;
+    }
     if (act === 'gdl') { dlGroup(+b.dataset.g, b); return; }
     if (act === 'glinks') { linkList(+b.dataset.g); return; }
     var i = +b.closest('.row').dataset.i;
@@ -273,7 +306,7 @@ window.wfaStart = function () {
     if (f === 'kind') return [['c', 'NPC \u0648 \u0645\u0648\u062c\u0648\u062f\u0627\u062a'], ['h', '\u0646\u0698\u0627\u062f\u0647\u0627\u06cc \u0628\u0627\u0632\u06cc\u06a9\u0646']];
     if (f === 'race') return RACE_ORDER.map(function (r) { return [r, RACE_FA[r]]; }).concat([['-', '\u063a\u06cc\u0631 \u0646\u0698\u0627\u062f \u0628\u0627\u0632\u06cc\u06a9\u0646']]);
     if (f === 'sex') return [['m', '\u0645\u0631\u062f'], ['f', '\u0632\u0646'], ['u', '\u0646\u0627\u0645\u0634\u062e\u0635']];
-    if (f === 'stat') return [['todo', '\u0636\u0628\u0637\u200c\u0646\u0634\u062f\u0647'], ['done', '\u0636\u0628\u0637\u200c\u0634\u062f\u0647']];
+    if (f === 'stat') return [['todo', '\u0636\u0628\u0637\u200c\u0646\u0634\u062f\u0647'], ['done', '\u0636\u0628\u0637\u200c\u0634\u062f\u0647'], ['skip', '\u06a9\u0646\u0627\u0631 \u06af\u0630\u0627\u0634\u062a\u0647\u200c\u0634\u062f\u0647 (\u062f\u0648\u0628\u0644\u0647 \u0646\u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u062f)']];
     if (f === 'place') return [['d', '\u062f\u0627\u0646\u062c\u0646 \u0648 \u0631\u06cc\u06cc\u062f'], ['w', '\u062f\u0646\u06cc\u0627\u06cc \u0628\u06cc\u0631\u0648\u0646'], ['?', '\u0645\u06a9\u0627\u0646 \u0646\u0627\u0645\u0634\u062e\u0635']];
     return [['A', '\u0622\u0644\u06cc\u0627\u0646\u0633'], ['H', '\u0647\u0648\u0631\u062f'], ['N', '\u0628\u06cc\u200c\u0637\u0631\u0641 \u06cc\u0627 \u0646\u0627\u0645\u0634\u062e\u0635']];
   }
@@ -360,6 +393,7 @@ window.wfaStart = function () {
   $('resume').addEventListener('click', function () {
     compute();
     for (var k = 0; k < view.length; k++) {
+      if (isSk(view[k][0])) continue;
       var a = view[k][1].filter(function (i) { return !done[L[i][0]]; });
       if (!a.length) continue;
       if (k >= st.page) { st.page = k + 1; render(); }
@@ -762,6 +796,15 @@ window.wfaStart = function () {
     for (var j = k + 1; j < a.length; j++) if (!done[L[a[j]][0]]) { openStudio(a[j]); return; }
     toast('همه\u0654 خط\u200cهای این گروه ضبط شده\u200cاند'); raw = null; proc = null; drawWave(); setRecUI('idle');
   }
+  function bulkSk(on) {
+    var n = 0; view.forEach(function (v) { if (isSk(v[0]) !== on) n++; });
+    if (!n) { toast(on ? '\u0647\u0645\u0647\u0654 \u06af\u0631\u0648\u0647\u200c\u0647\u0627\u06cc \u0627\u06cc\u0646 \u0641\u0647\u0631\u0633\u062a \u0627\u0632 \u0642\u0628\u0644 \u06a9\u0646\u0627\u0631 \u06af\u0630\u0627\u0634\u062a\u0647 \u0634\u062f\u0647\u200c\u0627\u0646\u062f' : '\u06af\u0631\u0648\u0647\u06cc \u0628\u0631\u0627\u06cc \u0628\u0631\u06af\u0631\u062f\u0627\u0646\u062f\u0646 \u0646\u06cc\u0633\u062a'); return; }
+    if (!window.confirm((on ? '\u0627\u06cc\u0646 ' : '\u0627\u06cc\u0646 ') + n + (on ? ' \u067e\u06a9 \u06a9\u0646\u0627\u0631 \u06af\u0630\u0627\u0634\u062a\u0647 \u0634\u0648\u062f\u061f (\u062f\u0648\u0628\u0644\u0647 \u0646\u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u0646\u062f \u0648 \u062f\u0631 \u0634\u0645\u0627\u0631\u0634 \u0636\u0628\u0637 \u0646\u0645\u06cc\u200c\u0622\u06cc\u0646\u062f)' : ' \u067e\u06a9 \u0628\u0647 \u0641\u0647\u0631\u0633\u062a \u062f\u0648\u0628\u0644\u0647 \u0628\u0631\u06af\u0631\u062f\u062f\u061f'))) return;
+    view.forEach(function (v) { setSk(v[0], on); }); skSave();
+    toast(fa(n) + (on ? ' \u067e\u06a9 \u06a9\u0646\u0627\u0631 \u06af\u0630\u0627\u0634\u062a\u0647 \u0634\u062f' : ' \u067e\u06a9 \u0628\u0631\u06af\u0634\u062a')); render();
+  }
+  $('skipall').addEventListener('click', function () { bulkSk(true); });
+  $('unskipall').addEventListener('click', function () { bulkSk(false); });
   $('export').addEventListener('click', function () {
     var rows = ['fid,group,line,file'];
     L.forEach(function (l) { if (done[l[0]]) rows.push([l[0], '"' + G[l[1]][0] + '"', l[3], 'fa/' + safe(G[l[1]][0]) + '/' + l[3] + '.wav'].join(',')); });

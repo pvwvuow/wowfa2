@@ -84,6 +84,10 @@ L.ALERTS[#L.ALERTS + 1] = { "Must have ammo equipped in the ammo slot.", fa("ب�
 L.ALERTS[#L.ALERTS + 1] = { "You need to be closer to interact with that target.", fa("برای تعامل با این هدف باید نزدیک~تر بروید.") }
 L.ALERTS[#L.ALERTS + 1] = { "You don't have a pet!", fa("حیوان خانگی ندارید!") }
 L.ALERTS[#L.ALERTS + 1] = { "Thank you for your report!", fa("از گزارش شما سپاسگزاریم!") }
+-- 1.2.4 (report 1.2.2.601)
+L.ALERTS[#L.ALERTS + 1] = { "A more powerful spell is already active", fa("یک اسپل قوی~تر از قبل فعال است") }
+L.ALERTS[#L.ALERTS + 1] = { "Trade complete.", fa("معامله انجام شد.") }
+L.ALERTS[#L.ALERTS + 1] = { "Trade canceled.", fa("معامله لغو شد.") }
 -- 1.2.3 (report 1.2.2.571)
 L.ALERTS[#L.ALERTS + 1] = { "No room for more features at this camp.", fa("جا برای امکانات بیشتر در این اردوگاه نیست.") }
 L.ALERTS[#L.ALERTS + 1] = { "Someone is already looting that corpse.", fa("شخص دیگری در حال غارت آن لاشه است.") }

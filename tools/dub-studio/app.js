@@ -152,18 +152,20 @@ window.wfaStart = function () {
     var p = m.p === 'd' ? '\u062f\u0627\u0646\u062c\u0646 \u06cc\u0627 \u0631\u06cc\u06cc\u062f' : m.p === 'b' ? '\u062f\u0627\u0646\u062c\u0646 \u0648 \u062f\u0646\u06cc\u0627\u06cc \u0628\u06cc\u0631\u0648\u0646' : m.p === 'w' ? '\u062f\u0646\u06cc\u0627\u06cc \u0628\u06cc\u0631\u0648\u0646' : '';
     return [f, p, (m.m || []).slice(0, 2).join('\u060c ')].filter(Boolean).join(' \u00b7 ');
   }
-  // "d/t" of a group: its lines inside the current scope. When none is inside (e.g. only found by search, or non-Forever) count the whole group, dimmed, instead of 0/0
+  // 1.5.2: "d/t" of a group = the lines you see when you open it (same filters, category and search as the rows). [3] = lines of the group inside the scope, so "of N" can be shown when a filter hides some. [2] = 1 when the group is outside the scope (found only by search)
   function gcount(gi) {
-    var t = 0, d = 0;
-    byG[gi].forEach(function (i) { if (inScope(i)) { t++; if (done[L[i][0]]) d++; } });
-    if (t) return [t, d, 0];
-    byG[gi].forEach(function (i) { t++; if (done[L[i][0]]) d++; });
-    return [t, d, 1];
+    var t = 0, d = 0, a = 0;
+    byG[gi].forEach(function (i) {
+      if (inScope(i)) a++;
+      if (lineOk(i) && qOk(gi, i)) { t++; if (done[L[i][0]]) d++; }
+    });
+    return [t, d, a ? 0 : 1, a];
   }
   var SKT = '\u0627\u06cc\u0646 \u067e\u06a9 \u0646\u06cc\u0627\u0632 \u0628\u0647 \u062f\u0648\u0628\u0644\u0647 \u0646\u062f\u0627\u0631\u062f: \u06a9\u0646\u0627\u0631 \u0628\u06af\u0630\u0627\u0631', SKT2 = '\u06a9\u0646\u0627\u0631 \u06af\u0630\u0627\u0634\u062a\u0647 \u0634\u062f\u0647: \u0628\u0631\u06af\u0631\u062f\u0627\u0646 \u0628\u0647 \u0641\u0647\u0631\u0633\u062a \u062f\u0648\u0628\u0644\u0647', OUTT = '\u0627\u06cc\u0646 \u06af\u0631\u0648\u0647 \u0628\u0627 \u0641\u06cc\u0644\u062a\u0631 \u0641\u0639\u0644\u06cc (\u0645\u062b\u0644\u0627 Forever \u06cc\u0627 \u0646\u0648\u0639 \u0635\u062f\u0627) \u0646\u0645\u06cc\u200c\u062e\u0648\u0631\u062f \u0648 \u0641\u0642\u0637 \u0628\u0627 \u062c\u0633\u062a\u200c\u0648\u062c\u0648 \u062f\u06cc\u062f\u0647 \u0645\u06cc\u200c\u0634\u0648\u062f. \u0639\u062f\u062f \u06a9\u0644 \u062e\u0637\u200c\u0647\u0627\u06cc \u06af\u0631\u0648\u0647 \u0627\u0633\u062a';
+  var HIDT = '\u0641\u06cc\u0644\u062a\u0631 \u06cc\u0627 \u062c\u0633\u062a\u200c\u0648\u062c\u0648\u06cc \u0641\u0639\u0644\u06cc \u0628\u0639\u0636\u06cc \u062e\u0637\u200c\u0647\u0627\u06cc \u0627\u06cc\u0646 \u06af\u0631\u0648\u0647 \u0631\u0627 \u067e\u0646\u0647\u0627\u0646 \u06a9\u0631\u062f\u0647. \u00ab\u0627\u0632 N\u00bb \u06cc\u0639\u0646\u06cc \u06a9\u0644 \u062e\u0637\u200c\u0647\u0627\u06cc \u06af\u0631\u0648\u0647';
   function badge(cc, sk) {
-    var full = cc[0] && cc[1] === cc[0];
-    return [sk ? 'gp skip' : 'gp' + (full ? ' full' : cc[2] ? ' out' : ''), sk ? '\u06a9\u0646\u0627\u0631' : full ? '\u2713' : fa(cc[1]) + '/' + fa(cc[0])];
+    var hid = !cc[2] && cc[3] > cc[0], full = cc[0] && cc[1] === cc[0] && !hid;
+    return [sk ? 'gp skip' : 'gp' + (full ? ' full' : cc[2] ? ' out' : hid ? ' part' : ''), sk ? '\u06a9\u0646\u0627\u0631' : full ? '\u2713' : fa(cc[1]) + '/' + fa(cc[0]) + (hid ? ' \u0627\u0632 ' + fa(cc[3]) : ''), sk ? '' : cc[2] ? OUTT : hid ? HIDT : ''];
   }
   function cardHTML(v) {
     var gi = v[0], g = G[gi], cc = gcount(gi), t = cc[0], d = cc[1], sk = isSk(gi);
@@ -172,7 +174,7 @@ window.wfaStart = function () {
     var full = t && d === t;
     var cn = crNames(gi, 3), cnh = cn.list.length ? '<div class="gc">' + cn.list.map(esc).join('\u060c ') + (cn.more ? ' \u0648 ' + fa(cn.more) + ' \u062a\u0627\u06cc \u062f\u06cc\u06af\u0631' : '') + '</div>' : '';
     return '<details class="g' + (sk ? ' skipped' : '') + '" data-g="' + gi + '"><summary>' + avatar(g) + '<div class="gi"><div class="gn">' + esc(g[0]) + '</div>' + cnh + '<div class="gm">' + meta + '</div></div>' +
-      '<button class="ic" data-act="gplay" title="پخش اولین خط این گروه">\u25b6</button><button class="ic sk' + (sk ? ' on' : '') + '" data-act="gskip" title="' + (sk ? SKT2 : SKT) + '">\u2298</button><span class="' + badge(cc, sk)[0] + '"' + (cc[2] && !sk ? ' title="' + OUTT + '"' : '') + '>' + badge(cc, sk)[1] + '</span></summary><div class="rows"></div></details>';
+      '<button class="ic" data-act="gplay" title="پخش اولین خط این گروه">\u25b6</button><button class="ic sk' + (sk ? ' on' : '') + '" data-act="gskip" title="' + (sk ? SKT2 : SKT) + '">\u2298</button><span class="' + badge(cc, sk)[0] + '"' + (badge(cc, sk)[2] ? ' title="' + badge(cc, sk)[2] + '"' : '') + '>' + badge(cc, sk)[1] + '</span></summary><div class="rows"></div></details>';
   }
   function rowHTML(i) {
     var l = L[i];
@@ -227,7 +229,7 @@ window.wfaStart = function () {
     [].forEach.call(list.querySelectorAll('details.g'), function (el) {
       var gi = +el.dataset.g, sk = isSk(gi), cc = gcount(gi), bd = badge(cc, sk);
       var p = el.querySelector('.gp');
-      p.className = bd[0]; p.textContent = bd[1]; if (cc[2] && !sk) p.title = OUTT; else p.removeAttribute('title');
+      p.className = bd[0]; p.textContent = bd[1]; if (bd[2]) p.title = bd[2]; else p.removeAttribute('title');
       el.classList.toggle('skipped', sk);
       var kb = el.querySelector('.ic.sk'); if (kb) { kb.classList.toggle('on', sk); kb.title = sk ? SKT2 : SKT; }
     });

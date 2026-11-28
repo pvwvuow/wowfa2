@@ -1,0 +1,1 @@
+{"id": "0608-studio15", "kind": "script", "why": "owner 28 Nov: groups never 0/0, packs can be set aside by hand (studio 1.5)", "args": {"module": "steps", "args": {"steps": [{"module": "studio_patch15", "args": {}}, {"module": "studio_check", "args": {}}]}}}

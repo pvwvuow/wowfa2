@@ -46,13 +46,21 @@ local function lookup(name, quiet)
 end
 F.NpcLookup = lookup
 
-local memo = {}
+-- 1.2.4 (the owner 28 Nov: heavy in crowds): no key string is built per call, the memo is emptied when the shaping mode changes
+local memo, memoMode, memoDig, memoN = {}, nil, nil, 0
 local function shaped(fa)
-    local key = fa .. "\1" .. tostring(T.Mode()) .. tostring(F.Room.On("faDigits"))
-    local s = memo[key]
+    local mode, dig = T.Mode(), F.Room.On("faDigits")
+    if mode ~= memoMode or dig ~= memoDig then
+        memo, memoMode, memoDig, memoN = {}, mode, dig, 0
+    end
+    local s = memo[fa]
     if not s then
-        s = T.ShapeLine(T.Digits(fa), T.Mode())
-        memo[key] = s
+        s = T.ShapeLine(T.Digits(fa), mode)
+        if memoN >= 3000 then
+            memo, memoN = {}, 0
+        end
+        memo[fa] = s
+        memoN = memoN + 1
     end
     return s
 end
@@ -66,7 +74,13 @@ local function put(fs, fa, en, two)
         orig[fs] = { font = font, size = size, flags = flags }
     end
     local o = orig[fs]
-    fs:SetFont(F.FONT, o.size or 12, F.Flags("npc", o.flags or "")) -- 1.1.0: the NPC outline switch
+    -- 1.2.4: SetFont lays the string out again, so it is called only when our font is not on it or the outline changed
+    local fl = F.Flags("npc", o.flags or "")
+    local cf = fs:GetFont()
+    if cf ~= F.FONT or o.curFlags ~= fl then
+        fs:SetFont(F.FONT, o.size or 12, fl) -- 1.1.0: the NPC outline switch
+        o.curFlags = fl
+    end
     local s = shaped(fa)
     if two and type(en) == "string" then
         s = s .. "\n" .. en

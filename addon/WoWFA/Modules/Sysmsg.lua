@@ -74,7 +74,7 @@ local function build()
                 p = string.gsub(p, '([%^%$%(%)%%%.%[%]%*%+%-%?])', '%%%1')
                 p = string.gsub(p, '\1', '(.-)')
                 p = string.gsub(p, '\2', '(%%d+)')
-                rules[#rules + 1] = { '^' .. p .. '$', e[2], category(e[1]) }
+                rules[#rules + 1] = { '^' .. p .. '$', e[2], category(e[1]), (string.match(en, '^([^%%]*)')) or '' }
             end
         end
     end
@@ -122,9 +122,15 @@ local function render(tpl, caps, frame)
     return shaped
 end
 
+-- 1.2.4 (the owner 28 Nov: heavy in crowds): a line no row matches is remembered (every chat window asks once per line), and a
+-- row is tried with the pattern only when the line starts with the row's fixed first words
+local nomatch, nomatchN = {}, 0
 local function translate(text, frame)
     if not rules then
         build()
+    end
+    if nomatch[text] then
+        return nil
     end
     local row = exact[text]
     if row then
@@ -134,14 +140,23 @@ local function translate(text, frame)
         return render(row[1], {}, frame)
     end
     for i = 1, #rules do
-        local caps = { string.match(text, rules[i][1]) }
-        if caps[1] ~= nil then
+        local pre = rules[i][4]
+        local caps
+        if pre == '' or string.sub(text, 1, #pre) == pre then
+            caps = { string.match(text, rules[i][1]) }
+        end
+        if caps and caps[1] ~= nil then
             if F.db[rules[i][3]] == false then
                 return nil
             end
             return render(rules[i][2], caps, frame)
         end
     end
+    if nomatchN >= 300 then
+        nomatch, nomatchN = {}, 0
+    end
+    nomatch[text] = true
+    nomatchN = nomatchN + 1
     return nil
 end
 

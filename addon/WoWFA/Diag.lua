@@ -160,7 +160,7 @@ local CANARY = {
     { "MultiBarBottomRightButton7", "action" }, { "MultiBarRightButton1", "action" },
     { "MultiBarLeftButton10", "action" }, { "PetActionButton1", "action" }, { "PetActionButton1", "autoCastEnabled" },
 }
-local canaryFound, canarySeen = 0, {}
+local canaryFound, canarySeen, canaryAt = 0, {}, 0
 local function canary(tag)
     if canaryFound >= 4 or type(issecurevariable) ~= "function" then
         return
@@ -197,7 +197,12 @@ if type(origWrap) == "function" then
         return function(...)
             local r1, r2, r3 = w(...)
             if canaryFound < 4 then
-                canary(id)
+                -- 1.2.4 (the owner 28 Nov: heavy in crowds): eight issecurevariable calls after EVERY hook were too many, twice a second is enough
+                local now = GetTime and GetTime() or 0
+                if now - canaryAt >= 0.5 then
+                    canaryAt = now
+                    canary(id)
+                end
             end
             return r1, r2, r3
         end

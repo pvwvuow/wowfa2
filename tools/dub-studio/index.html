@@ -1,126 +1,170 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>استودیوی دوبله&#x654; NPCها &#xb7; WoWFA</title>
+<meta name="color-scheme" content="dark light">
+<title>استودیوی دوبلهٔ NPCها · WoWFA</title>
+<script>(function(){var t='dark';try{t=localStorage.getItem('wfadub_theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}document.documentElement.setAttribute('data-theme',t)})()</script>
 <style>
-:root{--bg:#0b0e13;--fg:#e9edf3;--mut:#7f8b9b;--line:rgba(255,255,255,.07);--soft:rgba(255,255,255,.05);--acc:#e9c46a;--accfg:#171100;--ok:#5fcf9a;--bad:#ff7b7b;--f:#ff9ccf;--m:#8cc4ff}
+:root,[data-theme=dark]{--bg:#0b0e13;--panel:#121821;--panel2:#18202c;--fg:#e9edf3;--fg2:#cfd8e3;--mut:#8a96a8;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--soft:rgba(255,255,255,.05);--soft2:rgba(255,255,255,.1);--acc:#e9c46a;--accfg:#171100;--accT:#e9c46a;--accbg:rgba(233,196,106,.09);--ok:#5fcf9a;--okT:#b4e8cf;--bad:#ff7b7b;--f:#ff9ccf;--m:#8cc4ff;--wave:#f0c454;--wave0:#2a3440;--dim:rgba(8,11,16,.65);--sh:0 8px 28px rgba(0,0,0,.4);--bar:rgba(11,14,19,.86)}
+[data-theme=light]{--bg:#f2f4f8;--panel:#ffffff;--panel2:#f7f8fb;--fg:#172033;--fg2:#38455a;--mut:#667388;--line:rgba(20,30,50,.12);--line2:rgba(20,30,50,.24);--soft:rgba(20,30,50,.05);--soft2:rgba(20,30,50,.1);--acc:#e0aa2f;--accfg:#2b1d00;--accT:#8a5a00;--accbg:rgba(224,170,47,.15);--ok:#1f9d63;--okT:#17794d;--bad:#d6403f;--f:#c2255c;--m:#1864ab;--wave:#c98a07;--wave0:#d3d9e2;--dim:rgba(255,255,255,.72);--sh:0 8px 24px rgba(20,30,50,.14);--bar:rgba(242,244,248,.88)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:Vazirmatn,Vazir,"IRANSansX","Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.8}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Vazirmatn,Vazir,"IRANSansX","Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.8;transition:background .2s,color .2s}
 button,select,input{font:inherit;color:inherit}
-.wrap{max-width:900px;margin:0 auto;padding:36px 20px 80px}
-body.studio .wrap{padding-bottom:480px}
-header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
-h1{margin:0;font-size:1.6rem;font-weight:700;line-height:1.4}
-.sub{margin:0;color:var(--mut);font-size:.9em}
-.fold{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
-#fstate{color:var(--mut);font-size:.8em;max-width:340px}
-.btn{border:0;background:var(--soft);padding:7px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .15s}
-.btn:hover{background:rgba(255,255,255,.1)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(min-width:1100px){body.studio{padding-right:520px}}
+.top{position:sticky;top:0;z-index:20;background:var(--bar);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1320px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.logo{flex:0 0 38px;height:38px;border-radius:12px;background:var(--acc);color:var(--accfg);display:grid;place-items:center;font-weight:800;font-size:1.1rem}
+.brand h1{margin:0;font-size:1.12rem;font-weight:700;line-height:1.3}
+.brand p{margin:0;color:var(--mut);font-size:.78em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fold{display:flex;align-items:center;gap:10px;min-width:0}
+#fstate{color:var(--mut);font-size:.76em;max-width:300px;line-height:1.4}
+.btn{border:1px solid transparent;background:var(--soft);padding:6px 16px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--soft2)}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.main{background:var(--acc);color:var(--accfg);font-weight:700}
-.btn.main:hover{background:#f3d27f}
-.nums{display:flex;flex-wrap:wrap;gap:8px 36px;margin:30px 0 10px}
-.nums div{display:flex;flex-direction:column;line-height:1.3}
-.nums b{font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}
-.nums span{color:var(--mut);font-size:.8em}
+.btn.main:hover{filter:brightness(1.07)}
+.btn.sq{padding:6px 11px}
+.wrap{max-width:1320px;margin:0 auto;padding:18px 20px 90px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 8px}
+.nums div{display:flex;flex-direction:column;line-height:1.3;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.nums b{font-size:1.45rem;font-weight:700;font-variant-numeric:tabular-nums}
+.nums span{color:var(--mut);font-size:.78em}
 .nums .ok b{color:var(--ok)}
-.meter{height:3px;border-radius:3px;background:var(--soft);overflow:hidden}
+.meter{height:4px;border-radius:4px;background:var(--soft2);overflow:hidden;margin-bottom:18px}
 .meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
-.tabs{display:flex;flex-wrap:wrap;gap:4px 22px;margin:26px 0 6px;border-bottom:1px solid var(--line)}
-.tabs button{border:0;background:none;color:var(--mut);padding:6px 0 10px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
-.tabs button small{margin-inline-start:6px;font-size:.75em;opacity:.8;font-variant-numeric:tabular-nums}
-.tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--acc)}
-.tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:14px 0 8px}
-.search{flex:1 1 220px;border:0;border-bottom:1px solid var(--line);background:none;padding:6px 2px;outline:none}
-.search:focus{border-bottom-color:var(--acc)}
-select{background:var(--soft);border:0;border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--fg);max-width:190px}
-select option{background:#151b24}
-.cnt{color:var(--mut);font-size:.82em}
-.lnk{border:0;background:none;color:var(--acc);cursor:pointer;padding:0 4px}
+.layout{display:grid;grid-template-columns:292px minmax(0,1fr);gap:22px;align-items:start}
+.side{position:sticky;top:70px;max-height:calc(100vh - 86px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:6px 10px 12px;scrollbar-width:thin}
+.sidehead{display:flex;align-items:center;justify-content:space-between;padding:8px 6px 4px;font-weight:700}
+.fs{border-bottom:1px solid var(--line);padding:2px 0}
+.fs:last-of-type{border-bottom:0}
+.fs>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 6px;font-weight:600;font-size:.92em;border-radius:8px}
+.fs>summary::-webkit-details-marker{display:none}
+.fs>summary::after{content:"";margin-inline-start:auto;width:7px;height:7px;border-inline-end:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .15s}
+.fs[open]>summary::after{transform:rotate(-135deg)}
+.fs>summary:hover{background:var(--soft)}
+.fs>summary b{background:var(--acc);color:var(--accfg);border-radius:999px;font-size:.72em;padding:0 8px;line-height:1.7}
+.fl{padding:0 0 6px}
+.opt{display:flex;align-items:center;gap:9px;padding:4px 8px;border-radius:8px;cursor:pointer;font-size:.88em}
+.opt:hover{background:var(--soft)}
+.opt input{accent-color:var(--acc);width:15px;height:15px;margin:0;flex:0 0 15px}
+.opt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.opt em{font-style:normal;color:var(--mut);font-size:.78em;font-variant-numeric:tabular-nums}
+.opt.zero{opacity:.45}
+.opt .dot{width:8px;height:8px;border-radius:50%;background:var(--cc,#888);flex:0 0 8px}
+.seg{border:0;margin:0;padding:4px 0 8px}
+.seg legend{padding:0 6px;font-weight:600;font-size:.88em;color:var(--fg2)}
+.seg label{display:flex;gap:9px;align-items:flex-start;padding:4px 8px;border-radius:8px;cursor:pointer;font-size:.86em;line-height:1.6}
+.seg label:hover{background:var(--soft)}
+.seg input{accent-color:var(--acc);margin:5px 0 0}
+.main{min-width:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 10px}
+.sbox{position:relative;flex:1 1 280px;min-width:200px}
+.sbox input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 40px 9px 14px;outline:none;transition:border-color .15s}
+.sbox input:focus{border-color:var(--acc)}
+.sbox::before{content:"";position:absolute;right:14px;top:50%;width:11px;height:11px;margin-top:-7px;border:2px solid var(--mut);border-radius:50%}
+.sbox::after{content:"";position:absolute;right:11px;top:50%;width:7px;height:2px;margin-top:6px;background:var(--mut);transform:rotate(45deg);transform-origin:right center}
+.chk{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:.84em;color:var(--fg2)}
+.chk input{accent-color:var(--acc);margin:0}
+.cnt{color:var(--mut);font-size:.84em;font-variant-numeric:tabular-nums}
+.lnk{border:0;background:none;color:var(--accT);cursor:pointer;padding:0 4px;font-size:.88em}
 .lnk:hover{text-decoration:underline}
-#list{margin-top:6px}
-.g{border-bottom:1px solid var(--line)}
-.g summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px 8px;border-radius:12px}
+#sidetoggle{display:none}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+#chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--accbg);border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:1px 6px 1px 12px;font-size:.8em;cursor:pointer}
+.chip:hover{border-color:var(--acc)}
+.chip i{font-style:normal;color:var(--mut);font-size:1.2em;line-height:1}
+.chip.clr{background:none;color:var(--accT)}
+#list{margin-top:4px}
+.g{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.g[open]{border-color:var(--line2)}
+.g summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:10px 14px}
 .g summary::-webkit-details-marker{display:none}
 .g summary:hover{background:var(--soft)}
 .av{--h:200;position:relative;flex:0 0 40px;width:40px;height:40px;border-radius:50%;overflow:hidden;background:hsl(var(--h) 35% 24%);display:grid;place-items:center}
-.av span{font-weight:700;color:rgba(255,255,255,.8);font-family:Georgia,serif}
+.av span{font-weight:700;color:rgba(255,255,255,.85);font-family:Georgia,serif}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av.np img{object-position:50% 20%;transform:scale(1.25)}
 .gi{flex:1;min-width:0}
 .gn{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;direction:ltr}
 .gm{color:var(--mut);font-size:.8em}
-.gc{color:#cfd8e3;font-size:.8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding:3px 0}
-.tx .nm{flex:none}
-.tx .en,.say .en{direction:ltr;text-align:left;font-size:.84em;color:var(--fg);white-space:normal}
-.tx .fa,.say .fa{font-size:.86em;color:#e9c46a;white-space:normal}
-.tx .fa.no,.say .fa.no{color:var(--mut);font-size:.76em}
-#stext{margin-top:4px;white-space:normal}
-#stext .gc{white-space:normal}
-.say{display:flex;flex-direction:column;gap:3px;margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(233,196,106,.07)}
-.say .en{font-size:1em}.say .fa{font-size:1.02em}
-.say.none{color:var(--mut);font-size:.8em;background:none;padding:2px 0}
-.st{font-style:normal;color:var(--mut);cursor:help}
-.av.np img{object-position:50% 20%;transform:scale(1.25)}
+.gc{color:var(--fg2);font-size:.8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gm .f{color:var(--f)}.gm .m{color:var(--m)}
 .gp{color:var(--mut);font-size:.82em;font-variant-numeric:tabular-nums;min-width:44px;text-align:left}
 .gp.full{color:var(--ok);font-size:1.1em}
+.tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding:3px 0}
+.tx .nm{flex:none}
+.tx .en,.say .en{direction:ltr;text-align:left;font-size:.84em;color:var(--fg);white-space:normal}
+.tx .fa,.say .fa{font-size:.86em;color:var(--accT);white-space:normal}
+.tx .fa.no,.say .fa.no{color:var(--mut);font-size:.76em}
+#stext{margin-top:4px;white-space:normal}
+#stext .gc{white-space:normal}
+.say{display:flex;flex-direction:column;gap:3px;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--accbg)}
+.say .en{font-size:1em}.say .fa{font-size:1.02em}
+.say.none{color:var(--mut);font-size:.8em;background:none;padding:2px 0}
+.st{font-style:normal;color:var(--mut);cursor:help}
 .ic{width:32px;height:32px;border-radius:50%;border:0;background:none;color:var(--mut);cursor:pointer;font-size:13px;padding:0;line-height:1;flex:0 0 32px}
-.ic:hover{background:rgba(255,255,255,.1);color:var(--fg)}
+.ic:hover{background:var(--soft2);color:var(--fg)}
 .ic:disabled{opacity:.4;cursor:wait}
-.ic.rc:hover{color:#ff7b7b}
-.rows{padding:0 0 10px 0}
-.gh{display:flex;gap:6px;padding:0 8px 6px;font-size:.84em}
+.ic.rc:hover{color:var(--bad)}
+.rows{padding:0 6px 10px;border-top:1px solid var(--line)}
+.gh{display:flex;gap:6px;padding:8px 8px 6px;font-size:.84em}
 .row{display:flex;align-items:center;gap:8px;padding:2px 8px;border-radius:10px}
 .row:hover{background:var(--soft)}
-.row.cur{background:rgba(233,196,106,.1)}
+.row.cur{background:var(--accbg)}
 .row.bad .nm{color:var(--bad);text-decoration:line-through}
-.st{flex:0 0 18px;text-align:center;color:var(--ok);font-weight:800;font-size:.9em}
-.st:empty::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--line);background:rgba(255,255,255,.18)}
+.row .st{flex:0 0 18px;text-align:center;color:var(--ok);font-weight:800;font-size:.9em}
+.row .st:empty::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--line2)}
 .nm{flex:1;min-width:0;font-family:ui-monospace,Consolas,monospace;font-size:.84em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left}
-.row.ok .nm{color:#b4e8cf}.row .mine{display:none}.row.ok .mine{display:inline-block;color:#7fd6a8}#wave{cursor:ew-resize;touch-action:none}#scrop{font-size:12px;color:var(--mut);min-height:16px;margin-top:4px}#sold,#sedit{display:none}#sold.on,#sedit.on{display:inline-block}
+.row.ok .nm{color:var(--okT)}.row .mine{display:none}.row.ok .mine{display:inline-block;color:var(--ok)}
+#wave{cursor:ew-resize;touch-action:none}#scrop{font-size:12px;color:var(--mut);min-height:16px;margin-top:4px}#sold,#sedit{display:none}#sold.on,#sedit.on{display:inline-block}
 .ct{color:var(--mut);font-size:.76em;white-space:nowrap}
 .ct::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-inline-end:6px;background:var(--cc,#888)}
-.c11{--cc:#ffd166}.c7{--cc:#f0a6d8}.c8{--cc:#a7a7a7}.c9{--cc:#6b7480}.c10{--cc:#9fc7a0}
-#packs table{border-collapse:collapse;width:100%;font-size:.86em;margin:6px 0 4px}#packs th,#packs td{padding:4px 10px;text-align:right;border-bottom:1px solid var(--line);font-weight:400}#packs th{color:var(--mut)}#packs tr.rp{cursor:pointer}#packs tr.rp:hover,#packs tr.rp.on{background:var(--soft)}#packs tr.rp.on th{color:var(--acc)}
-.c0{--cc:#7fe0b0}.c1{--cc:#8bb6ff}.c2{--cc:#ffab7a}.c3{--cc:#ff7b7b}.c4{--cc:#d3b0ff}.c5{--cc:#7fd0e0}.c6{--cc:#c8a878}
+.c0{--cc:#3fbf8a}.c1{--cc:#5b8def}.c2{--cc:#f08a4b}.c3{--cc:#e8545a}.c4{--cc:#a77bf3}.c5{--cc:#2fb5cc}.c6{--cc:#b8935a}.c7{--cc:#e49ad0}.c8{--cc:#8e96a3}.c9{--cc:#6b7480}.c10{--cc:#86b387}.c11{--cc:#e0aa2f}
 .era{color:var(--mut);font-size:.72em}
 .empty{color:var(--mut);text-align:center;padding:50px 0}
 .more{text-align:center;padding:14px}
-.about{margin-top:40px;color:var(--mut);font-size:.82em}
+#packs{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 14px 10px;margin-bottom:12px}
+#packs:empty{display:none}
+#packs table{border-collapse:collapse;width:100%;font-size:.86em;margin:6px 0 4px}#packs th,#packs td{padding:4px 10px;text-align:right;border-bottom:1px solid var(--line);font-weight:400}#packs th{color:var(--mut)}#packs tr.rp{cursor:pointer}#packs tr.rp:hover,#packs tr.rp.on{background:var(--soft)}#packs tr.rp.on th{color:var(--accT)}
+.ptitle{font-size:.8em;color:var(--mut);margin:0 0 8px}
+.about{margin-top:28px;color:var(--mut);font-size:.82em}
 .about summary{cursor:pointer}
 .about p{margin:8px 0}
+.about a{color:var(--accT)}
 #sumtab table{border-collapse:collapse;width:100%;font-size:.86em}#sumtab th,#sumtab td{padding:5px 10px;text-align:right;border-bottom:1px solid var(--line);font-weight:400}#sumtab th{color:var(--mut)}#sumtab b{color:var(--fg);font-variant-numeric:tabular-nums}#sumtab small{color:var(--mut)}#sumtab .tot th,#sumtab .tot td{border-bottom:0;padding-top:9px}
-.about a{color:var(--acc)}
 #ostate{font-size:.8em;color:var(--mut);min-height:1.2em}#ostate.bad{color:var(--bad)}
-#studio{position:fixed;inset-inline:0;bottom:0;z-index:30;background:#10151cf5;backdrop-filter:blur(10px);border-radius:22px 22px 0 0;box-shadow:0 -16px 50px rgba(0,0,0,.5);transform:translateY(105%);transition:transform .22s ease;max-height:88vh;overflow:auto}
-#studio.open{transform:none}
-.sin{max-width:900px;margin:0 auto;padding:18px 22px 22px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 34px}
-.shead{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+/* the recording drawer opens from the right */
+#studio{position:fixed;top:0;bottom:0;right:0;width:min(500px,100vw);z-index:40;background:var(--panel);border-left:1px solid var(--line);box-shadow:-18px 0 50px rgba(0,0,0,.3);transform:translateX(105%);transition:transform .25s ease,visibility 0s linear .25s;overflow:auto;visibility:hidden}
+#studio.open{transform:none;visibility:visible;transition:transform .25s ease,visibility 0s}
+.sin{display:flex;flex-direction:column;gap:18px;padding:0 22px 26px}
+.shead{position:sticky;top:0;z-index:2;background:var(--panel);display:flex;align-items:flex-start;gap:12px;padding:16px 0 12px;border-bottom:1px solid var(--line)}
 #sname{font-family:ui-monospace,Consolas,monospace;font-weight:700;direction:ltr;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #sgroup{color:var(--mut);font-size:.82em}
 .okc{color:var(--ok);font-weight:600}
-.sx2{margin-inline-start:auto;display:flex;gap:6px}
-.ptitle{font-size:.8em;color:var(--mut);margin:0 0 8px}
+.sx2{margin-inline-start:auto;display:flex;flex-direction:column;gap:6px}
+.sec{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #srec{border:0;border-radius:999px;padding:9px 24px;background:#d33;color:#fff;font-weight:700;cursor:pointer}
 #srec.on{animation:pulse 1.2s infinite;background:#f44}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,68,68,.5)}70%{box-shadow:0 0 0 14px rgba(255,68,68,0)}100%{box-shadow:0 0 0 0 rgba(255,68,68,0)}}
-.mwrap{height:4px;flex:1 1 120px;min-width:90px;background:var(--soft);border-radius:4px;overflow:hidden}
+.mwrap{height:4px;flex:1 1 120px;min-width:90px;background:var(--soft2);border-radius:4px;overflow:hidden}
 #meter{height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--acc),#ff7a7a);transition:width .05s}
 #meter.clip{background:#f33}
 #stime{font-size:.8em;color:var(--mut);font-variant-numeric:tabular-nums;min-width:48px}
-#wave{width:100%;height:76px;display:block;margin:10px 0 4px;border-radius:12px;background:var(--soft)}
+#wave{width:100%;height:84px;display:block;margin:10px 0 4px;border-radius:12px;background:var(--soft)}
 #sdur{font-size:.82em;color:var(--mut)}#sdur b{color:var(--fg)}
 .warn{color:var(--bad)}
-#sstate{font-size:.8em;color:var(--acc);margin-top:4px}
+#sstate{font-size:.8em;color:var(--accT);margin-top:4px}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
-.chips button{border:0;background:none;color:var(--mut);padding:3px 12px;border-radius:999px;cursor:pointer}
+.chips button{border:1px solid var(--line);background:none;color:var(--mut);padding:2px 12px;border-radius:999px;cursor:pointer}
 .chips button:hover{color:var(--fg)}
-.chips button[aria-pressed=true]{background:var(--acc);color:var(--accfg);font-weight:700}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accfg);font-weight:700}
 details.adv{margin-top:8px}
 details.adv summary{cursor:pointer;color:var(--mut);font-size:.84em}
 #sliders{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 18px;margin-top:8px}
@@ -128,81 +172,88 @@ details.adv summary{cursor:pointer;color:var(--mut);font-size:.84em}
 .sl span{grid-column:1/-1}
 .sl input{width:100%;accent-color:var(--acc)}
 .sl output{text-align:left;color:var(--fg);font-variant-numeric:tabular-nums}
-.opts{display:flex;gap:16px;margin-top:8px;color:var(--mut);font-size:.86em}
-.chk{display:flex;align-items:center;gap:6px;cursor:pointer}
-.chk input{accent-color:var(--acc)}
-.keys{grid-column:1/-1;color:var(--mut);font-size:.76em}
-.keys kbd{background:var(--soft);border-radius:5px;padding:0 6px;font-family:inherit;color:var(--fg)}
-#toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-80px);background:#1b2430;color:var(--fg);padding:8px 20px;border-radius:999px;z-index:50;transition:transform .2s;font-size:.9em;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.opts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;color:var(--mut);font-size:.86em}
+.keys{color:var(--mut);font-size:.76em}
+.keys kbd{background:var(--soft2);border-radius:5px;padding:0 6px;font-family:inherit;color:var(--fg)}
+#toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);background:var(--panel2);border:1px solid var(--line2);color:var(--fg);padding:8px 20px;border-radius:999px;z-index:60;transition:transform .2s;font-size:.9em;box-shadow:var(--sh);max-width:90vw}
 #toast.on{transform:translate(-50%,0)}
-@media (max-width:700px){.sin{grid-template-columns:1fr}.ct,.era{display:none}.nums b{font-size:1.3rem}}
-#import{position:fixed;inset:0;z-index:99;background:#070a10;display:none;align-items:center;justify-content:center;padding:20px}
+#import{position:fixed;inset:0;z-index:99;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px}
 #import .ibox{max-width:480px;text-align:center}
 #import h2{margin:0 0 10px}
 #import p{line-height:1.9;color:var(--mut)}
 #import .pick{display:inline-block;cursor:pointer;padding:10px 28px}
 #import .im{color:var(--bad);min-height:1.5em}
+@media(max-width:980px){
+.layout{grid-template-columns:1fr}
+#sidetoggle{display:inline-block}
+.side{display:none;position:static;max-height:none}
+.side.open{display:block}
+.ct,.era{display:none}
+.top .in{flex-wrap:wrap}
+#fstate{display:none}
+}
+@media(max-width:560px){.nums b{font-size:1.15rem}.wrap{padding:12px 12px 80px}}
 </style>
 </head>
 <body>
+<div class="top"><div class="in">
+<div class="brand"><div class="logo">🎙</div><div style="min-width:0"><h1>استودیوی دوبلهٔ NPCها</h1><p>صدای اصلی را گوش بده، ضبط کن، افکت بزن؛ با همان نام در پوشهٔ فارسی ذخیره می‌شود.</p></div></div>
+<div class="fold"><div id="fstate"></div><button class="btn main" id="folder">پوشهٔ دوبله</button><button class="btn sq" id="themebtn" title="تم روشن یا تیره" aria-label="تم روشن یا تیره">☀</button></div>
+</div></div>
 <div class="wrap">
-<header>
-<div><h1>استودیوی دوبله&#x654; NPCها</h1><p class="sub">صدای اصلی را گوش بده، ضبط کن، افکت بزن؛ با همان نام در پوشه&#x654; فارسی ذخیره می&#x200c;شود.</p></div>
-<div class="fold"><button class="btn main" id="folder">پوشه&#x654; دوبله</button><div id="fstate"></div></div>
-</header>
 <section class="nums" id="nums"></section>
 <div class="meter"><i id="pbar"></i></div>
-<nav class="tabs" id="fcat"></nav>
-<div class="tools">
-<input class="search" id="q" type="search" dir="auto" placeholder="جست&#x200c;وجوی اسم یا فایل&#x2026;" autocomplete="off">
-<select id="fstatus"><option value="all">همه&#x654; خط&#x200c;ها</option><option value="todo">ضبط&#x200c;نشده</option><option value="done">ضبط&#x200c;شده</option></select>
-<select id="fsex"><option value="all">هر جنسیت</option><option value="m">مرد</option><option value="f">زن</option><option value="u">نامشخص</option></select>
-<select id="frace"><option value="all">همه نژادها</option><option value="human">انسان</option><option value="dwarf">دورف</option><option value="gnome">گنوم</option><option value="nightelf">نایت‌الف</option><option value="orc">اورک</option><option value="troll">ترول</option><option value="tauren">تائورن</option><option value="scourge">آندد</option></select>
-<select id="fvoc"><option value="react">حرف + واکنش‌ها (بی جانوران)</option><option value="voice">فقط حرف و پیام</option><option value="all">همه، حتی صدای جانوران</option></select>
-<select id="fkind"><option value="all">همه نوع&#x200c;ها</option><option value="c">NPC و موجودات</option><option value="h">نژادهای بازیکن</option></select>
-<select id="fplace"><option value="all">&#x647;&#x645;&#x647; &#x645;&#x6a9;&#x627;&#x646;&#x200c;&#x647;&#x627;</option><option value="d">&#x62f;&#x627;&#x646;&#x62c;&#x646; &#x648; &#x631;&#x6cc;&#x6cc;&#x62f;</option><option value="w">&#x62f;&#x646;&#x6cc;&#x627;&#x6cc; &#x628;&#x6cc;&#x631;&#x648;&#x646;</option><option value="u">&#x645;&#x6a9;&#x627;&#x646; &#x646;&#x627;&#x645;&#x634;&#x62e;&#x635;</option></select>
-<select id="ffac"><option value="all">&#x647;&#x631; &#x62f;&#x648; &#x62c;&#x628;&#x647;&#x647;</option><option value="A">&#x622;&#x644;&#x6cc;&#x627;&#x646;&#x633;</option><option value="H">&#x647;&#x648;&#x631;&#x62f;</option><option value="N">&#x628;&#x6cc;&#x200c;&#x637;&#x631;&#x641; &#x6cc;&#x627; &#x62f;&#x634;&#x645;&#x646;</option><option value="u">&#x62c;&#x628;&#x647;&#x647; &#x646;&#x627;&#x645;&#x634;&#x62e;&#x635;</option></select>
-<select id="ffv"><option value="on">فقط از Forever لازم است</option><option value="all">همه (حتی چیزی که Forever ندارد)</option><option value="strict">سخت‌گیرانه: فقط NPCهایی که در دنیای Forever دیده می‌شوند</option></select>
-<select id="fera"><option value="old">صداهای قدیمی</option><option value="all">همه&#x654; نسخه&#x200c;ها</option></select>
-<select id="fsort"><option value="name">الفبا</option><option value="sex">جنسیت</option><option value="count">بیشترین خط</option></select>
+<div class="layout">
+<aside class="side" id="side" aria-label="فیلترها"></aside>
+<div class="main">
+<div class="bar">
+<div class="sbox"><input id="q" type="search" dir="auto" placeholder="جست‌وجوی اسم، متن، فارسی یا کد فایل…  ( / )" autocomplete="off"></div>
+<label class="chk" title="وقتی چیزی می‌نویسی، فیلتر Forever و پنهان‌بودن جانوران نادیده گرفته می‌شود. دسته‌ها و فیلترهای کناری همچنان کار می‌کنند."><input type="checkbox" id="ign"> در جست‌وجو همه‌چیز را بگرد</label>
+<button class="btn sq" id="sidetoggle">فیلترها</button>
 <span class="cnt" id="count"></span>
 <button class="lnk" id="resume">ادامه از جایی که بودم</button>
-<button class="lnk" id="export">فهرست ضبط&#x200c;ها (CSV)</button>
+<button class="lnk" id="export">فهرست ضبط‌ها (CSV)</button>
 </div>
+<div id="chips"></div>
 <div id="packs"></div>
 <main id="list"></main>
-<details class="about" id="sumbox"><summary>&#x622;&#x645;&#x627;&#x631; &#x6a9;&#x644;&#x6cc; &#x647;&#x645;&#x647;&#x654; &#x635;&#x62f;&#x627;&#x647;&#x627;</summary><div id="sumtab"></div></details>
-<details class="about"><summary>درباره&#x654; داده&#x200c;ها</summary>
-<p><span id="stats"></span> همه&#x654; صداهای لازم آمده: حرف، پیام، شکلک، صدای بدن (زخم، حمله، مرگ، پرش) و صدای جانوران، هر کدام در دسته&#x654; خودش. صدای جانوران پیش&#x200c;فرض مخفی است (فیلتر «همه، حتی صدای جانوران»). فقط صدای قدم، حلقه&#x200c;ها، مرکب و در زدن حذف شده. جدول «پک نژادها» برای هر نژاد و جنس تعداد خط&#x200c;های بازیکن را نشان می&#x200c;دهد و با کلیک فقط همان پک می&#x200c;آید. دسته&#x200c;ها از اسم فایل ساخته شده&#x200c;اند. «قدیمی» یعنی شماره&#x654; فایل زیر ۶۰۰٬۰۰۰ (نسخه&#x200c;های اولیه&#x654; بازی).</p>
-<p>صدای اصلی از سرور Wowhead پخش می&#x200c;شود و حدود یک&#x200c;سوم فایل&#x200c;ها آنجا نیستند. عکس&#x200c;ها آیکون نژاد و جنس یا نوع موجودند، نه چهره&#x654; خود NPC.</p>
-<p>ذخیره: <b dir="ltr">fa/&lt;group&gt;/&lt;line&gt;.wav</b> (۱۶ بیت، مونو) و صداهای اصلی در <b dir="ltr">original/&lt;group&gt;/</b>. ذخیره&#x654; مستقیم در پوشه فقط در Chrome و Edge کار می&#x200c;کند.</p>
+<details class="about" id="sumbox"><summary>آمار کلی همهٔ صداها</summary><div id="sumtab"></div></details>
+<details class="about"><summary>دربارهٔ داده‌ها</summary>
+<p><span id="stats"></span> همهٔ صداهای لازم آمده: حرف، پیام، شکلک، صدای بدن (زخم، حمله، مرگ، پرش) و صدای جانوران، هر کدام در دستهٔ خودش. صدای جانوران پیش‌فرض مخفی است (فیلتر «همه، حتی صدای جانوران»). فقط صدای قدم، حلقه‌ها، مرکب و در زدن حذف شده. جدول «پک نژادها» برای هر نژاد و جنس تعداد خط‌های بازیکن را نشان می‌دهد و با کلیک فقط همان پک می‌آید. دسته‌ها از اسم فایل ساخته شده‌اند. «قدیمی» یعنی شمارهٔ فایل زیر ۶۰۰٬۰۰۰ (نسخه‌های اولیهٔ بازی).</p>
+<p>صدای اصلی از سرور Wowhead پخش می‌شود و حدود یک‌سوم فایل‌ها آنجا نیستند. عکس‌ها آیکون نژاد و جنس یا نوع موجودند، نه چهرهٔ خود NPC.</p>
+<p>ذخیره: <b dir="ltr">fa/&lt;group&gt;/&lt;line&gt;.wav</b> (۱۶ بیت، مونو) و صداهای اصلی در <b dir="ltr">original/&lt;group&gt;/</b>. ذخیرهٔ مستقیم در پوشه فقط در Chrome و Edge کار می‌کند.</p>
 <p>فیلتر «Forever» (پیش‌فرض روشن): فقط خط‌هایی مانده که فایلشان در جدول صدای خود کلاینت Forever هست و نژادهایی که در Forever قابل بازی‌اند. باقی (صداهای فقط ریتیل یا نژادهای دیگر) مخفی می‌شود تا بی‌جا دوبله نکنی.</p>
-<p><a href="#" id="reimport">انتخاب دوباره&#x654; فایل فهرست صداها</a></p></details>
+<p>کلید میان‌بر: <kbd>/</kbd> رفتن به جست‌وجو.</p>
+<p><a href="#" id="reimport">انتخاب دوباره‌ی فایل فهرست صداها</a></p></details>
 </div>
-<div id="import"><div class="ibox"><h2>اولین بار: فهرست صداها</h2><p>فایل <b dir="ltr">wow-forever-npc-voice-lines.html</b> را یک&#x200c;بار انتخاب کن. فهرست داخل مرورگر ذخیره می&#x200c;شود و دفعه&#x654; بعد نیازی به انتخاب نیست. هیچ چیزی آپلود نمی&#x200c;شود.</p><label class="btn main pick">انتخاب فایل<input type="file" id="ifile" accept=".html,text/html" hidden></label><p id="imsg" class="im"></p></div></div>
+</div>
+</div>
+<div id="import"><div class="ibox"><h2>اولین بار: فهرست صداها</h2><p>فایل <b dir="ltr">wow-forever-npc-voice-lines.html</b> را یک‌بار انتخاب کن. فهرست داخل مرورگر ذخیره می‌شود و دفعهٔ بعد نیازی به انتخاب نیست. هیچ چیزی آپلود نمی‌شود.</p><label class="btn main pick">انتخاب فایل<input type="file" id="ifile" accept=".html,text/html" hidden></label><p id="imsg" class="im"></p></div></div>
 <audio id="au" preload="none"></audio>
 <section id="studio" aria-label="استودیوی ضبط">
 <div class="sin">
-<div class="shead"><div class="av" id="sav"></div><div style="min-width:0"><div id="sname"></div><div id="sgroup"></div><div id="stext"></div></div>
-<div class="sx2"><button class="btn" id="snext" title="خط ضبط&#x200c;نشده&#x654; بعدی (N)">بعدی</button><button class="btn" id="sclose" title="Esc">بستن</button></div></div>
-<div>
+<div class="shead"><div class="av" id="sav"></div><div style="min-width:0;flex:1"><div id="sname"></div><div id="sgroup"></div><div id="stext"></div></div>
+<div class="sx2"><button class="btn" id="sclose" title="Esc">بستن ✕</button><button class="btn" id="snext" title="خط ضبط‌نشدهٔ بعدی (N)">بعدی</button></div></div>
+<div class="sec">
 <p class="ptitle">ضبط</p>
-<div class="ctl"><button class="btn" id="sorig" title="O">&#x25b6; صدای اصلی</button><button class="btn" id="sold">▶ ضبط قبلی</button><button class="btn" id="sedit">✂ ویرایش ضبط قبلی</button><button class="btn" id="sdl" title="دانلود صدای اصلی">&#x2b07; اصلی</button><button id="srec" title="R">&#x25cf; ضبط</button><div class="mwrap"><div id="meter"></div></div><span id="stime"></span></div>
+<div class="ctl"><button class="btn" id="sorig" title="O">▶ صدای اصلی</button><button class="btn" id="sold">▶ ضبط قبلی</button><button class="btn" id="sedit">✂ ویرایش ضبط قبلی</button><button class="btn" id="sdl" title="دانلود صدای اصلی">⬇ اصلی</button></div>
+<div class="ctl" style="margin-top:10px"><button id="srec" title="R">● ضبط</button><div class="mwrap"><div id="meter"></div></div><span id="stime"></span></div>
 <canvas id="wave"></canvas><div id="scrop"></div>
 <div id="ostate"></div><div id="sdur"></div>
-<div class="ctl" style="margin-top:8px"><button class="btn" id="stake" title="Space">&#x25b6; صدای من</button><button class="btn" id="sab" title="اول اصلی، بعد صدای تو">مقایسه</button><button class="btn" id="sredo">دوباره</button><button class="btn main" id="ssave" title="Enter">&#x2713; ذخیره</button></div>
+<div class="ctl" style="margin-top:8px"><button class="btn" id="stake" title="Space">▶ صدای من</button><button class="btn" id="sab" title="اول اصلی، بعد صدای تو">مقایسه</button><button class="btn" id="sredo">دوباره</button><button class="btn main" id="ssave" title="Enter">✓ ذخیره</button></div>
 <div id="sstate"></div>
 <div class="opts"><label class="chk"><input type="checkbox" id="otrim" checked> حذف سکوت اول و آخر</label><label class="chk"><input type="checkbox" id="onorm" checked> یکسان کردن بلندی</label></div>
 </div>
-<div>
+<div class="sec">
 <p class="ptitle">افکت</p>
 <div class="chips" id="presets"></div>
 <details class="adv"><summary>تنظیم دقیق</summary><div id="sliders"></div></details>
 </div>
-<div class="keys">کلیدها: <kbd>R</kbd> ضبط &#xb7; <kbd>O</kbd> صدای اصلی &#xb7; <kbd>Space</kbd> صدای من &#xb7; <kbd>Enter</kbd> ذخیره &#xb7; <kbd>N</kbd> بعدی &#xb7; <kbd>Esc</kbd> بستن</div>
+<div class="keys">کلیدها: <kbd>R</kbd> ضبط · <kbd>O</kbd> صدای اصلی · <kbd>Space</kbd> صدای من · <kbd>Enter</kbd> ذخیره · <kbd>N</kbd> بعدی · <kbd>Esc</kbd> بستن</div>
 </div>
 </section>
 <div id="toast"></div>
+<script>(function(){var b=document.getElementById('themebtn');function sync(){var t=document.documentElement.getAttribute('data-theme');b.textContent=t==='light'?'☾':'☀';var m=document.querySelector('meta[name=color-scheme]');if(m)m.content=t}sync();b.addEventListener('click',function(){var t=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('wfadub_theme',t)}catch(e){}sync();window.dispatchEvent(new Event('wfatheme'))})})()</script>
 <script src="voice_db.js"></script>
 <script src="dsp.js"></script>
 <script src="loader.js"></script>

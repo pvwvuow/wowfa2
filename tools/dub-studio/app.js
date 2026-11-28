@@ -182,10 +182,17 @@ window.wfaStart = function () {
       '<span class="ct c' + l[2] + '">' + CAT_FA[CATS[l[2]]] + '</span>' +
       '<button class="ic" data-act="dl" title="دانلود صدای اصلی">\u2b07</button><button class="ic mine" data-act="mine" title="پخش ضبط خودم">\u25b6</button><button class="ic rc" data-act="rec" title="ضبط دوبله برای همین خط">\u25cf</button></div>';
   }
+  // 1.5.1: the bar number leaves out packs set aside (it is also called when a pack is set aside without a full re-render)
+  function countBar() {
+    var tot = 0, skN = 0, skL = 0; view.forEach(function (v) { tot += v[1].length; if (isSk(v[0])) { skN++; skL += v[1].length; } });
+    var skOnly = !!st.f.stat.skip;
+    $('count').textContent = skN && !skOnly ? fa(view.length - skN) + ' \u06af\u0631\u0648\u0647 \u00b7 ' + fa(tot - skL) + ' \u062e\u0637 \u00b7 ' + fa(skN) + ' \u06a9\u0646\u0627\u0631 \u06af\u0630\u0627\u0634\u062a\u0647' : fa(view.length) + ' \u06af\u0631\u0648\u0647 \u00b7 ' + fa(tot) + ' \u062e\u0637';
+  }
   function render() {
     compute();
     var tot = 0; view.forEach(function (v) { tot += v[1].length; });
     $('count').textContent = fa(view.length) + ' گروه \u00b7 ' + fa(tot) + ' خط';
+    countBar();
     var h = '';
     for (var k = 0; k < Math.min(view.length, st.page); k++) h += cardHTML(view[k]);
     if (!view.length) h = '<p class="empty">چیزی با این فیلترها پیدا نشد.</p>';
@@ -230,7 +237,7 @@ window.wfaStart = function () {
     var el = $('sumtab'); if (!el) return;
     var rows = {};
     function add(k, l) { var r = rows[k] || (rows[k] = [0, 0, 0]); r[0]++; if (l[6] === 'old') r[1]++; if (done[l[0]]) r[2]++; }
-    for (var i = 0; i < L.length; i++) { var l = L[i], kd = (l[8] || G[l[1]][1]) === 'h' ? 'p' : 'n'; if (st.fv !== 'all' && !isFv(l, G[l[1]])) continue; add(kd + l[2], l); add(kd + '*', l); add('*' + l[2], l); add('**', l); }
+    for (var i = 0; i < L.length; i++) { var l = L[i]; if (isSk(l[1])) continue; var kd = (l[8] || G[l[1]][1]) === 'h' ? 'p' : 'n'; if (st.fv !== 'all' && !isFv(l, G[l[1]])) continue; add(kd + l[2], l); add(kd + '*', l); add('*' + l[2], l); add('**', l); }
     function cell(k) { var r = rows[k] || [0, 0, 0]; return '<td><b>' + fa(r[0]) + '</b> <small>' + fa(r[1]) + ' \u0642\u062f\u06cc\u0645\u06cc \u00b7 ' + fa(r[2]) + ' \u0636\u0628\u0637</small></td>'; }
     var h = '<table><tr><th>\u062f\u0633\u062a\u0647</th><th>NPC \u0648 \u0645\u0648\u062c\u0648\u062f\u0627\u062a</th><th>\u0646\u0698\u0627\u062f\u0647\u0627\u06cc \u0628\u0627\u0632\u06cc\u06a9\u0646</th><th>\u0647\u0645\u0647</th></tr>';
     CATS.forEach(function (c, i) { h += '<tr><th>' + CAT_FA[c] + '</th>' + cell('n' + i) + cell('p' + i) + cell('*' + i) + '</tr>'; });
@@ -247,6 +254,7 @@ window.wfaStart = function () {
       var l = L[i], g = G[l[1]]; if ((l[8] || g[1]) !== 'h') continue;
       if (st.fv !== 'all' && !isFv(l, g)) continue;
       if (st.voc === 'voice' && (l[2] === 11 ? l[9] : l[2]) > 5) continue;
+      if (isSk(l[1])) continue;
       var r = l[7] || g[3]; if (!PLAY[r]) continue;
       var sx = l[5] || g[2] || 'u', k = r + '|' + sx, a = rp[k] || (rp[k] = [0, 0, 0, 0]);
       a[0]++; if (done[l[0]]) a[1]++; if ((l[2] === 11 ? l[9] : l[2]) === 6) a[3]++; else a[2]++;
@@ -286,7 +294,7 @@ window.wfaStart = function () {
       var gs0 = +b.closest('.g').dataset.g, now = !isSk(gs0);
       setSk(gs0, now); skSave();
       toast((now ? '\u06a9\u0646\u0627\u0631 \u06af\u0630\u0627\u0634\u062a\u0647 \u0634\u062f: ' : '\u0628\u0631\u06af\u0634\u062a \u0628\u0647 \u0641\u0647\u0631\u0633\u062a \u062f\u0648\u0628\u0644\u0647: ') + G[gs0][0]);
-      if (anySel(st.f.stat)) render(); else { progress(); summary(); facets(); chips(); }
+      if (anySel(st.f.stat)) render(); else { countBar(); progress(); summary(); facets(); chips(); }
       return;
     }
     if (act === 'gdl') { dlGroup(+b.dataset.g, b); return; }

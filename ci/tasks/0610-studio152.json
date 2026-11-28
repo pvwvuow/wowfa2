@@ -1,0 +1,1 @@
+{"id": "0610-studio152", "kind": "script", "why": "owner 28 Nov: group count must match the lines inside (studio 1.5.2)", "args": {"module": "steps", "args": {"steps": [{"module": "studio_patch152", "args": {}}, {"module": "studio_check", "args": {}}]}}}

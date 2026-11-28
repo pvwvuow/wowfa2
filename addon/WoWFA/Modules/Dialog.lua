@@ -317,6 +317,10 @@ local function filter(cf, _, msg, sender, ...)
         return false
     end
     if fa then
+        if string.find(msg, "%s", 1, true) then
+            -- 1.2.4: "%s" is the NPC name the game puts in; the data keeps it as $N (a Latin %s would fail the lint)
+            fa = string.gsub(fa, "%$[Nn]", "%%s")
+        end
         local shaped = line_fa(fa, cf, sender)
         if shaped then
             return false, shaped, sender, ...

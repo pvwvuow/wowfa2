@@ -97,6 +97,11 @@ button,select,input{font:inherit;color:inherit}
 .gm .f{color:var(--f)}.gm .m{color:var(--m)}
 .gp{color:var(--mut);font-size:.82em;font-variant-numeric:tabular-nums;min-width:44px;text-align:left}
 .gp.full{color:var(--ok);font-size:1.1em}
+.gp.out{opacity:.5;font-style:italic}
+.gp.skip{color:#d9a000;font-size:.78em}
+details.g.skipped>summary{opacity:.55}
+.ic.sk{font-size:16px}.ic.sk.on{color:#d9a000;opacity:1}
+.nums .sk b{color:var(--mut)}
 .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding:3px 0}
 .tx .nm{flex:none}
 .tx .en,.say .en{direction:ltr;text-align:left;font-size:.84em;color:var(--fg);white-space:normal}
@@ -212,6 +217,8 @@ details.adv summary{cursor:pointer;color:var(--mut);font-size:.84em}
 <button class="btn sq" id="sidetoggle">فیلترها</button>
 <span class="cnt" id="count"></span>
 <button class="lnk" id="resume">ادامه از جایی که بودم</button>
+<button class="lnk" id="skipall" title="&#x647;&#x645;&#x647;&#x654; &#x67e;&#x6a9;&#x200c;&#x647;&#x627;&#x6cc;&#x6cc; &#x6a9;&#x647; &#x627;&#x644;&#x627;&#x646; &#x62f;&#x631; &#x641;&#x647;&#x631;&#x633;&#x62a; &#x645;&#x6cc;&#x200c;&#x628;&#x6cc;&#x646;&#x6cc; &#x6a9;&#x646;&#x627;&#x631; &#x6af;&#x630;&#x627;&#x634;&#x62a;&#x647; &#x645;&#x6cc;&#x200c;&#x634;&#x648;&#x646;&#x62f;: &#x62f;&#x648;&#x628;&#x644;&#x647; &#x646;&#x645;&#x6cc;&#x200c;&#x62e;&#x648;&#x627;&#x647;&#x646;&#x62f;">&#x2298; &#x6a9;&#x646;&#x627;&#x631; &#x6af;&#x630;&#x627;&#x634;&#x62a;&#x646; &#x647;&#x645;&#x647;&#x654; &#x627;&#x6cc;&#x646; &#x641;&#x647;&#x631;&#x633;&#x62a;</button>
+<button class="lnk" id="unskipall" title="&#x67e;&#x6a9;&#x200c;&#x647;&#x627;&#x6cc; &#x627;&#x6cc;&#x646; &#x641;&#x647;&#x631;&#x633;&#x62a; &#x631;&#x627; &#x627;&#x632; &#x6a9;&#x646;&#x627;&#x631; &#x6af;&#x630;&#x627;&#x634;&#x62a;&#x647;&#x200c;&#x647;&#x627; &#x628;&#x631;&#x645;&#x6cc;&#x200c;&#x6af;&#x631;&#x62f;&#x627;&#x646;&#x62f;">&#x628;&#x631;&#x6af;&#x631;&#x62f;&#x627;&#x646;&#x62f;&#x646; &#x647;&#x645;&#x647;&#x654; &#x627;&#x6cc;&#x646; &#x641;&#x647;&#x631;&#x633;&#x62a;</button>
 <button class="lnk" id="export">فهرست ضبط‌ها (CSV)</button>
 </div>
 <div id="chips"></div>

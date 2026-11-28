@@ -3,6 +3,7 @@ args: stems = ["Group/line name", ...] the lines that have a recording (the addo
       out = path of the Data.lua (default tools/dub-addon/WoWFA_VoiceTest/Data.lua)"""
 import collections
 import hashlib
+import json
 import re
 
 AD = "ci/work/voice/addon_data.txt"
@@ -69,6 +70,19 @@ def run(args, rep):
             else:
                 rep.fail("no category: %s %s" % (g, stem))
         dubbed[g] = cats
+    # a sound is muted only when its kind (greeting, farewell, pissed, vendor) has a dub for the group,
+    # so a kind nobody has recorded yet still plays the game's own voice instead of nothing
+    fidcat = {}
+    for lines in L.values():
+        for stem, fid in lines.items():
+            fidcat[fid] = cat_of(stem)
+    try:
+        sdb = open("tools/dub-studio/voice_db.js", encoding="ascii").read()
+        for r in json.loads(sdb[sdb.index("=") + 1:sdb.rindex(";")])["L"]:
+            fidcat.setdefault(r[0], cat_of(r[3]))
+    except (OSError, ValueError, KeyError):
+        rep.add("- voice_db.js not read: the extra sounds are muted whole")
+    common = set.intersection(*[{k for k, v in c.items() if v} for c in dubbed.values()]) if dubbed else set()
     kinds = collections.OrderedDict()
     for stem, fid in sorted(L[ERRG].items()):
         m = re.match(r"^[a-z]+male_err_(.+?)\d+$", stem)
@@ -79,7 +93,7 @@ def run(args, rep):
         k["orig"].append(fid)
         if stem in have[ERRG]:
             k["dub"].append(fid)
-    o = ["WoWFAVoiceData = {", '  dir = "Interface\\\\AddOns\\\\WoWFA_VoiceTest\\\\voice\\\\",', "  count = 0,", "  npcs = {},", "  extraMute = { %s }," % ", ".join(str(x) for x in S.get("_extra", [])), "  generic = {"]
+    o = ["WoWFAVoiceData = {", '  dir = "Interface\\\\AddOns\\\\WoWFA_VoiceTest\\\\voice\\\\",', "  count = 0,", "  npcs = {},", "  extraMute = { %s }," % ", ".join(str(x) for x in S.get("_extra", []) if fidcat.get(x) is None or fidcat[x] in common), "  generic = {"]
     for g in sorted(dubbed):
         info, c = G[g], dubbed[g]
         o.append("    {")
@@ -87,7 +101,9 @@ def run(args, rep):
         for cat in CATS:
             if c.get(cat):
                 o.append("      %s = { %s }," % (cat, ", ".join('{ f = "%d.ogg", id = %d }' % (f, f) for f in c[cat])))
-        o.append("      mute = { %s }," % ", ".join(str(x) for x in S.get(g, [])))
+        has = {k for k, v in c.items() if v}
+        keep = [x for x in S.get(g, []) if fidcat.get(x) is None or fidcat[x] in has]
+        o.append("      mute = { %s }," % ", ".join(str(x) for x in keep))
         o.append("    },")
     o.append("  },")
     names = set(dubbed)

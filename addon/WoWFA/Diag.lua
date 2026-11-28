@@ -126,6 +126,52 @@ local function top(tab, n)
     return out
 end
 
+-- 1.2.4 (the owner 28 Nov: the game menu shows WoWFA at 112 MB, the biggest addon in the list): where the memory is. An estimate
+-- of what each data table holds (string bytes + 24 per string + 40 per entry), and the whole Lua heap of the game
+local function tab_est(t, depth)
+    local n, b = 0, 0
+    for k, v in pairs(t) do
+        n = n + 1
+        b = b + 40
+        if type(k) == "string" then
+            b = b + #k + 24
+        end
+        if type(v) == "string" then
+            b = b + #v + 24
+        elseif type(v) == "table" and depth < 2 then
+            local n2, b2 = tab_est(v, depth + 1)
+            n, b = n + n2, b + b2 + 56
+        end
+    end
+    return n, b
+end
+
+local function data_lines(out)
+    local D = F.D
+    if type(D) ~= "table" then
+        return
+    end
+    local tot = 0
+    local function one(name, t)
+        if type(t) == "table" then
+            local n, b = tab_est(t, 0)
+            tot = tot + b
+            out[#out + 1] = string.format("perf :: data :: %s :: n=%d est=%d KB", name, n, math.floor(b / 1024))
+        end
+    end
+    if type(D.names) == "table" then
+        for kind, t in pairs(D.names) do
+            one("names." .. tostring(kind), t)
+        end
+    end
+    one("quests", D.quests)
+    one("qobj", D.qobj)
+    one("tpl", D.tpl)
+    one("ui", D.ui)
+    out[#out + 1] = string.format("perf :: data :: total est=%d KB", math.floor(tot / 1024))
+    out[#out + 1] = string.format("perf :: lua heap of the whole game :: %d KB", math.floor(collectgarbage("count")))
+end
+
 -- the lines the report carries after its own (status page and the small page of the icon)
 function F.DiagLines()
     local out = {}
@@ -146,6 +192,7 @@ function F.DiagLines()
     if kb then
         out[#out + 1] = string.format("perf :: mem :: %d KB", kb)
     end
+    pcall(data_lines, out)
     return out
 end
 
@@ -213,3 +260,43 @@ if C_Timer and C_Timer.NewTicker then
         canary("tick")
     end)
 end
+
+-- 1.2.4: /wowfa mem = the memory of the addon now, and after the game freed all its garbage (one short stop of the game)
+local function mem_cmd()
+    local upd = UpdateAddOnMemoryUsage or (C_AddOns and C_AddOns.UpdateAddOnMemoryUsage)
+    local get = GetAddOnMemoryUsage or (C_AddOns and C_AddOns.GetAddOnMemoryUsage)
+    if not (upd and get) then
+        F.Chat("WoWFA mem: this client cannot tell")
+        return
+    end
+    pcall(upd)
+    local _, a = pcall(get, F.ADDON)
+    collectgarbage("collect")
+    pcall(upd)
+    local _, b = pcall(get, F.ADDON)
+    a, b = tonumber(a) or 0, tonumber(b) or 0
+    F.Chat(string.format("WoWFA mem: %.1f MB now, %.1f MB after a full cleanup (the rest, %.1f MB, was garbage not freed yet)",
+        a / 1024, b / 1024, (a - b) / 1024))
+end
+
+local memCmdDone = false
+local function install_mem_cmd()
+    local orig = SlashCmdList and SlashCmdList["WOWFAF"]
+    if memCmdDone or not orig then
+        return
+    end
+    memCmdDone = true
+    SlashCmdList["WOWFAF"] = function(msg)
+        if string.match(string.lower(tostring(msg or "")), "^%s*mem%s*$") then
+            local ok, err = pcall(mem_cmd)
+            if not ok then
+                F:LogError("core", err)
+            end
+            return
+        end
+        return orig(msg)
+    end
+end
+F:Listen("login", function()
+    pcall(install_mem_cmd)
+end)

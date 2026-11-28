@@ -80,6 +80,18 @@ function W.RebuildLog()
     end
 end
 
+-- 1.2.4 (the owner 28 Nov): a number that changes when a quest comes or goes (QUEST_LOG_UPDATE fires all the time)
+local rebuild_raw = W.RebuildLog
+function W.RebuildLog()
+    rebuild_raw()
+    local c, s = 0, 0
+    for _, id in pairs(logIdx) do
+        c = c + 1
+        s = s + id
+    end
+    W.logSig = c * 1000003 + s
+end
+
 function W.LogId(title)
     local k = simple(title)
     return k ~= "" and logIdx[k] or nil
@@ -641,8 +653,12 @@ F:On("PLAYER_REGEN_ENABLED", nil, function()
 end)
 
 F:On("QUEST_LOG_UPDATE", nil, function()
+    -- 1.2.4: every translated line of the tracker was thrown away and worked out again on EVERY event; now only when a quest came or went
+    local before = W.logSig
     W.RebuildLog()
-    memo = {}
+    if W.logSig ~= before then
+        memo = {}
+    end
     soon()
 end)
 

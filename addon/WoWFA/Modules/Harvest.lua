@@ -56,13 +56,25 @@ local function zone()
 end
 
 -- the Persian parts the data already has for a quest id (nil = no record at all)
+-- 1.2.4 (the owner 28 Nov: the addon is the biggest in memory): the log scan asked for every quest of the log every second and
+-- unpacked + split the whole row each time (garbage of several KB per quest). Now only "has Persian" per part is kept, once.
+local haveMemo = {}
 local function have(id)
+    local m = id and haveMemo[id]
+    if m then
+        return m
+    end
     local raw = id and F.D and F.D.quests and F.D.quests[id]
     if type(raw) ~= "string" then
         return nil
     end
     local p = F.Split(F.QRow(raw), SEP) -- 1.1.6: the packed row unpacked
-    return { t = p[2] or "", obj = p[3] or "", det = p[4] or "", pro = p[5] or "", com = p[6] or "" }
+    local function has(s)
+        return (s or "") ~= "" and "1" or ""
+    end
+    m = { t = has(p[2]), obj = has(p[3]), det = has(p[4]), pro = has(p[5]), com = has(p[6]) }
+    haveMemo[id] = m
+    return m
 end
 
 -- keep the English parts the data lacks. parts = { t, obj, det, pro, com, o = { lines } }

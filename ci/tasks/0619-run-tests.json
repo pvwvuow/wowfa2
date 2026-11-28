@@ -1,0 +1,1 @@
+{"id": "0619-run-tests", "kind": "script", "why": "owner 28 Nov: check the mock-game run after the performance patch (read only)", "args": {"module": "lua_run", "args": {"file": "tests/run.lua"}}}

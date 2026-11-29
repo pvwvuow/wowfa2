@@ -21,6 +21,7 @@
 "i sell only the best gear, tested and true. and the prices are set, so if you want to haggle then go find a goblin":"من فقط بهترین تجهیزات رو می‌فروشم، امتحان‌شده و مطمئن. قیمت‌ها هم ثابته؛ اگه می‌خوای چانه بزنی برو یه گابلین پیدا کن.",
 "i was devoured by horgus! i can still feel his teeth upon me!":"هورگوس منو بلعید! هنوز دندون‌هاش رو روی تنم حس می‌کنم!",
 "i will gladly pay you tuesday for a hamburger today":"با کمال میل سه‌شنبه‌ی بعد پولت رو می‌دم، فقط یه همبرگر امروز بده.",
+"i will need to focus my energies onto this knife. by doing so, i should catch some of the stronger psychic impressions associated with it":"باید انرژی‌م رو روی این چاقو متمرکز کنم. اینطوری باید بتونم چند تا از قوی‌ترین برداشت‌های ذهنی مربوط به اون رو دریافت کنم.",
 "i will never call brackenwall village my home. to do so is to give up hope of reclaiming our rightful lands":"هرگز {{zn:Brackenwall Village}} را خانهٔ خودم نمی‌دانم. این یعنی قید پس گرفتن سرزمین‌های حق خودمان را زدن.",
 "i will teach you what i can":"هر چه از دستم بربیاید یادت می‌دهم.",
 "i will teach you what i can. each lesson is a gift from the goddess herself. use her gifts wisely, and you shall not falter":"هر چه از دستم بربیاید یادت می‌دهم. هر درس هدیه‌ای از خود الهه است. از هدیه‌هایش عاقلانه استفاده کن تا هرگز نلغزی.",
@@ -34,6 +35,7 @@
 "i've been expecting you $n. are you ready to assist us in arathi basin?":"منتظرت بودم $N. آماده‌ای تو حوضهٔ آراتی کمکمون کنی؟",
 "i've been working on a way to transport oil underground between major cities, but everyone tells me it's a pipe dream":"مدتیه روی راهی کار می‌کنم که نفت رو زیر زمین بین شهرهای بزرگ جابه‌جا کنه، ولی همه بهم می‌گن این فقط یه رویای دست‌نیافتنیه.",
 "i've got plenty of great recipes for you to take a look at, and at discounted prices, too!":"کلی دستور پخت عالی دارم که می‌توانی نگاهشان کنی، آن هم با قیمت تخفیفی!",
+"i... i've seen enough i think... so very draining..":"من... فکر کنم دیگه کافیه... خیلی انرژی‌بره...",
 "ice shards pelt the target area doing # frost damage over # sec":"تکه‌های یخ بر ناحیهٔ هدف می‌بارند و {0} {{tm:Frost damage|آسیب یخ}}، طی {1} ثانیه وارد می‌کنند.",
 "if an enemy strikes the caster, they may have their movement slowed by #% and the time between their attacks increased by #% for # sec":"اگر دشمن به اجراکننده ضربه بزند، ممکن است سرعت حرکتش {0}% کاهش یابد و فاصلهٔ بین حمله‌هایش برای {2} ثانیه {1}% افزایش یابد.",
 "if tailoring is your thing, vizzklick will most definitely have your supplies. take a look around, $n, and let me know if you wish to purchase something!":"اگه خیاطی کارته، ویزکلیک حتماً مواد لازمت رو داره. یه نگاه به اطراف بنداز $N، و اگه خواستی چیزی بخری بهم بگو!",
@@ -375,5 +377,6 @@
 "invaders! invaders! we're under attack, boys! get 'em!":"مهاجم! مهاجم! بهمون حمله شده، بچه‌ها! بگیریدشون!",
 "it also interrupts spellcasting and prevents any spell in that school from being cast for # sec":"همچنین اجرای {{tm:spell|اسپل}} را قطع می‌کند و به مدت {0} ثانیه مانع اجرای هر {{tm:spell|اسپل}} از همان مکتب می‌شود.",
 "it has been years since i have thought with my heart, but it's all flooding back":"سال‌ها بود که با دلم فکر نکرده بودم، ولی حالا همه‌اش دارد برمی‌گردد.",
+"it is not yet your time. i shall aid your journey back to the realm of the living... for a price":"هنوز زمانت نرسیده. تو برگشتن به دنیای زنده‌ها کمکت می‌کنم... ولی با یه بها.",
 "it seems like love is drifting on the wind. i hope that i won't be left out":"انگار عشق توی باد پخش شده. امیدوارم من یکی جا نمانم."
 }

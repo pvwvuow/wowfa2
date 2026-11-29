@@ -96,6 +96,14 @@
     "dlg": 3,
     "spell": 9
    }
+  },
+  {
+   "d": "2026-11-29",
+   "src": "owner status report 1.2.2.637 (second)",
+   "c": {
+    "dlg": 2,
+    "npc": 1
+   }
   }
  ]
 }

@@ -1,0 +1,1 @@
+{"id": "0682-peek-damage-taken", "kind": "script", "why": "29 Nov: owner example: 6% of damage taken raises attack power: find the row and its Persian word order", "args": {"module": "data_peek", "args": {"words": ["damage taken", "attack power by", "of the damage"], "limit": 10}}}

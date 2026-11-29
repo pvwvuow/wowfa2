@@ -278,6 +278,55 @@ function M.bidi(cps, cols)
     end
     flush()
 
+    -- 1.2.4 (the owner 29 Nov: "8 TA 13 damage" showed 13 on the far side of damage): UAX#9 W7 / N1. A number that
+    -- follows Persian (not Latin text) is a European number: it counts as R when the neutrals around it are
+    -- resolved, so it does NOT merge with the Latin word after it. The logical "8 TA 13 damage" is then
+    -- shown as 8, TA, 13 and damage at the left end, which reads 8 TA 13 damage from the right. A number
+    -- after Latin text stays inside that Latin run ("Serpent Sting 6%", "Rank 5"), money keeps its order
+    -- ("3 Silver, 46 Copper").
+    do
+        local function has_letter(run)
+            for _, cp in ipairs(run.cps) do
+                if (cp >= 0x41 and cp <= 0x5A) or (cp >= 0x61 and cp <= 0x7A) then
+                    return true
+                end
+            end
+            return false
+        end
+        local function money_next(ri)
+            local j = ri + 1
+            while runs[j] and runs[j].kind == "N" do
+                j = j + 1
+            end
+            local nx = runs[j]
+            if not nx or nx.kind ~= "L" then
+                return false
+            end
+            local w = {}
+            for _, cp in ipairs(nx.cps) do
+                if (cp >= 0x41 and cp <= 0x5A) or (cp >= 0x61 and cp <= 0x7A) then
+                    w[#w + 1] = string.char(cp)
+                else
+                    break
+                end
+            end
+            local word = string.lower(table.concat(w))
+            return word == "gold" or word == "silver" or word == "copper"
+        end
+        local prev = "R"
+        for ri, run in ipairs(runs) do
+            if run.kind == "R" then
+                prev = "R"
+            elseif run.kind == "L" then
+                if has_letter(run) then
+                    prev = "L"
+                elseif prev == "R" and not money_next(ri) then
+                    run.kind = "E"
+                end
+            end
+        end
+    end
+
     -- neutrals: UAX#9 N1/N2 - a whole neutral run SEQUENCE takes the
     -- direction of the strong types at its two edges (L..L -> L, R..R ->
     -- R, mixed -> base RTL). lane-b16: resolving per-run made "Thieves'"
@@ -292,6 +341,12 @@ function M.bidi(cps, cols)
             end
             local left = (i > 1 and runs[i - 1].kind) or "R"
             local right = (j <= #runs and runs[j].kind) or "R"
+            if left == "E" then
+                left = "R"
+            end
+            if right == "E" then
+                right = "R"
+            end
             local k = (left == right) and left or "R"
             for x = i, j - 1 do
                 runs[x].kind = k
@@ -310,7 +365,7 @@ function M.bidi(cps, cols)
     local merged = {}
     for _, run in ipairs(runs) do
         local last = merged[#merged]
-        if last and last.kind == run.kind then
+        if last and last.kind == run.kind and run.kind ~= "E" then
             for x, cp in ipairs(run.cps) do
                 last.cps[#last.cps + 1] = cp
                 last.cols[#last.cols + 1] = run.cols[x]

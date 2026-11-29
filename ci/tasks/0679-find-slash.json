@@ -1,0 +1,1 @@
+{"id": "0679-find-slash", "kind": "fix", "why": "29 Nov: a line break of a tooltip is a space in the key: find every template row whose key or text holds a slash separator", "args": {"ops": [{"op": "find", "table": "tpl", "text": " / "}]}}

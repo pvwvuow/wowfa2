@@ -1,0 +1,1 @@
+{"id": "0655-grep-fa", "kind": "script", "why": "29 Nov: does fa() in the locale files turn the tilde into a zero width non-joiner (the Drowning alert uses it)", "args": {"module": "src_grep", "args": {"grep": ["local function fa", "local fa =", "function F.fa", "gsub(\"~\""], "ctx": 6, "limit": 6}}}

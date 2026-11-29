@@ -69,7 +69,7 @@ check(has(muted, 1) and has(muted, 2), "login mutes the dub line and the line wi
 check(#muted == 2, "nothing else is muted")
 rnd = 1; talk("Creature-0-0-0-0-100-0")
 check(played[1] == "D\\1.ogg", "a dubbed line plays the Persian file: " .. tostring(played[1]))
-rnd = 2; talk("Creature-0-0-0-0-101-0")
+rnd = 2; talk("Creature-0-0-0-0-100-1")
 check(played[1] == 2, "a line without a dub plays the game's own sound: " .. tostring(played[1]))
 check(has(unmuted, 2), "that sound was unmuted first")
 local before = count(muted, 2)

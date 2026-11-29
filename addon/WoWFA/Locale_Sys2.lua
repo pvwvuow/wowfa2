@@ -120,6 +120,7 @@ local ROWS = {
     { "%s is now the group leader.", "{1} حالا رهبر گروه است." },
     { "%s is already in a group.", "{1} از قبل در یک گروه است." },
     { "No player named '%s' is currently playing.", "بازیکنی به نام «{1}» در حال حاضر در بازی نیست." },
+    { "You are not in a guild.", "شما عضو هیچ گیلدی نیستید." },
     { "You aren't in a party.", "شما در گروه نیستید." },
     { "You have invited %s to join your group.", "{1} را به گروهتان دعوت کردید." },
     { "You have been inactive for some time and will be logged out of the game. If you wish to remain logged in, hit the cancel button.", "مدتی است غیرفعال بوده~اید و از بازی خارج می~شوید. اگر می~خواهید در بازی بمانید، دکمهٔ لغو را بزنید." },

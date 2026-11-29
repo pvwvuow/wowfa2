@@ -40,7 +40,7 @@ local ROWS = {
     { "Gold earned from auctions", "طلای کسب~شده از حراج", "CharacterFrame" },
     { "Gold from quest rewards", "طلا از پاداش مأموریت~ها", "CharacterFrame" },
     { "Gold from vendors", "طلا از فروشنده~ها", "CharacterFrame" },
-    { "Gold looted", "طلای غنیمت~شده", "CharacterFrame" },
+    { "Gold looted", "طلای Loot~شده", "CharacterFrame" },
     { "Gold spent on travel", "طلای خرج~شده برای سفر", "CharacterFrame" },
     { "Most expensive auction sold", "گران~ترین حراج فروخته~شده", "CharacterFrame" },
     { "Most expensive bid on auction", "گران~ترین پیشنهاد در حراج", "CharacterFrame" },

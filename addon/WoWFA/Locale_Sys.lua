@@ -14,7 +14,7 @@ local function fa(s)
 end
 
 L.sy_on = fa("پیام~های سیستم به فارسی")
-L.sy_on_d = fa("غنیمت، تجربه، سطح، اعتبار، مهارت و پیام~های گروه در چت فارسی نوشته می~شوند (چت فارسی هم باید روشن باشد)")
+L.sy_on_d = fa("Loot، تجربه، سطح، اعتبار، مهارت و پیام~های گروه در چت فارسی نوشته می~شوند (چت فارسی هم باید روشن باشد)")
 
 L.pr_story = fa("فقط داستان")
 L.pr_story_d = fa("مأموریت~ها، اسم NPC و منطقه~ها فارسی؛ جادوها و آیتم~ها انگلیسی")
@@ -52,7 +52,7 @@ local MORE = {
     { "ERR_ATTACK_CHARMED", "وقتی افسون شده~اید نمی~توانید حمله کنید" },
     { "ERR_PLAYER_DEAD", "وقتی مرده~اید نمی~توانید این کار را بکنید" },
     { "ERR_CANTATTACK_NOTSTANDING", "برای حمله باید ایستاده باشید!" },
-    { "ERR_LOOT_NOTSTANDING", "برای برداشتن غنیمت باید ایستاده باشید!" },
+    { "ERR_LOOT_NOTSTANDING", "برای Loot کردن باید ایستاده باشید!" },
     { "ERR_BAG_FULL", "این کیف پر است." },
     { "ERR_ITEM_MAX_COUNT", "بیشتر از این نمی~توانید از این آیتم همراه داشته باشید." },
     { "ERR_CANT_EQUIP_LEVEL_I", "برای استفاده از این آیتم باید به سطح %d برسید." },
@@ -74,18 +74,18 @@ end
 
 -- the system lines in the chat (Modules/Sysmsg.lua)
 L.SYSMSG = {
-    { "LOOT_ITEM_SELF", "غنیمت دریافت کردید: {1}" },
-    { "LOOT_ITEM_SELF_MULTIPLE", "غنیمت دریافت کردید: {1} ({2} عدد)" },
+    { "LOOT_ITEM_SELF", "Loot دریافت کردید: {1}" },
+    { "LOOT_ITEM_SELF_MULTIPLE", "Loot دریافت کردید: {1} ({2} عدد)" },
     { "LOOT_ITEM_PUSHED_SELF", "آیتم دریافت کردید: {1}" },
     { "LOOT_ITEM_PUSHED_SELF_MULTIPLE", "آیتم دریافت کردید: {1} ({2} عدد)" },
     { "LOOT_ITEM_CREATED_SELF", "ساختید: {1}" },
     { "LOOT_ITEM_CREATED_SELF_MULTIPLE", "ساختید: {1} ({2} عدد)" },
-    { "LOOT_ITEM", "{1} غنیمت دریافت کرد: {2}" },
-    { "LOOT_ITEM_MULTIPLE", "{1} غنیمت دریافت کرد: {2} ({3} عدد)" },
+    { "LOOT_ITEM", "{1} Loot دریافت کرد: {2}" },
+    { "LOOT_ITEM_MULTIPLE", "{1} Loot دریافت کرد: {2} ({3} عدد)" },
     { "LOOT_ITEM_PUSHED", "{1} آیتم دریافت کرد: {2}" },
     { "LOOT_ITEM_PUSHED_MULTIPLE", "{1} آیتم دریافت کرد: {2} ({3} عدد)" },
     { "YOU_LOOT_MONEY", "{1} پول برداشتید" },
-    { "LOOT_MONEY_SPLIT", "سهم شما از غنیمت: {1}" },
+    { "LOOT_MONEY_SPLIT", "سهم شما از Loot: {1}" },
     { "COMBATLOG_XPGAIN_FIRSTPERSON", "{1} کشته شد؛ {2} امتیاز تجربه گرفتید." },
     { "COMBATLOG_XPGAIN_FIRSTPERSON_UNNAMED", "{1} امتیاز تجربه گرفتید." },
     { "ERR_QUEST_REWARD_EXP_I", "تجربهٔ به~دست~آمده: {1}" },

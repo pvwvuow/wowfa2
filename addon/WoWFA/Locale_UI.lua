@@ -154,7 +154,7 @@ local ROWS = {
     { "Train", "آموختن" }, { "Available", "در دسترس" }, { "Unavailable", "در دسترس نیست" },
     { "Used", "آموخته~شده" }, { "Requires", "نیازمند" }, { "Trainer", "مربی" },
     -- loot
-    { "Loot", "غنیمت" }, { "Need", "نیاز" }, { "Greed", "طمع" }, { "Pass", "صرف~نظر" }, { "Disenchant", "تجزیه" },
+    
     -- the group finder
     { "Dungeon Finder", "یابندهٔ سیاه~چال" }, { "Group Finder", "یابندهٔ گروه" }, { "Find Group", "یافتن گروه" },
     { "Premade Groups", "گروه~های آماده" }, { "Raid Finder", "یابندهٔ رید" }, { "Dungeons", "سیاه~چال~ها" },

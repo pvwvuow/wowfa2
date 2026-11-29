@@ -1,0 +1,1 @@
+{"id": "0649-grep-gs", "kind": "script", "why": "29 Nov: status report 637, how game global strings (pet stances, system lines) get Persian", "args": {"module": "src_grep", "args": {"grep": ["PET_MODE", "PET_ACTION", "CHAT_MSG_SYSTEM", "ERR_GUILD", "GS_"], "ctx": 3, "limit": 5}}}

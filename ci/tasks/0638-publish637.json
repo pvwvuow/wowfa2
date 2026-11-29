@@ -1,0 +1,1 @@
+{"id": "0638-publish637", "kind": "script", "why": "29 Nov: the owner said release, publish draft 1.2.2.637-beta", "args": {"module": "steps", "args": {"steps": [{"module": "publish_release", "args": {"tag": "forever-v1.2.2.637-beta"}}, {"module": "cf_log", "args": {}}]}}}

@@ -6,5 +6,5 @@
 "maybe we should go to the bridge and fish.":"شاید بهتر باشه بریم کنار پل ماهی بگیریم.",
 "more bones to gnaw on..":"استخون بیشتر برای جویدن...",
 "movement speed reduced by #%":"{{tm:movement speed|سرعت حرکت}} {0}% کاهش یافته است.",
-"movement speed, attack speed, and casting speed reduced by #%":"سرعت حرکت، سرعت حمله و سرعت اجرای اسپل {0}% کم شده است."
+"movement speed, attack speed, and casting speed reduced by #%":"{{tm:movement speed|سرعت حرکت}}، سرعت حمله و سرعت اجرای اسپل {0}% کم شده است."
 }

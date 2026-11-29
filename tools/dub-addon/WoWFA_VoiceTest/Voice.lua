@@ -129,17 +129,71 @@ local function resolve(unit, model)
   return nil, "model has no dub voice"
 end
 
+-- English fallback: a line with no Persian dub (no f) is played from the game's own sound (its id).
+-- Those sounds are muted at login so the game cannot play them on top of a dub, so one is unmuted for a
+-- while, played, and muted again. Without UnmuteSoundFile nothing without a dub is muted and only dubs are picked.
+local canEnglish = type(UnmuteSoundFile) == "function" and type(MuteSoundFile) == "function"
+local remute = {}     -- sound id -> time after which it may be muted again
+
+local function playEnglish(id)
+  if not canEnglish or type(id) ~= "number" then return false end
+  pcall(UnmuteSoundFile, id)
+  local ok = pcall(PlaySoundFile, id, "Dialog")
+  local due = GetTime() + 12
+  remute[id] = due
+  C_Timer.After(12.5, function()
+    if remute[id] and GetTime() >= remute[id] then
+      remute[id] = nil
+      pcall(MuteSoundFile, id)
+    end
+  end)
+  return ok
+end
+
+local function pickLine(list)
+  if canEnglish then return list[math.random(#list)] end
+  local d = {}
+  for _, e in ipairs(list) do if e.f then d[#d + 1] = e end end
+  if #d == 0 then return nil end
+  return d[math.random(#d)]
+end
+
 local function play(cat, entry)
   if not entry then return false end
   local list = entry[cat]
   if not list or #list == 0 then return false end
   local now = GetTime()
   if lastPlay[cat] and now - lastPlay[cat] < 1.0 then return false end
+  local e = pickLine(list)
+  if not e then return false end
   lastPlay[cat] = now
-  local e = list[math.random(#list)]
-  local ok, err = pcall(PlaySoundFile, D.dir .. e.f, "Dialog")
-  dbg(cat, entry.name, e.f, ok and "ok" or tostring(err))
+  local ok
+  if e.f then ok = pcall(PlaySoundFile, D.dir .. e.f, "Dialog") else ok = playEnglish(e.id) end
+  dbg(cat, entry.name, e.f or ("english " .. tostring(e.id)), ok and "ok" or "failed")
   return ok
+end
+
+-- the same entry with every line turned into the game's own sound (used when the voice group is only a guess)
+local function englishOnly(entry)
+  if not entry then return nil end
+  local r = { name = entry.name .. " (english)" }
+  for _, cat in ipairs(TRIGGER_CATS) do
+    if entry[cat] then
+      r[cat] = {}
+      for _, e in ipairs(entry[cat]) do r[cat][#r[cat] + 1] = { id = e.id } end
+    end
+  end
+  return r
+end
+
+-- the model could not be read: the groups the creature can have (a single one is already resolved above)
+local function guessGroup(id, uname)
+  local pairsOf = id and D.byEntry[id]
+  if not pairsOf then return nil end
+  local groups = {}
+  for _, p in ipairs(pairsOf) do if p[2] then groups[#groups + 1] = p[2] end end
+  if #groups == 0 then return nil end
+  return pickGroup(groups, id, uname)
 end
 
 -- ---------------------------------------------------------------- conversation events
@@ -162,6 +216,11 @@ local function onInteract(ev)
     if my ~= token or UnitGUID("npc") ~= guid then return end
     local entry, how = resolve("npc", model)
     dbg("npc", name, "id", tostring(creatureId("npc")), "model", tostring(model), why or "", "event", tostring(ev), "->", entry and entry.name or "none", how)
+    if not entry and not model then
+      -- no model answer: the game's own sound was muted, so say something rather than stay silent
+      local alt = englishOnly(guessGroup(creatureId("npc"), name))
+      if alt then entry, how = alt, tostring(how) .. " -> english only" end
+    end
     if not entry then return end
     active = { guid = guid, entry = entry, t = GetTime() }
     local now = GetTime()
@@ -337,7 +396,7 @@ local function muteAll()
   local function one(entry)
     for _, cat in ipairs(TRIGGER_CATS) do
       for _, e in ipairs(entry[cat] or {}) do
-        if e.id and pcall(MuteSoundFile, e.id) then muted = muted + 1 end
+        if e.id and (e.f or canEnglish) and pcall(MuteSoundFile, e.id) then muted = muted + 1 end
       end
     end
     for _, id in ipairs(entry.mute or {}) do
@@ -359,7 +418,7 @@ f:SetScript("OnEvent", function(_, ev, ...)
     local mutedErr = muteErrors()
     local nEntry = 0
     for _ in pairs(D.byEntry) do nEntry = nEntry + 1 end
-    say(string.format("v0.4.2 loaded: %d named NPC, %d voice groups, %d creatures, %d original sounds muted%s, model check %s (/wfv)",
+    say(string.format("v0.5.0 loaded: %d named NPC, %d voice groups, %d creatures, %d original sounds muted%s, model check %s (/wfv)",
       D.count or 0, #D.generic, nEntry, muted + mutedErr, has and "" or " (MuteSoundFile missing)", modelAvailable() and "on" or "OFF"))
     if D.player then
       say(string.format("own voice (%s %s): %s, %d error kinds", tostring(D.player.race), tostring(D.player.sex), errOn and "ON for this character" or "off (other race or sex)", nErr))

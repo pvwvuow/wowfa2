@@ -78,7 +78,8 @@
    "d": "2026-11-29",
    "src": "owner status report 1.2.2.630",
    "c": {
-    "dlg": 6
+    "dlg": 6,
+    "sys": 1
    }
   },
   {
@@ -93,16 +94,18 @@
    "d": "2026-11-29",
    "src": "owner status report 1.2.2.637",
    "c": {
-    "dlg": 3,
-    "spell": 9
+    "dlg": 6,
+    "spell": 9,
+    "sys": 1
    }
   },
   {
    "d": "2026-11-29",
    "src": "owner status report 1.2.2.637 (second)",
    "c": {
-    "dlg": 2,
-    "npc": 1
+    "dlg": 4,
+    "npc": 1,
+    "sys": 1
    }
   }
  ]

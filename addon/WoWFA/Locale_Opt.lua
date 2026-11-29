@@ -71,6 +71,7 @@ L.MISS_KIND = {
 
 L.ALERTS = L.ALERTS or {}
 L.ALERTS[#L.ALERTS + 1] = { "Internal mail database error.", fa("خطای داخلی پایگاه دادهٔ نامه~ها.") }
+L.ALERTS[#L.ALERTS + 1] = { "Internal auction error.", fa("خطای داخلی حراجی.") }
 L.ALERTS[#L.ALERTS + 1] = { "The item was not found.", fa("آیتم پیدا نشد.") }
 L.ALERTS[#L.ALERTS + 1] = { "You are mounted.", fa("شما سوار مرکب هستید.") }
 L.ALERTS[#L.ALERTS + 1] = { "Your pet is dead. Use Revive Pet.", fa("حیوان خانگی شما مرده است. از Revive Pet استفاده کنید.") }

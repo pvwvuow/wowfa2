@@ -117,6 +117,7 @@
 "increases shadow resistance by #":"{{tm:resistance|مقاومت}} در برابر سایه {0} افزایش می‌یابد.",
 "increases shadow word: death's critical strike chance on targets at or below #% health by #%":"احتمال {{tm:critical strike|ضربهٔ بحرانی}} کلام {{tm:Shadow|سایه}}: مرگ را علیه هدف‌هایی که {{tm:health|سلامتی‌شان}} {0}% یا کمتر است، {1}% افزایش می‌دهد.",
 "increases spell critical chance by #%":"{{tm:Critical strike chance|شانس ضربهٔ بحرانی}} {{tm:spell|اسپل}} را {0}% افزایش می‌دهد.",
+"increases spirit by #":"{{tm:Spirit|روح}} را {0} واحد افزایش می‌دهد.",
 "increases stamina by #":"{{tm:Stamina|استقامت}} را {0} افزایش می‌دهد.",
 "increases stealth detection and shows hidden units within detection range on the minimap. only one form of tracking can be active at a time":"تشخیص {{tm:stealth|مخفی‌کاری}} را افزایش می‌دهد و واحدهای پنهان را در محدودهٔ تشخیص روی نقشهٔ کوچک نشان می‌دهد. در هر زمان فقط یک نوع ردیابی می‌تواند فعال باشد.",
 "increases the amount healed by your healing wave spell by #%":"میزان شفای {{sp:heal}} با {{tm:spell|اسپل}} {{sp:healing wave}} را {0}% افزایش می‌دهد.",

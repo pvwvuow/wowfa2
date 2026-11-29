@@ -1,0 +1,1 @@
+{"id": "0677-grep-slash", "kind": "script", "why": "29 Nov: camp benefits row still a miss: is the slash in the miss log a real slash of the game text or a line break", "args": {"module": "src_grep", "args": {"grep": [" / ", "\\n\", \" / "], "ctx": 4, "limit": 8}}}

@@ -1,0 +1,1 @@
+{"id": "0672-grep-cost-lines", "kind": "script", "why": "29 Nov: status report 654: how Instant, 180 Mana and Rank 0/1 are translated in the spellbook so the talent tooltip can use the same words", "args": {"module": "src_grep", "args": {"grep": ["Instant", "Rank ", " Mana", "%d Mana", "cost_fa", "L.COST"], "ctx": 3, "limit": 5}}}

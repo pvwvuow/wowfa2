@@ -1,0 +1,1 @@
+{"id": "0663-tm-learn-report", "kind": "script", "why": "29 Nov: owner: some buffs say intellect as plain Persian without a marker; report which Persian terms stand plain in the templates and why a term is skipped", "args": {"module": "tm_learn", "args": {"apply": false, "min_count": 2, "min_len": 3, "quests": false, "top": 150, "sample": 40}}}

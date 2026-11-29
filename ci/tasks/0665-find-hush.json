@@ -1,0 +1,1 @@
+{"id": "0665-find-hush", "kind": "fix", "why": "29 Nov: owner: intellect shows as plain Persian: every template that holds the word", "args": {"ops": [{"op": "find", "table": "tpl", "text": "\u0647\u0648\u0634"}, {"op": "find", "table": "tpl", "text": "{{tm:Intellect"}, {"op": "find", "table": "tpl", "text": "{{tm:Intelligence"}]}}

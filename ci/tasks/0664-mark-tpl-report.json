@@ -1,0 +1,1 @@
+{"id": "0664-mark-tpl-report", "kind": "script", "why": "29 Nov: owner: spells and buffs inside descriptions must be marked: report the plain spell, class, zone names in the templates", "args": {"module": "mark_tpl", "args": {"kinds": ["class", "zone", "spell", "tree"], "terms": true, "apply": false, "sample": 40}}}

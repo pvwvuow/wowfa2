@@ -126,6 +126,7 @@
 "regenerates all nearby party members within # yards for # every # sec for # sec. druid must channel to maintain the spell":"به همهٔ اعضای {{tm:party|گروه}} نزدیک در شعاع {0} یاردی، هر {2} ثانیه {1} {{tm:health|سلامتی}} به مدت {3} ثانیه بازمی‌گرداند. {{cls:Druid}} باید برای حفظ {{tm:spell|اسپل}} آن را کانال‌کشی کند.",
 "reginald windsor is not to be harmed! he shall pass through untouched!":"به رجینالد ویندزور نباید آسیبی برسه! بذارید دست‌نخورده عبور کنه!",
 "relocates your active totems to your location":"توتم‌های فعالت را به جایی که خودت هستی منتقل می‌کند.",
+"remember this day, for great heroes of the alliance have slain rend blackhand, cruel warchief of blackrock's dark horde!":"این روز رو به یاد بسپارید، چون قهرمانان بزرگ اتحاد رند بلک‌هند، رهبر جنگ بی‌رحم هورد تاریک بلک‌راک رو کشتن!",
 "remember when danath gathered all the mercenaries of stormwind together and we marched to fight at nethergarde?":"یادت هست وقتی داناث همهٔ مزدورهای استورم‌ویند را دور هم جمع کرد و برای جنگ تا ندرگارد لشکر کشیدیم؟",
 "removes # curse or bane from a friendly target":"{0} {{tm:Curse|نفرین}} یا {{tm:Bane|بلا}} را از هدفی {{tm:friendly|دوستانه}} رفع می‌کند.",
 "removes # disease from the friendly target":"{0} {{tm:disease|بیماری}} را از هدف متحد برمی‌دارد.",

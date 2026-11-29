@@ -1,0 +1,1 @@
+{"id": "0647-peek-pet", "kind": "script", "why": "29 Nov: status report 637, how pet stance tips and system messages are stored", "args": {"module": "data_peek", "args": {"words": ["Passive", "Aggressive", "Defensive", "Move To", "not in a guild", "Racer coming", "Dismiss Pet"], "limit": 4}}}

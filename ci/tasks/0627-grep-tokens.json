@@ -1,0 +1,1 @@
+{"id": "0627-grep-tokens", "kind": "script", "why": "29 Nov: how $C and $N are handled in quest text (read only)", "args": {"module": "src_grep", "args": {"grep": ["$C", "$c", "$R"], "ctx": 2, "limit": 6}}}

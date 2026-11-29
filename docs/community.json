@@ -88,6 +88,14 @@
     "spell": 2,
     "buff": 2
    }
+  },
+  {
+   "d": "2026-11-29",
+   "src": "owner status report 1.2.2.637",
+   "c": {
+    "dlg": 3,
+    "spell": 9
+   }
   }
  ]
 }

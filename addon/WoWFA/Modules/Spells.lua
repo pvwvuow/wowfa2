@@ -203,6 +203,7 @@ local function list_fa(text)
     end
     local parts = {}
     for ln in string.gmatch(text, "[^\r\n]+") do
+        ln = plain(ln)
         ln = string.gsub(ln, "^%s+", "")
         ln = string.gsub(ln, "%s+$", "")
         if ln ~= "" then
@@ -356,11 +357,19 @@ local function spell_tip(modId, tt, data)
             if not fa and not lst and string.find(text, "[\r\n]") then
                 local outp, allok = {}, true
                 for ln in string.gmatch(text, "[^\r\n]+") do
+                    ln = plain(ln)
                     ln = string.gsub(ln, "^%s+", "")
                     ln = string.gsub(ln, "%s+$", "")
                     if ln ~= "" then
                         local k2, n2 = T.NumKey(ln)
                         local r2 = tpl[k2]
+                        local ui2 = F.D.ui
+                        if type(r2) ~= "string" and type(ui2) == "table" then
+                            local u = ui2["l:" .. string.lower(ln)]
+                            if type(u) == "string" then
+                                r2, n2 = u, {}
+                            end
+                        end
                         if type(r2) == "string" then
                             outp[#outp + 1] = T.Fill(r2, n2)
                         else

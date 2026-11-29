@@ -1,0 +1,1 @@
+{"id": "0676-peek-stings", "kind": "script", "why": "29 Nov: owner screenshot: Improved Stings talent text, the number order", "args": {"module": "data_peek", "args": {"words": ["viper sting", "scorpid sting", "serpent sting"], "limit": 4}}}

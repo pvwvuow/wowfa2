@@ -58,6 +58,7 @@
 "strength increased by #":"{{tm:Strength|قدرت بدنی}} {0} واحد افزایش یافته است.",
 "strikes fear in the enemy, causing it to run in fear for up to # sec. damage caused may interrupt the effect. only # target can be feared at a time":"دشمن را دچار ترس می‌کند و باعث می‌شود تا {0} ثانیه با وحشت فرار کند. {{tm:Damage|آسیب}} واردشده ممکن است اثر را {{tm:interrupt|قطع}} کند. در هر لحظه فقط {1} هدف را می‌توان ترساند.",
 "stunned":"{{tm:stun|فلج}} شده‌اید.",
+"stunned. / armor increased by #%":"فلج‌شده. / زره {0}٪ افزایش می‌یابد.",
 "stuns the target for # sec":"هدف را به مدت {0} ثانیه {{tm:stun|فلج}} می‌کند.",
 "stuns the target for # sec. must be stealthed. awards # combo points":"هدف را به‌مدت {0} ثانیه {{tm:stun|فلج}} می‌کند. باید در {{sp:Stealth|مخفی‌کاری}} باشید. {1} {{tm:combo points|امتیاز ترکیبی}} می‌گیری.",
 "subjugates the target demon, up to level #, forcing it to do your bidding. while subjugated, the time between the demon's attacks is increased by #% and its casting speed is slowed by #%. lasts up to # min. if you repeatedly subjugate the same demon, it will become more difficult to control with each attempt":"می‌توانید {{tm:demon|اهریمن}} هدف را تا سطح {0} تحت سلطه بگیرید و وادارش کنید از شما فرمان ببرد. در این حالت، فاصلهٔ زمانی بین حمله‌های {{tm:demon|اهریمن}} {1}% بیشتر و سرعت اجرای اسپلش {2}% کمتر می‌شود. این اثر تا {3} دقیقه دوام دارد. اگر همان {{tm:demon|اهریمن}} را بارها تحت سلطه بگیرید، کنترلش در هر بار دشوارتر می‌شود.",

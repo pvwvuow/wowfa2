@@ -15,7 +15,7 @@ import urllib.request
 import zipfile
 
 OWNER = "pvwvuow"
-OK_NAME = re.compile(r"^[a-z0-9][a-z0-9._-]{0,80}\.(webp|png|jpg|jpeg)$")
+OK_NAME = re.compile(r"^[a-z0-9][a-z0-9._-]{0,80}\.(webp|png|jpg|jpeg|mp3)$")
 
 
 def api(method, path, body=None):

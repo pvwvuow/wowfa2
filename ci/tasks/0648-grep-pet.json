@@ -1,0 +1,1 @@
+{"id": "0648-grep-pet", "kind": "script", "why": "29 Nov: status report 637, where pet stance tips, the guild message and the racer lines are translated", "args": {"module": "src_grep", "args": {"grep": ["Passive", "not in a guild", "ERR_GUILD_PLAYER_NOT_IN_GUILD", "Dismiss Pet", "Racer"], "ctx": 2, "limit": 6}}}

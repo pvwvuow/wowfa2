@@ -19,6 +19,8 @@ from wfa.store import Store
 
 SKIP = re.compile(r"\{\{[^{}]*\}\}|\{\d+\}|<[^<>]*>|\$[GgNnCcRrBb](?:[^;:\s]*:[^;]*;)?|\|c[0-9a-fA-F]{8}|\|r|\|T[^|]*\|t")
 PERS = "\u0621-\u063a\u0641-\u064a\u0670\u0679-\u06d3\u06f0-\u06f9\u200c"
+# possessive / plural endings that stay inside the marker text, as the data already writes them
+SUF = "(?:\u200c(?:\u0627\u062a|\u062a\u0627\u0646|\u0645\u0627\u0646|\u0634\u0627\u0646|\u0647\u0627|\u0647\u0627\u06cc|\u0647\u0627\u06cc\u062a|\u0647\u0627\u06cc\u0634)|\u062a\u0627\u0646|\u0645\u0627\u0646|\u0634\u0627\u0646|\u062a|\u0645|\u0634)?"
 TM = re.compile(r"\{\{tm:([^|{}]*)\|([^{}]+)\}\}")
 FAMNAME = {"sp": "spell", "cls": "class", "zn": "zone"}
 
@@ -97,7 +99,7 @@ def run(args, rep):
     # every Persian string of every pair, longest first: a longer name or term that is NOT gated in this
     # template is consumed (and left plain) so its first word is never marked on its own
     allfa = sorted({v[1] for v in keep.values()}, key=lambda s: (-len(s), s))
-    rx_all = re.compile("(?<![%sA-Za-z0-9])(?:%s)(?![%sA-Za-z0-9])" % (PERS, "|".join(re.escape(x) for x in allfa), PERS)) if allfa else None
+    rx_all = re.compile("(?<![%sA-Za-z0-9])(?P<fa>%s)(?P<suf>%s)(?![%sA-Za-z0-9])" % (PERS, "|".join(re.escape(x) for x in allfa), SUF, PERS)) if allfa else None
     stats = collections.Counter()
     rows = collections.Counter()
     ctx = collections.defaultdict(list)
@@ -115,7 +117,7 @@ def run(args, rep):
 
         def mark(s):
             def sub(m):
-                k = by_fa.get(m.group(0))
+                k = by_fa.get(m.group("fa"))
                 if k is None:
                     return m.group(0)
                 stats[k] += 1

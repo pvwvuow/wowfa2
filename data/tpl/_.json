@@ -101,6 +101,7 @@
 "# hours remaining":"{0} ساعت مانده",
 "# hr instead of # min":"مدت {0} ساعت به‌جای {1} دقیقه است.",
 "# instead of #, reworded":"{0} به‌جای {1}؛ عبارت‌بندی تغییر کرده است.",
+"# mana":"{0} {{tm:mana|مانا}}",
 "# min remaining":"{0} دقیقه مانده",
 "# nature damage inflicted every # sec":"هر {1} ثانیه {0} {{tm:Nature damage|آسیب طبیعت}} وارد میشود.",
 "# sec remaining":"{0} ثانیه مانده",

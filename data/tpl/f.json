@@ -33,6 +33,8 @@
 "fire damage taken is increased by #":"{{tm:Fire damage|آسیب آتش}} دریافتی {0} افزایش می‌یابد.",
 "fires several missiles, hitting # targets. multi-shot shares its cooldown with aimed shot":"چندین پرتابه شلیک می‌کند و به {0} هدف برخورد می‌کند. {{tm:cooldown|کول‌داون}} {{sp:Multi-Shot}} با {{sp:Aimed Shot}} مشترک است.",
 "fish bowl: all stats increased by #%":"{{sp:Fish Bowl|تنگ ماهی}}: {{tm:All Stats|همهٔ ویژگی‌ها}} {0}٪ افزایش یافته است.",
+"flee while you still have a chance, mortals. you will pray for a swift death should i enter the arena":"تا فرصت دارید فرار کنید، ای فانی‌ها. اگر وارد میدان شوم، آرزوی یک مرگ سریع خواهید کرد.",
+"foolsss... kill the one in the dress!":"احمق‌ها... آن که لباس پوشیده را بکشید!",
 "for # min":"به مدت {0} دقیقه.",
 "for the next # sec, your spells deal #% more damage while costing #% more mana to cast":"در {0} ثانیه آینده، {{tm:spells|اسپل‌ها}} {1}% {{tm:Damage|آسیب}} بیشتر وارد می‌کنند و اجرای آن‌ها {2}% مانای بیشتری مصرف می‌کند.",
 "forces all nearby enemies to focus attacks on you for # sec":"همهٔ دشمنان نزدیک را به مدت {0} ثانیه وادار می‌کند حمله‌هایشان را روی تو متمرکز کنند.",

@@ -349,13 +349,37 @@ local function spell_tip(modId, tt, data)
                     fa = tpl[alts[1]] or tpl[alts[2]]
                 end
             end
+            -- 1.2.4 (the owner 29 Nov: the camp benefits buff lists one line per camp item, so every
+            -- combination of items was a new miss): a text of several lines that has no row as a whole is
+            -- looked up line by line, and shown only when EVERY line has a row
+            local pre = nil
+            if not fa and not lst and string.find(text, "[\r\n]") then
+                local outp, allok = {}, true
+                for ln in string.gmatch(text, "[^\r\n]+") do
+                    ln = string.gsub(ln, "^%s+", "")
+                    ln = string.gsub(ln, "%s+$", "")
+                    if ln ~= "" then
+                        local k2, n2 = T.NumKey(ln)
+                        local r2 = tpl[k2]
+                        if type(r2) == "string" then
+                            outp[#outp + 1] = T.Fill(r2, n2)
+                        else
+                            allok = false
+                            break
+                        end
+                    end
+                end
+                if allok and #outp > 1 then
+                    pre = table.concat(outp, "\n")
+                end
+            end
             if lst then
                 for _, s in ipairs(lst) do
                     found[#found + 1] = s
                     srcOf[#found] = i
                 end
-            elseif fa then
-                found[#found + 1] = T.Fill(fa, nums)
+            elseif fa or pre then
+                found[#found + 1] = pre or T.Fill(fa, nums)
                 srcOf[#found] = i
             elseif #text > (tt.wfaMiss or 30) and not recipe(name) and not item_line(text) then
                 -- rc4: description-sized lines only (cost / range / cast header

@@ -10,6 +10,7 @@
 "only works against humanoids":"فقط روی {{tm:Humanoids|انسان‌نماها}} اثر دارد.",
 "oops!":"ای وای!",
 "orders your pet to attack your current target":"به {{tm:pet|حیوان خانگی‌تان}} فرمان می‌دهد به هدف فعلی‌تان حمله کند.",
+"orders your pet to move to a target location":"به حیوان خانگی‌ات دستور می‌دهد به محل هدف برود.",
 "our defenses are failing! by the light we must prevail!":"دفاع ما در حال فروپاشی است! به نور سوگند که باید پیروز شویم!",
 "our hastily aimed shots were enough to buy barnil's escape. barnil clamored back down the hill and rejoined the party. we scurried off into the jungle; a pack of ferocious lashtail raptor's stalking our every move. the hunters were now the hunted":"شلیک‌های عجولانه‌مون برای فرار بارنیل کافی بود. بارنیل از تپه سرازیر شد و به {{tm:party|گروه}} پیوست. ما به سرعت وارد جنگل شدیم؛ دسته‌ای از راپتورهای وحشی دم‌شلاقی هر حرکتمون رو دنبال می‌کردن. {{cls:Hunter|شکارچی‌ها}} حالا شکار شده بودند."
 }

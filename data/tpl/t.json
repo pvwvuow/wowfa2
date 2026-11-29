@@ -46,6 +46,7 @@
 "the paladin also attacks #% faster, but deals less damage with each attack":"{{cls:Paladin}} همچنین {0}% سریع‌تر حمله می‌کند، اما هر حمله {{tm:damage|آسیب}} کمتری می‌زند.",
 "the paladin sacrifices himself to remove the targeted party member from harms way. enemies will stop attacking the protected party member, who will be immune to all harmful attacks but cannot take any action for # min":"{{cls:Paladin}} خود را فدا می‌کند تا عضو هدف‌گرفته‌شدهٔ {{tm:party|گروه}} را از خطر دور کند. دشمنان دیگر به آن عضو حمله نمی‌کنند؛ او در برابر همهٔ حمله‌های آسیب‌زا مصون می‌شود، اما به مدت {0} دقیقه نمی‌تواند کاری انجام دهد.",
 "the path of the protector":"راهِ محافظ",
+"the pleasant smoke of a campfire drifts in the air from somewhere nearby":"دود دل‌نشین آتش کمپ از جایی نزدیک در هوا پخش می‌شود.",
 "the portal will shift slightly, at this point if you cast a binding cantrip you will solidify it in place":"درگاه کمی جابه‌جا می‌شه؛ تو این لحظه اگه یه افسون مهارکننده بزنی، سر جاش ثابتش می‌کنی.",
 "the priest becomes surrounded with anti-magic energy. any successful spell cast against the priest will burn # of the attacker's mana, causing # shadow damage for each point of mana burned. lasts # sec":"{{tm:energy|انرژی}} ضدجادو روحانی را فرامی‌گیرد. هر {{tm:spell|اسپل}} موفقی که علیه روحانی اجرا شود، {0} {{tm:Mana|مانا}} از مهاجم می‌سوزاند و به‌ازای هر واحد {{tm:Mana|مانای}} سوخته، {1} {{tm:Shadow damage|آسیب سایه}} وارد می‌کند. اثر {2} ثانیه باقی می‌ماند.",
 "the ring of the earth-friendly":"نیازمند جایگاه {{tm:friendly|دوستانه}} نزد حلقهٔ زمین",

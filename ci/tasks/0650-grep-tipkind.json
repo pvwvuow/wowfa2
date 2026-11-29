@@ -1,0 +1,1 @@
+{"id": "0650-grep-tipkind", "kind": "script", "why": "29 Nov: status report 637, where the miss kind tip (pet stance tooltip titles) is noted and looked up", "args": {"module": "src_grep", "args": {"grep": ["\"tip\"", "'tip'", "kind = \"tip", "Miss(\"tip"], "ctx": 4, "limit": 6}}}

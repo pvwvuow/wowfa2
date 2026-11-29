@@ -25,7 +25,7 @@ L.sz_other_h = fa("چت، هشدارها و پنجره تنظیمات")
 L.sz_chat_d = fa("فقط پنجره~های چت و کادر نوشتن.")
 L.sz_alert_d = fa("فقط پیام~های قرمز وسط صفحه.")
 L.sz_win_d = fa("فقط خود پنجره تنظیمات.")
-L.sy_sysLoot = fa("پیام~های غنیمت و پول")
+L.sy_sysLoot = fa("پیام~های Loot و پول")
 L.sy_sysXp = fa("پیام~های تجربه، سطح و مأموریت~ها")
 L.sy_sysRep = fa("پیام~های اعتبار، مهارت و جادوی تازه")
 L.sy_sysGroup = fa("پیام~های گروه و AFK")
@@ -78,7 +78,7 @@ L.ALERTS[#L.ALERTS + 1] = { "You are mounted.", fa("شما سوار مرکب ه�
 L.ALERTS[#L.ALERTS + 1] = { "Your pet is dead. Use Revive Pet.", fa("حیوان خانگی شما مرده است. از Revive Pet استفاده کنید.") }
 L.ALERTS[#L.ALERTS + 1] = { "You do not have a pet to summon.", fa("پتی برای احضار ندارید.") }
 L.ALERTS[#L.ALERTS + 1] = { "Discovered: %s", fa("کشف شد: %s") }
-L.ALERTS[#L.ALERTS + 1] = { "There is no loot.", fa("غنیمتی وجود ندارد.") }
+L.ALERTS[#L.ALERTS + 1] = { "There is no loot.", fa("Loot وجود ندارد.") }
 -- 1.0.6 (user report 25 Nov)
 L.ALERTS[#L.ALERTS + 1] = { "You are too far away.", fa("خیلی دور هستید.") }
 L.ALERTS[#L.ALERTS + 1] = { "Must have ammo equipped in the ammo slot.", fa("باید مهمات را در جایگاه مهمات بگذارید.") }

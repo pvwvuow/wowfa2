@@ -40,6 +40,7 @@
 "slows the target, reducing their movement speed by #% attack speed by #% and casting speed by #%":"هدف را کند میکند: سرعت حرکت {0}%، سرعت حمله {1}% و سرعت اجرای اسپل {2}% کم میشود.",
 "smite an enemy for # to # holy damage":"با {{sp:Holy Power|نیروی مقدس}} به دشمن ضربه می‌زند و {0} تا {1} {{tm:Holy damage|آسیب مقدس}} وارد می‌کند.",
 "sneak up on the trap in order to disarm it. don't get too close or the trap will go off":"پنهانی به تله نزدیک شوید تا آن را خنثی کنید. بیش از حد نزدیک نشوید وگرنه تله فعال می‌شود.",
+"some people wonder what we're doing out here in the desert. well... if i told you, then you'd stay and try to make our profits!":"بعضی‌ها تعجب می‌کنن ما اینجا تو بیابون چی کار می‌کنیم. خب... اگه بهت بگم، می‌مونی و سعی می‌کنی سود ما رو برداری!",
 "soothes the target beast, reducing the range at which it will attack you by # yards. only affects beast targets level # or lower. lasts # sec":"{{npc:beast}} هدف را آرام می‌کند و فاصله‌ای را که از آن به تو حمله می‌کند {0} یارد کاهش می‌دهد. فقط روی جانورانِ لِوِل {1} یا پایین‌تر اثر دارد. مدت اثر: {2} ثانیه.",
 "soothes the target, reducing the range at which it will attack you by # yards. only affects humanoid targets level # or lower. lasts # sec":"هدف را آرام می‌کند و بردی را که از آن به تو حمله می‌کند {0} یارد کاهش می‌دهد. فقط روی هدف‌های {{tm:Humanoid|انسان‌نما}} با سطح {1} یا پایین‌تر اثر دارد. به‌مدت {2} ثانیه باقی می‌ماند.",
 "sorry, but my services are only of use to warlocks":"متأسفم، ولی خدمات من فقط به درد وارلاک‌ها می‌خورد.",

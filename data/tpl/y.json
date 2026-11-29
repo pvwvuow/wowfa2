@@ -18,6 +18,7 @@
 "you retain up to # rage when you change stances":"هنگام تغییر {{tm:Stances|حالت‌ها}}، حداکثر {0} {{tm:Rage|خشم}} را نگه می‌داری.",
 "you take on the aspects of a beast, becoming untrackable and increasing melee attack power by #. only one aspect can be active at a time":"شکارچی جنبهٔ {{npc:beast}} را می‌پذیرد، از ردیابی خارج می‌شود و {{tm:Melee Attack Power|قدرت حملهٔ نزدیک‌زن}} را {0} افزایش می‌دهد. در هر زمان فقط یک جنبه می‌تواند فعال باشد.",
 "you're hurting her!":"داری اذیتش می‌کنی!",
+"you're never going to stop coming after me, are you? fine, but you won't take me down without a fight!":"هیچ‌وقت دست از سرم برنمی‌داری، نه؟ باشه، ولی بدون جنگ مرا از پا درنمی‌آوری!",
 "you've come for training in order to pass it on to your pets?":"آمده‌ای آموزش ببینی تا آن را به حیوان‌های دست‌آموزت یاد بدهی؟",
 "your attack power is increased by #. experience gained from kills increased by #%":"{{tm:Attack Power|قدرت حمله}} تو {0} واحد افزایش می‌یابد. تجربهٔ کسب‌شده از کشتن‌ها {1}% بیشتر می‌شود.",
 "your attacks with maces and staves ignore #% of your target's armor":"حملات تو با گرز و عصا {0}% از {{tm:Armor|زره}} هدف تو را نادیده می‌گیرند.",

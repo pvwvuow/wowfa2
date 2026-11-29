@@ -4,6 +4,7 @@
 "damage per second increased by #":"{{tm:Damage per second|آسیب در ثانیه}} به‌اندازهٔ {0} افزایش می‌یابد.",
 "damage per second increased by #.#":"{{tm:Damage|آسیب}} در هر ثانیه {0} افزایش می‌یابد.",
 "damaging melee attacks against you have a #% chance to increase your chance to block by #%. lasts # sec or # blocks":"حملات نزدیکِ آسیب‌زننده به تو {0}% شانس دارند شانس بلوک تو را {1}% افزایش دهند. {2} ثانیه یا {3} بلوک دوام دارد.",
+"damn you mortals! all my plans of revenge, all my hate... all burned to ash..":"لعنت بر شما فانی‌ها! تمام نقشه‌های انتقامم، تمام نفرتم... همه خاکستر شد...",
 "dampens magic used against the targeted party member, decreasing damage taken from spells by up to # and healing spells by up to #. lasts # min":"جادوی واردشده به عضو هدف {{tm:party|گروه}} را تضعیف می‌کند و {{tm:damage|آسیب}} دریافتی از {{tm:spells|اسپل‌ها}} را تا {0} و {{tm:healing|شفا}} از {{tm:spells|اسپل‌ها}} را تا {1} کاهش می‌دهد. {2} دقیقه دوام دارد.",
 "dat's da attitude! grab a needle and thread and let's get jammin'!":"همینه! سوزن و نخ رو بردار که شروع کنیم!",
 "dazes the target, slowing movement speed by #% for # sec":"هدف را دچار {{tm:daze|گیجی}} می‌کند و سرعت حرکتش را برای {1} ثانیه {0}% کاهش می‌دهد.",

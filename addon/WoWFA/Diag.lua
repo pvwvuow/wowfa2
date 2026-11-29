@@ -168,6 +168,11 @@ local function data_lines(out)
     one("qobj", D.qobj)
     one("tpl", D.tpl)
     one("ui", D.ui)
+    if type(WoWFA_Harvest) == "table" then
+        one("saved: harvest quests", WoWFA_Harvest.q)
+        one("saved: harvest npc names", WoWFA_Harvest.n)
+    end
+    one("saved: settings and logs", F.db)
     out[#out + 1] = string.format("perf :: data :: total est=%d KB", math.floor(tot / 1024))
     out[#out + 1] = string.format("perf :: lua heap of the whole game :: %d KB", math.floor(collectgarbage("count")))
 end

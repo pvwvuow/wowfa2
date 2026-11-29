@@ -40,7 +40,9 @@ local function store()
 end
 
 local function str(v)
-    if type(v) == "string" and v ~= "" and (not F.Usable or F.Usable(v)) then
+    -- 1.2.4 (a user report 29 Nov: this line failed 2069 times in one session): a secret string must not even be compared with "",
+    -- so the usable check comes first
+    if type(v) == "string" and (not F.Usable or F.Usable(v)) and v ~= "" then
         return v
     end
     return nil

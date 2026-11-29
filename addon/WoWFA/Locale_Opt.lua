@@ -88,6 +88,13 @@ L.ALERTS[#L.ALERTS + 1] = { "Thank you for your report!", fa("از گزارش ش
 L.ALERTS[#L.ALERTS + 1] = { "A more powerful spell is already active", fa("یک اسپل قوی~تر از قبل فعال است") }
 L.ALERTS[#L.ALERTS + 1] = { "Trade complete.", fa("معامله انجام شد.") }
 L.ALERTS[#L.ALERTS + 1] = { "Trade canceled.", fa("معامله لغو شد.") }
+-- 1.2.4 (user reports 28 and 29 Nov)
+L.ALERTS[#L.ALERTS + 1] = { "That item is still being rolled for.", fa("هنوز برای این آیتم رول انجام می~شود.") }
+L.ALERTS[#L.ALERTS + 1] = { "You don't meet the requirements to loot that item", fa("شرایط لازم برای برداشتن این آیتم را ندارید") }
+L.ALERTS[#L.ALERTS + 1] = { "Item is gone", fa("آیتم دیگر وجود ندارد") }
+L.ALERTS[#L.ALERTS + 1] = { "Can't cast while trading", fa("هنگام معامله نمی~توانید اسپل بزنید") }
+L.ALERTS[#L.ALERTS + 1] = { "Can't do that while polymorphed", fa("تا وقتی تغییر شکل یافته~اید نمی~توانید این کار را بکنید") }
+L.ALERTS[#L.ALERTS + 1] = { "Story of Thaurissan (Complete)", fa("داستان تاوریسان (کامل)") }
 -- 1.2.3 (report 1.2.2.571)
 L.ALERTS[#L.ALERTS + 1] = { "No room for more features at this camp.", fa("جا برای امکانات بیشتر در این اردوگاه نیست.") }
 L.ALERTS[#L.ALERTS + 1] = { "Someone is already looting that corpse.", fa("شخص دیگری در حال غارت آن لاشه است.") }

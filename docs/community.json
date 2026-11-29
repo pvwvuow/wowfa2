@@ -53,6 +53,17 @@
     "buff": 1,
     "sys": 4
    }
+  },
+  {
+   "d": "2026-11-29",
+   "src": "user reports 28 and 29 Nov",
+   "c": {
+    "npc": 1,
+    "spell": 4,
+    "buff": 8,
+    "sys": 16,
+    "dlg": 18
+   }
   }
  ]
 }

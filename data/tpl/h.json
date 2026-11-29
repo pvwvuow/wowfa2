@@ -38,6 +38,7 @@
 "hmm... well you seem capable enough. if you truly desire to learn, then nothing will stand in your way! i will guide you through your first steps on what i hope will be a long and fulfilling path":"هوم... خب، به نظر به‌اندازهٔ کافی توانایی. اگر واقعاً می‌خواهی یاد بگیری، هیچ چیز جلویت را نمی‌گیرد! در اولین قدم‌هایت در راهی که امیدوارم طولانی و پربار باشد راهنمایی‌ات می‌کنم.",
 "holy power infuses the target, increasing their spirit by # for # hr":"{{sp:holy power}} هدف را سرشار می‌کند و {{tm:Spirit|روح}} او را به مدت {1} ساعت، {0} افزایش می‌دهد.",
 "how can i share my secrets with a beginner? try speaking with victor ward first":"چطور رازهایم را به یک تازه‌کار بگویم؟ اول با {{npc:Victor Ward}} حرف بزن.",
+"how may i be of service?":"چه خدمتی از من برمی‌آید؟",
 "how may i help you?":"چه کمکی از دستم برمی‌آید؟",
 "how's it going? i love the smell of leather; don't you?":"چطوری؟ من عاشق بوی چرمم؛ تو نه؟",
 "howl, causing # enemies within # yds to flee in terror for # sec. damage caused may interrupt the effect":"زوزه می‌کشد و باعث می‌شود {0} دشمن در شعاع {1} یاردی به مدت {2} ثانیه با وحشت فرار کنند. {{tm:Damage|آسیب}} واردشده ممکن است اثر را {{tm:interrupt|قطع}} کند.",

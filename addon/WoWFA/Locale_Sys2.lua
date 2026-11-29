@@ -112,6 +112,17 @@ local ROWS = {
     { "You have requested to join %s's group.", "درخواست پیوستن به گروه {1} را فرستادید." },
     { "You have requested to trade with %s.", "درخواست معامله با {1} را فرستادید." },
     { "You are not high enough level for that quest.", "سطح شما برای آن مأموریت کافی نیست." },
+    -- 1.2.4 (user reports 28 and 29 Nov)
+    { "%s has come online.", "{1} آنلاین شد." },
+    { "%s has invited you to join a group.", "{1} شما را به گروه دعوت کرد." },
+    { "%s invited you to a group, but you could not accept because you are already in a group.", "{1} شما را به گروه دعوت کرد، اما چون از قبل در یک گروه هستید نتوانستید بپذیرید." },
+    { "You have been removed from the group.", "از گروه حذف شدید." },
+    { "%s is now the group leader.", "{1} حالا رهبر گروه است." },
+    { "%s is already in a group.", "{1} از قبل در یک گروه است." },
+    { "No player named '%s' is currently playing.", "بازیکنی به نام «{1}» در حال حاضر در بازی نیست." },
+    { "You aren't in a party.", "شما در گروه نیستید." },
+    { "You have invited %s to join your group.", "{1} را به گروهتان دعوت کردید." },
+    { "You have been inactive for some time and will be logged out of the game. If you wish to remain logged in, hit the cancel button.", "مدتی است غیرفعال بوده~اید و از بازی خارج می~شوید. اگر می~خواهید در بازی بمانید، دکمهٔ لغو را بزنید." },
     -- mounts
     { "ERR_MOUNT_ALREADYMOUNTED", "همین حالا سوار هستید." },
     { "ERR_MOUNT_LOOTING", "هنگام برداشتن غنیمت نمی~توانید سوار شوید!" },

@@ -1396,5 +1396,21 @@ local ok = pcall(SlashCmdList.WOWFAF, "status")
 check("/wowfa status", ok)
 check("no runtime errors logged", #(WoWFA_FDB.errors or {}) == 0, WoWFA_FDB.errors and WoWFA_FDB.errors[1] and WoWFA_FDB.errors[1].e)
 
+-- 1.2.4: a number after Persian stays next to it, a number after Latin text stays inside the Latin run
+local okBd, errBd = pcall(function()
+    local S = WoWFA_Shape
+    local s1 = S.line("\217\136 8 \216\170\216\167 13 damage")
+    local pd, p13, p8 = string.find(s1, "damage", 1, true), string.find(s1, "13", 1, true), string.find(s1, "8", 1, true)
+    check("bidi: 8 TA 13 damage reads 8, TA, 13, damage from the right", pd and p13 and p8 and pd < p13 and p13 < p8, s1)
+    local s2 = S.line("\216\170\216\167 Serpent Sting 6%")
+    check("bidi: a number after Latin text stays inside the Latin run", string.find(s2, "Serpent Sting 6%", 1, true) ~= nil, s2)
+    local s3 = S.line("\217\136 3 Silver, 46 Copper")
+    check("bidi: money keeps its order", string.find(s3, "3 Silver, 46 Copper", 1, true) ~= nil, s3)
+    local s4 = S.line("\216\170\216\167 6% damage")
+    local q1, q2 = string.find(s4, "damage", 1, true), string.find(s4, "6%", 1, true)
+    check("bidi: 6% damage after Persian reads 6% first", q1 and q2 and q1 < q2, s4)
+end)
+check("bidi tests ran", okBd, errBd)
+
 print(string.format("%d passed, %d failed (%d files loaded)", passes, fails, nfiles))
 os.exit(fails == 0 and 0 or 1)

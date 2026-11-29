@@ -26,7 +26,7 @@
 "heals the target of # damage over # sec":"{0} {{tm:health|سلامتی}} هدف را طی {1} ثانیه بازیابی می‌کند.",
 "heals your pet # health every second while you focus. lasts # sec":"تا زمانی که تمرکز می‌کنی، هر ثانیه {0} {{tm:health|سلامتی}} {{tm:pet|حیوان خانگی‌ات}} را بازیابی می‌کند. {1} ثانیه دوام دارد.",
 "health increased by $s#.":"{{tm:health|سلامتی}} $s{0} بیشتر می‌شود.",
-"health regeneration rate reduced by #%. / strength reduced by #. / agility reduced by #":"نرخ بازیابی سلامت {0}٪ کاهش می‌یابد. / {{tm:Strength|قدرت}} {1} کاهش می‌یابد. / {{tm:Agility|چابکی}} {2} کاهش می‌یابد.",
+"health regeneration rate reduced by #%. strength reduced by #. agility reduced by #":"نرخ بازیابی سلامت {0}٪ کاهش می‌یابد.\n{{tm:Strength|قدرت}} {1} کاهش می‌یابد.\n{{tm:Agility|چابکی}} {2} کاهش می‌یابد.",
 "hear me! i bring news from beyond our borders!":"بشنوید! از آن سوی مرزهایمان خبر آورده‌ام!",
 "hear me, citizens of stormwind! remember this day, for great heroes of the alliance have slain rend blackhand, cruel warchief of blackrock's dark horde!":"بشنوید، شهروندان {{zn:Stormwind|استورم‌ویند}}! این روز را به خاطر بسپارید، زیرا قهرمانان بزرگ اتحاد، {{npc:Rend Blackhand|رند بلک‌هند}}، سردار بی‌رحم هوردهٔ تاریک بلک‌راک را کشته‌اند!",
 "hello, friend! i would be happy to offer you a riding saber, but first you should train with jartsam over there. these fearless creatures are not easily ridden, but once you know how to ride one you will not find a better companion":"سلام، دوست من! خوشحال می‌شوم یک شمشیردندان سواری به تو بدهم، ولی اول باید نزد {{npc:Jartsam|جارتسام}} آن‌جا آموزش ببینی. این جانوران بی‌باک را به‌آسانی نمی‌شود سوار شد، اما وقتی سواری‌شان را یاد بگیری همراهی بهتر پیدا نمی‌کنی.",

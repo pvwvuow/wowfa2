@@ -1,0 +1,207 @@
+## task 0629-harvest (script)
+
+**GREEN**
+
+
+### step 1: add_names
+
+
+### Names
+
+- npc: sentry gellin already there
+- ok: npc: mudfin warrior -> جنگجوی گل‌باله
+- ok: npc: eastsea raider -> غارتگر دریای شرق
+- CONFLICT npc: twilight mauler has کوبندهٔ گرگ‌ومیش (given درنده‌ی گرگ‌ومیش), not changed
+- ok: npc: modr -> مودر
+- ok: npc: rog'mar poacher -> شکارچی غیرمجاز روگمار
+- CONFLICT npc: carnivorous weed has علف‌هرز گوشت‌خوار (given علف گوشت‌خوار), not changed
+- ok: npc: emerald riding raptor -> راپتور سواری زمردی
+- CONFLICT npc: rog'mar trainee has کارآموز راگ‌مار (given شاگرد روگمار), not changed
+- ok: npc: okamache -> اوکاماچه
+- CONFLICT npc: riding striped dawnsaber has شمشیردندان سپیده‌دم راه‌راه سواری (given سابر سحری راه‌راه سواری), not changed
+- ok: npc: rog'mar grunt -> سرباز روگمار
+- ok: npc: turquoise riding raptor -> راپتور سواری فیروزه‌ای
+- npc: gretchen mayberry already there
+- CONFLICT npc: garyanne fleezlebop has گاریان فلیزلبوپ (given گری‌آن فلیزل‌باپ), not changed
+- CONFLICT npc: plains prowler has کمین‌گر دشت‌ها (given کمین‌گر دشت), not changed
+- ok: npc: redridge trapper -> تله‌گذار ردریج
+- CONFLICT npc: venture co. agent has مأمور شرکت ونچر (given مأمور شرکت ونتور), not changed
+- CONFLICT npc: jumbo crawfish has خرچنگ دراز غول‌آسا (given خرچنگ‌دراز غول‌آسا), not changed
+- ok: npc: bolder'ok brute -> هیولای بولدراوک
+- npc: sulfuron smuggler already there
+- CONFLICT npc: bordolf axegrim has بوردولف اکس‌گریم (given بوردولف اکسگریم), not changed
+- ok: npc: hexed larva -> لارو جادوشده
+- CONFLICT npc: harvest sentry has نگهبان محصول (given نگهبان برداشت), not changed
+- ok: npc: redridge scout -> دیده‌بان ردریج
+- ok: npc: komuk -> کوموک
+- ok: npc: chub'chob -> چاب‌چاب
+- npc: krix already there
+- CONFLICT npc: young paletusk has عاج‌پریده جوان (given پالیتاسک جوان), not changed
+- npc: penny pinderton already there
+- ok: npc: sentry kalis -> نگهبان کالیس
+- ok: npc: wildplains huntress -> شکارچی زن دشت‌وحشی
+- CONFLICT npc: roving tallstrider has دوندهٔ بلندپا سرگردان (given دونده‌بلند سرگردان), not changed
+- CONFLICT npc: mature paletusk has عاج‌پریده بالغ (given پالیتاسک بالغ), not changed
+- CONFLICT npc: glade viper has افعی بیشه‌زار (given افعی بیشه), not changed
+- CONFLICT npc: torin treehame has تورین تری‌هیم (given تورین تریم), not changed
+- npc: sentry gant already there
+- ok: npc: farholde steed -> اسب فارهولد
+- npc: eastsea buccaneer already there
+- CONFLICT npc: powderfuse bruiser has قلدر فتیلهٔ باروت (given گردن‌کلفت فتیلهٔ باروت), not changed
+- ok: npc: bolder'ok magus -> جادوگر بولدراوک
+- npc: furious darnassus sentinel already there
+- CONFLICT npc: low plains buzzard has کرکس دشت‌های پست (given کرکس دشت پست), not changed
+- ok: npc: murloc tideskimmer -> مورلوک جزر‌ومدی
+- ok: npc: mudfin oracle -> غیب‌گوی گل‌باله
+- CONFLICT npc: high plains buzzard has کرکس دشت‌های بلند (given کرکس دشت بلند), not changed
+- CONFLICT npc: lieutenant prenish has ستوان پرنیش (given سروان پرنیش), not changed
+- CONFLICT npc: freshwater crocolisk has کروکولیسک آب شیرین (given کروکولیسک آب‌شیرین), not changed
+- CONFLICT npc: tove redstone has تاو ردستون (given توو ردستون), not changed
+
+### Templates
+
+- CONFLICT tpl wot kin i do fer ye? has چه کاری از دستم برمیاد برات؟ (given چی می‌تونم برات بکنم؟), not changed
+- CONFLICT tpl i'm not here to teach babes fresh out of the cradle. ye've nowhere near the amount of skill i require in my students. in fact, ye're a sad figure of a lass, an' i'll thank ye not to stand there jibber-jabberin' at me has اینجا نیومدم به بچه‌های تازه از گهواره دراومده درس بدم. نزدیک مهارتی که از شاگردام می‌خوام هم نیستی. راستش دختر حقیر و بدبختی هستی، و ازت ممنون می‌شم اونجا وایسی و برام وراجی نکنی. (given من اینجا نیستم که به بچه‌های تازه از گهواره درآمده آموزش بدم. مهارتت به حد مورد نیاز من برای شاگردهام نمی‌رسه. راستش دختر بیچاره‌ای هستی و ممنون می‌شم اونجا وایسی و برام وراجی نکنی.), not changed
+- CONFLICT tpl fill yer tankard and pull up a chair. we've stories to tell and kegs to empty has جامت رو پر کن و یه صندلی بکش جلو. قصه داریم برای گفتن و بشکه برای خالی‌کردن. (given جامت رو پر کن و یه صندلی بکش جلو. قصه برای گفتن داریم و بشکه برای خالی‌کردن.), not changed
+- ok: tpl: i can teach you fishing skills -> می‌تونم مهارت‌های ماهی‌گیری رو بهت یاد بدم.
+- ok: tpl: ain't no better way to get to the eastern kingdoms than my ships. this port goes straight to powderfuse port on the coast of the riverglades. pirate free nearly guaranteed! -> برای رسیدن به پادشاهی‌های شرقی راهی بهتر از کشتی‌های من نیست. این بندر یک‌راست می‌ره به بندر پودرفیوز، کنار ساحل ریورگلیدز. تقریباً تضمین‌شده بدون دزد دریایی!
+- ok: tpl: i see some interesting characters come and go here at the port. watch yourself, $n. it's never clear who to trust, what with all of the shady activity that goes on here.. -> بعضی آدم‌های جالب اینجا تو بندر میان و می‌رن. مواظب خودت باش، $N. معلوم نیست به کی می‌شه اعتماد کرد، با این همه کار مشکوکی که اینجا می‌گذره...
+- ok: tpl: what do ye need directions to? -> برای کجا راهنمایی می‌خوای؟
+- ok: tpl: i am sorry hunter, but you need to be more experienced before you can survive in alterac valley -> متأسفم $C، ولی باید باتجربه‌تر بشی تا بتونی تو دره‌ی آلتراک دووم بیاری.
+- tpl invaders! invaders! we're under attack, boys! get 'em! already there
+- ok: tpl: lemme tell ya, kid. it ain't easy bein' a wharfmaster. if you heard all the logistics involved in gettin' something as simple as a crate of apples shipped across the sea, it'd make your head spin -> بذار بهت بگم، جوون. وارف‌مستر بودن کار ساده‌ای نیست. اگه می‌دونستی برای اینکه یه جعبه سیب ساده رو از دریا رد کنی چه همه ترتیبات لجستیکی لازمه، سرت گیج می‌رفت.
+- ok: tpl: ye want to be trained in the use of a weapon, do ye? well don't stand there slack-jawed, speak up lassie! -> می‌خوای استفاده از یه سلاح رو یاد بگیری، هان؟ خب اونجا با دهن باز وایسادی که چی؟ حرف بزن دختر!
+- tpl where would you like to fly to? already there
+- ok: tpl: i must say, booty bay has the best clam chowder to be had anywhere in the south seas. oh, not interested in cuisine eh? well then let me be the first to welcome you to the berth of the maiden's fancy, the finest passenger ship to travel between the eastern kingdoms and kalimdor. she's due back for another trip to ratchet in the barrens soon, so make yourself comfortable till she arrives -> باید بگم، بوتی‌بی بهترین سوپ صدف رو تو همهٔ دریاهای جنوب داره. آه، به غذا علاقه‌ای نداری، هان؟ پس بذار اولین نفری باشم که بهت خوشامد می‌گه به لنگرگاه میدنز‌فنسی، بهترین کشتی مسافربری بین پادشاهی‌های شرقی و کالیمدور. به زودی برای سفری دیگه به راچت تو بارنز برمی‌گرده، پس تا رسیدنش راحت باش.
+- ok: tpl: you look like you might be needing passage across the great sea. well you have come to the right place, this here is the berth of the maiden's fancy, finest passenger ship to travel these waters. when she arrives, just climb aboard and the next thing you know you will find yourself basking on the sandy beaches of stranglethorn or throwing back a drink in booty bay -> انگار به عبور از دریای بزرگ نیاز داری. پس درست اومدی، اینجا لنگرگاه میدنز‌فنسی ئه، بهترین کشتی مسافربری این آب‌ها. وقتی رسید، فقط سوار شو و یهو می‌بینی لب ساحل شنی استرنگل‌ثورن آفتاب می‌گیری یا تو بوتی‌بی یه نوشیدنی می‌زنی بالا.
+- ok: tpl: we're here to make a profit. and having our goods stolen is no way to make a profit -> ما اینجاییم که سود کنیم. دزدیده‌شدن کالاهامون هم راه سود کردن نیست.
+- ok: tpl: i've been expecting you $n. are you ready to assist us in arathi basin? -> منتظرت بودم $N. آماده‌ای تو حوضهٔ آراتی کمکمون کنی؟
+- CONFLICT tpl freshly baked bread for sale! has نان تازه‌پخت برای فروش! (given نان تازه پخته، برای فروش!), not changed
+- ok: tpl: living out here in the desert is rough! i get so thirsty standing outside in this heat -> زندگی اینجا تو بیابون سخته! وقتی زیر این گرما بیرون وایمیسم خیلی تشنه‌م می‌شه.
+- ok: tpl: you be watchin' yerself, mage. respect our ways, or a curse be on you and yours -> مواظب خودت باش، $C. به راه و رسم ما احترام بذار وگرنه نفرین بر تو و خانواده‌ات.
+- ok: tpl: ah a visitor! must be an adventurer, we don't get many tourists down this way. grab a chair and a drink, make yourself comfortable. say, you look like you have some meat on your bones. you thinkin about competing in the cage matches? -> آه، یه مهمان! حتماً ماجراجویی، اینجا توریست زیاد نمی‌بینیم. یه صندلی بکش و یه نوشیدنی بخور، راحت باش. راستی، انگار گوشت بدنت حسابی هست. به فکر شرکت‌کردن تو مبارزه‌های قفس‌ای؟
+- CONFLICT tpl bask in the glory of your king, and carry his blessing forth to all who threaten the shining city of stormwind! has در شکوه پادشاهتان غرق شوید و برکت او را به سراغ هر کسی ببرید که شهر درخشان استورم‌ویند را تهدید می‌کند! (given در شکوه پادشاهتان غرق شوید و برکتش را به همهٔ کسانی که شهر درخشان استورم‌ویند را تهدید می‌کنند ببرید!), not changed
+- ok: tpl: welcome to tanaris, $n. how can i be of service to you today? you don't look like a blacksmith to me, but i know how looks can be deceiving -> به تاناریس خوش اومدی، $N. امروز چه کمکی از من برمیاد؟ به نظر نمی‌رسی آهنگر باشی، ولی می‌دونم ظاهر آدم‌ها گول‌زنکه.
+- tpl gimme my dolly!! already there
+- CONFLICT tpl seize him! seize the worthless criminal and his allies! has بگیریدش! جنایتکار بی‌ارزش و هم‌دستاش رو بگیرید! (given بگیریدش! جنایتکار بی‌ارزش و هم‌دستانش را بگیرید!), not changed
+- ok: tpl: director riddlevox put me in charge of the union's shredder development program. few months on the job and i'm already in hot water! i could use your help, $n! -> مدیر ریدل‌ووکس مسئولیت برنامهٔ ساخت خردکن‌های اتحادیه رو بهم سپرد. چند ماهه کار می‌کنم و الان تو دردسر افتادم! به کمکت نیاز دارم، $N!
+- CONFLICT tpl by the grace of elune, i am pleased to offer you the finest steed found anywhere in teldrassil, and perhaps the world - the nightsaber. for years, the sentinel army has relied on the value of these companions. take your time friend and examine each one to your satisfaction. i am sure you will not be disappointed has به لطف الیون، خوشحالم که بهترین مرکب سراسر {{zn:Teldrassil|تلدراسیل}} و شاید جهان را به تو عرضه می‌کنم: شمشیردندان شبانه. سال‌هاست که ارتش نگهبانان به ارزش این همراهان تکیه کرده است. دوست من، با خیال راحت هرکدام را بررسی کن تا راضی شوی. مطمئنم ناامید نمی‌شوی. (given به لطف الون، خوشحالم بهترین مرکبی رو که تو تلدراسیل و شاید تو کل دنیا پیدا می‌شه بهت عرضه کنم: سابر شبانه. سال‌هاست ارتش نگهبانان به ارزش این هم‌دم‌ها تکیه کرده. دوست من، با خیال راحت وقت بذار و همه‌شون رو بررسی کن. مطمئنم ناامید نمی‌شی.), not changed
+- ok: tpl: you got the look of someone wantin' adventure. me, i had enough of that by the time we trolls came here. now i take each day as it comes, an' i train other folks to handle adventures for me -> قیافه‌ت مثل کسیه که دنبال ماجراست. من، تا وقتی ما ترول‌ها اومدیم اینجا، به اندازهٔ کافی ماجرا دیدم. حالا هر روز رو همون‌طور که می‌آد می‌گذرونم و به بقیه یاد می‌دم ماجراها رو برای من انجام بدن.
+- CONFLICT tpl the spirits have guided you to me. how may i be of service? has ارواح تو رو به سوی من هدایت کردن. چه خدمتی از من برمیاد؟ (given ارواح تو رو به سمت من هدایت کردن. چه خدمتی از من برمیاد؟), not changed
+- ok: tpl: look at that view, would ya? don't get much better than this -> ببین این منظره رو، نه؟ از این بهتر پیدا نمی‌شه.
+- CONFLICT tpl i have your dolly! nyah nyah! has عروسکت دست منه! ایی‌ایی! (given عروسکت پیش منه! هه‌هه!), not changed
+- CONFLICT tpl hmm, i guess i can take on another student. well, don't just stand there. tell me what you're looking to learn has هوم، فکر کنم بتونم یه شاگرد دیگه هم قبول کنم. خب، همین‌طور وایسادی؟ بگو دنبال یادگرفتن چی هستی. (given هوم، فکر کنم بتونم یه شاگرد دیگه هم قبول کنم. خب، همین‌طور اونجا وایسادی که چی؟ بگو دنبال یاد‌گرفتن چی‌ای.), not changed
+- CONFLICT tpl ha ha! i have betsy! has هاها! بتسی رو دارم! (given ها ها! بتسی پیش منه!), not changed
+- ok: tpl: heya mon. go talk to mah master gadrin right over there. take care of that zalazane crazy for him and i fix ya right up! -> هی مان. برو با استاد گدرین اون‌جا حرف بزن. برو به کار اون زالازان دیوونه‌ش برس تا من درستت کنم.
+- CONFLICT tpl the hippogryph is a noble beast, proud and swift. they are an honor to train, and can quickly take their rider a great distance has هیپوگریف جانوری نجیب، سربلند و تیزپر است. تعلیمشان افتخار است و می‌توانند سوارشان را در مدتی کوتاه به مسافتی دور برسانند. (given هیپوگریف حیوان نجیب و مغرور و تندرویه. تربیت‌شون افتخاره و می‌تونن سوارشون رو خیلی زود به فاصلهٔ دور ببرن.), not changed
+- CONFLICT tpl you're hurting her! has داری اذیتش می‌کنی! (given داری بهش آسیب می‌زنی!), not changed
+- CONFLICT tpl hear me! i bring news from beyond our borders! has بشنوید! از آن سوی مرزهایمان خبر آورده‌ام! (given گوش کنید! از ورای مرزهامون خبر آوردم!), not changed
+- CONFLICT tpl stop! you'll pull her head off! has بس کن! سرش رو می‌کَنی! (given بس کن! سرش رو می‌کنی!), not changed
+- CONFLICT tpl rolls, buns and bread. baked fresh! has نان رول، نان شیرین و نان. تازه پخته شده! (given نان‌های کوچک، نان گرد و نان تازه پخته!), not changed
+- ok: tpl: if you're lookin' to catch a ride to steamwheedle over in tanaris, you've come to the right place -> اگه دنبال یه راه برای رفتن به استیم‌ویدل تو تاناریس هستی، جای درستی اومدی.
+- CONFLICT tpl will you help us in our time of great need at arathi basin, hunter? the chance for increased honor and standing is greater than ever, and your assistance is sure to help to turn the tide against the defilers. can we count on you? has در این ساعت نیاز بزرگمان در {{zn:Arathi Basin|حوضچه آراتی}} به ما کمک می‌کنی، ای شکارچی؟ فرصت افزایش افتخار و جایگاه از همیشه بیشتر است و یاری تو حتماً به برگرداندن بخت جنگ علیه {{fac:The Defilers|ناپاکان}} کمک می‌کند. می‌توانیم روی تو حساب کنیم؟ (given تو این لحظهٔ نیاز بزرگ، تو حوضهٔ آراتی کمکمون می‌کنی، $C؟ شانس افتخار و جایگاه بیشتر از همیشه زیاده و کمک تو حتماً جزر و مد رو علیه ناپاکان برمی‌گردونه. می‌تونیم روت حساب کنیم؟), not changed
+- CONFLICT tpl %s attempts to run away in fear! has %s از ترس پا به فرار می‌گذارد! (given $N از ترس می‌خواهد فرار کند!), not changed
+- CONFLICT tpl i can teach you the finer points of tiger riding, provided you have enough gold to cover the lesson! has اگر طلای کافی برای هزینهٔ درس داشته باشی، نکته‌های ظریف‌تر ببرسواری را به تو یاد می‌دهم! (given اگه پول کافی برای درس داشته باشی، نکته‌های ظریف سواری ببر رو بهت یاد می‌دم!), not changed
+- ok: tpl: having a bad day? try some cherry pie -> روز بدی داری؟ یه کم پای آلبالو امتحان کن.
+- CONFLICT tpl just browsing my wares or is there something specific i can help you find today? has فقط دارید کالاهایم را نگاه می‌کنید یا امروز دنبال چیز خاصی هستید که بتوانم کمکتان کنم؟ (given فقط داری جنس‌هام رو نگاه می‌کنی یا امروز دنبال چیز خاصی هستی؟), not changed
+- ok: tpl: hail to thee $n. do you wish me to aid you in your journey to warsong gulch? -> درود بر تو $N. می‌خوای تو سفرت به تنگهٔ وارسانگ کمکت کنم؟
+- CONFLICT tpl what happens when i do this?! has وقتی اینجوری کنم چی می‌شه؟! (given وقتی این کار رو بکنم چی می‌شه؟!), not changed
+- CONFLICT tpl where is it ye would like to go lass? for just a few coin my gryphons can get ye there faster than even the swiftest horse has کجا می‌خواهی بروی دخترجان؟ با چند سکهٔ ناچیز، گریفون‌هایم تو را از تندترین اسب هم زودتر به مقصد می‌رسانند. (given کجا می‌خوای بری، دختر؟ با چند سکه گریفون‌های من سریع‌تر از تندروترین اسب می‌رسوننت.), not changed
+- CONFLICT tpl best deals in all of stormwind my friend, won't find any better. now, what can i help you with? has بهترین معامله‌های تمام استورم‌ویند، دوست من؛ بهتر از این پیدا نمی‌کنی. حالا، چه کمکی از من برمی‌آید؟ (given بهترین معامله‌ها تو کل استورم‌ویند، دوست من، بهتر از اینا پیدا نمی‌کنی. خب، چه کمکی از من برمیاد؟), not changed
+- CONFLICT tpl fastest gryphons this side of aerie peak. want to take a ride? has تندترین گریفون‌های این سوی قلهٔ آری! می‌خواهید سواری کنید؟ (given تندترین گریفون‌های این سمت ایری‌پیک. می‌خوای سوار شی؟), not changed
+- CONFLICT tpl master nesingwary has a big hunt ahead of him. i find helping him prepare for a day in the jungle is much more relaxing than helping him ready for combat. although i do miss some of those glorious moments on the battlefield has استاد {{npc:Nesingwary|نسینگواری}} شکار بزرگی در پیش دارد. آماده‌کردنش برای یک روز در جنگل را بسیار آرام‌بخش‌تر از آماده‌کردنش برای جنگ می‌یابم، هرچند دلم برای آن لحظه‌های باشکوه میدان نبرد تنگ می‌شود. (given استاد نسینگ‌وری یه شکار بزرگ پیش رو داره. به نظرم کمک‌کردن به آماده‌شدنش برای یه روز تو جنگل خیلی آروم‌تر از آماده‌کردنش برای جنگه. هرچند بعضی لحظه‌های باشکوه میدون جنگ رو دلم می‌خواد.), not changed
+- CONFLICT tpl hear me, citizens of stormwind! remember this day, for great heroes of the alliance have slain rend blackhand, cruel warchief of blackrock's dark horde! has بشنوید، شهروندان استورم‌ویند! این روز را به خاطر بسپارید، زیرا قهرمانان بزرگ اتحاد، {{npc:Rend Blackhand|رند بلک‌هند}}، سردار بی‌رحم هوردهٔ تاریک بلک‌راک را کشته‌اند! (given گوش کنید، شهروندان استورم‌ویند! این روز رو به یاد بسپارید، چون قهرمانان بزرگ اتحاد رند بلک‌هند، رهبر جنگ بی‌رحم هورد تاریک بلک‌راک، رو کشتن!), not changed
+- CONFLICT tpl need a lift? our gryphons are always ready to take to the skies has سواری می‌خوای؟ گریفون‌هامون همیشه آمادهٔ پروازن. (given ماشین می‌خوای؟ گریفون‌های ما همیشه آماده‌ان پرواز کنن.), not changed
+- CONFLICT tpl i heard a story about this golden fish, and if you caught it you would get three wishes! has یه داستان دربارهٔ این ماهی طلایی شنیدم؛ می‌گن اگه بگیریش، سه تا آرزو برآورده می‌شه! (given داستانی دربارهٔ این ماهی طلایی شنیدم، می‌گن اگه صیدش کنی سه تا آرزو برآورده می‌شه!), not changed
+- CONFLICT tpl warm, wholesome bread! has نان گرم و خوش‌خوراک! (given نان تازه و سالم!), not changed
+- tpl are we there yet? already there
+- ok: tpl: %s reads sully's letter page by page -> $N نامهٔ ساللی را صفحه به صفحه می‌خواند.
+- CONFLICT tpl more bones to gnaw on.. has استخون بیشتر برای جویدن... (given یه کم استخوون دیگه برای جویدن...), not changed
+- ok: tpl: try some of this cherry pie, it will put a smile on your face, ten miles wide -> یه تکه از این پای آلبالو بخور، لبخند ده مایلی رو صورتت می‌آره.
+- ok: tpl: honor your heroes! on this day, they have dealt a great blow against one of our most hated enemies! the false warchief, rend blackhand, has fallen! -> قهرمان‌هاتون رو گرامی بدارید! امروز ضربهٔ بزرگی به یکی از منفورترین دشمنان ما زدن! رهبر جنگ دروغین، رند بلک‌هند، سقوط کرد!
+- ok: tpl: welcome to the bank of stormwind. we offer financial accounts and safety deposit boxes for valuable items. do you already have an account with us ma'am? -> به بانک استورم‌ویند خوش اومدید. ما حساب مالی و صندوق امانات برای اشیای باارزش ارائه می‌دیم. از قبل پیش ما حساب دارید، خانم؟
+- tpl i wonder if your dolly can swim! already there
+- ok: tpl: shine yer armor for a copper -> یه مس بده تا زره‌ت رو برق بندازم.
+- ok: tpl: physical threat detected! evasive action! cluck! -> تهدید فیزیکی شناسایی شد! عملیات فرار! قدقد!
+- CONFLICT tpl have you come seeking training in the ways of armed combat? has آمده‌ای تا فنون جنگ مسلحانه را بیاموزی؟ (given اومدی دنبال آموزش هنرهای رزمی با سلاح؟), not changed
+- ok: tpl: cluck! sensors detect spatial anomaly -- danger imminent! cluck! -> قدقد! حسگرها ناهنجاری فضایی تشخیص دادن، خطر قریب‌الوقوعه! قدقد!
+- ok: tpl: spare some change for a poor blind man? ...what do you mean i'm not blind? ...i'm not blind! i can see!! it's a miracle! -> یه کم پول خرد برای یه آدم کور بیچاره؟ ...یعنی چی که کور نیستم؟ ...من کور نیستم! می‌بینم!! معجزه شد!
+- ok: tpl: baby wants her dolly! -> بچه عروسکش رو می‌خواد!
+- ok: tpl: remember this day, for great heroes of the alliance have slain rend blackhand, cruel warchief of blackrock's dark horde! -> این روز رو به یاد بسپارید، چون قهرمانان بزرگ اتحاد رند بلک‌هند، رهبر جنگ بی‌رحم هورد تاریک بلک‌راک رو کشتن!
+- tpl you must save him! already there
+- CONFLICT tpl help a poor bloke out? has به این بیچاره کمک می‌کنید؟ (given به یه بیچاره کمک می‌کنی؟), not changed
+- ok: tpl: ah, a chance to use this freshly sharpened blade -> آه، فرصتی برای امتحان این تیغ تازه‌تیز‌شده.
+- CONFLICT tpl oh yeah, i heard about that has آهان، دربارهٔ آن شنیده‌ام. (given آره، من هم دربارهٔ اون شنیدم.), not changed
+- CONFLICT tpl i was devoured by horgus! i can still feel his teeth upon me! has هورگوس منو بلعید! هنوز دندون‌هاش رو روی تنم حس می‌کنم! (given هورگوس منو بلعید! هنوز دندون‌هاش رو روی خودم حس می‌کنم!), not changed
+- ok: tpl: oh, darn.. -> اوه، لعنتی...
+- ok: tpl: maybe we should go to the bridge and fish -> شاید باید بریم کنار پل ماهی‌گیری کنیم.
+- CONFLICT tpl there is still much work to be done to strengthen ties between the wildhammers and the dwarves of ironforge, but i am honored to be a part of that process has هنوز کارهای زیادی مونده تا پیوند بین وایلدهمرها و دورف‌های آیرون‌فورج محکم‌تر بشه، ولی افتخار می‌کنم که بخشی از این روند هستم. (given هنوز کار زیادی مونده تا پیوند وایلدهمرها و کوتوله‌های آیرون‌فورج محکم‌تر بشه، ولی افتخار می‌کنم بخشی از این راه باشم.), not changed
+- CONFLICT tpl wasn't that the night we had to pick up my thumb and carry it in your smoke pouch? has مگر همان شبی نبود که مجبور شدیم شستم را از زمین برداریم و در کیسهٔ توتونت ببریمش؟ (given اون شبی نبود که مجبور شدیم انگشت شستم رو برداریم و تو کیسهٔ تنباکوی تو بذاریم؟), not changed
+- CONFLICT tpl o'course i'm talkin to myself. only way to get decent conversation in this city has معلومه که با خودم حرف می‌زنم. تو این شهر تنها راه یه گفتگوی درست‌وحسابیه. (given معلومه که با خودم حرف می‌زنم. تنها راه داشتن یه گفت‌وگوی درست تو این شهره.), not changed
+- CONFLICT tpl oops! has ای وای! (given اوپس!), not changed
+- CONFLICT tpl light be with you, sir has نور همراهتون باشه، قربان. (given نور با تو باشه، قربان.), not changed
+- CONFLICT tpl do not fail us! has ناامیدمون نکن! (given ما رو ناامید نکن!), not changed
+- CONFLICT tpl you've come for training in order to pass it on to your pets? has آمده‌ای آموزش ببینی تا آن را به حیوان‌های دست‌آموزت یاد بدهی؟ (given اومدی آموزش ببینی که به حیوان‌های خانگی‌ت یاد بدی؟), not changed
+- ok: tpl: i will gladly pay you tuesday for a hamburger today -> با کمال میل سه‌شنبه‌ی بعد پولت رو می‌دم، فقط یه همبرگر امروز بده.
+- CONFLICT tpl could ye spare some coin? has یه سکه‌ای می‌تونی کمک کنی؟ (given می‌شه چند تا سکه کمک کنی؟), not changed
+- CONFLICT tpl well, you're still here. i'd say that is something worth drinking to has خب، هنوز اینجایی. به‌نظرم همین هم ارزش نوشیدن دارد. (given خب، هنوز اینجایی. به نظرم این چیزیه که ارزش یه نوشیدنی رو داره.), not changed
+- CONFLICT tpl grrrr... fresh meat! has گررر... گوشت تازه! (given گرررر... گوشت تازه!), not changed
+- CONFLICT tpl the beast is slain! all's well in darkshire! has هیولا کشته شد! همه‌چیز در دارک‌شایر روبه‌راهه! (given جانور کشته شد! همه چیز در دارک‌شایر آرومه!), not changed
+- CONFLICT tpl the best had to have been the look on perenolde's face when our army comes marchin' right up to his front door. what a battle! has بهترینش قیافهٔ پرنولد بود وقتی ارتش ما مستقیم تا جلوی در خانه‌اش رژه رفت. عجب نبردی بود! (given بهترین بخش قیافهٔ پرنولد بود وقتی ارتشمون یک‌راست اومد دم در خونه‌ش. چه نبردی بود!), not changed
+- ok: tpl: greetings, hunter. for some, the hunter is a way of life, a chosen profession. for others, it is something of a pastime, a badge of courage, or a rite of passage depending on your tribe. for me, race and profession mean nothing--it is the testing of your spirit and mind that i respect. for one to stand against the forces of nature and test all of their skills is the true mark of honor. if you wish to test yourself and earn my respect, then speak to me more -> درود، $C. برای بعضی، شکارچی بودن راه زندگیه و حرفه‌ایه که انتخاب کردن. برای بعضی یه سرگرمی، نشان شجاعت یا مراسم گذار بسته به قبیله‌شونه. برای من نژاد و حرفه معنایی نداره، چیزی که برام ارزش داره آزمودن روح و ذهنه. اینکه کسی در برابر نیروهای طبیعت بایسته و همهٔ مهارت‌هاش رو بیازماید نشان واقعی افتخاره. اگه می‌خوای خودت رو بیازمایی و احترام من رو به دست بیاری، بیشتر با من حرف بزن.
+- CONFLICT tpl now for that snack.. has حالا نوبت آن میان‌وعده... (given حالا نوبت اون میان‌وعده‌ست...), not changed
+- CONFLICT tpl deja vu. for a moment, i thought i was back home... before the plague.. has دژاوو. لحظه‌ای فکر کردم به خانه برگشته‌ام... پیش از طاعون... (given حس آشنایی. یه لحظه فکر کردم برگشتم خونه... قبل از طاعون...), not changed
+- CONFLICT tpl to maintain our link to the mainland, we have hippogryphs constantly flying between rut'theran village and darkshore has برای حفظ پیوندمان با سرزمین اصلی، هیپوگریف‌ها همیشه میان {{zn:Rut'theran Village|روستای روتران}} و {{zn:Darkshore|دارک‌شور}} در پروازند. (given برای حفظ ارتباطمون با سرزمین اصلی، هیپوگریف‌ها دائماً بین دهکدهٔ روتتران و دارک‌شور پرواز می‌کنن.), not changed
+- CONFLICT tpl i don't get too many skinners in here looking for training, but i guess i could teach you something if you're ready has کمتر پیش میاد پوست‌کن‌ها برای آموزش بیان اینجا، ولی اگه آماده‌ای فکر کنم بتونم یه چیزی بهت یاد بدم. (given زیاد پوست‌کن اینجا برای آموزش نمیاد، ولی فکر کنم اگه آماده باشی می‌تونم یه چیزی یادت بدم.), not changed
+- CONFLICT tpl hello, friend! i would be happy to offer you a riding saber, but first you should train with jartsam over there. these fearless creatures are not easily ridden, but once you know how to ride one you will not find a better companion has سلام، دوست من! خوشحال می‌شوم یک شمشیردندان سواری به تو بدهم، ولی اول باید نزد {{npc:Jartsam|جارتسام}} آن‌جا آموزش ببینی. این جانوران بی‌باک را به‌آسانی نمی‌شود سوار شد، اما وقتی سواری‌شان را یاد بگیری همراهی بهتر پیدا نمی‌کنی. (given سلام دوست من! خوشحال می‌شم یه سابر سواری بهت بدم، اما اول باید پیش جارتسام اون‌جا آموزش ببینی. این موجودات بی‌باک راحت سوار نمی‌شن، ولی وقتی یاد گرفتی چطور سوارشون بشی، هم‌دم بهتری پیدا نمی‌کنی.), not changed
+- CONFLICT tpl anaya...? do my eyes deceive me? is it really you? has آنایا...؟ چشم‌هایم مرا فریب می‌دهند؟ واقعاً خودتی؟ (given آنایا...؟ چشم‌هام داره منو گول می‌زنه؟ واقعاً خودتی؟), not changed
+- ok: tpl: come get yer fresh bread! -> نان تازه‌ت رو بیا بگیر!
+- CONFLICT tpl you are constantly surprising me with what a person can live through has مدام منو حیرت‌زده می‌کنی از اینکه یه آدم چه چیزهایی رو می‌تونه تاب بیاره. (given همین‌طور هی منو با چیزهایی که یه آدم می‌تونه از سرش بگذرونه شگفت‌زده می‌کنی.), not changed
+- CONFLICT tpl i sell only the best gear, tested and true. and the prices are set, so if you want to haggle then go find a goblin has من فقط بهترین تجهیزات رو می‌فروشم، امتحان‌شده و مطمئن. قیمت‌ها هم ثابته؛ اگه می‌خوای چانه بزنی برو یه گابلین پیدا کن. (given فقط بهترین تجهیزات رو می‌فروشم، آزموده و مطمئن. قیمت‌ها هم ثابته، پس اگه می‌خوای چانه بزنی برو یه گابلین پیدا کن.), not changed
+- ok: tpl: cloaking systems online! cluck! engaging cloak for transport to booty bay! -> سیستم نامرئی‌ساز فعال شد! قدقد! نامرئی‌سازی برای حمل به بوتی‌بی در حال انجام!
+- ok: tpl: this isn't fair! my dearest sully! come back to me! no, valery! why did you bring me such news! -> این منصفانه نیست! ساللی عزیزم! به من برگرد! نه، ولری! چرا همچین خبری برام آوردی!
+- CONFLICT tpl i woke up in a bed in northshire three weeks later. don't remember a damn thing has سه هفته بعد در یک تخت در {{zn:Northshire|نورث‌شایر}} بیدار شدم. حتی یک چیز لعنتی هم یادم نیست. (given سه هفته بعد تو یه تخت تو نورث‌شایر بیدار شدم. هیچ چیزی یادم نمیاد.), not changed
+- ok: tpl: our hastily aimed shots were enough to buy barnil's escape. barnil clamored back down the hill and rejoined the party. we scurried off into the jungle; a pack of ferocious lashtail raptor's stalking our every move. the hunters were now the hunted -> شلیک‌های عجولانه‌مون برای فرار بارنیل کافی بود. بارنیل از تپه سرازیر شد و به گروه پیوست. ما به سرعت وارد جنگل شدیم؛ دسته‌ای از راپتورهای وحشی دم‌شلاقی هر حرکتمون رو دنبال می‌کردن. شکارچی‌ها حالا شکار شده بودند.
+- CONFLICT tpl less than a hundred of us, and over a thousand orcs. only a handful of us managed to walk away from that one has کمتر از صد نفر بودیم و بیش از هزار ارک. فقط مشتی از ما توانستیم از آن نبرد جان به در ببریم. (given کمتر از صد نفر بودیم و بیش از هزار ارک. فقط معدودی از ما از اون یکی زنده در رفتیم.), not changed
+- CONFLICT tpl these great beasts know paths that ye can't find on foot, they'll get ye there fast and maybe show ye something new at the same time has این جانوران بزرگ راه‌هایی را می‌شناسند که پیاده پیدایشان نمی‌کنی. زود به مقصدت می‌رسانندت و شاید همان‌جا چیز تازه‌ای هم نشانت بدهند. (given این جانوران بزرگ راه‌هایی بلدن که پیاده پیداش نمی‌کنی، سریع می‌رسونن و شاید همزمان یه چیز تازه هم نشونت بدن.), not changed
+- CONFLICT tpl look at the wisdom and knowledge of the beast, and you will see yourself. observe as the owl does, learn cleverness from the sabercat, embody the mighty spirit of the wolf has به حکمت و دانایی جانور بنگر تا خودت را در آن ببینی. مثل جغد نظاره کن، زیرکی را از ببر شمشیردندان بیاموز و روح نیرومند گرگ را در خودت زنده کن. (given به خرد و دانایی جانور نگاه کن تا خودت رو ببینی. مثل جغد مشاهده کن، از ببر شمشیری زیرکی یاد بگیر و روح توانمند گرگ رو در خودت بیدار کن.), not changed
+- CONFLICT tpl that the fates should be so cruel as to permit us only this after a thousand years apart.. has که سرنوشت چنان بی‌رحم باشد که پس از هزار سال دوری فقط همین را به ما بدهد... (given که سرنوشت اینقدر بی‌رحم باشه که بعد هزار سال دوری فقط همین رو بهمون بده...), not changed
+- ok: tpl: fresh cherry pie for sale, looks so good it will bring a tear to your eye -> پای آلبالوی تازه برای فروش، اون‌قدر خوش‌ظاهره که اشک به چشمت می‌آره.
+- CONFLICT tpl betsy! give me betsy back! has بتسی! بتسی‌ام رو پس بده! (given بتسی! بتسی رو بهم پس بده!), not changed
+- CONFLICT tpl the portal will shift slightly, at this point if you cast a binding cantrip you will solidify it in place has درگاه کمی جابه‌جا می‌شه؛ تو این لحظه اگه یه افسون مهارکننده بزنی، سر جاش ثابتش می‌کنی. (given پورتال کمی جابه‌جا می‌شه، تو این لحظه اگه یه جادوی بند بزنی، سر جاش ثابتش می‌کنی.), not changed
+- CONFLICT tpl welcome to my inn, weary traveler. what can i do for you? has به مهمان‌خانهٔ من خوش آمدی، مسافر خسته. چه کاری از دستم برمی‌آید؟ (given به مسافرخانه‌م خوش اومدی، مسافر خسته. چه کاری از من برمیاد؟), not changed
+- ok: tpl: ey, friend! i be happy to offer you a riding raptor, but first you should be trainin' with xar'ti. these fearless creatures aren't easily ridden, but once ya know how to ride one you will not find a better companion. mind the claws though; just one swipe can take down a fully grown kodo -> هی دوست! خوشحال می‌شم یه راپتور سواری بهت بدم، اما اول باید با زار‌تی تمرین کنی. این موجودات بی‌باک راحت سوار نمی‌شن، ولی وقتی یاد گرفتی دیگه هم‌دم بهتری پیدا نمی‌کنی. حواست به چنگالش‌ها باشه؛ فقط یه ضربه می‌تونه یه کودوی کاملاً بزرگ رو بندازه.
+- ok: tpl: ok, let's take a look at this thing.. -> باشه، ببینیم این چیه...
+- ok: tpl: emergency power activated! initializing ambulatory motor! cluck! -> نیروی اضطراری فعال شد! موتور حرکتی در حال راه‌اندازی! قدقد!
+- CONFLICT tpl the ages have been cruel to you and i, my love, but be assured, it is, and at long last we are reunited has روزگار با من و تو بی‌رحم بوده، عشق من، ولی مطمئن باش خودم هستم و سرانجام دوباره به هم رسیده‌ایم. (given روزگار با من و تو بی‌رحم بود، عشق من، اما مطمئن باش، بالاخره بعد از این همه مدت دوباره کنار هم هستیم.), not changed
+- CONFLICT tpl sorry, but you've reached the limit of what i can teach. if you want to learn more, go see telonis in the craftsmen's terrace of darnassus. he's pretty talented, so i hear has متأسفم، ولی به مرزی رسیدی که من می‌تونم یاد بدم. اگه می‌خوای بیشتر یاد بگیری، برو سراغ تلونیس تو تراس صنعتگران دارناسوس. شنیدم خیلی استعداد داره. (given ببخش، اما به حد توانم برای یاد‌دادن رسیدی. اگه می‌خوای بیشتر یاد بگیری، برو پیش تلونیس تو تراس صنعت‌گران دارناسوس. می‌گن خیلی با استعداده.), not changed
+- ok: tpl: i love pie -> من عاشق پایم.
+- ok: tpl: don't hurt betsy, you meanie! -> به بتسی آسیب نزن، آدم بد!
+- CONFLICT tpl reginald windsor is not to be harmed! he shall pass through untouched! has به رجینالد ویندزور نباید آسیبی برسه! بذارید دست‌نخورده عبور کنه! (given به رجینالد ویندزور نباید آسیبی برسه! بذارید بدون دست‌خوردن رد بشه!), not changed
+- ok: tpl: may the spirits be with you -> ارواح همراهت باشن.
+- CONFLICT tpl crybaby! crybaby! has آبغوره‌گیر! آبغوره‌گیر! (given گریه‌کن! گریه‌کن!), not changed
+- ok: tpl: nana always said there was no greater thing in the whole world than a warm, toasty slice of fresh, homemeade cherry pie -> مادربزرگم همیشه می‌گفت تو کل دنیا چیزی بهتر از یه تکه پای آلبالوی تازه و داغ و خونگی نیست.
+- CONFLICT tpl and then the rabbit just bit his head off... i swear has و بعد خرگوشه همین‌طور سرش را گاز گرفت و کند... قسم می‌خورم. (given و بعد خرگوشه سرش رو گاز گرفت و کند... قسم می‌خورم.), not changed
+- CONFLICT tpl fresh bread for sale! has نان تازه، بفرمایید! (given نان تازه برای فروش!), not changed
+- ok: tpl: be bathed in the power of the warchief! drink in his might! battle for the glory of the horde! -> غرق قدرت رهبر جنگ بشید! قدرتش رو بنوشید! برای شکوه هورد بجنگید!
+- CONFLICT tpl alms for the poor? has صدقه‌ای برای بینوایان؟ (given کمک به فقیر؟), not changed
+- ok: 70 entries added
+- ok: ledger: {'npc': 49, 'dlg': 125, 'quest': 4}
+
+### step 2: add_quest_texts
+
+
+### Quest texts
+
+- ok: 87494 NEW: Microcrystal Contamination t,obj,det,pro,com
+- 95511 t already has text, not changed
+- 95511 obj already has text, not changed
+- 95511 det already has text, not changed
+- 95511 pro already has text, not changed
+- 97074 t already has text, not changed
+- 97074 obj already has text, not changed
+- 97074 det already has text, not changed
+- 97074 com already has text, not changed
+- 97253 t already has text, not changed
+- ok: 97253 filled: Parts and Pieces det
+- ok: 2 quest records changed

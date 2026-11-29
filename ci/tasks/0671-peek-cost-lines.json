@@ -1,0 +1,1 @@
+{"id": "0671-peek-cost-lines", "kind": "script", "why": "29 Nov: status report 654: Instant, 180 Mana and Rank 0/1 lines of a talent tooltip are misses: how are the same lines stored", "args": {"module": "data_peek", "args": {"words": ["instant", "# mana", "rank #/#", "rank #", "camp benefits", "melee attack power by"], "limit": 6}}}

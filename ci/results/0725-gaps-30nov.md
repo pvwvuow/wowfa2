@@ -1,0 +1,157 @@
+## task 0725-gaps-30nov (script)
+
+**GREEN**
+
+
+### Reports
+
+- qfgrhcnsz3: 141 lines
+- m6x8utj86g: 59 lines
+
+### Still English (145), already Persian (40)
+
+- `aura` x554 BuffFrame<UIParent#3 | Ranged Attack Power increased by 20.
+- `quest` x207 detail | Crate Expectations
+- `quest` x145 list | A Prolific Source
+- `quest` x34 list | Farsight Guided
+- `zone` x31  | The Drag
+- `quest` x30 list | Premiere Parts
+- `quest` x29 list | The Dying God
+- `quest` x25 list | A Revenge So Sweet
+- `quest` x25 list | The Hydra's Head
+- `aura` x24 BuffFrame<UIParent#3 | Carrying a shipment of exotic goods. Handle with care to avoid an unsafe trip.
+- `aura` x24 BuffFrame<UIParent#1 | Unstable Package
+- `quest` x24 list | Crystalline Elements
+- `quest` x23 detail | The Experimental Method
+- `quest` x22 detail | An Oldstone But An Old Friend
+- `aura` x20 BuffFrame<UIParent#1 | Find Minerals
+- `aura` x20 BuffFrame<UIParent#2 | Finding Minerals.
+- `quest` x19 detail | A Fitting End
+- `quest` x17 detail | Rubble Rummage
+- `aura` x16 BuffFrame<UIParent#3 | Increases chance to dodge by 8%.
+- `npc` x16 objective | Awakened Fel Ash Slime
+- `spell` x15  | Blood Fury
+- `tpl` x15 Blood Fury | Increases Attack Power and Spell Power by 10% for 15 sec.
+- `zone` x15  | Valley of Honor
+- `aura` x13 BuffFrame<UIParent#1 | Dire Wolf
+- `npc` x13  | Ashen Acolyte
+- `quest` x10 list | Grain of Memory
+- `aura` x7 DebuffFrame<UIParent#1 | Resurrection Sickness
+- `alert` x6  | Can't attack while invulnerable.
+- `aura` x6 BuffFrame<UIParent#3 | Regenerating 1% of total health every 10 sec.
+- `dlg` x6 Kaylaena Springwhisper | I've got plenty to do around here, but there's always time for visitors interested in technology. The shop has certainly been more orderly than you see it now, but without my mentor Yaely around anymore I don't have anyone to nag me to pick up after myself. Ah... to go back to the pre-war days.
+- `spell` x6  | Master Hammersmith
+- `dlg` x5 Curious Crow | Hello dirtwalker!
+- `npc` x5  | Tainted Grovewalker
+- `tpl` x5 Master Hammersmith | Allows a blacksmith to make special maces and hammers that are unavailable to the typical artisan weaponsmith.
+- `aura` x4 DebuffFrame<UIParent#2 | Decreases all attributes by 75%, all damage caused by 75%, armor and resistance by 75%.
+- `dlg` x4 Derotain Mudsipper | These Mithril Order guys are sissies.
+- `quest` x4 detail | Amalgamated Marrow
+- `say` x4 Thrall | Be bathed in my power! Drink in my might! Battle for the glory of the Horde!
+- `spell` x4  | Master Swordsmith
+- `zone` x4  | Valley of Spirits
+- `dlg` x3 Lilith the Lithe | Don't get too close, $n. I'm liable to fumble and bash your brains open with the face of my hammer.
+- `dlg` x3 Kilram | I am Kilram, master of the axe.
+- `dlg` x3 Mokvar | Thrall has shown great kindness in granting me sanctuary within his domain. I do not wish to overstay my welcome, at any rate. It would be a great dishonor if I brought any trouble to our leader.
+- `npc` x3  | Curious Crow
+- `npc` x3  | Hyjal Stag
+- `quest` x3 detail | Aid from Moonglade
+- `say` x3 Lord Victor Nefarius | Do not force my hand, children! I shall use your hides to line my boots.
+- `sys` x3 system | Jern Bane rolls 91 (1-100)
+- `tpl` x3 Master Swordsmith | Allows a blacksmith to make special Swords that are unavailable to the typical artisan weaponsmith.
+- `tpl` x3 Smelting | Allows the miner to turn ore into metal bars.  This skill requires a forge.
+- `zone` x3  | Hermit's Abode
+- `alert` x2  | All Nameplates Turned On
+- `dlg` x2 Thrall | It would be wise to explain to you the depths at which our enemies will go to to hide themselves under our noses. Know this first and foremost: our enemy is the Shadow Council. No matter what task I give you, or who I ask you to act against, know that one simple fact. Many cults exist within the Cou [CUT]
+- `dlg` x2 Bodley | There, there, $n, worry not! Which piece of the amulet have you misplaced? Did you check all of your bags and the bank?
+- `say` x2 Solakar Flamewreath | I am here! Now, puny little worms, you will pay for your intrusion!
+- `say` x2 Rookery Hatcher | Intruders are destroying our eggs! Stop!!
+- `say` x2 Undead Postman | No tampering with the mail!
+- `say` x2 Spirestone Battle Mage | Raaaaaaaaaaaaaaaaaaaaaaaaaaaaaar!!! Me smash Undead!
+- `sys` x2 system | Jern Bane is now the loot master.
+- `sys` x2 system | Naxru Naxru rolls 39 (1-100)
+- `sys` x2 system | Received 2 Gold, 49 Silver.
+- `sys` x2 system | You are now the group leader.
+- `sys` x2 system | You have joined a raid group. (While in a raid, you cannot earn credit towards most non-raid quests.)
+- `alert` x1  | Can't do that while invulnerable
+- `alert` x1  | Report failed. Report type only valid on chat lines or when in voice chat.
+- `alert` x1  | You are already at full Health
+- `alert` x1  | Your gear is at 18% durability - time to repair.
+- `dlg` x1  | I guarantee this bank's security with my own blood, is that good enough f
+- `dlg` x1 Bodley | I guess it's all just about over, right $n? I'm going to miss you... it'll be pretty lonely up here without someone to talk to. But that doesn't mean that you can't come back to see me in the future!
+- `dlg` x1 Bodley | Never fear, Bodley is on the job! Let's see here, ah yes... there it is. Let me just summon it... and, presto! Try not to lose it again, $n.
+- `say` x1 Urok Ogre Magus | %s attacks the pike!
+- `say` x1 Warosh | %s grumbles.
+- `say` x1 Halycon | %s lets loose a guttural growl as her body collapses. A horrifying howl can be heard echoing through the halls of Blackrock Spire. Something is very, very angry.
+- `say` x1 Lord Victor Nefarius | %s paces back and forth in anticipation of the battle.
+- `say` x1 Warosh | %s snorts.
+- `say` x1 Warosh | %s wimpers.
+- `say` x1 Vaelan | Ah, undead, you have returned!
+- `say` x1 Gunther's Visage | And thank you, Shinirbl. Without your aid I may never have found my way to the Forsaken.
+- `say` x1 Lord Victor Nefarius | Concentrate your attacks upon the healer!
+- `say` x1 Bethor Iceshard | Farewell, my friend.
+- `say` x1 Warosh | Hahah! Revenge is mine!
+- `say` x1 Jarien | Hello, brother.
+- `say` x1 Sothos | Hello, sister. What have we here?
+- `say` x1 Warchief Rend Blackhand | I can stand no more of this!
+- `say` x1 Warchief Rend Blackhand | I want those boots! Nobody touch that corpse!
+- `say` x1 Warchief Rend Blackhand | Impossible!
+- `say` x1 Lord Victor Nefarius | Inconceivable!
+- `say` x1 Warchief Rend Blackhand | It appears as if I will have to step in and take care of you myself.
+- `say` x1 Gunther's Visage | It has been a long time, Bethor, my friend.
+- `say` x1 Lord Valthalak | Muahahahaha! What is this pathetic spectacle I see before me? Well, what are you waiting for? I hunger, and you look as if you may make for a passable appetizer!
+- `say` x1 Postmaster Malown | Prepare to be Malowned!
+- `say` x1 Spirit of Lord Valthalak | Return the amulet! Return to me what was stolen!!
+- `say` x1 Sothos | Shall we slay them for the impertinence of disturbing our sleep?
+- `say` x1 Lord Victor Nefarius | Sssplendid... Then let us watch as my children tear these mortals to pieces.
+- `say` x1 Spirit of Jarien | Thank you for freeing me, my brother, and all of you! We can finally rest in peace now.
+- `say` x1 Warchief Rend Blackhand | The next clutch is due to hatch soon, sire. We will be ready to launch the attacks by week's end.
+- `say` x1 Lord Victor Nefarius | Then we must not waste anymore time. Are the chromatic dragonflight ready?
+- `say` x1 Warchief Rend Blackhand | They have freed the human, Windsor, sire. It will not be long until Onyxia is uncovered.
+- `say` x1 Lord Victor Nefarius | What of the Alliance, Rend?
+- `say` x1 Gunther's Visage | When time permits, we must speak at length. For we have much to discuss.
+- `say` x1 Jarien | Would-be interlopers, I'm afraid.
+- `say` x1 Jarien | Yes, we shall!
+- `say` x1 Goraluk Anvilcrack | Your skulls I shall crack with all the might of Blackrock.
+- `sys` x1 system | Albion Ir rolls 25 (1-100)
+- `sys` x1 system | Back to the Beginning completed.
+- `sys` x1 system | Bruce Waynes is now the loot master.
+- `sys` x1 system | Bruce Waynes rolls 43 (1-100)
+- `sys` x1 system | Dead Bread's attempt to share quest "En-Ay-Es-Tee-Why" failed. You are already on that quest.
+- `sys` x1 system | Fartseer Pinkeye rolls 35 (1-100)
+- `sys` x1 system | Final Preparations completed.
+- `sys` x1 system | Imakedotz seems a little tipsy from the !cnIQ1:%s.
+- `sys` x1 system | Imakedotz seems to be sobering up.
+- `sys` x1 system | Index Mlord rolls 4 (1-100)
+- `sys` x1 system | Jern Bane is now the group leader.
+- `sys` x1 system | Julin Elonkorjaaja rolls 36 (1-100)
+- `sys` x1 system | Jòhnny Bgòòde rolls 4 (1-100)
+- `sys` x1 system | Katlis Shulis rolls 35 (1-100)
+- `sys` x1 system | Lennic Gehrmoon is already in a group.
+- `sys` x1 system | Mea Culpa, Lord Valthalak completed.
+- `sys` x1 system | Moss Hart rolls 37 (1-100)
+- `sys` x1 system | Neck Thar rolls 41 (1-100)
+- `sys` x1 system | No player named 'Olaf Peerson' is currently playing.
+- `sys` x1 system | Quest accepted: Back to the Beginning
+- `sys` x1 system | Quest accepted: Final Preparations
+- `sys` x1 system | Quest accepted: Mea Culpa, Lord Valthalak
+- `sys` x1 system | Quest accepted: Return to Bodley
+- `sys` x1 system | Quest accepted: Saving the Best for Last
+- `sys` x1 system | Quest accepted: The Eastern Kingdoms
+- `sys` x1 system | Quest accepted: The Royal Rescue
+- `sys` x1 system | Raid converted to Party
+- `sys` x1 system | Received 2 Gold, 98 Silver, 50 Copper.
+- `sys` x1 system | Return to Bodley completed.
+- `sys` x1 system | Saving the Best for Last completed.
+- `sys` x1 system | Telrunya Zephyrian is now the group leader.
+- `sys` x1 system | The Eastern Kingdoms completed.
+- `sys` x1 system | The Right Piece of Lord Valthalak's Amulet completed.
+- `sys` x1 system | Transfer Aborted: instance not found
+- `sys` x1 system | Voodoo seems a little tipsy from the !cnIQ1:%s.
+- `sys` x1 system | Voodoo seems to be sobering up.
+- `sys` x1 system | War Don is now the loot master.
+- `sys` x1 system | War Don rolls 7 (1-10)
+- `sys` x1 system | What Is Going On? completed.
+- `sys` x1 system | You have invited Lennic Gehrmoon to join your group.
+- `sys` x1 system | You have requested to trade with Lennic Gehrmoon.
+- `sys` x1 system | You have suggested that Lennic Gehrmoon join your group.

@@ -21,7 +21,7 @@ local function build()
     map, pats = {}, {}
     for _, e in ipairs(L.ALERTS or {}) do
         local en = _G[e[1]]
-        if en == nil and string.find(e[1], ' ', 1, true) then
+        if en == nil and not string.find(e[1], '^[A-Z][A-Z0-9_]+$') then
             en = e[1] -- a row named by its English text (no global known for it)
         end
         if type(en) == "string" and en ~= "" then

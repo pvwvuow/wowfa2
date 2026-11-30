@@ -1,0 +1,1 @@
+{"id": "0709-num-first-apply", "kind": "script", "why": "30 Nov: owner screenshots Improved Stings and Bestial Discipline: the percent number goes in front of the object (6% damage ... را افزایش می‌دهد). Apply", "args": {"module": "num_first", "args": {"apply": true, "sample": 20}}}

@@ -439,7 +439,14 @@ def task_release(t, rep):
                     "--notes-file", notes_md], check=True, env=env)
     rep.ok("draft release %s created in wowfarsi-addon with %s" % (tag, os.path.basename(zpath)))
     rep.table(sorted(counts.items()), ["table", "rows"])
-    return []
+    # owner, 30 Nov 2026: a report that got fixed shows in the player's panel and on the
+    # leaderboard by itself: every release rebuilds the report credits (tools/wfa/credits.py)
+    try:
+        from . import credits
+        return credits.build(rep)
+    except Exception as e:  # noqa: BLE001 - a credit problem never blocks a release
+        rep.add("- report credits not rebuilt: %s" % e)
+        return []
 
 
 def task_script(t, rep):

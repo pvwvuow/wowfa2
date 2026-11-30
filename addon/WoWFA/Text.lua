@@ -908,8 +908,29 @@ local function fit_now(tt)
                         end
                     end
                     local sw, fw = fit_num(fs:GetStringWidth()), fit_num(fs:GetWidth())
+                    -- 1.2.4 (the owner 30 Nov: a black strip 400 px wide right of the text): for a text with line
+                    -- breaks the client can answer the width of ALL its lines in one row, so the frame grew by the
+                    -- whole paragraph. The widest single line is measured instead, and one growth step is capped.
+                    if sw and fw and sw > fw + 1 and string.find(txt, "\n", 1, true) then
+                        local ff, fsz, fl = fs:GetFont()
+                        if not (F.Usable(ff) and type(ff) == "string" and F.Usable(fsz) and type(fsz) == "number") then
+                            ff, fsz, fl = F.FONT, T.Size(), ""
+                        end
+                        measure:SetFont(ff, fsz, (F.Usable(fl) and type(fl) == "string") and fl or "")
+                        local widest = 0
+                        for ln in string.gmatch(txt, "[^\n]+") do
+                            measure:SetText(ln)
+                            local lw = fit_num(measure:GetStringWidth())
+                            if lw and lw > widest then
+                                widest = lw
+                            end
+                        end
+                        if widest > 0 then
+                            sw = widest
+                        end
+                    end
                     if sw and fw and sw > fw + 1 and sw - fw > needW then
-                        needW = sw - fw
+                        needW = math.min(sw - fw, 160)
                     end
                 end
             end

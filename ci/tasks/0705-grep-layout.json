@@ -1,0 +1,1 @@
+{"id": "0705-grep-layout", "kind": "script", "why": "30 Nov: owner screenshot Improved Stings: a line that starts with an English word is laid out left to right. Find where Shape.line, the layout mode and the RLM are used", "args": {"module": "src_grep", "args": {"grep": ["Shape.line", "shape_only", "layoutMode", "RLM", "u200F", "\\226\\128\\143"], "ctx": 7, "limit": 14}}}

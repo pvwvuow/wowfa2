@@ -114,6 +114,7 @@
 "#-cell material pack":"بستهٔ مواد {0} خانه‌ای",
 "#-cell quiver":"ترکش {0} خانه‌ای",
 "#-compartment ammo bag":"کیف مهمات {0} خانه‌ای",
+"$n humans claimed much of the dustwallow marsh for themselves, but the stonemaul clan, with our help, has been able to push them back":"انسان‌ها بخش بزرگی از مرداب داست‌والو رو برای خودشون برداشتن، ولی قبیلهٔ استون‌مال با کمک ما تونسته عقبشون برونه.",
 "%s attempts to run away in fear!":"%s از {{tm:fear|ترس}} پا به فرار می‌گذارد!",
 "%s becomes enraged!":"$N خشمگین می‌شود!",
 "%s begins to make a copy of itself!":"$N شروع به تکثیر خودش می‌کند!",

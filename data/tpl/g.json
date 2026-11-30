@@ -1,4 +1,5 @@
 {
+"gain #% increased movement speed every # sec spent moving, up to a maximum of #% increase. taking damage or standing still will reduce this effect":"به ازای هر {1} ثانیه حرکت، {0}٪ سرعت حرکت بیشتر می‌گیری، تا حداکثر {2}٪ افزایش. دریافت {{tm:damage|آسیب}} یا ایستادن این اثر را کاهش می‌دهد.",
 "gain mastery over fire and lightning, reducing the cast time of lightning bolt and lava burst by # sec, and removing the cooldown from chain lightning. lasts # sec":"بر آتش و آذرخش مسلط می‌شوی؛ زمان اجرای {{sp:Lightning Bolt}} و {{sp:Lava Burst}} {0} ثانیه کاهش می‌یابد و {{tm:the cooldown|کول‌داون}} {{sp:Chain Lightning}} حذف می‌شود. {1} ثانیه دوام دارد.",
 "gain mastery over lightning, reducing the cast time of your lightning bolt spell by # sec, and removing the cooldown from your chain lightning spell. lasts # sec":"بر آذرخش مسلط می‌شوی؛ زمان اجرای {{sp:Lightning Bolt}} {0} ثانیه کاهش می‌یابد و {{tm:cooldown|کول‌داون}} {{sp:Chain Lightning}} حذف می‌شود. {1} ثانیه دوام دارد.",
 "gained the following camp benefits:":"مزایای زیر را از کمپ گرفتید:",

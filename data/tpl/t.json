@@ -51,7 +51,7 @@
 "the portal will shift slightly, at this point if you cast a binding cantrip you will solidify it in place":"درگاه کمی جابه‌جا می‌شه؛ تو این لحظه اگه یه افسون مهارکننده بزنی، سر جاش ثابتش می‌کنی.",
 "the priest becomes surrounded with anti-magic energy. any successful spell cast against the priest will burn # of the attacker's mana, causing # shadow damage for each point of mana burned. lasts # sec":"{{tm:energy|انرژی}} ضدجادو روحانی را فرامی‌گیرد. هر {{tm:spell|اسپل}} موفقی که علیه روحانی اجرا شود، {0} {{tm:Mana|مانا}} از مهاجم می‌سوزاند و به‌ازای هر واحد {{tm:Mana|مانای}} سوخته، {1} {{tm:Shadow damage|آسیب سایه}} وارد می‌کند. اثر {2} ثانیه باقی می‌ماند.",
 "the ring of the earth-friendly":"نیازمند جایگاه {{tm:friendly|دوستانه}} نزد حلقهٔ زمین",
-"the rogue's dodge chance will increase by #% for # sec":"شانس {{tm:dodge|جاخالی}} راهزن را {0}% افزایش می‌دهد و این اثر {1} ثانیه دوام دارد.",
+"the rogue's dodge chance will increase by #% for # sec":"{0}% شانس {{tm:dodge|جاخالی}} راهزن را افزایش می‌دهد و این اثر {1} ثانیه دوام دارد.",
 "the scourge have broken into the bastion! redouble your efforts! we must not fail!":"اسکورج به باستیون رخنه کرده! تلاشتان را دوچندان کنید! نباید شکست بخوریم!",
 "the scourge have broken through in all wings! may the light defeat these foul creatures! we shall fight to the last!":"اسکورج از همهٔ بال‌ها رخنه کرده! نور این موجودات پلید را نابود کند! تا آخرین نفس می‌جنگیم!",
 "the spirits have guided you to me. how may i be of service?":"ارواح تو رو به سوی من هدایت کردن. چه خدمتی از من برمیاد؟",

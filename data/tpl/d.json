@@ -20,7 +20,7 @@
 "decreases the cooldown of your fade ability by # sec":"{{tm:Cooldown|کول‌داون}} توانایی {{sp:fade}} را {0} ثانیه کاهش می‌دهد.",
 "decreases the cooldown of your hammer of justice spell by # sec":"{{tm:Cooldown|کول‌داون}} {{tm:spell|اسپل}} {{sp:hammer of justice}} را {0} ثانیه کاهش می‌دهد.",
 "decreases the cooldown of your judgement ability by # sec":"{{tm:Cooldown|کول‌داون}} توانایی {{sp:judgement}} را {0} ثانیه کاهش می‌دهد.",
-"decreases the mana lost per point of damage taken when your mana shield spell is active by #% and increases the resistances granted by your mage armor spell by #%":"{{tm:the mana|مانای}} از دست‌رفته به‌ازای هر واحد {{tm:Damage|آسیب}} دریافتی را هنگام فعال بودن {{tm:spell|اسپل}} {{sp:mana shield}} {0}% کاهش می‌دهد و {{tm:resistances|مقاومت‌ها}} اعطاشده توسط {{tm:spell|اسپل}} {{sp:mage armor}} را {1}% افزایش می‌دهد.",
+"decreases the mana lost per point of damage taken when your mana shield spell is active by #% and increases the resistances granted by your mage armor spell by #%":"{{tm:the mana|مانای}} از دست‌رفته به‌ازای هر واحد {{tm:Damage|آسیب}} دریافتی را هنگام فعال بودن {{tm:spell|اسپل}} {{sp:mana shield}} {0}% کاهش می‌دهد و {1}% {{tm:resistances|مقاومت‌ها}} اعطاشده توسط {{tm:spell|اسپل}} {{sp:mage armor}} را افزایش می‌دهد.",
 "deja vu. for a moment, i thought i was back home... before the plague..":"دژاوو. لحظه‌ای فکر کردم به خانه برگشته‌ام... پیش از طاعون...",
 "deja vu. for a moment, i thought i was back home... before the plague...":"دژاوو. لحظه‌ای فکر کردم به خانه برگشته‌ام... پیش از طاعون...",
 "derak nightfall, at your service!":"{{npc:Derak Nightfall}}، در خدمت شما!",

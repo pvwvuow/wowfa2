@@ -1,0 +1,1 @@
+{"id": "0721-cflog719", "kind": "script", "why": "30 Nov: check that the CurseForge upload of 1.2.2.719-beta went through", "args": {"module": "cf_log", "args": {}}}

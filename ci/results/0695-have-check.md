@@ -1,0 +1,144 @@
+## task 0695-have-check (script)
+
+**GREEN**
+
+
+### still missing
+
+- spell | Champion of the Bloodmaster's Ring
+- tpl | Highly respected by the Bolder'ok.
+- spell | Curse of Twilight
+- tpl | All attributes reduced by 30.
+- spell | Plainsrunning
+- tpl | Gain 2% increased movement speed every 5 sec spent moving, up to a maximum of 60% increase. Taking damage or standing still will reduce this effect.
+- spell | Warchief's Blessing
+- spell | Sapta Sight
+- tpl | Detect elemental spirits.
+- spell | Greater Intellect
+- tpl | Finding Herbs.
+- spell | Mini Diablo
+- tpl | Summons and dismisses your Mini Diablo.
+- spell | War Stomp
+- tpl | Stuns up to 5 enemies within 8 yds for 2 sec.
+- tpl | Turns the Shaman into a Ghost Wolf, increasing speed by 40%.
+- tpl | Yanks the caster through the twisting nether back to Powderfuse Port.  Speak to an Innkeeper in a different place to change your home location.
+- tpl | Allows a cook to make mouth watering recipes up to a maximum potential skill of 225.
+- tpl | Allows an alchemist to brew astounding potions up to a maximum potential skill of 300.
+- tpl | When you deal damage with a melee attack, you have a 34% chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by 20%. Stacks up to 5 times. Lasts 30 sec.
+- tpl | 0% discount from: Earthen Ring (Neutral)
+- tpl | 10% discount from: Orgrimmar (Honored)
+- tpl | The discount only applies at trainers of these factions.
+- tpl | Own gold: 112 20 46
+- tpl | With reputation: 20 70
+- tpl | Base price: 1 20
+- tpl | You are fluent in the following languages: / Orcish / Taurahe
+- npc | Twilight Champion
+- npc | Twilight Fanatic
+- npc | Ogre Miner
+- npc | Twilight Subjugator
+- npc | Twilight Enforcer
+- npc | Executioner Morg
+- npc | Overlord Kilgar
+- npc | Da'grosh
+- npc | Lizi Pinchwhistle
+- npc | Slugjaw
+- npc | Gur'dok
+- npc | Tazzik
+- npc | Clugfist
+- npc | Kreza Darkthorn
+- npc | Crag'rog
+- npc | Farholde Scout
+- npc | Grakna
+- npc | Tran'gul
+- npc | Twilight Neophyte
+- npc | Twilight Worg
+- npc | Barrelmaker Ishtar
+- npc | Fizbuz Mithril
+- npc | Hamur
+- npc | Rog'mar Scout
+- npc | Rog'mar Shaman Initiate
+- npc | Tallow Sparksocket
+- npc | Twilight Raider
+- npc | Twilight Shadowmancer
+- npc | Gizzix Grimegurgle
+- npc | Drazzit Dripvalve
+- npc | The Ravenous
+- npc | Miss Melly
+- npc | Ugbert
+- npc | Winklespark
+- dlg | What you lookin' at?
+- dlg | Orcs don't kill humans. Weapons do. And I make weapons. 
+- dlg | Orcs don't kill humans. Weapons do. And I make weapons.
+- dlg | How perfect of you to come by, shaman. My name is Lotwil Veriatus, founding member of the Enlightened Assembly of Arcanology, Alchemy, and Engineering Sciences: we seek to blend the intelligent sciences of Azeroth together into one comprehensive school.
+- dlg | My axes thirst for Twilight blood. We must find an opening and strike with vengeance.
+- dlg | Nothin' like a good view of the port so you can call first dibs on shipments.
+- dlg | You've come further than many, $n. Respect the elements around you and you shall fare far greater than most.
+- dlg | Need something?
+- dlg | As experienced as one might be, I urge you to travel with caution. These plains are home to ferocious beasts and others who seek to remove us from these lands. Even the skies have become too dangerous for our wyverns.
+- dlg | Hey there, $n. Lotwil's not the most perceptive boss I've had. He actually gets really involved with his work. So much so that sometimes his servants don't eat, or get paid. But that doesn't mean you should suffer.
+- dlg | What can I do for ya?
+- dlg | If we are to make these new lands ours then we must have places to rest our battle weary bodies. Lay your axe by the fire and share the stories of your mighty battles.
+- dlg | Be careful where you put that foot of yours, mister. We're not all blessed with the lofty height of a tauren.
+- dlg | Though the Crossroads seems to be the center of activity in $n Barrens, I prefer the quietude of Camp Taurajo. Where shall I send you?
+- dlg | Where can I send you today shaman?
+- dlg | $n humans claimed much of the Dustwallow Marsh for themselves, but the Stonemaul clan, with our help, has been able to push them back.
+- dlg | Heya, pal! Good to see a friendly face in all this swampy mess. Anyhow, you look like you could use some extra coin. Whaddya say?
+- dlg | Your errand must mean much, shaman, to draw you so deep into the marsh...
+- dlg | Overlord Mok'Morokk boss. You do what I say.
+- dlg | You haven't lived until you've looked down on the world from the back of a wind rider.
+- dlg | Greetings. Our bats are well trained and fed. You'll not find faster.
+- dlg | Rest your weary bones for a spell.
+- say | Old Gods master! You die!
+- say | Me no like face! Smash it in!
+- say | We're under attack!
+- say | Gol re nuff ti engoth!
+- say | It clobbering time?
+- say | Me no listen to tiny tauren!
+- say | Clugfist traitor! Me crush you!
+- say | Gizmos... check. Doothingies... check. Wizzers... check.
+- say | %s listens as $n tells him of his adventures in the Badlands.
+- say | %s looks over at Lotwil nervously.
+- say | Alright! Alright! Lay off the threads, will ya? 
+- say | Bash 'em good!
+- say | Blood and souls for Hakkar! HAHAHAH!
+- say | Brzt... click... whir...
+- say | Feast, my friends! Dinner has arrived!
+- say | Fight dem! Hold da bridge!
+- say | Honor your heroes! On this day, they have dealt a great blow against one of our most hated enemies! $n false Warchief, Rend Blackhand, has fallen!
+- say | I am well versed in over 4 languages.
+- say | It is dangerous here, master. But I shall help stand guard.
+- say | Master, where have all the trees gone?
+- say | Me tired of mining. Me in!
+- say | None will stop my ascension!
+- say | Ogres strongest! No need Twilight!
+- say | One day I'll be a real boy.
+- say | Overlord Mugg stop... you...
+- say | Protect master!
+- say | Sic 'em, Slug!
+- say | There's the stolen shredder! Stop it or Lugwizzle will have our hides!
+- say | We can make it better, stronger, faster. We have the technology. We have the magic.
+- say | Kagoro, I require your presence!
+- say | $n brood of Onyxia!
+- say | %s begins to cast a spell over the hearts and tongues.
+- say | Hey Pirlo! Don't forget to grab a crate, a manual and a command stick!
+- say | %s invites you to join Hive.
+- alert | You do not have an active Fire Totem.
+- alert | Enemy Nameplates Turned Off
+- alert | Enemy Nameplates Turned On
+- alert | Friendly Nameplates Turned On
+- alert | Friendly Nameplates Turned Off
+- alert | That is already being used.
+- alert | You can't do that yet.
+- alert | Spell not learned
+- sys | %s has requested to join your group.
+- sys | The quest Shipping and Handling has been removed from your quest log.
+- sys | The quest Terror of the Desert Skies has been removed from your quest log.
+- sys | Turn in for "Water Sapta" failed. This quest's unique reward already exists in your inventory. Remove it to complete this quest.
+- sys | Quantumof Solace's attempt to share quest "Eye of Mugg" failed. You must complete all of the prerequisite quests first.
+- sys | Bipolar Forever's attempt to share quest "Eye of Mugg" failed. You are already on that quest.
+- sys | Suspicious Hunter declines your group invitation.
+- tip | Coming Soon (Lvl 48)
+- tip | Not Yet Available
+- tip | Available Now
+- tip | Weapon Skills / Weapon skills and where to learn them.
+0 lines are already translated, 136 are missing

@@ -1,0 +1,1 @@
+{"id": "0723-credits-now", "kind": "script", "why": "30 Nov: first automatic rebuild of the report credits (replaces the hand-made row), backfills every report since 25 Nov", "args": {"module": "credits_build", "args": {}}}

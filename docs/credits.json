@@ -1,0 +1,5 @@
+{
+  "v": 1,
+  "about": "Credit of reports sent with a wowfarsi.ir account (pvwvuow/wow docs/ACCOUNTS.md). One row per report id: r = report id (data/wowfa_reports/<date>-web-<r>.txt of pvwvuow/wowheadFA), at = when the report arrived (UTC, the at: line of the file), n = lines translated or fixed thanks to it (0 = reviewed, nothing to fix), d = day of the fix. Only reports with an Account: line get a row.",
+  "rows": []
+}

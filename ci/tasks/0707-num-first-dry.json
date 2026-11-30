@@ -1,0 +1,1 @@
+{"id": "0707-num-first-dry", "kind": "script", "why": "30 Nov: owner screenshots Improved Stings and Bestial Discipline: the percent number goes in front of the object (6% damage ... را افزایش می‌دهد). Dry run", "args": {"module": "num_first", "args": {"apply": false, "sample": 40}}}

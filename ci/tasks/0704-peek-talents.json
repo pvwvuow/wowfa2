@@ -1,0 +1,1 @@
+{"id": "0704-peek-talents", "kind": "script", "why": "30 Nov: owner screenshots of Improved Stings and Bestial Discipline: number and Latin order", "args": {"module": "data_peek", "args": {"words": ["your serpent sting ability", "mana regeneration to continue", "bestial discipline", "improved stings"], "limit": 6}}}

@@ -1,0 +1,1 @@
+{"id": "0712-grep-tipset", "kind": "script", "why": "30 Nov: owner screenshot Improved Stings: tooltip frame too wide. Read the rest of T.TipSet after the wrap and where the tooltip size is recomputed", "args": {"module": "src_grep", "args": {"grep": ["Brain 63: start from the wrap", "GetStringWidth", "SetWidth("], "ctx": 48, "limit": 5}}}

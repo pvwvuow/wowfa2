@@ -1,0 +1,1 @@
+{"id": "0708-num-first-dry2", "kind": "script", "why": "30 Nov: the percent number goes in front of the object. Dry run 2", "args": {"module": "num_first", "args": {"apply": false, "sample": 60}}}

@@ -19,6 +19,7 @@
 "what can i do for ya?":"چه کاری از دستم برمیاد؟",
 "what do ye need directions to?":"برای کجا راهنمایی می‌خوای؟",
 "what happens when i do this?!":"وقتی اینجوری کنم چی می‌شه؟!",
+"what of the alliance, rend?":"از اتحاد چه خبر، رند؟",
 "what you lookin' at?":"چی نگاه می‌کنی؟",
 "what? why are you bothering me? why, i bet you can't even create a high quality robe! go talk to snang and come back when you're worthy of my talents!":"چی؟ چرا مزاحمم می‌شوی؟ شرط می‌بندم حتی یک ردای باکیفیت هم نمی‌توانی بدوزی! برو با {{npc:Snang}} حرف بزن و وقتی لایق استعدادهای من شدی برگرد!",
 "when activated, gives your next flash of light, holy light, or holy shock spell a #% critical effect chance":"هنگام فعال‌شدن، به {{tm:spell|اسپل}} {{sp:flash of light}}، {{sp:holy light}} یا {{sp:holy shock}} بعدی تو {0}% شانس {{tm:critical effect|اثر بحرانی}} می‌دهد.",
@@ -43,6 +44,7 @@
 "when active, #% of all damage taken by the caster is taken by your imp, voidwalker, succubus, incubus, or felhunter demon instead":"وقتی این اثر فعال است، {0}% از آسیبی را که اجراکننده دریافت می‌کند، به‌جای او {{npc:Imp}}، تهی‌پیما، {{npc:Succubus}}، انکوبوس یا {{npc:Felhunter}} شما دریافت می‌کند.",
 "when active, #% of all damage taken by the caster is taken by your imp, voidwalker, succubus, incubus, or felhunter demon instead. in addition, both the demon and the master will inflict #% more damage. lasts as long as the demon is active":"وقتی فعال است، {0}% از همهٔ {{tm:Damage|آسیب}} دریافتی اجراکننده، به‌جای او به ایمپ، ووید‌واکر، سوکوبوس، اینکوبوس یا فل‌هانتر وارد می‌شود. علاوه بر این، هم {{tm:demon|اهریمن}} و هم صاحبش {1}% {{tm:Damage|آسیب}} بیشتر وارد می‌کنند. تا زمانی که {{tm:demon|اهریمن}} فعال است ادامه دارد.",
 "when mounted on the back of a wind rider, one sees that its reputation for strength and speed is well earned":"وقتی سوار پشت یک بادسوار می‌شوی، می‌بینی که شهرتش در قدرت و سرعت بی‌دلیل نیست.",
+"when time permits, we must speak at length. for we have much to discuss":"وقتی فرصت شد، باید مفصل حرف بزنیم. حرف‌های زیادی برای گفتن داریم.",
 "when you cast a healing spell, gain mana equal to #% of the base cost of the spell if your previous heal was a different spell":"هنگام اجرای {{tm:spell|اسپل}} {{tm:heal|شفا}}، اگر {{tm:healing|شفای}} قبلی‌ات {{tm:spell|اسپل}} دیگری بوده باشد، به اندازهٔ {0}% از هزینهٔ پایهٔ آن {{tm:spell|اسپل}} {{tm:Mana|مانا}} می‌گیری.",
 "when you deal damage with a melee attack, you have a #% chance (based on weapon speed) to reduce the cast time and mana cost of your next lightning bolt spell by #%. stacks up to # times. lasts # sec":"هنگامی که با حملهٔ نزدیک‌زن {{tm:damage|آسیب}} وارد می‌کنی، {0}٪ شانس (بسته به سرعت سلاح) داری که زمان اجرا و هزینهٔ {{tm:mana|مانا}} اسپل بعدی {{sp:Lightning Bolt|صاعقه}} را {1}٪ کاهش دهی. تا {2} بار انباشته می‌شود. {3} ثانیه دوام دارد.",
 "when you deal damage with a melee attack, you have a ?% chance (based on weapon speed) to reduce the cast time and mana cost of your next lightning bolt spell by #%. stacks up to # times. lasts # sec":"وقتی با یک حملهٔ {{tm:melee|نزدیک‌زن}} {{tm:damage|آسیب}} وارد می‌کنی، ?% شانس (بسته به سرعت سلاح) داری {{tm:casting time|زمان اجرا}} و هزینهٔ مانای {{sp:lightning bolt}} بعدی‌ات را {0}% کم کنی. تا {1} بار انباشته می‌شود. {2} ثانیه دوام دارد.",
@@ -66,6 +68,7 @@
 "with pleasure..":"با کمال میل...",
 "with some of the technology that was recovered by bold gnomes venturing into gnomeregan, i have managed to construct my greatest invention: the matter transporter! all i need now is a skilled gnomish engineer to build a powerful beacon attuned to the transporter":"با بخشی از فناوری‌ای که گنوم‌های جسور از دل گنومریگان بیرون آوردن، تونستم بزرگ‌ترین اختراعم رو بسازم: انتقال‌دهندهٔ ماده! حالا فقط یه مهندس گنوم ماهر لازم دارم تا یه چراغ راهنمای قدرتمند بسازه که با انتقال‌دهنده هماهنگ باشه.",
 "wot kin i do fer ye?":"چه کاری از دستم برمیاد برات؟",
+"would-be interlopers, i'm afraid":"متأسفانه چند مزاحمِ ناکام.",
 "wounded":"زخمی شده‌اید.",
 "wounds the target causing them to bleed for # damage over # sec":"هدف را زخمی می‌کند و باعث {{tm:bleed|خونریزی}} می‌شود که طی {1} ثانیه {0} {{tm:damage|آسیب}} وارد می‌کند.",
 "wulan in shadowprey village can sell you the \"expert cookbook\". you will need that if you are to better yourself":"{{npc:Wulan}} در {{zn:Shadowprey Village}} می‌تواند «{{it:Expert Cookbook}}» را به تو بفروشد. اگر می‌خواهی پیشرفت کنی، به آن نیاز داری."

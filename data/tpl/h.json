@@ -1,6 +1,7 @@
 {
 "ha ha! i have betsy!":"هاها! بتسی رو دارم!",
 "ha! ha! ha! thank you for freeing me, fools. now let me repay you by charring the flesh from your bones":"ها! ها! ها! ممنون که آزادم کردید، ای احمق‌ها. حالا بگذارید جبران کنم و گوشت را از استخوان‌هایتان بسوزانم.",
+"hahah! revenge is mine!":"هاهاه! انتقام مال منه!",
 "hail to thee $n. do you wish me to aid you in your journey to warsong gulch?":"درود بر تو $N. می‌خوای تو سفرت به تنگهٔ وارسانگ کمکت کنم؟",
 "hammer the current target and up to # additional nearby targets, causing holy damage to each equal to # times the damage per second of your main hand weapon. cooldown shared with crusader strike":"با چکش به هدف فعلی و حداکثر {0} هدف نزدیک دیگر {{tm:Strike|ضربه}} می‌زند و به هرکدام {{tm:damage|آسیب}} مقدسی برابر با {1} برابر {{tm:damage|آسیب}} بر ثانیهٔ سلاح دست اصلی‌ات وارد می‌کند. {{tm:Cooldown|کول‌داون}} آن با {{sp:Crusader Strike}} مشترک است.",
 "have you come seeking training in the ways of armed combat?":"آمده‌ای تا فنون جنگ مسلحانه را بیاموزی؟",
@@ -30,7 +31,10 @@
 "health regeneration rate reduced by #%. strength reduced by #. agility reduced by #":"نرخ بازیابی سلامت {0}٪ کاهش می‌یابد.\n{{tm:Strength|قدرت}} {1} کاهش می‌یابد.\n{{tm:Agility|چابکی}} {2} کاهش می‌یابد.",
 "hear me! i bring news from beyond our borders!":"بشنوید! از آن سوی مرزهایمان خبر آورده‌ام!",
 "hear me, citizens of stormwind! remember this day, for great heroes of the alliance have slain rend blackhand, cruel warchief of blackrock's dark horde!":"بشنوید، شهروندان {{zn:Stormwind|استورم‌ویند}}! این روز را به خاطر بسپارید، زیرا قهرمانان بزرگ اتحاد، {{npc:Rend Blackhand|رند بلک‌هند}}، سردار بی‌رحم هوردهٔ تاریک بلک‌راک را کشته‌اند!",
+"hello dirtwalker!":"سلام، خاک‌پیما!",
+"hello, brother":"سلام، برادر.",
 "hello, friend! i would be happy to offer you a riding saber, but first you should train with jartsam over there. these fearless creatures are not easily ridden, but once you know how to ride one you will not find a better companion":"سلام، دوست من! خوشحال می‌شوم یک شمشیردندان سواری به تو بدهم، ولی اول باید نزد {{npc:Jartsam|جارتسام}} آن‌جا آموزش ببینی. این جانوران بی‌باک را به‌آسانی نمی‌شود سوار شد، اما وقتی سواری‌شان را یاد بگیری همراهی بهتر پیدا نمی‌کنی.",
+"hello, sister. what have we here?":"سلام، خواهر. این‌جا چه داریم؟",
 "help a poor bloke out?":"به این بیچاره کمک می‌کنید؟",
 "here for training eh? just began my training meself, but i would be glad ta teach ye what i can":"برای آموزش آمده‌ای، هان؟ خودم هم تازه آموزشم را شروع کرده‌ام، ولی خوشحال می‌شوم هر چه بلدم یادت بدهم.",
 "here's to you! here's to me! may we never disagree. but if we do... blast you! here's to me":"به سلامتی تو! به سلامتی من! کاش هیچ‌وقت با هم اختلاف نداشته باشیم. ولی اگر داشتیم... به درک! به سلامتی من!",

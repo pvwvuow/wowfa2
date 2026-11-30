@@ -87,5 +87,6 @@
 "tribal needed-neutral":"نیازمند جایگاه بی‌طرف نزد قبایل",
 "try some of this cherry pie, it will put a smile on your face, ten miles wide":"یه تکه از این پای آلبالو بخور، لبخند ده مایلی رو صورتت می‌آره.",
 "trying to find out more about my predicament has been nearly impossible. the smuggler that hired us has vanished and anthion harmon, our mercenary company's leader, is dead":"پیدا کردن اطلاعات بیشتر دربارهٔ وضعیت من تقریباً غیرممکن بوده. قاچاقچی‌ای که ما را اجیر کرد ناپدید شده و آنتیون هارمون، رهبر گروه مزدور ما، مرده است.",
+"turns the shaman into a ghost wolf, increasing speed by #%":"شمن را به یک {{sp:Ghost Wolf|گرگ روح}} تبدیل می‌کند و سرعت را {0}٪ افزایش می‌دهد.",
 "turns the shaman into a ghost wolf, increasing speed by #%. only useable outdoors":"{{cls:Shaman}} را به {{sp:Ghost Wolf}} تبدیل می‌کند و سرعت را {0}% افزایش می‌دهد. فقط در فضای باز قابل استفاده است."
 }

@@ -1,0 +1,1 @@
+{"id": "0706-grep-mode", "kind": "script", "why": "30 Nov: which display mode the owner uses and how modes 1 and 2 hand lines to the game", "args": {"module": "src_grep", "args": {"grep": ["function T.Mode", "db.mode", "mode = 1", "mode == 1", "function T.Lines"], "ctx": 12, "limit": 12}}}

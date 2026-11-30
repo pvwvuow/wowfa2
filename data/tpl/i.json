@@ -1,6 +1,7 @@
 {
 "i admire the skill that torch jugglers have":"من مهارت مشعل‌بازها را تحسین می‌کنم.",
 "i am sorry hunter, but you need to be more experienced before you can survive in alterac valley":"متأسفم $C، ولی باید باتجربه‌تر بشی تا بتونی تو دره‌ی آلتراک دووم بیاری.",
+"i am well versed in over # languages":"من بر بیش از {0} زبان مسلطم.",
 "i can instruct you in mining. interested?":"می‌توانم معدن‌کاری یادت بدهم. علاقه داری؟",
 "i can teach you fishing skills":"می‌تونم مهارت‌های ماهی‌گیری رو بهت یاد بدم.",
 "i can teach you the finer points of tiger riding, provided you have enough gold to cover the lesson!":"اگر طلای کافی برای هزینهٔ درس داشته باشی، نکته‌های ظریف‌تر ببرسواری را به تو یاد می‌دهم!",
@@ -386,7 +387,9 @@
 "intruders at the service gate! baron rivendare must be warned!":"مهاجم در دروازهٔ خدمات! باید به بارون ریوندیر خبر داد!",
 "invaders! invaders! we're under attack, boys! get 'em!":"مهاجم! مهاجم! بهمون حمله شده، بچه‌ها! بگیریدشون!",
 "it also interrupts spellcasting and prevents any spell in that school from being cast for # sec":"همچنین اجرای {{tm:spell|اسپل}} را {{tm:interrupt|قطع}} می‌کند و به مدت {0} ثانیه مانع اجرای هر {{tm:spell|اسپل}} از همان مکتب می‌شود.",
+"it clobbering time?":"وقت کتک‌کاری شد؟",
 "it has been years since i have thought with my heart, but it's all flooding back":"سال‌ها بود که با دلم فکر نکرده بودم، ولی حالا همه‌اش دارد برمی‌گردد.",
+"it is dangerous here, master. but i shall help stand guard":"اینجا خطرناکه ارباب. ولی من کمک می‌کنم نگهبانی بدیم.",
 "it is not yet your time. i shall aid your journey back to the realm of the living... for a price":"هنوز زمانت نرسیده. تو برگشتن به دنیای زنده‌ها کمکت می‌کنم... ولی با یه بها.",
 "it seems like love is drifting on the wind. i hope that i won't be left out":"انگار عشق توی باد پخش شده. امیدوارم من یکی جا نمانم."
 }

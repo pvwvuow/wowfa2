@@ -1,0 +1,1 @@
+{"id": "0729-peek-camp", "kind": "script", "why": "30 Nov night: style of the existing camp and reward rows before Welcoming Campfire is translated (read only)", "args": {"module": "data_peek", "args": {"words": ["campfire", "camp ", "choose a reward", "reward", "remember", "sitting"], "limit": 8}}}

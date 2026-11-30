@@ -1,0 +1,1 @@
+{"id": "0697-probe", "kind": "script", "why": "probe: is the task pipeline alive after 0696", "args": {"module": "have", "args": {"items": [["npc", "Hamur"], ["spell", "War Stomp"]]}}}

@@ -1,0 +1,1 @@
+{"id": "0737-dungeons-push", "kind": "script", "why": "1 Dec SEO: the owner said go, publish the static Forever dungeon pages (dungeon/, sitemap, home link) to wowfarsiir and wow", "args": {"module": "site_dungeons", "args": {"push": true}}}

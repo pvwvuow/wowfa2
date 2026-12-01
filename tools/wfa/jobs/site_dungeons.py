@@ -88,6 +88,24 @@ def _patch_sitemap(path, files):
     return len(add)
 
 
+OLD_T = '(f" | \u0633\u0637\u062d {lr[0]}-{lr[1]}" if len(lr) == 2 else "")'
+NEW_T = ('(f" | \u0633\u0637\u062d {lr[0]}-{lr[1]}" if len(lr) == 2 and lr[0] != lr[1] '
+         'else (f" | \u0633\u0637\u062d {lr[0]}" if len(lr) == 2 else ""))')
+
+
+def _patch_builder(wow, rep):
+    p = os.path.join(wow, "tools", "build_forever_pages.py")
+    s = open(p, encoding="utf-8").read()
+    if NEW_T in s:
+        return
+    if s.count(OLD_T) != 1:
+        rep.add("title fix NOT applied (anchor found %d times)" % s.count(OLD_T))
+        return
+    with open(p, "w", encoding="utf-8", newline="\n") as f:
+        f.write(s.replace(OLD_T, NEW_T, 1))
+    rep.add("title fix applied (no more level 63-63)")
+
+
 def run(args, rep):
     push = bool(args.get("push", False))
     home = bool(args.get("home_link", True))
@@ -101,6 +119,7 @@ def run(args, rep):
     try:
         wow = os.path.join(tmp, "wow")
         _clone("wow", wow, token)
+        _patch_builder(wow, rep)
         out = _run(["python3", "-c", BUILD], token, cwd=wow, env=env)
         rep.add("builder said: " + out[-300:])
         files = sorted(os.path.basename(p) for p in glob.glob(os.path.join(wow, "dungeon", "*.html")))

@@ -9,6 +9,7 @@
 "one day i'll be a real boy":"یک روز پسر واقعی می‌شم.",
 "only one judgement per paladin can be active at any one time":"از هر {{cls:Paladin}} هم‌زمان فقط یک اثر {{sp:Judgement}} می‌تواند فعال باشد.",
 "only one seal can be active on the paladin at any one time":"{{cls:Paladin}} هم‌زمان فقط می‌تواند یک مهر فعال داشته باشد.",
+"only the renowned doctor gregory victor can improve your skill now. he can be found in arathi highlands at hammerfall":"حالا فقط دکتر گریگوری ویکتورِ مشهور می‌تونه مهارتت رو بالاتر ببره. اون رو توی ارتفاعات آراتی، توی همرفال پیدا می‌کنی.",
 "only usable on enemies that have #% or less health":"فقط می‌توان آن را علیه دشمنانی به‌کار برد که {0}% یا کمتر {{tm:health|سلامتی}} دارند.",
 "only works against humanoids":"فقط روی {{tm:Humanoids|انسان‌نماها}} اثر دارد.",
 "oops!":"ای وای!",
@@ -18,5 +19,6 @@
 "our defenses are failing! by the light we must prevail!":"دفاع ما در حال فروپاشی است! به نور سوگند که باید پیروز شویم!",
 "our hastily aimed shots were enough to buy barnil's escape. barnil clamored back down the hill and rejoined the party. we scurried off into the jungle; a pack of ferocious lashtail raptor's stalking our every move. the hunters were now the hunted":"شلیک‌های عجولانه‌مون برای فرار بارنیل کافی بود. بارنیل از تپه سرازیر شد و به {{tm:party|گروه}} پیوست. ما به سرعت وارد جنگل شدیم؛ دسته‌ای از راپتورهای وحشی دم‌شلاقی هر حرکتمون رو دنبال می‌کردن. {{cls:Hunter|شکارچی‌ها}} حالا شکار شده بودند.",
 "overlord mok'morokk boss. you do what i say":"ارباب موک‌موروک رئیسه. تو هرچی من بگم انجام می‌دی.",
-"overlord mugg stop... you..":"ارباب ماگ... تو را... متوقف... می‌کند..."
+"overlord mugg stop... you..":"ارباب ماگ... تو را... متوقف... می‌کند...",
+"own gold: # # #":"طلای شما: {0} {1} {2}"
 }

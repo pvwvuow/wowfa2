@@ -201,6 +201,17 @@
     "buff": 1,
     "dlg": 1
    }
+  },
+  {
+   "d": "2026-12-01",
+   "src": "three site reports, builds 732 / 719 / 637, 1 Dec",
+   "c": {
+    "buff": 4,
+    "spell": 8,
+    "npc": 35,
+    "other": 17,
+    "dlg": 49
+   }
   }
  ]
 }

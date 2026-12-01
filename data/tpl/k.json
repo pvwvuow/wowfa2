@@ -1,4 +1,5 @@
 {
 "kagoro, i require your presence!":"کاگورو، حضورت لازمه!",
-"killing a non-trivial target afflicted by your drain soul increases your mana regeneration by #% for # sec and allows #% of normal mana regeneration to continue while casting":"کشتن هدف قابل‌توجهی که {{sp:Drain Soul}} تو روی آن است، به مدت {1} ثانیه {{tm:Mana Regeneration|بازیابی مانا}} را {0}% بیشتر می‌کند و اجازه می‌دهد {2}% از {{tm:Mana Regeneration|بازیابی مانا}} عادی هنگام اسپل‌زدن ادامه پیدا کند."
+"killing a non-trivial target afflicted by your drain soul increases your mana regeneration by #% for # sec and allows #% of normal mana regeneration to continue while casting":"کشتن هدف قابل‌توجهی که {{sp:Drain Soul}} تو روی آن است، به مدت {1} ثانیه {{tm:Mana Regeneration|بازیابی مانا}} را {0}% بیشتر می‌کند و اجازه می‌دهد {2}% از {{tm:Mana Regeneration|بازیابی مانا}} عادی هنگام اسپل‌زدن ادامه پیدا کند.",
+"krack, eh? oy! citizen krack, come 'ere. highlord bolvar fordragon has requested that all able bodied heroes o' the alliance meet with him at stormwind keep. you just been recruited, mate! get a move on!":"کراک، آهان؟ هی! شهروند کراک، بیا اینجا. لُرد اعلا بولوار فوردراگون درخواست کرده همهٔ قهرمان‌های توانمندِ اتحاد توی قلعهٔ استورم‌ویند ببیننش. تو همین الان استخدام شدی، رفیق! زود باش، تکون بخور!"
 }

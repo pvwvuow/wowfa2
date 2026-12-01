@@ -129,6 +129,12 @@ L.ALERTS = {
     -- 1.1.3 (the owner's report 25 Nov, build 71091)
     { "New flight path discovered!", "مسیر پرواز تازه" .. Z .. "ای کشف شد!" },
     { "Your pet is not dead.", "حیوان همراه شما نمرده است." },
+    -- 1.2.2 (reports of 1 Dec, builds 732 / 719 / 637)
+    { "Creature not tameable.", "این موجود قابل رام‌کردن نیست." },
+    { "No fish are hooked.", "هیچ ماهی‌ای به قلاب نیفتاده." },
+    { "Your fish got away!", "ماهی‌ات فرار کرد!" },
+    { "Can't attack while asleep.", "در خواب نمی‌توانی حمله کنی." },
+    { "You cannot auction a lootable item.", "نمی‌توانی آیتمِ قابل‌Loot را حراج کنی." },
     -- 1.2.2 (the owner's report 30 Nov, build 714)
     { "You must choose a reward.", "باید یک پاداش انتخاب کنید." },
     -- 1.1.8 (the owner's report 27 Nov, build 71139)

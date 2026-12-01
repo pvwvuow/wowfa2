@@ -104,7 +104,7 @@ def run(args, rep):
         out = _run(["python3", "-c", BUILD], token, cwd=wow, env=env)
         rep.add("builder said: " + out[-300:])
         files = sorted(os.path.basename(p) for p in glob.glob(os.path.join(wow, "dungeon", "*.html")))
-        rep.add("%d files: %s" % (len(files), ", ".join(files[:60])))
+        rep.add("%d files" % len(files))
         if not files or "index.html" not in files:
             rep.fail("no dungeon pages were built")
             return []
@@ -116,9 +116,13 @@ def run(args, rep):
         if bad:
             rep.fail("broken pages: %s" % ", ".join(bad))
             return []
-        sample = open(os.path.join(wow, "dungeon", files[0] if files[0] != "index.html" else files[1]), encoding="utf-8").read()
-        m = re.search(r"<title>(.*?)</title>.*?<h1>(.*?)</h1>", sample, re.S)
-        rep.add("sample title/h1: %s" % (m.groups() if m else "?"))
+        pick = "molten-core.html" if "molten-core.html" in files else [f for f in files if f != "index.html"][0]
+        sample = open(os.path.join(wow, "dungeon", pick), encoding="utf-8").read()
+        m = re.search(r"<title>(.*?)</title>", sample, re.S)
+        h = re.search(r"<h1>(.*?)</h1>", sample, re.S)
+        rep.add("sample %s title: %s | h1: %s" % (pick, m.group(1) if m else "?", h.group(1) if h else "?"))
+        body = re.sub(r"<[^>]+>", " ", sample.split('<div class="fs-wrap">')[-1])
+        rep.add("sample text: " + re.sub(r"\s+", " ", body)[:700])
         sizes = [os.path.getsize(os.path.join(wow, "dungeon", fn)) for fn in files]
         rep.add("page size min/max: %d / %d bytes" % (min(sizes), max(sizes)))
         perm = _run(["gh", "api", "repos/%s/wowfarsiir" % OWNER, "--jq", ".permissions.push"], token, env=env, check=False)

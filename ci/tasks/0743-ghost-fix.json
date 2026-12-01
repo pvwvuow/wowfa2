@@ -1,0 +1,1 @@
+{"id": "0743-ghost-fix", "kind": "fix", "onto": "task/0741-tr-1dec", "why": "CI of 0741: name_pairs_spell 44 (allowed 43): Ghost and Spirit were both 'روح'. The aura Ghost is the state after death, so it becomes 'حالت شبح'.", "args": {"ops": [{"op": "set", "table": "names.spell", "key": "ghost", "expect_old": "روح", "value": "حالت شبح"}]}}

@@ -129,6 +129,11 @@ L.ALERTS = {
     -- 1.1.3 (the owner's report 25 Nov, build 71091)
     { "New flight path discovered!", "مسیر پرواز تازه" .. Z .. "ای کشف شد!" },
     { "Your pet is not dead.", "حیوان همراه شما نمرده است." },
+    -- 1.2.2 (the owner's report 2 Dec, build 732)
+    { "You can't do that while moving!", "هنگام حرکت نمی‌توانی این کار را بکنی!" },
+    { "Can't ping this.", "نمی‌توانی این را پینگ کنی." },
+    { "You cannot sell a soulbound item.", "نمی‌توانی آیتم Soulbound را بفروشی." },
+    { "You have an active summon already.", "یک احضار فعال داری." },
     -- 1.2.2 (reports of 1 Dec, builds 732 / 719 / 637)
     { "Creature not tameable.", "این موجود قابل رام‌کردن نیست." },
     { "No fish are hooked.", "هیچ ماهی‌ای به قلاب نیفتاده." },

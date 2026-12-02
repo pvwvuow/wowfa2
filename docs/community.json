@@ -212,6 +212,14 @@
     "other": 17,
     "dlg": 49
    }
+  },
+  {
+   "d": "2026-12-02",
+   "src": "the owner's status line, build 732, 2 Dec",
+   "c": {
+    "buff": 1,
+    "dlg": 8
+   }
   }
  ]
 }

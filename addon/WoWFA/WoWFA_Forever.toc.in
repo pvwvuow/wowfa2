@@ -29,6 +29,7 @@ Locale_Beacon.lua
 Locale_Options.lua
 Locale_Options2.lua
 Locale_Options3.lua
+Locale_Options4.lua
 Core.lua
 CombatWatch.lua
 Diag.lua

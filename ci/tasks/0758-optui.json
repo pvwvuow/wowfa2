@@ -1,0 +1,105 @@
+{
+ "id": "0758-optui",
+ "kind": "edit",
+ "why": "The owner (2 Dec): the game's options window fully in Persian. Wires Modules/Options.lua and its two locale files into the TOC, lets GameUI ask them for the window SettingsPanel, runs tests/optui_test.lua, and makes /wowfa dump ui also write down key binding names, nested settings (graphics sliders) and OPTION_TOOLTIP strings, skip shaped Persian and the chat/buff frames, and mark texts that already have a row.",
+ "args": {
+  "ops": [
+   {
+    "file": "addon/WoWFA/Modules/GameUI.lua",
+    "old": "    return (s and s[text]) or exact[text]\n",
+    "new": "    local fa = (s and s[text]) or exact[text]\n    -- the options window has its own rows (Modules/Options.lua): asked only when no row here knows the text\n    if fa == nil and scope and F.GameUIExtra then\n        fa = F.GameUIExtra(text, scope)\n    end\n    return fa\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/WoWFA_Forever.toc.in",
+    "old": "Locale_Beacon.lua\n",
+    "new": "Locale_Beacon.lua\nLocale_Options.lua\nLocale_Options2.lua\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/WoWFA_Forever.toc.in",
+    "old": "Modules\\GameUI.lua\n",
+    "new": "Modules\\GameUI.lua\nModules\\Options.lua\n",
+    "count": 1
+   },
+   {
+    "file": "tests/run.lua",
+    "old": "check(\"compose tests ran\", okC, errC)",
+    "new": "check(\"compose tests ran\", okC, errC)\nend\n\n-- the options window in Persian: tests/optui_test.lua (its rows against the texts the owner's client exported)\ndo\n    local dir = string.match(type(arg) == \"table\" and arg[0] or \"\", \"^(.*)/\") or \"tests\"\n    local fn = loadfile(dir .. \"/optui_test.lua\") or loadfile(\"tests/optui_test.lua\") or loadfile(\"optui_test.lua\")\n    local okO, errO = pcall(function()\n        fn(check, F)\n    end)\n    check(\"optui tests ran\", okO, errO)",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/UIDump.lua",
+    "old": "local PERSIAN = \"[\" .. string.char(216) .. \"-\" .. string.char(219) .. \"]\"",
+    "new": "local PERSIAN = \"[\" .. string.char(216) .. \"-\" .. string.char(219) .. string.char(239) .. \"]\"",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/UIDump.lua",
+    "old": "        u.s[text] = { c = 1, r = root or \"\", k = kind or \"ui\" }\n",
+    "new": "        -- h = 1: the options window already has a Persian row for this text (Modules/Options.lua)\n        local known = F.OptUI and F.OptUI.Known and F.OptUI.Known(text)\n        u.s[text] = { c = 1, r = root or \"\", k = kind or \"ui\", h = known and 1 or nil }\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/UIDump.lua",
+    "old": "local function tooltip(u)\n    local gt = _G.GameTooltip\n",
+    "new": "local function tooltip(u, gt, base)\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/UIDump.lua",
+    "old": "local fs = _G[\"GameTooltipText\" .. side .. i]",
+    "new": "local fs = _G[base .. \"Text\" .. side .. i]",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/UIDump.lua",
+    "old": "    tooltip(u)\nend\n",
+    "new": "    tooltip(u, _G.GameTooltip, \"GameTooltip\")\n    tooltip(u, _G.SettingsTooltip, \"SettingsTooltip\")\nend\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/UIDump.lua",
+    "old": "-- the game's own settings data: names, tooltips and the choices of every dropdown, of every\n",
+    "new": "-- a row whose data holds other settings (the graphics quality page keeps its sliders this way): every\n-- setting object found a few levels down gives its name, every text field its text\nlocal TEXT_KEYS = { name = true, tooltip = true, label = true, text = true, title = true, buttonText = true,\n    warning = true, disabledTooltip = true }\nlocal function deep(u, t, depth, budget, seen)\n    if depth > 4 or budget.n > 600 or type(t) ~= \"table\" or seen[t] then\n        return\n    end\n    seen[t] = true\n    budget.n = budget.n + 1\n    if type(t.GetName) == \"function\" and type(t.GetVariable) == \"function\" then\n        local ok, nm = pcall(t.GetName, t)\n        if ok then\n            note(u, nm, \"setting\", \"set\")\n        end\n        return\n    end\n    if type(t.GetObjectType) == \"function\" then\n        return -- a frame, not data\n    end\n    for k, v in pairs(t) do\n        if type(v) == \"string\" then\n            if TEXT_KEYS[k] then\n                note(u, v, \"setting\", k == \"tooltip\" and \"settip\" or \"set\")\n            end\n        elseif type(v) == \"table\" then\n            deep(u, v, depth + 1, budget, seen)\n        end\n    end\nend\n\n-- the names of every key binding, of its header and of its category (plain game strings, read only)\nlocal function bindings_pass(u)\n    if type(GetNumBindings) ~= \"function\" or type(GetBinding) ~= \"function\" then\n        return 0\n    end\n    local okn, total = pcall(GetNumBindings)\n    if not okn or type(total) ~= \"number\" then\n        return 0\n    end\n    local n = 0\n    for i = 1, total do\n        local ok, cmd, cat = pcall(GetBinding, i)\n        if ok and type(cmd) == \"string\" then\n            local root = \"bind:\" .. (type(cat) == \"string\" and cat or \"?\")\n            local nm = _G[\"BINDING_NAME_\" .. cmd]\n            if type(nm) == \"string\" then\n                note(u, nm, root, \"bind\")\n                n = n + 1\n            end\n            if string.sub(cmd, 1, 7) == \"HEADER_\" then\n                note(u, _G[\"BINDING_\" .. cmd], root, \"bindh\")\n            end\n            if type(cat) == \"string\" then\n                local c = _G[cat]\n                note(u, type(c) == \"string\" and c or cat, \"bindcat\", \"bindc\")\n            end\n        end\n    end\n    return n\nend\n\n-- the settings the panel knows by variable, and the tooltips of the graphics sliders (plain game strings\n-- named OPTION_TOOLTIP_...; read only)\nlocal function extra_pass(u)\n    local n = 0\n    local P = _G.SettingsPanel\n    for _, key in ipairs({ \"settings\", \"allSettings\" }) do\n        local t = type(P) == \"table\" and P[key] or nil\n        if type(t) == \"table\" then\n            for _, s in pairs(t) do\n                if type(s) == \"table\" and type(s.GetName) == \"function\" then\n                    local ok, nm = pcall(s.GetName, s)\n                    if ok and type(nm) == \"string\" then\n                        note(u, nm, \"setting\", \"set\")\n                        n = n + 1\n                    end\n                end\n            end\n        end\n    end\n    local c = 0\n    for k, v in pairs(_G) do\n        if type(k) == \"string\" and type(v) == \"string\" and string.sub(k, 1, 15) == \"OPTION_TOOLTIP_\" then\n            note(u, v, \"global:\" .. k, \"gtip\")\n            n = n + 1\n            c = c + 1\n            if c > 900 then\n                break\n            end\n        end\n    end\n    return n\nend\n\n-- the game's own settings data: names, tooltips and the choices of every dropdown, of every\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/UIDump.lua",
+    "old": "                        note(u, data.label, \"setting\", \"set\")\n",
+    "new": "                        note(u, data.label, \"setting\", \"set\")\n                        pcall(deep, u, data, 0, { n = 0 }, {})\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/UIDump.lua",
+    "old": "local function tick()\n",
+    "new": "-- of the other windows only the ones drawn above the options (dropdown lists, popups): the chat and buff\n-- frames of the first export were noise\nlocal HIGH = { DIALOG = true, FULLSCREEN = true, FULLSCREEN_DIALOG = true, TOOLTIP = true }\nlocal function high(f)\n    if type(f.GetFrameStrata) ~= \"function\" then\n        return false\n    end\n    local ok, s = pcall(f.GetFrameStrata, f)\n    return ok and HIGH[s] and true or false\nend\n\nlocal function tick()\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/UIDump.lua",
+    "old": "                    and flag(f, \"IsShown\") and not flag(f, \"IsProtected\") then\n",
+    "new": "                    and flag(f, \"IsShown\") and not flag(f, \"IsProtected\") and high(f) then\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/UIDump.lua",
+    "old": "            if ok then\n                say(string.format(\"the settings data: %d pages, %d settings read. %d texts so far.\", ncat or 0, nset or 0, u.n))\n",
+    "new": "            local okb, nb = pcall(bindings_pass, u)\n            local oke, ne = pcall(extra_pass, u)\n            if ok then\n                say(string.format(\"the settings data: %d pages, %d settings, %d key bindings, %d more names read. %d texts so far.\", ncat or 0, nset or 0, okb and nb or 0, oke and ne or 0, u.n))\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/UIDump.lua",
+    "old": "    running = true\n    settingsDone = false\n    acc = 0\n",
+    "new": "    u.v, u.b = F.VERSION, F.clientBuildText\n    running = true\n    settingsDone = false\n    acc = 0\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/UIDump.lua",
+    "old": "click EVERY category and EVERY tab, open EVERY dropdown, point at the settings.",
+    "new": "click EVERY category and EVERY tab, scroll every page to its end (Graphics too), open EVERY dropdown, point at the settings.",
+    "count": 1
+   }
+  ]
+ }
+}

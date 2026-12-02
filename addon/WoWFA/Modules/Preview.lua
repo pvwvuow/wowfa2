@@ -41,6 +41,7 @@ local TX = {
         sys = fa("پیام~های سیستم در چت: Loot، تجربه، سطح"),
         alert = fa("پیام قرمز وسط صفحه"),
         gameui = fa("تب~ها و دکمه~های پنجره~های خود بازی"),
+        settings = fa("پنجرهٔ تنظیمات خود بازی: اسم گزینه~ها، انتخاب~ها، کلید میانبر و توضیح هر کدام"),
         aura = fa("تولتیپ یک باف: اسم، توضیح و زمان مانده"),
         font = fa("متنی که خود بازی با فونت خودش می~نویسد: اسم~ها، نامه، دوستان"),
     },
@@ -569,6 +570,90 @@ S.gameui = {
             put(f.tabs[i].s, en)
         end
         return "Character Info / Repair All / Character / Reputation / Skills"
+    end,
+}
+
+-- 1.2.4 (the owner 2 Dec): the options window (Settings) is a group of the game's windows with a
+-- sample of its own: a category title, two check boxes, a drop-down, a key binding and the tooltip
+-- of a setting. Every text goes through the same rows the real options window uses
+-- (Modules/Options.lua), so what this column shows is what the game will show.
+local function opt_fa(en)
+    if type(F.GameUIExtra) ~= "function" then
+        return nil
+    end
+    local ok, v = pcall(F.GameUIExtra, en, "SettingsPanel")
+    if ok and type(v) == "string" and v ~= "" and not string.find(v, "{", 1, true) then
+        return v
+    end
+    return nil
+end
+
+local function opt_pick(list)
+    for _, en in ipairs(list) do
+        local v = opt_fa(en)
+        if v then
+            return en, v
+        end
+    end
+    return list[1], nil
+end
+
+S.settings = {
+    build = function(f)
+        solid(f, 0.10, 0.08, 0.06, 1)
+        f.h = slot(f, 15, GOLD, "", "CENTER")
+        f.h:Point("TOP", f, "TOP", 0, -10)
+        f.row = {}
+        for i = 1, 4 do
+            local r = box(f, SW, 26, 0, -40 - (i - 1) * 30)
+            solid(r, 0, 0, 0, 0.25)
+            r.cb = box(r, 14, 14, 8, -6)
+            solid(r.cb, 0.45, 0.35, 0.2, 1)
+            r.on = box(r.cb, 8, 8, 3, -3)
+            solid(r.on, 1, 0.82, 0, 1)
+            r.lbl = slot(r, 12, WHITE, "", "LEFT", 160)
+            r.lbl:Point("TOPLEFT", r, "TOPLEFT", 30, -6)
+            r.val = slot(r, 12, GOLD, "", "RIGHT", 100)
+            r.val:Point("TOPRIGHT", r, "TOPRIGHT", -8, -6)
+            if i >= 3 then
+                r.cb:Hide()
+                r.lbl:Point("TOPLEFT", r, "TOPLEFT", 8, -6)
+            else
+                r.val:Hide()
+            end
+            f.row[i] = r
+        end
+        f.row[1].lbl:Point("TOPLEFT", f.row[1], "TOPLEFT", 30, -6)
+        f.tip = box(f, 250, 120, 10, -170)
+        tipbg(f.tip)
+        f.tt = slot(f.tip, 13, WHITE, "", "LEFT", 234)
+        f.tt:Point("TOPLEFT", f.tip, "TOPLEFT", 8, -8)
+        f.td = slot(f.tip, 12, GOLD, "", "LEFT", 234)
+        f.td:Point("TOPLEFT", f.tip, "TOPLEFT", 8, -30)
+    end,
+    update = function(f)
+        local live = F.db and F.db.gameUi ~= false and F.GameUI and F.GameUI.GroupOn("settings") and true or false
+        local shown, miss = {}, false
+        local function put(s, list)
+            local en, v = opt_pick(list)
+            if live and v then
+                s:Set(v, true)
+            else
+                s:Set(en, false)
+                miss = miss or live
+            end
+            shown[#shown + 1] = en
+        end
+        put(f.h, { "Gameplay", "Controls" })
+        put(f.row[1].lbl, { "Lock Action Bars" })
+        put(f.row[2].lbl, { "Instant Quest Text" })
+        put(f.row[3].lbl, { "Display Health Text" })
+        put(f.row[3].val, { "Health Percentage" })
+        put(f.row[4].lbl, { "Toggle Backpack" })
+        put(f.row[4].val, { "Not Bound" })
+        put(f.tt, { "Instant Quest Text" })
+        put(f.td, { "Check this to make quest text appear instantly." })
+        return table.concat(shown, "  /  "), miss
     end,
 }
 

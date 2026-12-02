@@ -220,6 +220,14 @@
     "buff": 1,
     "dlg": 8
    }
+  },
+  {
+   "d": "2026-12-02",
+   "src": "the owner's Camp Benefits screenshot of 2 Dec and the camp lines of the 1 Dec reports",
+   "c": {
+    "buff": 7,
+    "spell": 1
+   }
   }
  ]
 }

@@ -23,6 +23,10 @@ local L = F.L
 local T = F.T
 
 local SCOPE = "SettingsPanel"
+-- 1.2.4: a Lua function of the game (the menu manager) is called through securecallfunction, so our taint never reaches it
+local scall = securecallfunction or function(fn, ...)
+    return fn(...)
+end
 local TICK = 0.15
 local MAXN = 4000
 local FA = "[" .. string.char(216) .. "-" .. string.char(219) .. string.char(239) .. "]" -- Arabic script, raw or shaped
@@ -265,11 +269,11 @@ local function open_menu()
     if type(M) ~= "table" or type(M.GetManager) ~= "function" then
         return nil
     end
-    local ok, mgr = pcall(M.GetManager)
+    local ok, mgr = pcall(scall, M.GetManager)
     if not ok or type(mgr) ~= "table" or type(mgr.GetOpenMenu) ~= "function" then
         return nil
     end
-    local ok2, menu = pcall(mgr.GetOpenMenu, mgr)
+    local ok2, menu = pcall(scall, mgr.GetOpenMenu, mgr)
     if ok2 and type(menu) == "table" and type(menu.GetChildren) == "function" and flag(menu, "IsShown") then
         return menu
     end

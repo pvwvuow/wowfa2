@@ -25,7 +25,11 @@ local function build()
             en = e[1] -- a row named by its English text (no global known for it)
         end
         if type(en) == "string" and en ~= "" then
-            if string.find(en, "%%[sd]") then
+            -- 1.2.5: a positional token (%1$s, %2$d) is the same value as a plain one
+        if type(en) == "string" then
+            en = (string.gsub(en, "%%%d+%$([sd])", "%%%1"))
+        end
+        if string.find(en, "%%[sd]") then
                 local p = string.gsub(en, "%%[s]", "\1")
                 p = string.gsub(p, "%%d", "\2")
                 p = string.gsub(p, "([%^%$%(%)%%%.%[%]%*%+%-%?])", "%%%1")

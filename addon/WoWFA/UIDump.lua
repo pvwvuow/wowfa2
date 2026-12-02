@@ -24,7 +24,7 @@ local U = {}
 F.UIDump = U
 
 local TICK = 0.4
-local PERSIAN = "[" .. string.char(216) .. "-" .. string.char(219) .. "]" -- the first byte of Arabic-script letters
+local PERSIAN = "[" .. string.char(216) .. "-" .. string.char(219) .. string.char(239) .. "]" -- the first byte of Arabic-script letters
 local CAP_TEXTS = 8000  -- distinct texts kept
 local CAP_NODES = 3500  -- frames + regions read in one tick (CPU cap)
 
@@ -99,7 +99,9 @@ local function note(u, text, root, kind)
         end
     elseif u.n < CAP_TEXTS then
         u.n = u.n + 1
-        u.s[text] = { c = 1, r = root or "", k = kind or "ui" }
+        -- h = 1: the options window already has a Persian row for this text (Modules/Options.lua)
+        local known = F.OptUI and F.OptUI.Known and F.OptUI.Known(text)
+        u.s[text] = { c = 1, r = root or "", k = kind or "ui", h = known and 1 or nil }
     end
 end
 
@@ -147,8 +149,7 @@ local function walk(u, f, depth, budget, root)
     end
 end
 
-local function tooltip(u)
-    local gt = _G.GameTooltip
+local function tooltip(u, gt, base)
     if not (gt and flag(gt, "IsShown")) then
         return
     end
@@ -167,7 +168,7 @@ local function tooltip(u)
     end
     for i = 1, n do
         for _, side in ipairs({ "Left", "Right" }) do
-            local fs = _G["GameTooltipText" .. side .. i]
+            local fs = _G[base .. "Text" .. side .. i]
             if fs and type(fs.GetText) == "function" then
                 local okx, t = pcall(fs.GetText, fs)
                 if okx then
@@ -176,6 +177,101 @@ local function tooltip(u)
             end
         end
     end
+end
+
+-- a row whose data holds other settings (the graphics quality page keeps its sliders this way): every
+-- setting object found a few levels down gives its name, every text field its text
+local TEXT_KEYS = { name = true, tooltip = true, label = true, text = true, title = true, buttonText = true,
+    warning = true, disabledTooltip = true }
+local function deep(u, t, depth, budget, seen)
+    if depth > 4 or budget.n > 600 or type(t) ~= "table" or seen[t] then
+        return
+    end
+    seen[t] = true
+    budget.n = budget.n + 1
+    if type(t.GetName) == "function" and type(t.GetVariable) == "function" then
+        local ok, nm = pcall(t.GetName, t)
+        if ok then
+            note(u, nm, "setting", "set")
+        end
+        return
+    end
+    if type(t.GetObjectType) == "function" then
+        return -- a frame, not data
+    end
+    for k, v in pairs(t) do
+        if type(v) == "string" then
+            if TEXT_KEYS[k] then
+                note(u, v, "setting", k == "tooltip" and "settip" or "set")
+            end
+        elseif type(v) == "table" then
+            deep(u, v, depth + 1, budget, seen)
+        end
+    end
+end
+
+-- the names of every key binding, of its header and of its category (plain game strings, read only)
+local function bindings_pass(u)
+    if type(GetNumBindings) ~= "function" or type(GetBinding) ~= "function" then
+        return 0
+    end
+    local okn, total = pcall(GetNumBindings)
+    if not okn or type(total) ~= "number" then
+        return 0
+    end
+    local n = 0
+    for i = 1, total do
+        local ok, cmd, cat = pcall(GetBinding, i)
+        if ok and type(cmd) == "string" then
+            local root = "bind:" .. (type(cat) == "string" and cat or "?")
+            local nm = _G["BINDING_NAME_" .. cmd]
+            if type(nm) == "string" then
+                note(u, nm, root, "bind")
+                n = n + 1
+            end
+            if string.sub(cmd, 1, 7) == "HEADER_" then
+                note(u, _G["BINDING_" .. cmd], root, "bindh")
+            end
+            if type(cat) == "string" then
+                local c = _G[cat]
+                note(u, type(c) == "string" and c or cat, "bindcat", "bindc")
+            end
+        end
+    end
+    return n
+end
+
+-- the settings the panel knows by variable, and the tooltips of the graphics sliders (plain game strings
+-- named OPTION_TOOLTIP_...; read only)
+local function extra_pass(u)
+    local n = 0
+    local P = _G.SettingsPanel
+    for _, key in ipairs({ "settings", "allSettings" }) do
+        local t = type(P) == "table" and P[key] or nil
+        if type(t) == "table" then
+            for _, s in pairs(t) do
+                if type(s) == "table" and type(s.GetName) == "function" then
+                    local ok, nm = pcall(s.GetName, s)
+                    if ok and type(nm) == "string" then
+                        note(u, nm, "setting", "set")
+                        n = n + 1
+                    end
+                end
+            end
+        end
+    end
+    local c = 0
+    for k, v in pairs(_G) do
+        if type(k) == "string" and type(v) == "string" and string.sub(k, 1, 15) == "OPTION_TOOLTIP_" then
+            note(u, v, "global:" .. k, "gtip")
+            n = n + 1
+            c = c + 1
+            if c > 900 then
+                break
+            end
+        end
+    end
+    return n
 end
 
 -- the game's own settings data: names, tooltips and the choices of every dropdown, of every
@@ -252,6 +348,7 @@ local function settings_pass(u)
                         note(u, data.name, "setting", "set")
                         note(u, data.tooltip, "setting", "settip")
                         note(u, data.label, "setting", "set")
+                        pcall(deep, u, data, 0, { n = 0 }, {})
                         if type(data.options) == "function" then
                             local oko, opts = pcall(data.options)
                             if oko and type(opts) == "table" then
@@ -272,6 +369,17 @@ local function settings_pass(u)
     return #cats, found
 end
 
+-- of the other windows only the ones drawn above the options (dropdown lists, popups): the chat and buff
+-- frames of the first export were noise
+local HIGH = { DIALOG = true, FULLSCREEN = true, FULLSCREEN_DIALOG = true, TOOLTIP = true }
+local function high(f)
+    if type(f.GetFrameStrata) ~= "function" then
+        return false
+    end
+    local ok, s = pcall(f.GetFrameStrata, f)
+    return ok and HIGH[s] and true or false
+end
+
 local function tick()
     if InCombatLockdown and InCombatLockdown() then
         return
@@ -288,8 +396,10 @@ local function tick()
         if not settingsDone then
             settingsDone = true
             local ok, ncat, nset = pcall(settings_pass, u)
+            local okb, nb = pcall(bindings_pass, u)
+            local oke, ne = pcall(extra_pass, u)
             if ok then
-                say(string.format("the settings data: %d pages, %d settings read. %d texts so far.", ncat or 0, nset or 0, u.n))
+                say(string.format("the settings data: %d pages, %d settings, %d key bindings, %d more names read. %d texts so far.", ncat or 0, nset or 0, okb and nb or 0, oke and ne or 0, u.n))
             else
                 F:LogError("uidump", ncat)
             end
@@ -307,7 +417,7 @@ local function tick()
             for i = 2, #kids do
                 local f = kids[i]
                 if type(f) == "table" and f ~= P and f ~= G and budget.n < CAP_NODES
-                    and flag(f, "IsShown") and not flag(f, "IsProtected") then
+                    and flag(f, "IsShown") and not flag(f, "IsProtected") and high(f) then
                     local okn, nm = pcall(f.GetName, f)
                     local root = okn and type(nm) == "string" and nm ~= "" and nm or nil
                     if not root then
@@ -319,7 +429,8 @@ local function tick()
             end
         end
     end
-    tooltip(u)
+    tooltip(u, _G.GameTooltip, "GameTooltip")
+    tooltip(u, _G.SettingsTooltip, "SettingsTooltip")
 end
 
 local function start()
@@ -328,6 +439,7 @@ local function start()
         return
     end
     local u = store()
+    u.v, u.b = F.VERSION, F.clientBuildText
     running = true
     settingsDone = false
     acc = 0
@@ -345,7 +457,7 @@ local function start()
             F:LogError("uidump", err)
         end
     end)
-    say(string.format("recording (%d texts already saved). Press Esc > Options, click EVERY category and EVERY tab, open EVERY dropdown, point at the settings. Then type /wowfa dump ui stop, /reload, and send the file WTF/Account/<account>/SavedVariables/WoWFA.lua", u.n))
+    say(string.format("recording (%d texts already saved). Press Esc > Options, click EVERY category and EVERY tab, scroll every page to its end (Graphics too), open EVERY dropdown, point at the settings. Then type /wowfa dump ui stop, /reload, and send the file WTF/Account/<account>/SavedVariables/WoWFA.lua", u.n))
 end
 
 local function stop()

@@ -1476,5 +1476,15 @@ do
     check("compose tests ran", okC, errC)
 end
 
+-- the options window in Persian: tests/optui_test.lua (its rows against the texts the owner's client exported)
+do
+    local dir = string.match(type(arg) == "table" and arg[0] or "", "^(.*)/") or "tests"
+    local fn = loadfile(dir .. "/optui_test.lua") or loadfile("tests/optui_test.lua") or loadfile("optui_test.lua")
+    local okO, errO = pcall(function()
+        fn(check, F)
+    end)
+    check("optui tests ran", okO, errO)
+end
+
 print(string.format("%d passed, %d failed (%d files loaded)", passes, fails, nfiles))
 os.exit(fails == 0 and 0 or 1)

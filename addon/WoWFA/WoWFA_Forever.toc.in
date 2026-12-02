@@ -26,6 +26,8 @@ Locale_Aura.lua
 Locale_Sys2.lua
 Locale_UI3.lua
 Locale_Beacon.lua
+Locale_Options.lua
+Locale_Options2.lua
 Core.lua
 CombatWatch.lua
 Diag.lua
@@ -54,6 +56,7 @@ Modules\Sysmsg.lua
 Modules\Tools.lua
 Modules\Blocked.lua
 Modules\GameUI.lua
+Modules\Options.lua
 Modules\Preview.lua
 Modules\Auras.lua
 Modules\Beacon.lua

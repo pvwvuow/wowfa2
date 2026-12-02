@@ -882,7 +882,7 @@ local okGu, errGu = pcall(function()
     local pill0 = pf0 and pf0.nav and pf0.nav.game and pf0.nav.game.newPill
     check("new tag: the game page has its pill in the side menu until it is opened", pill0 ~= nil and pill0:IsShown())
     F.OpenPanel("game")
-    check("new tag: opening the page hides the pill for good", pill0 ~= nil and not pill0:IsShown() and F.db.newSeen and F.db.newSeen.game == "1.2.2")
+    check("new tag: opening the page hides the pill for good", pill0 ~= nil and not pill0:IsShown() and F.db.newSeen and F.db.newSeen.game == "1.2.4")
     local PF = F.PanelFrame()
     check("gameui: the switch is on the game windows page", PF and PF.gameUi ~= nil)
     if PF and PF.gameUi then
@@ -897,7 +897,7 @@ check("gameui tests ran", okGu, errGu)
 -- ------------------------------------------------------------------ 1.2.0: window groups, combat watch
 local okGg, errGg = pcall(function()
     local G = F.GameUI
-    check("groups: the module lists 7 groups", type(G.Groups) == "table" and #G.Groups == 7, G.Groups and #G.Groups)
+    check("groups: the module lists 8 groups (the options window is one)", type(G.Groups) == "table" and #G.Groups == 8, G.Groups and #G.Groups)
     check("groups: the auction house is switched off for now", G.GroupOn("ah") == false)
     local h = CreateFrame("Frame", "ZzGroupHost", UIParent)
     local a = h:CreateFontString(nil, "OVERLAY")
@@ -1484,6 +1484,27 @@ do
         fn(check, F)
     end)
     check("optui tests ran", okO, errO)
+local okG, errG = pcall(function()
+    local G = F.GameUI
+    local listed = false
+    for _, g in ipairs(G.Groups) do
+        if g == "settings" then
+            listed = true
+        end
+    end
+    check("settings group: listed with the other window groups", listed)
+    check("settings group: on by default", G.GroupOn("settings") == true)
+    G.SetGroup("settings", false)
+    check("settings group: off = the options window stays English", F.GameUIExtra("Lock Action Bars", "SettingsPanel") == nil)
+    check("settings group: reads off", G.GroupOn("settings") == false)
+    G.SetGroup("settings", true)
+    check("settings group: on again", F.GameUIExtra("Lock Action Bars", "SettingsPanel") ~= nil and G.GroupOn("settings") == true)
+    check("settings group: has a panel label", F.L.PN.gu_settings ~= nil and F.L.PN.gu_settings ~= "")
+    check("settings group: has a preview sample", F.Preview and F.Preview.SAMPLES and F.Preview.SAMPLES.settings ~= nil)
+    check("settings rows: Target Self", F.GameUIExtra("Target Self", "SettingsPanel") ~= nil)
+    check("settings rows: Camera Zoom In", F.GameUIExtra("Camera Zoom In", "SettingsPanel") ~= nil)
+end)
+check("settings group tests ran", okG, errG)
 end
 
 print(string.format("%d passed, %d failed (%d files loaded)", passes, fails, nfiles))

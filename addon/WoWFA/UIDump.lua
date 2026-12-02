@@ -179,13 +179,18 @@ local function tooltip(u)
 end
 
 -- the game's own settings data: names, tooltips and the choices of every dropdown, of every
--- page, without opening it. Every step is a guess about the game's API, so every step is guarded;
+-- page, without opening it. The API is Blizzard's own (Blizzard_SettingsPanel.lua):
+-- SettingsPanel:GetAllCategories(), category:GetSubcategories(), SettingsPanel:GetLayout(category),
+-- layout:GetInitializers(), and the row's data (name, tooltip, options). Every step is guarded;
 -- when it finds nothing the clicking above still records what is shown.
 local function settings_pass(u)
     local P = _G.SettingsPanel
+    if type(P) ~= "table" then
+        return 0, 0
+    end
     local cats, seen = {}, {}
     local function add(c)
-        if type(c) == "table" and not seen[c] and type(c.GetLayout) == "function" then
+        if type(c) == "table" and not seen[c] and type(c.GetName) == "function" then
             seen[c] = true
             cats[#cats + 1] = c
             if type(c.GetSubcategories) == "function" then
@@ -198,39 +203,39 @@ local function settings_pass(u)
             end
         end
     end
-    local function from(obj, method)
-        if type(obj) == "table" and type(obj[method]) == "function" then
-            local ok, r = pcall(obj[method], obj)
-            if ok and type(r) == "table" then
-                for _, c in pairs(r) do
-                    add(c)
-                end
+    if type(P.GetAllCategories) == "function" then
+        local ok, r = pcall(P.GetAllCategories, P)
+        if ok and type(r) == "table" then
+            for _, c in ipairs(r) do
+                add(c)
             end
         end
     end
-    from(P, "GetAllCategories")
-    from(P, "GetCategories")
-    from(_G.Settings, "GetAllCategories")
-    if #cats == 0 and type(P) == "table" then
-        for _, v in pairs(P) do
-            if type(v) == "table" then
-                add(v)
-                for _, w in pairs(v) do
-                    add(w)
+    -- the group headers of the category list (Gameplay, Controls, ...)
+    if type(P.GetCategoryList) == "function" then
+        local okc, cl = pcall(P.GetCategoryList, P)
+        if okc and type(cl) == "table" and type(cl.groups) == "table" then
+            for _, g in ipairs(cl.groups) do
+                if type(g) == "table" then
+                    note(u, g.groupText, "group", "cat")
                 end
             end
         end
     end
     local found = 0
     for _, c in ipairs(cats) do
-        if type(c.GetName) == "function" then
-            local ok, name = pcall(c.GetName, c)
-            if ok then
-                note(u, name, "category", "cat")
+        local ok, name = pcall(c.GetName, c)
+        if ok then
+            note(u, name, "category", "cat")
+        end
+        local layout
+        if type(P.GetLayout) == "function" then
+            local okl, l = pcall(P.GetLayout, P, c)
+            if okl and type(l) == "table" then
+                layout = l
             end
         end
-        local okl, layout = pcall(c.GetLayout, c)
-        if okl and type(layout) == "table" and type(layout.GetInitializers) == "function" then
+        if layout and type(layout.GetInitializers) == "function" then
             local oki, inits = pcall(layout.GetInitializers, layout)
             if oki and type(inits) == "table" then
                 for _, init in ipairs(inits) do
@@ -246,6 +251,7 @@ local function settings_pass(u)
                         found = found + 1
                         note(u, data.name, "setting", "set")
                         note(u, data.tooltip, "setting", "settip")
+                        note(u, data.label, "setting", "set")
                         if type(data.options) == "function" then
                             local oko, opts = pcall(data.options)
                             if oko and type(opts) == "table" then

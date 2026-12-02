@@ -1,0 +1,8 @@
+{
+ "id": "0759-release759",
+ "kind": "release",
+ "why": "The owner (2 Dec): the Camp Benefits tooltip was out of order, the game's options window should be fully Persian, fix what the code review found. Draft only, he tests first.",
+ "args": {
+  "notes": "- The game's options window (Esc > Options) is now in Persian: page names, setting names, dropdown choices, key binding names and the description tooltips (about 850 texts). Turn it off with /wowfa optui off. Nothing runs in combat.\n- Buff and spell texts that change (Camp Benefits): each line is translated on its own, so any mix of camp effects shows in Persian; only a part with no translation stays English.\n- Fixed the order of a percent after an English name (Fish Bowl: All Stats 8%).\n- New camp effect lines (all stats, Stamina, Strength, Agility, Intellect, Spirit, Enchanted Lute).\n- Alerts with positional values (%1$s) are translated.\n- New NPC and system lines from the latest reports.\n- /wowfa dump ui also records key binding names and the graphics sliders, and no longer records chat and buff frames.\n- Still English: key names, device names, a few choices players use in English (Combo Points, Big Debuff), texts of other addons."
+ }
+}

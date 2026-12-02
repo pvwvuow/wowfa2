@@ -292,6 +292,155 @@ local function tip_w(tt)
     return nil
 end
 
+-- 1.2.5 (the owner 2 Dec: "this buff changes all the time, it can hold several texts at once, also ones we
+-- translated one by one; many things can be like this"): a text with no row as a whole is put together from
+-- its parts.
+--   * every LINE of a text of several lines is looked up on its own;
+--   * a line "Name: effect" whose effect has a row is the name (as a marker, so the name switch and its colour
+--     apply) and the Persian of the effect;
+--   * on a buff (sents) a line of several sentences is the Persian of each sentence, when all are known.
+-- A line with no Persian is left out (the English text stays as it is, the Persian lines go under it) and
+-- only THAT part goes in the report, so one row per part covers every combination.
+local CRLF = string.char(13, 10)
+local NAME_FAMS = { { "spell", "sp" }, { "it", "it" }, { "obj", "ob" }, { "npc", "npc" } }
+
+local function trim(s)
+    s = string.gsub(s, "^%s+", "")
+    return (string.gsub(s, "%s+$", ""))
+end
+
+local function row_fa(s, tpl)
+    local k, n = T.NumKey(s)
+    local r = tpl[k]
+    if type(r) ~= "string" then
+        local alts = gender_alts(k)
+        if alts then
+            r = tpl[alts[1]] or tpl[alts[2]]
+        end
+    end
+    if type(r) == "string" then
+        return T.Fill(r, n)
+    end
+    return nil
+end
+
+local function sentences(s)
+    local out, pos = {}, 1
+    while true do
+        local a, b = string.find(s, "[%.!%?] +%u", pos)
+        if not a then
+            break
+        end
+        out[#out + 1] = string.sub(s, pos, a)
+        pos = b
+    end
+    out[#out + 1] = string.sub(s, pos)
+    return out
+end
+
+local function name_marker(en)
+    local names = F.D.names
+    if type(names) ~= "table" or string.find(en, "[|{}]") then
+        return nil
+    end
+    local key = T.NameKey(en)
+    for _, f in ipairs(NAME_FAMS) do
+        local t = names[f[1]]
+        local fa = type(t) == "table" and t[key] or nil
+        if type(fa) == "string" and fa ~= "" and not string.find(fa, "[|{}]") then
+            return "{{" .. f[2] .. ":" .. en .. "|" .. fa .. "}}"
+        end
+    end
+    return nil
+end
+
+-- the Persian of one part (a line or a sentence), or nil and the pieces of it that have no row
+local function part_fa(s, tpl, sents, depth)
+    local fa = row_fa(s, tpl)
+    if fa then
+        return fa, nil
+    end
+    depth = depth or 0
+    local nm, rest = string.match(s, "^(%u[^:]-): (.+)$")
+    if nm and #nm <= 40 and depth < 2 then
+        local efa, emiss = part_fa(rest, tpl, sents, depth + 1)
+        local mk = name_marker(nm)
+        if efa then
+            return (mk or nm) .. ": " .. efa, nil
+        end
+        if mk and sents then
+            return nil, emiss
+        end
+    end
+    if sents then
+        local list = sentences(s)
+        if #list > 1 then
+            local out, miss = {}, {}
+            for _, one in ipairs(list) do
+                one = trim(one)
+                if one ~= "" then
+                    local f1 = row_fa(one, tpl)
+                    if f1 then
+                        local b = string.byte(f1, -1)
+                        if b ~= 46 and b ~= 33 and b ~= 58 and b ~= 63 and b ~= 159 then
+                            f1 = f1 .. "."
+                        end
+                        out[#out + 1] = f1
+                    else
+                        miss[#miss + 1] = one
+                    end
+                end
+            end
+            if #miss == 0 and #out > 0 then
+                return table.concat(out, " "), nil
+            end
+            return nil, miss
+        end
+    end
+    return nil, { s }
+end
+
+-- text: the text of one tooltip line (it can hold line breaks). Returns the Persian of the lines that have
+-- one (nil: none), the pieces with no row, and the number of lines
+local function compose(text, tpl, sents)
+    local out, miss, n = {}, {}, 0
+    for ln in string.gmatch(text, "[^" .. CRLF .. "]+") do
+        ln = trim(plain(ln))
+        if ln ~= "" then
+            n = n + 1
+            local fa, m = part_fa(ln, tpl, sents)
+            if fa then
+                out[#out + 1] = fa
+            else
+                for _, x in ipairs(m or {}) do
+                    miss[#miss + 1] = x
+                end
+            end
+        end
+    end
+    if #out == 0 then
+        return nil, miss, n
+    end
+    return table.concat(out, string.char(10)), miss, n
+end
+
+local function note_parts(tt, list, name)
+    if type(list) ~= "table" or recipe(name) then
+        return
+    end
+    for _, s in ipairs(list) do
+        if #s > (tt.wfaMiss or 30) and not item_line(s) then
+            F:Miss("tpl", (T.NumKey(s)), s, name)
+        end
+    end
+end
+
+-- the buff audit (Auras.lua) asks: is this text handled part by part (shown, or its parts noted)?
+function F.TextComposed(text)
+    local fa, miss, n = compose(text, F.D.tpl or {}, true)
+    return fa ~= nil or not (n == 1 and #miss == 1 and miss[1] == trim(plain(text)))
+end
+
 local function spell_tip(modId, tt, data)
     if tt and tt.wfaScan then
         return -- the /wowfa dump scanner tooltip: we export English, never translate it
@@ -337,7 +486,7 @@ local function spell_tip(modId, tt, data)
     if faName == nil and not string.find(name, "^%d") and not has_fa(name) and not recipe(name) then
         F:Miss("spell", T.NameKey(name), name) -- rc3 update watch (Core F:Miss)
     end
-    local found, srcOf = {}, {}
+    local found, srcOf, addOnly = {}, {}, {}
     for i = 2, #lines do
         local text = plural(lines[i])
         if text ~= "" and #text > (tt.wfaMin or 8) and not has_fa(text) then
@@ -382,6 +531,16 @@ local function spell_tip(modId, tt, data)
                     pre = table.concat(outp, "\n")
                 end
             end
+            -- 1.2.5: no row as a whole, and not every line has one: the parts that do (compose above)
+            local part, cmiss, cn = false, nil, 0
+            if not fa and not lst and not pre then
+                local cfa
+                cfa, cmiss, cn = compose(text, tpl, tt.wfaMin ~= nil)
+                if cfa then
+                    pre = cfa
+                    part = #cmiss > 0
+                end
+            end
             if lst then
                 for _, s in ipairs(lst) do
                     found[#found + 1] = s
@@ -390,6 +549,12 @@ local function spell_tip(modId, tt, data)
             elseif fa or pre then
                 found[#found + 1] = pre or T.Fill(fa, nums)
                 srcOf[#found] = i
+                if part then
+                    addOnly[i] = true -- some lines have no Persian: the English stays, the Persian goes under it
+                    note_parts(tt, cmiss, name)
+                end
+            elseif cmiss and tt.wfaMin ~= nil and not (cn == 1 and #cmiss == 1 and cmiss[1] == trim(plain(text))) then
+                note_parts(tt, cmiss, name) -- a buff of several parts: each part with no row is noted on its own
             elseif #text > (tt.wfaMiss or 30) and not recipe(name) and not item_line(text) then
                 -- rc4: description-sized lines only (cost / range / cast header
                 -- rows are short; they belong to the in-place settings v2 work)
@@ -443,7 +608,7 @@ local function spell_tip(modId, tt, data)
             end
             for _, i in ipairs(order) do
                 local txt = table.concat(byLine[i], "\n")
-                local fs = i > 0 and line_fs(tt, i, lines[i]) or nil
+                local fs = (i > 0 and not addOnly[i]) and line_fs(tt, i, lines[i]) or nil
                 local ok = false
                 if fs then
                     ok = pcall(T.TipSet, tt, fs, txt, nil, "Left")

@@ -232,9 +232,34 @@ end
 -- ------------------------------------------------------------------- bidi
 local MIRROR = { ["("] = ")", [")"] = "(", ["["] = "]", ["]"] = "[", ["{"] = "}", ["}"] = "{", ["<"] = ">", [">"] = "<" }
 
+-- 1.2.5 (the owner 2 Dec: "Fish Bowl: All Stats 8٪ افزایش" showed the ٪ in front of Fish): the Persian percent
+-- sign is an Arabic-script character, so it was cut off its number when that number sits in a Latin run
+-- ("All Stats 8"). True when the sign follows a number whose last strong neighbour is a Latin letter: the
+-- sign then stays with the number. After Persian text nothing changes.
+local function latin_number_before(cps, idx)
+    local c = cps[idx - 1]
+    if not (c and ((c >= 0x30 and c <= 0x39) or (c >= 0x6F0 and c <= 0x6F9) or (c >= 0x660 and c <= 0x669))) then
+        return false
+    end
+    for j = idx - 2, 1, -1 do
+        c = cps[j]
+        if (c >= 0x41 and c <= 0x5A) or (c >= 0x61 and c <= 0x7A) then
+            return true
+        end
+        local digit = (c >= 0x6F0 and c <= 0x6F9) or (c >= 0x660 and c <= 0x669)
+        if not digit and is_arabic(c) then
+            return false
+        end
+    end
+    return false
+end
+
 local function classify(cps, idx)
     local cp = cps[idx]
     if is_alnum(cp) then
+        return "L"
+    end
+    if cp == 0x66A and latin_number_before(cps, idx) then
         return "L"
     end
     if is_arabic(cp) then

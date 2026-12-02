@@ -1412,5 +1412,69 @@ local okBd, errBd = pcall(function()
 end)
 check("bidi tests ran", okBd, errBd)
 
+-- 1.2.5: the Persian percent sign of a number in a Latin run, and a text put together from its parts
+do
+    local okC, errC = pcall(function()
+        local Shape = WoWFA_Shape
+        local s1 = Shape.line("Fish Bowl: All Stats 8٪ افزایش یافته است.")
+        check("bidi: the Persian percent sign stays with a number of a Latin run",
+            string.find(s1, "Fish Bowl: All Stats 8٪", 1, true) ~= nil, s1)
+        local s2 = Shape.line("افزایش 8٪ است")
+        check("bidi: the Persian percent sign after Persian text is as before",
+            string.find(s2, "٪8", 1, true) ~= nil, s2)
+        local NL = string.char(10)
+        local keepDisp, keepMin, keepMiss = F.db.disp, GameTooltip.wfaMin, GameTooltip.wfaMiss
+        F.db.disp = { title = 2, desc = 2 }
+        D.tpl["zz gained the following test benefits:"] = "مزایای آزمایشی:"
+        D.tpl["zz power increased by #%"] = "قدرت {0}٪ بیشتر"
+        D.tpl["zz speed increased by #"] = "سرعت {0} واحد بیشتر"
+        local hadName = D.names.spell["zz test bowl"]
+        D.names.spell["zz test bowl"] = "کاسهٔ آزمایشی"
+        local function tip(text, buff)
+            GameTooltip:Hide()
+            GameTooltip:ClearLines()
+            GameTooltip:AddLine(skey)
+            GameTooltip:AddLine(text)
+            if buff then
+                GameTooltip.wfaMin, GameTooltip.wfaMiss = 2, 3
+            end
+            RunTip("Spell", GameTooltip, nil)
+            GameTooltip.wfaMin, GameTooltip.wfaMiss = nil, nil
+            return GameTooltip:TipLines()
+        end
+        local unknown = "Zz nothing known here at all, not one row."
+        local base = #tip(unknown)
+        F:ClearMiss()
+        local unknown2 = "Zz this other line has no row either, friend."
+        local ls = tip("Zz gained the following test benefits:" .. NL .. "Zz Power increased by 8%." .. NL .. unknown2)
+        check("a text of several lines shows the lines that have a row", #ls == base + 2 and non_ascii(ls[#ls]),
+            #ls .. " vs base " .. base .. " / " .. table.concat(ls, " / "))
+        local nm = 0
+        for _, e in pairs(F.db.miss or {}) do
+            if e.k == "tpl" then
+                nm = nm + 1
+            end
+        end
+        check("only the line with no row is noted as a miss", nm == 1, nm)
+        ls = tip("Zz Power increased by 8%. Zz Speed increased by 12.", true)
+        check("a buff line of two known sentences is put together", #ls == base + 1 and non_ascii(ls[#ls]),
+            #ls .. " vs base " .. base .. " / " .. table.concat(ls, " / "))
+        ls = tip("Zz Power increased by 8%. Zz Speed increased by 12.")
+        check("a spell line of two sentences with no row stays whole", #ls == base, #ls .. " vs base " .. base)
+        ls = tip("Zz Test Bowl: Zz Power increased by 8%.")
+        check("a line Name: effect is the name and the Persian of the effect", #ls == base + 1 and non_ascii(ls[#ls]),
+            #ls .. " vs base " .. base .. " / " .. table.concat(ls, " / "))
+        D.tpl["zz gained the following test benefits:"] = nil
+        D.tpl["zz power increased by #%"] = nil
+        D.tpl["zz speed increased by #"] = nil
+        D.names.spell["zz test bowl"] = hadName
+        F.db.disp = keepDisp
+        GameTooltip.wfaMin, GameTooltip.wfaMiss = keepMin, keepMiss
+        GameTooltip:Hide()
+        GameTooltip:ClearLines()
+    end)
+    check("compose tests ran", okC, errC)
+end
+
 print(string.format("%d passed, %d failed (%d files loaded)", passes, fails, nfiles))
 os.exit(fails == 0 and 0 or 1)

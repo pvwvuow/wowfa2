@@ -1,0 +1,1 @@
+{"id": "0761-grep-groups", "kind": "script", "why": "2 Dec: two old tests count the window groups (7) and the new-tag page; find what they read", "args": {"module": "src_grep", "args": {"grep": ["lists 7 groups", "hides the pill for good", "module lists"], "ctx": 16, "limit": 8}}}

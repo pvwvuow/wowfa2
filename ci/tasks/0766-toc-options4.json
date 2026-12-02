@@ -1,0 +1,1 @@
+{"id": "0766-toc-options4", "kind": "edit", "why": "2 Dec: load Locale_Options4.lua (key bindings, graphics settings and their tooltips)", "args": {"ops": [{"file": "addon/WoWFA/WoWFA_Forever.toc.in", "old": "Locale_Options3.lua", "new": "Locale_Options3.lua\nLocale_Options4.lua", "count": 1}]}}

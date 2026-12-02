@@ -170,7 +170,12 @@ end
 
 local function lookup(text, scope)
     local s = scope and scoped[scope]
-    return (s and s[text]) or exact[text]
+    local fa = (s and s[text]) or exact[text]
+    -- the options window has its own rows (Modules/Options.lua): asked only when no row here knows the text
+    if fa == nil and scope and F.GameUIExtra then
+        fa = F.GameUIExtra(text, scope)
+    end
+    return fa
 end
 
 local function translate(text, scope)

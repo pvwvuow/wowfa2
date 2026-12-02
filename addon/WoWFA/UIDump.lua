@@ -189,8 +189,8 @@ local function deep(u, t, depth, budget, seen)
     end
     seen[t] = true
     budget.n = budget.n + 1
-    if type(t.GetName) == "function" and type(t.GetVariable) == "function" then
-        local ok, nm = pcall(t.GetName, t)
+    if type(t.GetVariable) == "function" then
+        local ok, nm = true, rawget(t, "name")
         if ok then
             note(u, nm, "setting", "set")
         end
@@ -250,8 +250,8 @@ local function extra_pass(u)
         local t = type(P) == "table" and P[key] or nil
         if type(t) == "table" then
             for _, s in pairs(t) do
-                if type(s) == "table" and type(s.GetName) == "function" then
-                    local ok, nm = pcall(s.GetName, s)
+                if type(s) == "table" then
+                    local ok, nm = true, rawget(s, "name")
                     if ok and type(nm) == "string" then
                         note(u, nm, "setting", "set")
                         n = n + 1
@@ -290,7 +290,7 @@ local function settings_pass(u)
             seen[c] = true
             cats[#cats + 1] = c
             if type(c.GetSubcategories) == "function" then
-                local ok, subs = pcall(c.GetSubcategories, c)
+                local ok, subs = true, rawget(c, "subcategories")
                 if ok and type(subs) == "table" then
                     for _, s in pairs(subs) do
                         add(s)
@@ -300,7 +300,7 @@ local function settings_pass(u)
         end
     end
     if type(P.GetAllCategories) == "function" then
-        local ok, r = pcall(P.GetAllCategories, P)
+        local ok, r = true, type(P.CategoryList) == "table" and rawget(P.CategoryList, "allCategories") or nil
         if ok and type(r) == "table" then
             for _, c in ipairs(r) do
                 add(c)
@@ -309,7 +309,7 @@ local function settings_pass(u)
     end
     -- the group headers of the category list (Gameplay, Controls, ...)
     if type(P.GetCategoryList) == "function" then
-        local okc, cl = pcall(P.GetCategoryList, P)
+        local okc, cl = true, P.CategoryList
         if okc and type(cl) == "table" and type(cl.groups) == "table" then
             for _, g in ipairs(cl.groups) do
                 if type(g) == "table" then
@@ -320,25 +320,25 @@ local function settings_pass(u)
     end
     local found = 0
     for _, c in ipairs(cats) do
-        local ok, name = pcall(c.GetName, c)
+        local ok, name = true, rawget(c, "name")
         if ok then
             note(u, name, "category", "cat")
         end
         local layout
         if type(P.GetLayout) == "function" then
-            local okl, l = pcall(P.GetLayout, P, c)
+            local okl, l = true, type(P.categoryLayouts) == "table" and P.categoryLayouts[c] or nil
             if okl and type(l) == "table" then
                 layout = l
             end
         end
         if layout and type(layout.GetInitializers) == "function" then
-            local oki, inits = pcall(layout.GetInitializers, layout)
+            local oki, inits = true, rawget(layout, "initializers")
             if oki and type(inits) == "table" then
                 for _, init in ipairs(inits) do
                     local data
                     if type(init) == "table" then
                         if type(init.GetData) == "function" then
-                            local okd, d = pcall(init.GetData, init)
+                            local okd, d = false, nil
                             data = okd and d or nil
                         end
                         data = data or init.data
@@ -350,7 +350,7 @@ local function settings_pass(u)
                         note(u, data.label, "setting", "set")
                         pcall(deep, u, data, 0, { n = 0 }, {})
                         if type(data.options) == "function" then
-                            local oko, opts = pcall(data.options)
+                            local oko, opts = false, nil -- 1.2.4: no call into the game's settings code (taint); the dropdowns are read when opened
                             if oko and type(opts) == "table" then
                                 for _, o in pairs(opts) do
                                     if type(o) == "table" then

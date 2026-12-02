@@ -40,6 +40,8 @@ end
 -- db.guiOff[group] = true turns one group off. A window that is in no group is always on.
 local GROUPS = {
     menu = { "GameMenuFrame", "TimeManagerFrame", "MacroFrame" },
+    -- 1.2.4 (the owner 2 Dec): the options window is a group too; its switch is the options-window switch (F.db.optUi)
+    settings = { "SettingsPanel" },
     char = { "CharacterFrame", "PaperDollFrame", "PetPaperDollFrame", "ReputationFrame", "SkillFrame",
         "HonorFrame", "TokenFrame", "SpellBookFrame", "DressUpFrame", "InspectFrame",
         "PetStableFrame", "TabardFrame" },
@@ -52,7 +54,7 @@ local GROUPS = {
     finder = { "LFGParentFrame", "PVEFrame", "PVPFrame", "BattlefieldFrame", "ArenaFrame",
         "WorldStateScoreFrame" },
 }
-local GROUP_IDS = { "menu", "char", "bags", "social", "mail", "shops", "finder" }
+local GROUP_IDS = { "menu", "char", "bags", "social", "mail", "shops", "finder", "settings" }
 local GROUP_OF = {}
 for gid, list in pairs(GROUPS) do
     for _, n in ipairs(list) do
@@ -67,6 +69,9 @@ local dirty = false -- a group switch was used in combat: restore and scan again
 local function group_on(scope)
     local g = scope and GROUP_OF[scope]
     local off = F.db and F.db.guiOff
+    if g == "settings" then
+        return not F.db or F.db.optUi ~= false
+    end
     return not (g and type(off) == "table" and off[g])
 end
 
@@ -580,6 +585,15 @@ local function group_set(id, v)
     if not (db and GROUPS[id]) then
         return
     end
+    if id == "settings" then
+        -- the options window: the same switch as /wowfa optui (Modules/Options.lua)
+        if F.OptUI and F.OptUI.Set then
+            F.OptUI.Set(v and true or false)
+        else
+            db.optUi = v and true or false
+        end
+        return
+    end
     if type(db.guiOff) ~= "table" then
         db.guiOff = {}
     end
@@ -588,6 +602,9 @@ local function group_set(id, v)
 end
 
 local function group_get(id)
+    if id == "settings" then
+        return not (F.db and F.db.optUi == false)
+    end
     if id == "ah" then
         return false -- 1.2.3 (the owner 28 Nov): the auction house is off for now
     end

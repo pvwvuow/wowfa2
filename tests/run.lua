@@ -1484,6 +1484,27 @@ do
         fn(check, F)
     end)
     check("optui tests ran", okO, errO)
+local okG, errG = pcall(function()
+    local G = F.GameUI
+    local listed = false
+    for _, g in ipairs(G.Groups) do
+        if g == "settings" then
+            listed = true
+        end
+    end
+    check("settings group: listed with the other window groups", listed)
+    check("settings group: on by default", G.GroupOn("settings") == true)
+    G.SetGroup("settings", false)
+    check("settings group: off = the options window stays English", F.GameUIExtra("Lock Action Bars", "SettingsPanel") == nil)
+    check("settings group: reads off", G.GroupOn("settings") == false)
+    G.SetGroup("settings", true)
+    check("settings group: on again", F.GameUIExtra("Lock Action Bars", "SettingsPanel") ~= nil and G.GroupOn("settings") == true)
+    check("settings group: has a panel label", F.L.PN.gu_settings ~= nil and F.L.PN.gu_settings ~= "")
+    check("settings group: has a preview sample", F.Preview and F.Preview.SAMPLES and F.Preview.SAMPLES.settings ~= nil)
+    check("settings rows: Target Self", F.GameUIExtra("Target Self", "SettingsPanel") ~= nil)
+    check("settings rows: Camera Zoom In", F.GameUIExtra("Camera Zoom In", "SettingsPanel") ~= nil)
+end)
+check("settings group tests ran", okG, errG)
 end
 
 print(string.format("%d passed, %d failed (%d files loaded)", passes, fails, nfiles))

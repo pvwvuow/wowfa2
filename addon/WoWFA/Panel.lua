@@ -41,7 +41,7 @@ local NEWREL = "1.2.0"
 -- 1.2.2 (the owner 27 Nov): TWO tags. "new" (orange) = the section / page itself is new. "upd" (green,
 -- Persian "update") = an OLD section / page got something new or changed inside. A page tag goes away
 -- once the page is opened, a section tag once the player has used a row of that section.
-local NEW_PAGES = { game = "1.2.2", health = "1.2.2", quests = "1.2.2" } -- page -> the release that put something new in it
+local NEW_PAGES = { game = "1.2.4", health = "1.2.2", quests = "1.2.2" } -- page -> the release that put something new in it
 local PAGE_KIND = { game = "upd", health = "upd", quests = "upd" }       -- page -> "new" or "upd"
 
 local function new_pill(parent, kind)
@@ -1118,7 +1118,7 @@ local function build()
     for _, gid in ipairs(F.GameUI and F.GameUI.Groups or {}) do
         local gt = tog(PN["gu_" .. gid] or gid, nil,
             function() return F.GameUI.GroupOn(gid) end,
-            function(v) F.GameUI.SetGroup(gid, v) end)
+            function(v) F.GameUI.SetGroup(gid, v) end, gid == "settings" and "settings" or nil)
         gt.dimIf = function() return F.db.gameUi == false end
         panel.guiG[gid] = gt
     end

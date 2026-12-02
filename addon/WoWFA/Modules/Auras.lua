@@ -117,6 +117,9 @@ local function aura_audit(tt)
                     else
                         known = (F.D.tpl or {})[key] ~= nil
                     end
+                    if not known and i > 1 and F.TextComposed and F.TextComposed(text) then
+                        known = true -- 1.2.5: put together from its parts, the parts are noted there (Spells.lua)
+                    end
                     if not known then
                         path = path or owner_names(tt)
                         F:Miss("aura", key, p, path .. "#" .. i)

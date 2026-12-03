@@ -1,0 +1,1 @@
+{"id": "0770-ui4-names", "kind": "edit", "why": "3 Dec: load Locale_UI4.lua (status line 763)", "args": {"ops": [{"file": "addon/WoWFA/WoWFA_Forever.toc.in", "old": "Locale_UI3.lua", "new": "Locale_UI3.lua\nLocale_UI4.lua", "count": 1}]}}

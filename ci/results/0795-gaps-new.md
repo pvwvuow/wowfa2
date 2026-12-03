@@ -1,0 +1,404 @@
+## task 0795-gaps-new (script)
+
+**GREEN**
+
+
+### Reports
+
+- byyxcu4pkf: 74 lines
+- jev6tyrusn: 0 lines
+- tajpeaxp5w: 198 lines
+- 275h5v2hfq: 16 lines
+- 3tp94i5exf: 183 lines
+- 8d3t5w6shb: 77 lines
+- e3pzq29gkr: 182 lines
+- ept8reskfy: 51 lines
+- qgtivsph8t: 58 lines
+- zj5xcwzty7: 89 lines
+
+### Still English (384), already Persian (180)
+
+- `aura` x818 BuffFrame<UIParent#2 | Gained the following camp benefits: / Fish Bowl: All stats increased by 8%. /
+- `aura` x772 DebuffFrame<UIParent#1 | Ghoul Plague
+- `aura` x768 DebuffFrame<UIParent#3 | Movement speed reduced by 20%. / Physical and magical damage dealt is reduced by 25.
+- `quest` x720 detail | Remote Contact
+- `tpl` x660 Cooking | Allows a cook to make amazing recipes up to a maximum potential skill of 300.
+- `aura` x588 BuffFrame<UIParent#2 | Gained the following camp benefits: / Fish Bowl: All stats increased by 8%. / Lodestone: Melee Attack Power increased by 67. /
+- `aura` x576 DebuffFrame<UIParent#1 | Corrosive Acid
+- `aura` x568 DebuffFrame<UIParent#2 | Armor reduced by 768.
+- `quest` x324 detail | Gritty Business
+- `aura` x308 DebuffFrame<UIParent#2 | Armor reduced by 1,152. / Cannot use stealth or invisibility.
+- `quest` x236 detail | Witch Doctor Ti'ik
+- `quest` x220 list | Head Scratcher
+- `quest` x206 detail | Final Death
+- `quest` x195 list | Rubble Rummage
+- `quest` x195 list | Windswept Wards
+- `quest` x175 list | Herbs for the Bruised and Weary
+- `quest` x165 detail | Siphoned Ephemeral Essence
+- `quest` x150 list | Flags of Our Forebears
+- `aura` x138 BuffFrame<UIParent#1 | Remorseless
+- `quest` x138 detail | Maerion's Misery
+- `quest` x135 detail | Drawing Down the Malevolent
+- `aura` x134 BuffFrame<UIParent#2 | Critical strike chance for your next Sinister Strike, Backstab, Ambush, Mutilate, or Ghostly strike increased by 40%.
+- `quest` x132 detail | Feathers in Flight
+- `npc` x129  | Defiling Hound
+- `spell` x127  | Throw
+- `tpl` x127 Throw | Hurl a thrown weapon at the target.
+- `quest` x123 detail | Eyes of the Watchers
+- `quest` x108 detail | Show Me the Money!
+- `quest` x107 detail | Stemming the Demon Tide
+- `quest` x103 list | Barkskin Beginnings
+- `quest` x97 detail | Kits and Cats
+- `aura` x96 BuffFrame<UIParent#2 | In a Forest or Grassland area, damage and healing done by magical spells and effects increased by an additional 16.
+- `aura` x96 BuffFrame<UIParent#1 | Stolen Power
+- `npc` x96  | Deadwood Totemic
+- `quest` x93 list | Now We're Cooking
+- `quest` x92 detail | Fragments of the Pylons
+- `npc` x90 objective | Deadwood Den Guardian
+- `npc` x90 objective | Felguard Sentinel
+- `quest` x89 list | On the Other Side
+- `quest` x88 list | Lifted by Legacy
+- `quest` x87 detail | Deal Dread to Deadwood
+- `quest` x84 list | Aid from Moonglade
+- `quest` x84 list | Crystalline Elements
+- `zone` x84  | The Salty Sailor Tavern
+- `quest` x83 list | Essence of Seeping Slimes
+- `quest` x83 list | The Dark Crystal
+- `quest` x82 detail | Highfeather Helper
+- `quest` x82 detail | Sacred Refreshment
+- `quest` x77 detail | Lost for Words
+- `quest` x74 list | To the Summit of Eternity
+- `npc` x73  | Eternal Sentry
+- `quest` x70 detail | Strange Pylons
+- `quest` x65 detail | Blind Vengeance
+- `npc` x64  | Deadwood Fel-Tender
+- `quest` x64 detail | Blight No More
+- `npc` x61  | Fleshflay Ravener
+- `aura` x60 BuffFrame<UIParent#1 | Authority
+- `aura` x60 BuffFrame<UIParent#2 | In a Forest or Grassland area, Attack Power increased by an additional 28.
+- `quest` x60 detail | Sawyer's Legacy
+- `tpl` x59 Astral Recall | Yanks the caster through the twisting nether back to Gadgetzan.  Speak to an Innkeeper in a different place to change your home location.
+- `tpl` x56 Astral Recall | Yanks the caster through the twisting nether back to Revantusk Village.  Speak to an Innkeeper in a different place to change your home location.
+- `quest` x50 detail | Tribal Colors
+- `aura` x48 BuffFrame<UIParent#2 | Increases armor by 40 and increases health regeneration by 3 health per 5 sec.
+- `dlg` x46 Smith Slagtree | If it's broke, Slagtree can fix it!
+- `quest` x46 detail | Barkbound Blessings
+- `quest` x44 list | Balance Through Strength
+- `dlg` x43 Chief Engineer Bilgewhizzle | $n name's Bilgewhizzle, and I am the chief engineer of the Gadgetzan Water Company. What can I assist you with?
+- `aura` x40 DebuffFrame<UIParent#1 | Infected Wound
+- `dlg` x38 Huntsman Markhor | Zul'jin shall return one day, tauren. Mark my words. Until then, we all hold our positions and do what we can to keep the forest troll population intact. With that said, as master huntsman of Revantusk Village, it is my responsibility to insure that the world around us is safe for habitation. $n bea [CUT]
+- `npc` x35  | Hyjal Owl
+- `aura` x34 BuffFrame<UIParent#2 | Your Agility is increased by 10. Experience gained from kills increased by 5%.
+- `npc` x30 objective | Bethra'zel
+- `npc` x30 objective | Mazzogore
+- `tpl` x30 Astral Recall | Yanks the caster through the twisting nether back to Ratchet.  Speak to an Innkeeper in a different place to change your home location.
+- `tip` x29 TrainerSpellsProfessionsTab<ProfessionsF | TrainerSpells
+- `tpl` x29  | Yanks the caster through the twisting nether back to Camp Mojache.  Speak to an Innkeeper in a different place to change your home location.:: Astral Recall
+- `aura` x28 BuffFrame<UIParent#2 | Reduces the cast time and Mana cost of your next Lightning Bolt spell by 60%.
+- `quest` x27 detail | Meet the Elders
+- `dlg` x26 Marvon Rivetseeker | I know, I know, I'm out here in the middle of nowhere! My home is actually in Ratchet, but after crashing my zeppelin here, I thought I might as well start the research I came here to do!
+- `dlg` x26 Master Gadrin | There is something you wish to discuss, shaman... come, sit by me.
+- `npc` x25  | Forgotten Soldier
+- `quest` x25 detail | Blademaster's Bonfires
+- `quest` x25 detail | Tarnished Treasures
+- `quest` x24 detail | Anywhere But Here
+- `zone` x24  | Valley of Wisdom
+- `aura` x22 BuffFrame<UIParent#2 | Causes 158 Nature damage to attacker on hit.
+- `dlg` x22 Primal Torntusk | Welcome to Revantusk Village, stranger. I am Primal Torntusk, leader of the Revantusk trolls.
+- `dlg` x21 Talo Thornhoof | Listen to the stories of an elder. $n. I have many to speak of...
+- `npc` x21  | Wormwing Harpy
+- `quest` x21 detail | Yashiro's Windwalk
+- `dlg` x20 Katoom the Angler | Fishing is just so pleasant, mon. You know? I owe my state of bliss to my mentor, the greatest angler in the whole world - Nat Pagle. Have you heard of him, mon? If you be looking for enlightenment, Nat Pagle be the one who gonna show you the way.
+- `dlg` x20 Krazek | Rogue, eh? I am Krazek, Baron Revilgaz's secretary. I know everything about the goings on in this jungle and beyond. Perhaps you'd be interested in knowing the going price on oil in Ratchet? No? Looking for work, maybe? I can help you there.
+- `zone` x20  | The Salty Sailor
+- `dlg` x18 Apothecary Lydon | We are but so close to developing the New Plague that our Dark Lady desires with such fervor.
+- `npc` x18  | Chagrak Hammerstrike
+- `npc` x18  | Wormwing Windwitch
+- `quest` x18 list | Farsight Guided
+- `aura` x16 BuffFrame<UIParent#2 | Gained the following camp benefits: / Lodestone: Melee Attack Power increased by 67. /
+- `aura` x16 BuffFrame<UIParent#2 | Movement speed increased by 2%.
+- `aura` x16 BuffFrame<UIParent#2 | Your next Energy ability has its Energy cost reduced by 10.
+- `dlg` x16 Yeh'kinya | Greetings, shaman. Though time and drink have dulled my outer senses, my inner eyes remain strong.
+- `dlg` x16 Mystic Yayo'jin | Mystical goods and commodities is my business, stranger.
+- `quest` x16 detail | Fetid Corruption
+- `quest` x16 list | Grain of Memory
+- `quest` x16 detail | Oasis
+- `quest` x15 list | A Revenge Now Bitter
+- `dlg` x14 Call to Arms! | Jobs/Lost & Found/Wanted:
+- `dlg` x14 Lard | Lard keep peace here. Lard also sell fish. Want fish?
+- `quest` x14 list | The Western Post
+- `npc` x13  | Predatory Hyjal Stag
+- `dlg` x12 Otho Moji'ko | I've got all the cooking supplies you'll ever need, mon!
+- `dlg` x12 Baron Revilgaz | Welcome to Booty Bay, partner. I hope your stay in my town is enjoyable and uneventful - emphasis on the latter. We've got plenty of drink if you're thirsty, and plenty of bouncers if you're antsy. Now then... what can this humble servant of the Steamwheedle Cartel do for you? Better still - what ca [CUT]
+- `npc` x12  | Brerufa
+- `quest` x12 detail | Trail Assist
+- `tpl` x12 Shatter Curse | Instantly removes all Curses and Banes, and reduces all Magical damage taken by 5% for 8 sec.
+- `tpl` x12 Astral Recall | Yanks the caster through the twisting nether back to Booty Bay.  Speak to an Innkeeper in a different place to change your home location.
+- `dlg` x11 Deputy Willem | Hello there, warlock. Normally I'd be out on the beat looking after the folk of Stormwind, but a lot of the Stormwind guards are fighting in other lands. So here I am, deputized and offering bounties when I'd rather be on patrol...
+- `dlg` x11 Trenton Lighthammer | Sul'thraze... the first time I heard the word uttered I was around your age. It meant nothing to me then, as it means nothing to you now. It was not until a warband of trolls coming from Zul'Farrak laid waste to the land that I understood... and feared. Many will tell you that the Splitblade of Suff [CUT]
+- `quest` x11 detail | A Rest Without Pain
+- `aura` x10  | Causes 158 Nature damage to attacker on hit.:: BuffFrame<UIParent#2
+- `dlg` x10 Zet'gan | Dem great battles come an' go. Now alls we left wit be da pains o' war and da cleanup needed to make sure none of them scourge be creepin' towards us no longer.
+- `dlg` x10 Elder Torntusk | Get the key and unlock these chains! Hitah'ya the Keeper holds it... back of cave...
+- `dlg` x10 Brerufa | We are last of our kind. Barkskin still stand, with no rot like Deadwood. Yet same doom weigh on us. You folk think all furbolg foul. Doubt makes hearts hard. My kin strike at all who come near, in fear of tricks. But, you may walk soft, show true, grow trust. Prove self strong. Then Barkskin call y [CUT]
+- `dlg` x10 Karus | Would you rather trust your goods with a goblin?
+- `npc` x10  | Brie
+- `npc` x10  | Child of Tortolla
+- `npc` x10  | Scourge Reanimator
+- `npc` x10  | Zarrat Wormwing
+- `quest` x10 progress | Beads for Brerufa
+- `quest` x10 log | In Demand - Titan Relics
+- `spell` x10  | Shatter Curse
+- `dlg` x9 Rok Orhan | $n Gordunni Ogres encroach upon our lands. We send as many as are willing to face them in the desecrated ruins of Feralas.
+- `dlg` x9 Ortak Lomgok | Aka'Magos, outsider.
+- `dlg` x9 Elder Mistpaw | Barkskin survive because we honor the mountain, and heed what it says. Are you calmenough inside to listen?
+- `zone` x9  | Barkskin Burrow
+- `aura` x8 BuffFrame<UIParent#2 | Gained the following camp benefits: / Enchanted Lute: Armor increased by 211, all attributes increased by 9, and all resistances increased by 12. / Fish Bowl: All stats increased by 8%. /
+- `dlg` x8 Arch Druid Hamuul Runetotem | $n earth keeps many secrets, shaman; it is our duty to ensure that those that must remain a secret for the good of all stays as such.
+- `dlg` x8 Rumstag Proudstrider | Hail brother... I'd like a moment of your time, if I may. We tauren have endured much in our trials and tribulations in establishing our homeland. We now find ourselves in a dire shortage of cloth. If you have the materials to spare, I ask that you please donate them. You certainly would earn the gr [CUT]
+- `dlg` x8 Marshal McBride | Hey, citizen! You look like a stout one. We guards are spread a little thin out here, and I could use your help...
+- `dlg` x8 Kebok | Well, hello there. You seem like you wouldn't be opposed to making some coin, hm? I can tell from the look in your eyes. I am Mogul Kebok, overseer of operations in Azeroth, and if it is riches you seek, perhaps I can make arrangements.
+- `dlg` x8 Zixil | What do you want?
+- `quest` x8 detail | Spear of the Skylord
+- `tpl` x8 Firebolt | Deals 5 to 8 Fire damage to a target.
+- `tpl` x8 Astral Recall | Yanks the caster through the twisting nether back to The Crossroads.  Speak to an Innkeeper in a different place to change your home location.
+- `alert` x7  | Must have a Melee Weapon equipped in the main hand
+- `aura` x7 BuffFrame<UIParent#1 | Resting
+- `dlg` x7 Crank Fizzlebub | What what?!? We all have profit to make... and we won't do it by standing idle.
+- `npc` x7  | Yashiro
+- `quest` x7 detail | Past Wing and Claw
+- `quest` x7 detail | Wrap Return
+- `tip` x7 TrainerSpellsScrollBox<TrainerSpellsFram | Not Yet Available
+- `tip` x7 Talented<LegacySystemFrame<UIParent | Talented
+- `alert` x6  | No nearby herbs to cultivate.
+- `dlg` x6 Siln Skychaser | $n spirits have guided you to me. How may I be of service?
+- `dlg` x6 Whuut | Can't help you. You know more about potions than I do. Besides, I have pots to watch. Talk to Yelmak over there. He knows a lot about potions.
+- `dlg` x6 Gorkas | Can't you see I'm fishing here!
+- `dlg` x6 Nixxrax Fillamug | First drink's on me! $n coin to pay for it, that is. On my hand. From you.
+- `dlg` x6 Oglethorpe Obnoticus | Hello there lad... the name's Oglethorpe and I may be responsible for one of the amazing gnomish devices you might possess! If it blew up, then it wasn't me; if it made you rich though, we can discuss royalties! Oh, and if you're from Gnomeregan, you can just take two ninety degree angles, smash the [CUT]
+- `dlg` x6 Maerion Thaelemaches | If this is what we call a victory, it would consume you to know the possible breadth of defeat...
+- `dlg` x6 Doctor Gregory Victor | It is good to see you again, Doctor $n. I have been following your progress and I dare say that it is time you learned some of the more advanced bandaging techniques. Return to me from time to time, as your skill advances, and I shall teach you all that I know.
+- `dlg` x6  | This spirit hovers over its fallen body. Its ghostly eyes pierce through you as it gazes beyond...
+- `dlg` x6 Oglethorpe Obnoticus | Well, if it isn't $n! It's good to see you again; I cannot express my gratitude enough at the help that you've given me and my invention work to date. What can I do for you today?
+- `npc` x6  | Maerion Thaelemaches
+- `npc` x6  | Marrosis
+- `npc` x6  | Mountain Squallclimber
+- `npc` x6  | Qujo
+- `npc` x6  | Sussy
+- `sys` x6 system | You are now the group leader.
+- `dlg` x5 Embroidered Scabbard | An aging, finely detailed leather scabbard rests on the stone.
+- `dlg` x5 Innkeeper Skindle | Come in, come in. Just don't sit too close to the stove. It hasn't exploded yet today, but just to be safe I think you should sit elsewhere.
+- `dlg` x5 Phoebe Highfeather | Greetings, friend. It is good to see new faces on the mountain again, though I wish I could say times were less dire. I would be grateful for any help you can lend, if you are offering aid.
+- `dlg` x5 Osi Mistpaw | I have seen your kind, like folk that make their homes above ours. Our fight is with the Deadwood, not you, one of short-claws.
+- `dlg` x5 Veteran of the Third War | Mortal, thank you. The vitality within you gives me the will to reform what presence of myself I still recognize as my own. Tormented for years with undeath, my entire existence was haunting these hills and shambling endlessly. Tracing back my history with you is gradually helping clear the cobwebs [CUT]
+- `dlg` x5 Private Thorsen | This is a dangerous place, $n. Be careful around here.
+- `dlg` x5 Sergeant Yohwa | You watch where you step around here, son. You might not be a part of our outfit, but that doesn't mean I won't take a cane to you if you fall out of line!
+- `npc` x5  | Barkskin Shaman
+- `npc` x5  | Dala Fairmaw
+- `npc` x5  | Rustleaf Fox
+- `tip` x5 TrainerSpellsScrollBox<TrainerSpellsFram | Available Now
+- `tip` x5 TrainerSpellsScrollBox<TrainerSpellsFram | Coming Soon (Lvl 50)
+- `aura` x4 BuffFrame<UIParent#1 | Greater Agility
+- `book` x4 Empires' Fall p1 | Aside from their shadowy origins, it is clear that the night elves came to power soon after their discovery of the Well of Eternity. Despite the trolls' attempts to keep them from expanding their territories, the night elves built up a mighty empire that expanded rapidly across primordial Kalimdor.
+- `dlg` x4 Krog | $n humans built an inn on the edge of the Barrens. $n Shady Rest, they called it. Weeks ago, it was burned down. $n Warchief told us to leave the humans alone, so long as they didn't cross our borders, but it appears someone violated his wishes. He has put me in charge of getting to the bottom of it [CUT]
+- `dlg` x4 Sian'tsu | Da spirits be strong wit you, mon. What kin dis troll do for ya?
+- `dlg` x4 Jes'rimon | I give you warm greetin's, shaman, as does the Shattered Hand. Do not look so surprised, $n. There be shadows even on the highest perches of Orgrimmar--somethin' must hide there. $n Shattered Hand take that role willingly. Thrall, even in his good heart, acknowledge that the Hand be necessary to ens [CUT]
+- `dlg` x4 Chemist Fuely | Lady Sylvanas has ordered the investigation of some of the natural phenomena of Azeroth. She feels there is something great to be learned from its secretive past. I know not how she learned such things, but I trust her completely, so I will do my best. I am currently investigating slimes, oozes and [CUT]
+- `dlg` x4  | Let me break down a little math for you: "goblin" plus "engineering" equals KNOW HOW, baby. Anyone who tells you otherwise simply doesn't know how to add.
+- `dlg` x4 "Sea Wolf" MacKinley | Oy! You here for a game of knuckles?
+- `dlg` x4 Yashiro | The remains of a clan should be honored, not trodden upon by demons.
+- `npc` x4  | Doomguard Xarkul
+- `npc` x4  | Kala'th
+- `qtext` x4 progress | Legends of the Tidesages / Have you brought something to add to our collection?
+- `qtext` x4 completion | Legends of the Tidesages / Thank you, The. Our knowledge expands through your efforts. / If you discover more magical works that might benefit the library, please bring them to me.
+- `qtext` x4 progress | The Tempest's Weapons / Great battle with de elements, mm? Tings turned out how they was always meant to. / But since you here, what brings you to ol' Bath'rah?
+- `quest` x4 detail | Battle Recall
+- `say` x4 Tooga | Have you heard the one about the ogre, the goblin, and the pirate?
+- `say` x4 Rin'ji | Rin'ji is being attacked!
+- `say` x4 Rin'ji | Rin'ji is free!
+- `say` x4 Unfinished Abomination | UUUUUuuuuurrrgh!!
+- `say` x4 Rin'ji | You find it, you keep it! Don't tell no one that Rin'ji talked to you!
+- `sys` x4 system | Donk Kyousuke declines your group invitation request.
+- `sys` x4 system | [SERVER] Shutdown in 15:00
+- `tip` x4 TrainerSpellsFrame<PlayerSpellsFrame<UIP | Spoiler-free
+- `tip` x4 PlayerSpellsFrame<UIParent | You can't change talents in combat
+- `dlg` x3 Loremaster Dibbs | Hello, $n! What can I do for you?
+- `dlg` x3 Shalla'kal | I'm bored already.
+- `npc` x3  | Bruuz
+- `npc` x3  | Elderwild Alliance Defender
+- `npc` x3 objective | Mana Echo
+- `npc` x3 objective | Saturated Remnant
+- `npc` x3 objective | Seeking Remnant
+- `npc` x3  | Wildbreath Chimaerok
+- `npc` x3  | Witherbeard
+- `npc` x3  | Wormwing Ambusher
+- `npc` x3  | Zet'gan
+- `qtext` x3 progress | Storm, Earth, and Fire / There are many who practice shamanism in this world. It is up to us to ensure that the land is protected from misuse.
+- `sys` x3 system | Alixia Critouioui declines your group invitation.
+- `tpl` x3 Scorpid Sting | Stings the target, reducing the target's chance to hit with attacks by 2% for 1.1 min. Only one Sting per Hunter can be active on any one target.
+- `alert` x2  | Escort OOX-09/HL to the shoreline beyond Overlook Cliff (Complete)
+- `alert` x2  | Escort OOX-17/TN to Steamwheedle Port (Complete)
+- `alert` x2  | Escort Rin'ji to safety (Complete)
+- `alert` x2  | Mail sent.
+- `aura` x2 BuffFrame<UIParent#2 | Increases armor by 263, all attributes by 11 and all resistances by 14.
+- `book` x2 The Twin Empires p1 | About 16,000 years ago (long before the night elves foolishly called down the wrath of the Burning Legion), trolls lorded over much of Kalimdor (then a single continent). There were twin troll empires -- the Gurubashi Empire of the southeastern jungles -- and the Amani Empire of the middle forestlan [CUT]
+- `dlg` x2 Maruke | Can I help you?
+- `dlg` x2 Kala'th | Do not trouble me, mundane one!
+- `dlg` x2 Sam Sarsaparilla | Howdy there, traveler!
+- `dlg` x2 Neeru Fireblade | Listen closely to what you are told and do not quickly trust, or distrust. For even friends serve their own ends, shaman. Our great Warchief knows this, and to prove that there are warlocks within the Horde who do not wish to destroy it from within or gain control over it, I have volunteered to aid [CUT]
+- `dlg` x2 Mary Edras | Only the renownedDoctor Gregory Victor can improve your skill now. He can be found in Arathi Highlands at Hammerfall.
+- `dlg` x2 Drusilla La Salle | The arcane only corrupts those who are weak. Even if you do not follow the path of the warlock, you would do well to remember that.
+- `dlg` x2 Syndicate Documents | This collection of scrolls contains various logistic and strategic information, as well as coded correspondences.
+- `npc` x2  | Arrgrah Stonewall
+- `npc` x2  | Escaped Sheep
+- `npc` x2  | Galvinquam Leafsyre
+- `npc` x2  | Kal'tinzan
+- `npc` x2  | Lisbael Highfeather
+- `npc` x2  | Ortak Lomgok
+- `npc` x2  | Phoebe Highfeather
+- `npc` x2  | Shalla'kal
+- `qtext` x2 completion | A Conqueror's Crown / Look at this! Look at it! What a crown! Befitting of a Khan... but to be worn by Warug. I am pleased. / Are you ready to learn the Magram's newest weapon against our foes?
+- `qtext` x2 progress | A Conqueror's Crown / No crown, no talk!
+- `qtext` x2 details | Dunemaul Dues / A merchant caravan took a wrong turn through the desert and got jumped by the Dunemaul ogres. Only reason they made it out alive is 'cause they tossed some cargo overboard to distract the brutes. / Must be this merchant's got friends with the nobs runnin' ships and zeppelins, 'cause [CUT]
+- `qtext` x2 completion | Dunemaul Dues / Hey, yea, that looks like what had them all rattled. Doesn't look much worse for the wear. Maybe those stiffs will stop breathin' down my neck about lost profits now. / Here, have a little somethin' for the trouble.
+- `qtext` x2 progress | Dunemaul Dues / I can understand why some flashy metal might work to distract one of those oafs, everything they craft is mediogre.
+- `qtext` x2 obj | Dunemaul Dues / Security Chief Bilgewhizzle of Steamwheedle Port in Tanaris wants you to recover a particularly shiny bangle bracelet lost near the Dunemaul ogre compound.
+- `qtext` x2 details | Lost Shipping Crate / <A handwritten label appears on the side of the crate. On the right side is a map with a large red circle along a southeastern shoreline north of a poorly drawn temple surrounded by water and some kind of winged creatures. On the left is a note in massive font.> / PROPERTY OF [CUT]
+- `qtext` x2 obj | Lost Shipping Crate / Deliver the Lost Shipping Crate to Friz Frazzlespark at Powderfuse Port in the Riverglades.
+- `qtext` x2 obj | The Cook in the Cage / Find a key to Wendel's cage, and a disguise for him to sneak out, within the Kurzen compound.
+- `qtext` x2 details | The Cook in the Cage / Hey! You! You have to help me! I was just out exploring the jungle when, all of a sudden, I was ambushed by these maniacs! I don't know what they plan to do with me, but I've heard talk of tigers and headshrinkers, and I don't want part in either! / I don't know how, but you [CUT]
+- `qtext` x2 completion | Valley of Bones / So the rumors are true. Unfortunate that Warug has had you running around with frivolous tasks. At least you proved your worth. / Peer down into the valley below, what do you see? Bones and bodies. Roaming undead. And the Twin Goliaths. / This place was cursed long before our arr [CUT]
+- `say` x2 Apothecary Keever | %s feeds the squirrel some of the viscous fluid.
+- `say` x2 Apothecary Keever | %s pokes the skittish rabbit.
+- `say` x2 Vilebranch Kidnapper | Another fool falls for the trap!
+- `say` x2 Highvale Outrunner | Attack, my sisters! $n troll must not escape!
+- `say` x2 Vilebranch Kidnapper | Dinner has arrived!
+- `say` x2 Torta | Enough with the rambling. I am starving! Now, get your dusty shell into that ocean and bring momma some grub.
+- `say` x2 Trenton Lighthammer | Hear ye, denizens of Tanaris! Let it be known that Jko is an exalted member of the Mithril Order. A blacksmith of honor, dedication, and infinite patience. Three cheers for Jko!
+- `say` x2 Tooga | How much further to go?
+- `say` x2  | I keep getting san
+- `say` x2 Defias Thug | This land belongs to the Defias Brotherhood now!
+- `sys` x2 system | Blink Aoe declines your group invitation.
+- `sys` x2 system | Carl Moon's attempt to share quest "WANTED: Vile Priestess Hexx and Her Minions" failed. You are already on that quest.
+- `sys` x2 system | Donk Kyousuke declines your group invitation.
+- `sys` x2 system | Drektar Stormcaller's attempt to share quest "Dark Vessels" failed. You are already on that quest.
+- `sys` x2 system | Drektar Stormcaller's attempt to share quest "Job Opening: Guard Captain of Revantusk Village" failed. You are already on that quest.
+- `sys` x2 system | Drektar Stormcaller's attempt to share quest "Separation Anxiety" failed. You are already on that quest.
+- `sys` x2 system | Father Sul declines your group invitation.
+- `sys` x2 system | You are not in a raid group
+- `sys` x2 system | You have joined a raid group. (While in a raid, you cannot earn credit towards most non-raid quests.)
+- `tip` x2 TrainerSpellsScrollBox<TrainerSpellsFram | Already Known
+- `tip` x2 TrainerSpellsScrollBox<TrainerSpellsFram | Coming Soon (Lvl 54)
+- `tpl` x2 Mine! | Grabs an enemy's weapon with its talons, causing 41 to 48 damage and disarming them for 3 sec.
+- `alert` x1  | Drive Overlord Mok'Morokk from Brackenwall Village (Complete)
+- `alert` x1  | Eastern pylon found (Complete)
+- `alert` x1  | Escort OOX-22/FE to the dock along the Forgotten Coast (Complete)
+- `alert` x1  | Find the Spider God's Name (Complete)
+- `alert` x1  | Locate the haunted island (Complete)
+- `alert` x1  | Locate the hunters' camp (Complete)
+- `alert` x1  | You do not have the required proficiency for that item.
+- `book` x1 Ancient Tablet p1 | $n Mallet of Zul'Farrak To create the Mallet of Zul'Farrak, one must first travel to the Altar of Zul and obtain the sacred mallet from a troll Keeper. Next, one must bring the sacred mallet to the altar atop of the troll city of Jintha'alor. Using the sacred mallet at the altar will infuse it with [CUT]
+- `book` x1 The Walks of Shaman p1 | Azeroth is home to a host of brilliant creatures. It shows no favoritism. If you learn to listen to her, feel her presence and answer her call, it is simple to wield her strengths. With time and patience anyone can hear the elements, but our totems lend us a conduit with which to channel this power.
+- `dlg` x1  | Every day it's the same thing: Pound this bar, grind this metal. One of these days I'd like a chance to use these axes and hammers in combat! Bla
+- `dlg` x1  | Existing in this area are many creatures considered allies of the night elves. $n elves have had access to the power within each of these creatures; it is time that the horde be allowed this same satisfaction. I have devised a way that this power can be captured and used for our benefit. Do not doub [CUT]
+- `npc` x1  | Nuara Tremorhoof
+- `npc` x1  | Razormane Raider
+- `qtext` x1 details | A Net Disaster / The fish just ain't biting today, and there's something wrong going on with them. It's not just empty hooks. I haven't seen a single minnow up in the water at all. / Lee here set up some traps overnight. Go check to see if we've at least got some stock there. If you find anything w [CUT]
+- `qtext` x1 progress | Anything of Value / You look confused. Lost?
+- `qtext` x1 completion | Anything of Value / You say that all this fell off a zeppelin crash up at the northern side of the jungle, and Bloodscalp trolls had their hands on it? This was supposed to arrive at Powderfuse Port SIX WEEKS ago! We even struck a deal with Grom'gol to use their zeppelin tower for expedited shipping [CUT]
+- `qtext` x1 obj | Corrupting Tears / Maintain your reputation with the Magram, and bring 3 Petrified Bark and 3 Imbued Tears back to Orgrul.
+- `qtext` x1 details | Corrupting Tears / Outsider, did you notice the weapon that the outcast necromancers held in their hands? We will ensure the Gelkis will not live long enough to master the ways of necromancy, but their methods of channeling caught my interest. They even use those same crystals Warug asked you to ste [CUT]
+- `qtext` x1 progress | Heed My Call / Have you any news of the storm?
+- `qtext` x1 details | Heed My Call / Now that you have the twisted totems, we must wield them to summon forth the corrupted elementals the quilboar are calling upon. Defeat them to cleanse these lands and put an end to the Razormane's abominable ritual then report back to Rau Cliffrunner with your success. / You should [CUT]
+- `qtext` x1 completion | Heed My Call / The rumbling ground fell silent and in my heart I knew you had saved us. You have our gratitude, The. You do your Earthen Ring proud.
+- `qtext` x1 obj | Heed My Call / Use the Twisted Totems to put an end to the quilboar ritual.
+- `qtext` x1 completion | Mountain of Bones / <Orgrul begins to count the bones, but begins to skip numbers as they gain a second digit and eventually loses count. He tries a second time, but glares your direction partway through when your expression contorts while observing.> / Bah. I will count them later. This looks like [CUT]
+- `qtext` x1 progress | Mountain of Bones / For every bone short you are for the task, I will take one of yours to make up the difference.
+- `qtext` x1 obj | Mountain of Bones / Maintain your reputation with the Magram, and bring 426 Gently Cursed Bones to Orgrul south of the Magram Village in Desolace.
+- `qtext` x1 details | Mountain of Bones / Some sort of necromantic energy has permeated throughout the Valley of Bones, for reasons we have yet to understand. / Those reasons are also of no importance to us. The magic is ours now, and those who do not fight with blade or mallet are trained in this new magic. / If you t [CUT]
+- `qtext` x1 completion | Outcast Necromancers / Bwahaha, I heard their cries from here! / The Gelkis ought to learn to slaughter their own kin who betray their heritage. Failing to do so puts the burden on us to clean up their mess, and I am not here to tidy up after an inferior clan. / If you see more, be sure to snuff o [CUT]
+- `qtext` x1 details | Outcast Necromancers / Have you noticed the puny centaur stomping about around here? Those are of Gelkis descent. / We Magram have already established a foothold deeper into the canyon. When the Gelkis took notice of our presence here, some among them chose to follow in our footsteps. I know not wh [CUT]
+- `qtext` x1 obj | Outcast Necromancers / Maintain your reputation with the Magram, and slay Outcast Necromancers within the Valley of Bones.
+- `qtext` x1 details | Returning to Port / Listen, I can't repay you right now, but I'm a cook on Captain Aransas' ship. I'll be sure to put in a good word for you when I get back to Booty Bay. You should speak to the captain when you get the chance. I'm sure she'll be grateful to have me back.
+- `qtext` x1 obj | Returning to Port / Speak to Captain Aransas in Booty Bay.
+- `qtext` x1 completion | Storm, Earth, and Fire / I can feel their corruption from here. The twisted elementals the quilboar are summoning should be drawn to the cleansing ritual.
+- `qtext` x1 details | Tattered Journal / <Found near Shen'dralas, this dirty old tome no longer holds most of its knowledge. / Of the text that remains, individual letters are difficult to distinguish from words. It may prove challenging to read at first, but one of them appears to be a surname. / Perhaps its author, "
+- `qtext` x1 progress | Tattered Journal / Is there something you need?
+- `qtext` x1  | Tattered Journal / My journal? Certainly not, it was lost centuries ago. / <Mordent reclaims the dirty tome and examines the cover. His brow lifts in surprise, but it falls after he opens the covers.> / You have indeed found my journal, but alas, all that I had written is gone. I have not for
+- `qtext` x1 completion | The Adventurer / I appreciate the lookin' out, warlock. That marshal's just a worrywart. / Hey, you've got the look of an adventurer yourself. How would you like to learn about camping?
+- `qtext` x1 completion | The Cook in the Cage / <A wave of relief washes over Wendel's face.> / Oh, thank you! Thank you so much, friend! You've really saved my hide.
+- `qtext` x1 progress | The Cook in the Cage / <The young man in the cage is wracked with panic. He can hardly put words together.>
+- `say` x1 Griniblix the Spectator | $n Razza just made more fertilizer for Mushgog!
+- `say` x1 Witch Doctor Uzer'i | $n muisek vessels are now ready, $n.
+- `say` x1 Witch Doctor Uzer'i | $n muisek vessels are now ready, Cornelius.
+- `say` x1 Goblin Land Mine | %s is now armed!
+- `say` x1 Sergeant Bly | After all we've been through? Well, I didn't like you anyway!!
+- `say` x1 Privateer Groy | Agol ash andovis thor nagan endirvis! Garde vil aesire ash odes?
+- `say` x1 Gunther's Visage | And thank you, Hypo. Without your aid I may never have found my way to the Forsaken.
+- `say` x1 Short John Mithril | Arrr, Me Hearties! I be havin' some extra Treasure that I be givin' away at the Gurubashi Arena! All ye need do to collect it is open the chest I leave on the arena floor!
+- `say` x1 Decedra Willham | Aziris! Dana ti!
+- `say` x1 Griniblix the Spectator | Can that be $n Razza down there in the Maul? This is going to be exciting!
+- `say` x1 Harlo Barnaby | Farode!
+- `say` x1 Race Master Kronkrider | Get your seats, folks! $n race is starting in 2 minutes!
+- `say` x1 Helcular's Remains | I rise from the grave to take my revenge!
+- `say` x1 Defias Thug | I see those fools at the Abbey sent some fresh meat for us.
+- `say` x1 Topper McNabb | It's all their fault, stupid Alliance army. Just had to build their towers right behind my farm.
+- `say` x1 Sandfury Executioner | Let the executions begin!
+- `say` x1 Sergeant Bly | Let's move forward!
+- `say` x1 Antu'sul | Lunch has arrived, my beautiful children. Tear them to pieces!
+- `say` x1 Gnome Pit Boss | No time for beer! $n race is about to start.
+- `say` x1 Weegli Blastfuse | Oh no! Here they come!
+- `say` x1 Weegli Blastfuse | Ok, here I go!
+- `say` x1 Crushridge Ogre | Raaaaaaaaaaaaaaaaaaaaaaaaaaaaaar!!! Me smash Human!
+- `say` x1 Helcular's Remains | Revenge shall be mine at last!
+- `say` x1 Helcular's Remains | Southshore shall pay in blood!
+- `say` x1 Drunken Footpad | Southshore stout, how do I love thee? Let me count the ways...
+- `say` x1 Zimmix Sputterspark | Uhh, on second thought, that cliff is pretty steep. Imagine if I slipped and broke my ankle! I couldn't ask you to carry me.
+- `say` x1 Sergeant Bly | What? How dare you say that to me?!?
+- `say` x1 Marshal McBride | You are dismissed, Galadar.
+- `say` x1 Marshal McBride | You are dismissed, Toshi.
+- `say` x1 Kobold Laborer | You no take candle!
+- `spell` x1  | Melee Range
+- `spell` x1  | Shoot Crossbow
+- `sys` x1 system | Alpha Strike failed.
+- `sys` x1 system | Alter Atalanta declines your group invitation.
+- `sys` x1 system | Ankh is busy right now.
+- `sys` x1 system | Brrgiga Bunda declines your group invitation.
+- `sys` x1 system | Cbien seems to be sobering up.
+- `sys` x1 system | Deadly Deadly is now the group leader.
+- `sys` x1 system | Emberstrife completed.
+- `sys` x1 system | Ethan Yahoo is already in a group.
+- `sys` x1 system | Flog Ya declines your group invitation.
+- `sys` x1 system | Fucwa Baba is now the group leader.
+- `sys` x1 system | Nysari Vexaria is now the group leader.
+- `sys` x1 system | Oculus Illusions completed.
+- `sys` x1 system | Padin Fýne's attempt to share quest "The Spider God" failed. You are already on that quest.
+- `sys` x1 system | Quest accepted: Confront Yeh'kinya
+- `sys` x1 system | Quest accepted: Emberstrife
+- `sys` x1 system | Quest accepted: Show Me the Money!
+- `sys` x1 system | Quest accepted: The Test of Skulls, Axtroz
+- `sys` x1 system | Quest accepted: The Test of Skulls, Chronalis
+- `sys` x1 system | Quest accepted: The Test of Skulls, Scryer
+- `sys` x1 system | Quest accepted: The Test of Skulls, Somnus
+- `sys` x1 system | Received 1 Gold, 48 Silver, 50 Copper.
+- `sys` x1 system | Received 1 Gold, 98 Silver.
+- `sys` x1 system | Ren seems to be sobering up.
+- `sys` x1 system | Saleti Shadaddy declines your group invitation.
+- `sys` x1 system | Skirmish at Echo Ridge failed: Inventory is full.
+- `sys` x1 system | Sumi Skyleaf is now the group leader.
+- `sys` x1 system | The Final Tablets completed.
+- `sys` x1 system | The Test of Skulls, Chronalis completed.
+- `sys` x1 system | The Test of Skulls, Scryer completed.
+- `sys` x1 system | The Test of Skulls, Somnus completed.
+- `sys` x1 system | Timódi Purk is now the group leader.
+- `sys` x1 system | Tuk Tee is now the group leader.
+- `sys` x1 system | Tuk Tee suggested that Didickieborn Ransed invite you to their group.
+- `sys` x1 system | Void Noodle's attempt to share quest "Gahz'rilla" failed. You are already on that quest.
+- `sys` x1 system | You are now Neutral with Windshapers.
+- `sys` x1 system | You have learned how to create a new item: Major Healing Potion.
+- `sys` x1 system | You have learned how to create a new item: Runecloth Bandage.
+- `sys` x1 system | You have requested to join Ethan Yahoo's group.
+- `sys` x1 system | You have requested to trade with Ankh Oncd.
+- `tpl` x1  | Al
+- `tpl` x1  | Hur
+- `tpl` x1 Resting | Resting.

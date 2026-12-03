@@ -1,0 +1,32 @@
+## Interface: @INTERFACE@
+## Title: WoWFA |cfff0c75e(Persian)|r
+## Notes: Persian translation for WotLK 3.3.5a: quests, quest tracker, zone names. wowfarsi.ir
+## Author: WoWFarsi
+## Version: @VERSION@
+## SavedVariables: WoWFA_FDB, WoWFA_Harvest
+## X-Website: https://wowfarsi.ir
+
+Shape.lua
+Locale.lua
+Locale_Alerts.lua
+Locale_Sys.lua
+Locale_Dlg.lua
+Locale_Panel.lua
+Compat.lua
+Core.lua
+Text.lua
+Room.lua
+UI.lua
+Data\Meta.lua
+Data\Names.lua
+Data\Tpl.lua
+Data\Quests.lua
+Data\Strings.lua
+Modules\Quests.lua
+Modules\Zones.lua
+Modules\Tracker.lua
+Modules\Font.lua
+Modules\Dialog.lua
+Modules\Alerts.lua
+Panel.lua
+Minimap.lua

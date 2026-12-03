@@ -1,0 +1,1 @@
+{"id":"0792-publish789","kind":"script","why":"publish 1.2.2.789-beta (user said release)","args":{"module":"steps","args":{"steps":[{"module":"publish_release","args":{"tag":"forever-v1.2.2.789-beta"}},{"module":"cf_log","args":{}}]}}}

@@ -140,6 +140,11 @@ L.ALERTS = {
     { "Your fish got away!", "ماهی‌ات فرار کرد!" },
     { "Can't attack while asleep.", "در خواب نمی‌توانی حمله کنی." },
     { "You cannot auction a lootable item.", "نمی‌توانی آیتمِ قابل‌Loot را حراج کنی." },
+    -- 1.2.2 (reports of 3 Dec)
+    { "Must have a Melee Weapon equipped in the main hand", "باید یک سلاح نزدیک‌زن در دست اصلی مجهز کرده باشی." },
+    { "No nearby herbs to cultivate.", "گیاه دارویی‌ای در این نزدیکی برای پرورش نیست." },
+    { "Mail sent.", "نامه فرستاده شد." },
+    { "You do not have the required proficiency for that item.", "مهارت لازم برای این آیتم را نداری." },
     -- 1.2.2 (the owner's report 30 Nov, build 714)
     { "You must choose a reward.", "باید یک پاداش انتخاب کنید." },
     -- 1.1.8 (the owner's report 27 Nov, build 71139)

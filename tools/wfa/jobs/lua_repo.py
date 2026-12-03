@@ -10,6 +10,7 @@ args: repo ('pvwvuow/...'), branch (must exist),
                      lines do not count),
       replace: [{path, old, new, count}] (a replacement whose new text is already there is skipped),
       run: [[cmd ...]] ('sh ...', 'lua5.1 ...' or 'python3 ci/release.py --dry'),
+      collect: [{from, to}] files built in the clone (to must be under ci/out/) handed back as changed paths,
       zip_to: path in THIS repo for a test zip of the addon (the TOC files, README, CHANGELOG,
               LICENSE and Fonts/): returned as the changed path, so the PR carries it.
 Nothing is pushed to the other repo. Never touches .github/.
@@ -173,9 +174,25 @@ def run(args, rep):
             rep.fail('exit code %d' % c)
             all_ok = False
 
+    got = []
+    if all_ok:
+        for item in args.get('collect') or []:
+            src = work / item['from']
+            dst = item['to']
+            if _bad(item['from']) or _bad(dst) or not dst.startswith('ci/out/'):
+                rep.fail('refused path ' + dst)
+                return []
+            if not src.is_file():
+                rep.fail('nothing to collect at ' + item['from'])
+                return []
+            (ROOT / dst).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(str(src), str(ROOT / dst))
+            rep.ok('%s: %d bytes' % (dst, (ROOT / dst).stat().st_size))
+            got.append(dst)
+
     if args.get('zip_to') and all_ok:
         if _bad(args['zip_to']) or not args['zip_to'].startswith('ci/out/'):
             rep.fail('zip_to must be under ci/out/')
             return []
-        return _zip(work, args['zip_to'], rep)
-    return []
+        return got + _zip(work, args['zip_to'], rep)
+    return got

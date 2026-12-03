@@ -1,0 +1,1 @@
+{"id": "0784-fetch-poster", "kind": "script", "why": "3 Dec: the dubbing poster of the site (hero of dub.html) as a game texture for the settings panel", "args": {"module": "fetch_image", "args": {"url": "https://cdn.jsdelivr.net/gh/pvwvuow/wowfarsi-addon@main/screenshots/wowfarsi-dub-wf8-1550.webp", "name": "dub_poster", "size": [1024, 512], "max_bytes": 3000000}}}

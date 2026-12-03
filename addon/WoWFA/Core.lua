@@ -192,6 +192,7 @@ function F.EscClose(f)
         end
     end
     pass(f)
+    f.wfaPass = pass
     pcall(f.HookScript, f, "OnShow", pass)
     pcall(f.HookScript, f, "OnKeyDown", function(self, key)
         if key ~= "ESCAPE" then

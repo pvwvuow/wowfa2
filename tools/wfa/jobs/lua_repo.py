@@ -1,24 +1,29 @@
 """Prepare and test a branch of another repo of the owner with the CI's Lua.
 
-(3 Dec: Persian mode of Bag Notebook. The font and Shape.lua come from THIS repo, and the
-tests need a Lua that the owner's machine does not have.)
+(3 Dec: Persian mode of Bag Notebook. The font comes from THIS repo, the tests need a Lua that
+the owner's machine does not have, and the bot may read that repo but not write to it.)
 
 args: repo ('pvwvuow/...'), branch (must exist),
-      shape: target path for Shape.lua (made from addon/WoWFA/Shape.lua with the ns header),
-      copy: [{from, to, optional}], delete: [paths],
+      copy: [{from, to, optional}]   files of this repo put into the clone (not pushed anywhere),
+      compare_shape: path of a Shape.lua in the clone that must be the same code as
+                     addon/WoWFA/Shape.lua (comments, spaces, quote marks and the first and last
+                     lines do not count),
       replace: [{path, old, new, count}] (a replacement whose new text is already there is skipped),
-      run: [[cmd ...]] (only 'sh ...' or 'lua5.1 ...'), push: bool, message.
-Nothing is pushed unless every command passed. Never touches .github/. Uses BOT_TOKEN.
+      run: [[cmd ...]] ('sh ...', 'lua5.1 ...' or 'python3 ci/release.py --dry'),
+      zip_to: path in THIS repo for a test zip of the addon (the TOC files, README, CHANGELOG,
+              LICENSE and Fonts/): returned as the changed path, so the PR carries it.
+Nothing is pushed to the other repo. Never touches .github/.
 """
 import hashlib
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import tempfile
+import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
-NL = chr(10)
 
 
 def _run(cmd, cwd=None, timeout=300):
@@ -38,6 +43,56 @@ def _read(p):
 def _write(p, s):
     with open(p, 'w', encoding='utf-8', newline='') as f:
         f.write(s)
+
+
+def _norm(s):
+    s = re.sub(r'--[^\n]*', '', s)
+    s = s.replace('"', "'")
+    return re.sub(r'\s+', '', s)
+
+
+def _compare_shape(work, path, rep):
+    a = _norm(_read(ROOT / 'addon/WoWFA/Shape.lua'))
+    b = _norm(_read(work / path))
+    tail = 'WoWFA_Shape=MreturnM'
+    head = "local_,ns=...iftype(ns)~='table'thenns=_G.BagNotebookend"
+    if not a.endswith(tail):
+        rep.fail('the WoWFA Shape.lua ends differently than this job expects')
+        return
+    if not b.startswith(head) or not b.endswith('ns.Shape=M'):
+        rep.fail('the copy of Shape.lua has another first or last line than expected')
+        return
+    a = a[:-len(tail)]
+    b = b[len(head):-len('ns.Shape=M')]
+    if a == b:
+        rep.ok('Shape.lua is the same code as the WoWFA one (%d characters)' % len(a))
+        return
+    n = next((i for i in range(min(len(a), len(b))) if a[i] != b[i]), min(len(a), len(b)))
+    rep.fail('Shape.lua differs at character %d: wowfa %r / copy %r' % (n, a[max(0, n - 30):n + 30], b[max(0, n - 30):n + 30]))
+
+
+def _zip(work, dest, rep):
+    meta_files = []
+    for line in _read(work / 'BagNotebook.toc').splitlines():
+        line = line.strip()
+        if line and not line.startswith('#'):
+            meta_files.append(line.replace(chr(92), '/'))
+    extra = ['README.md', 'CHANGELOG.md', 'LICENSE', 'Fonts/WoWFAChat.ttf', 'Fonts/WoWFAChat-OFL.txt']
+    out = ROOT / dest
+    out.parent.mkdir(parents=True, exist_ok=True)
+    n = 0
+    with zipfile.ZipFile(str(out), 'w', zipfile.ZIP_DEFLATED) as z:
+        for f in ['BagNotebook.toc'] + meta_files + extra:
+            p = work / f
+            if not p.is_file():
+                if f in extra:
+                    continue
+                rep.fail('the TOC lists %s but it is not there' % f)
+                return []
+            z.write(str(p), 'BagNotebook/' + f)
+            n += 1
+    rep.ok('%s: %d files, %d bytes' % (dest, n, out.stat().st_size))
+    return [dest]
 
 
 def run(args, rep):
@@ -73,29 +128,11 @@ def run(args, rep):
             return []
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(str(src), str(dst))
-        rep.add('- copied %s (%d bytes, sha256 %s)' % (item['to'], dst.stat().st_size, hashlib.sha256(dst.read_bytes()).hexdigest()[:12]))
+        data = dst.read_bytes()
+        rep.add('- copied %s (%d bytes, sha256 %s)' % (item['to'], len(data), hashlib.sha256(data).hexdigest()))
 
-    for rel in args.get('delete') or []:
-        if _bad(rel):
-            rep.fail('refused path ' + rel)
-            return []
-        if (work / rel).is_file():
-            (work / rel).unlink()
-            rep.add('- deleted ' + rel)
-
-    sp = args.get('shape')
-    if sp:
-        if _bad(sp):
-            rep.fail('refused path ' + sp)
-            return []
-        body = _read(ROOT / 'addon/WoWFA/Shape.lua').rstrip()
-        tail = 'WoWFA_Shape = M' + NL + 'return M'
-        if not body.endswith(tail):
-            rep.fail('Shape.lua does not end the way this job expects')
-            return []
-        head = 'local _, ns = ...' + NL + "if type(ns) ~= 'table' then" + NL + '    ns = _G.BagNotebook' + NL + 'end' + NL
-        _write(work / sp, head + body[:-len(tail)] + 'ns.Shape = M' + NL)
-        rep.add('- wrote %s from addon/WoWFA/Shape.lua' % sp)
+    if args.get('compare_shape'):
+        _compare_shape(work, args['compare_shape'], rep)
 
     for r in args.get('replace') or []:
         path = r['path']
@@ -113,7 +150,7 @@ def run(args, rep):
         n = s.count(r['old'])
         want = int(r.get('count', 1))
         if n != want:
-            rep.fail('%s: %d matches, wanted %d - nothing pushed' % (path, n, want))
+            rep.fail('%s: %d matches, wanted %d' % (path, n, want))
             return []
         _write(f, s.replace(r['old'], r['new']))
         rep.add('- replaced in ' + path)
@@ -121,7 +158,8 @@ def run(args, rep):
     all_ok = True
     for cmd in args.get('run') or []:
         cmd = [str(x) for x in cmd]
-        if not cmd or cmd[0] not in ('sh', 'lua5.1') or any(_bad(x) for x in cmd[1:]):
+        allowed = cmd and (cmd[0] in ('sh', 'lua5.1') or cmd == ['python3', 'ci/release.py', '--dry'])
+        if not allowed or any(_bad(x) for x in cmd[1:]):
             rep.fail('refused command ' + ' '.join(cmd))
             return []
         c, o, e = _run(cmd, cwd=cwd)
@@ -135,23 +173,9 @@ def run(args, rep):
             rep.fail('exit code %d' % c)
             all_ok = False
 
-    if args.get('push') and all_ok:
-        _run(['git', 'config', 'user.name', 'wowfarsi-bot'], cwd=cwd)
-        _run(['git', 'config', 'user.email', 'bot@wowfarsi.ir'], cwd=cwd)
-        _run(['git', 'add', '-A'], cwd=cwd)
-        c, o, e = _run(['git', 'status', '--porcelain'], cwd=cwd)
-        if not o.strip():
-            rep.ok('nothing to commit')
-        else:
-            c, o, e = _run(['git', 'commit', '-m', args.get('message') or 'update'], cwd=cwd)
-            if c:
-                rep.fail('commit failed: ' + (o + e)[:300])
-                return []
-            c, o, e = _run(['git', 'push', 'origin', 'HEAD:' + branch], cwd=cwd)
-            if c:
-                rep.fail('push failed: ' + (e.replace(tok, '***') if tok else e)[:300])
-            else:
-                rep.ok('pushed to %s %s' % (repo, branch))
-    elif args.get('push'):
-        rep.fail('tests failed: nothing pushed')
+    if args.get('zip_to') and all_ok:
+        if _bad(args['zip_to']) or not args['zip_to'].startswith('ci/out/'):
+            rep.fail('zip_to must be under ci/out/')
+            return []
+        return _zip(work, args['zip_to'], rep)
     return []

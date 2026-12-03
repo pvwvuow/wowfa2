@@ -1,0 +1,169 @@
+## task 0790-bn-lang1 (script)
+
+**RED**
+
+
+### Lua tests of pvwvuow/bagnotebook (persian)
+
+- copied Fonts/WoWFAChat.ttf (316832 bytes, sha256 e76335661602)
+- copied Fonts/WoWFAChat-OFL.txt (4786 bytes, sha256 1b1bd3ba4d8a)
+- deleted tests/.keep
+- wrote Shape.lua from addon/WoWFA/Shape.lua
+- replaced in Lang.lua
+- replaced in Lang.lua
+- replaced in Lang.lua
+- replaced in Lang.lua
+- replaced in Lang.lua
+- replaced in Lang.lua
+- replaced in BagNotebook.toc
+- replaced in ci/test.sh
+- replaced in ci/release.py
+
+### sh ci/test.sh
+
+- 291 passed, 0 failed
+- 291 passed, 0 failed
+- LANG dictionary: 136 texts, 42 patterns
+- LANG literals without a Persian text: 138
+- LANG   UI.lua: Fonts\FRIZQT__.TTF
+- LANG   UI.lua: OnEnter
+- LANG   UI.lua: OnLeave
+- LANG   UI.lua: Button
+- LANG   UI.lua: OnClick
+- LANG   UI.lua: OnDisable
+- LANG   UI.lua: OnEnable
+- LANG   UI.lua: EditBox
+- LANG   UI.lua: ChatFontNormal
+- LANG   UI.lua: OnEscapePressed
+- LANG   UI.lua: OnEnterPressed
+- LANG   UI.lua: OnEditFocusGained
+- LANG   UI.lua: OnEditFocusLost
+- LANG   UI.lua: OnTextChanged
+- LANG   UI.lua: Slider
+- LANG   UI.lua: OnValueChanged
+- LANG   UI.lua: Frame
+- LANG   UI.lua: OnMouseWheel
+- LANG   UI.lua: LeftButton
+- LANG   UI.lua: OnDragStart
+- LANG   UI.lua: OnDragStop
+- LANG   UI.lua: OnHide
+- LANG   UI.lua: Added 
+- LANG   UI.lua:  to your bag list.
+- LANG   UI.lua: OnReceiveDrag
+- LANG   UI.lua: OnMouseUp
+- LANG   UI.lua: No note has "
+- LANG   UI.lua: OnTabPressed
+- LANG   UI.lua: ScrollFrame
+- LANG   UI.lua: OnCursorChanged
+- LANG   UI.lua: OnScrollRangeChanged
+- LANG   UI.lua: OnVerticalScroll
+- LANG   UI.lua: OnMouseDown
+- LANG   UI.lua: Reminder in 
+- LANG   UI.lua: Reminds you in 
+- LANG   UI.lua: Edited 
+- LANG   UI.lua: Removed 
+- LANG   UI.lua: RightButton
+- LANG   UI.lua: You have 
+- LANG   UI.lua: , you need 
+- LANG   UI.lua: Orange at 
+- LANG   UI.lua:  or fewer.
+- LANG   UI.lua: NumberFontNormal
+- LANG   UI.lua: Item #
+- LANG   UI.lua: OnShow
+- LANG   UI.lua: Made the list "
+- LANG   UI.lua: Renamed to "
+- LANG   UI.lua: Deleted "
+- LANG   UI.lua: Orange from 
+- LANG   UI.lua:  down to 
+- LANG   UI.lua: , red under 
+- LANG   UI.lua: . Silent unless you turn on chat or sound in Settings.
+- LANG   UI.lua: Off. Set an amount to see this item orange before it runs out (you need 
+- LANG   UI.lua: Party
+- LANG   UI.lua: Raid
+- LANG   UI.lua: Share "
+- LANG   UI.lua:   (quiet: no alerts)
+- LANG   UI.lua:   (list is off)
+- LANG   UI.lua: All 
+- LANG   UI.lua: Version
+- LANG   UI.lua: Bag list  |cffff6060(
+- LANG   UI.lua: BagNotebookFrame
+- LANG   UI.lua: Bag Notebook
+- LANG   UI.lua: Bag Notebook 
+- LANG   UI.lua: . Type /bnote for commands.
+- LANG   UI.lua: BagNotebookPeek
+- LANG   UI.lua: All packed, 
+- LANG   UI.lua:  getting low
+- LANG   UI.lua:  missing (quiet lists)
+- LANG   UI.lua:  item missing
+- LANG   UI.lua:  items missing
+- LANG   UI.lua: Locked
+- LANG   UI.lua: Drag: move
+- LANG   UI.lua: LeftButtonUp
+- LANG   UI.lua: RightButtonUp
+- LANG   UI.lua: BagNotebookButton
+- LANG   UI.lua: BagNotebookMinimapButton
+- LANG   UI.lua: OnUpdate
+- LANG   UI.lua: ChatEdit_InsertLink
+- LANG   UI.lua: InsertLink
+- LANG   UI.lua: Delete the list "%s" and its %s items?
+- LANG   UI.lua: delete list
+- LANG   UI.lua: Bag Notebook: %s shared a list with you: // %s //  // Add it to your lists?
+- LANG   UI.lua: BagNotebookReminder
+- LANG   UI.lua: OnEvent
+- LANG   Core.lua: BagNotebook
+- LANG   Core.lua: |cffffc840Bag Notebook:|r 
+- LANG   Core.lua: an internal error was caught. Type |cffffffff/bnote errors|r to see it.
+- LANG   Core.lua: List
+- LANG   Core.lua: Default
+- LANG   Core.lua:  lists, the most it can keep.
+- LANG   Core.lua:  notes, the most it can keep. Delete one first.
+- LANG   Core.lua: Untitled note
+- LANG   Core.lua: Minutes must be 1 to 
+- LANG   Core.lua: Reminder: 
+- LANG   Core.lua:  (missed while you were away)
+- LANG   Core.lua: Master
+- LANG   Core.lua: Unknown item #
+- LANG   Core.lua: More than one item in your bags matches "
+- LANG   Core.lua: ". Type more of the name.
+- LANG   Core.lua: No item called "
+- LANG   Core.lua: " in your bags. Drag it here, use From bags, or type its item ID.
+- LANG   Core.lua: This list is full (
+- LANG   Core.lua: |cffff9a1egetting low:|r 
+- LANG   Core.lua: Bag check
+- LANG   Core.lua: Before you pull
+- LANG   Core.lua: Ready check
+- LANG   Core.lua: Running low
+- LANG   Core.lua: nothing to check: your lists are empty or turned off.
+- LANG   Core.lua: |cff55ee77everything on your list is in your bags.|r
+- LANG   Core.lua:  more (open the Bag list tab)
+- LANG   Core.lua: [Bag Notebook] 
+- LANG   Core.lua: You are not in a 
+- LANG   Core.lua: Sent "
+- LANG   Core.lua: Shared list
+- LANG   Core.lua: you have 
+- LANG   Core.lua:  lists, delete one to import this.
+- LANG   Core.lua: imported the list "
+- LANG   Core.lua:  shared the list "
+- LANG   Core.lua:  items) with you.
+- LANG   Core.lua: |cffffffff/bnote|r  open or close the notebook
+- LANG   Core.lua: |cffffffff/bnote notes|r, |cffffffff/bnote bag|r  open a tab
+- LANG   Core.lua: |cffffffff/bnote check|r  check your bags now
+- LANG   Core.lua: |cffffffff/bnote button|r  show or hide the floating button
+- LANG   Core.lua: |cffffffff/bnote minimap|r  show or hide the minimap button
+- LANG   Core.lua: |cffffffff/bnote lock|r, |cffffffff/bnote unlock|r  lock the floating button
+- LANG   Core.lua: |cffffffff/bnote reset|r  put the button and the window back in the middle
+- LANG   Core.lua: |cffffffff/bnote reminders|r  list the reminders that are set
+- LANG   Core.lua: still loading, try again in a moment.
+- LANG   Core.lua: button hidden. |cffffffff/bnote button|r shows it again.
+- LANG   Core.lua: button shown.
+- LANG   Core.lua: minimap button shown.
+- LANG   Core.lua: minimap button hidden. |cffffffff/bnote minimap|r shows it again.
+- LANG   Core.lua: buttons locked.
+- LANG   Core.lua: buttons unlocked: drag them where you like.
+- LANG   Core.lua: button and window are back in the middle of the screen.
+- LANG   Core.lua: no reminders set. Open a note and click Remind.
+- LANG   Core.lua: no errors.
+- 232 passed, 0 failed
+- FAIL: push failed: remote: Permission to pvwvuow/bagnotebook.git denied to pvwvuow.
+fatal: unable to access 'https://github.com/pvwvuow/bagnotebook.git/': The requested URL returned error: 403
+

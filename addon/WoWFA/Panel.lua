@@ -1673,11 +1673,41 @@ local function build()
     end
 
     begin_page("dub")
-    header((PR.dub and PR.dub.title) or " ")
+    -- the poster first, then the text: no small header, the poster is the title
     if PR.dub and PR.dub.img then
         promo_img(PR.dub.img, PR.dub.w or 300, PR.dub.h or 400)
     end
-    note((PR.dub and PR.dub.text) or " ")
+    do
+        local d = PR.dub or {}
+        -- a centred line of text (Persian, wraps by itself)
+        local function centered(text, size, col, h)
+            local f = CreateFrame("Frame", nil, page.child)
+            f:SetSize(PW - 16, h)
+            f.text = UI.Text(f, size, col, "CENTER")
+            f.text:SetPoint("TOP", f, "TOP", 0, -2)
+            f.text:SetFa(text, PW - 60)
+            return place(f, h, 6)
+        end
+        if d.big then
+            centered(d.big, 22, C.gold, 36)
+        end
+        if d.soon then
+            centered(d.soon, 15, C.goldLight, 28)
+        end
+        for _, p in ipairs(d.lines or {}) do
+            centered(p, 13, C.text, 24)
+        end
+        if d.url then
+            local ub = CreateFrame("Frame", nil, page.child)
+            ub:SetSize(PW - 16, 26)
+            local box = code_box(ub, false)
+            box:SetFixed(tostring(d.url))
+            place(ub, 26, 8)
+        end
+        if d.small then
+            centered(d.small, 12, C.muted, 24)
+        end
+    end
     end_page()
 
     begin_page("more")

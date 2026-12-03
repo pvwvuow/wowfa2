@@ -25,10 +25,10 @@ local panel, page, rows, health
 local pages, navbtns, active = {}, {}, nil
 local SHIPPED = { "quests", "tracker", "dungeons", "npc", "spellbook", "talents" }
 local ROOM_KEYS = { "namesZone", "namesSpell", "namesClass", "namesQuest", "terms", "questText", "npcSay", "faDigits", "namesNpc" }
-local SECTIONS = { "general", "quests", "map", "npc", "chat", "game", "spellbook", "sizes", "colors", "share", "dub", "more", "health", "about" }
+local SECTIONS = { "general", "quests", "map", "npc", "chat", "game", "spellbook", "settings", "dub", "more", "health", "about" }
 -- the ids of the older panels still work (F.OpenPanel("health"), the tests)
 local ALIAS = { room = "general", mods = "general", display = "general", home = "general", welcome = "general",
-    tracker = "quests", dialog = "npc", talents = "spellbook" }
+    tracker = "quests", dialog = "npc", talents = "spellbook", sizes = "settings", colors = "settings", share = "settings" }
 local STATE_L = { ok = "st_ok", warn = "st_warn", off = "st_off", master = "st_master", nodata = "st_nodata",
     schema = "st_schema", noapi = "st_noapi", update = "st_update", fault = "st_fault", locked = "st_off" }
 local STATE_C = { ok = "green", warn = "orange", update = "orange", fault = "red", noapi = "red", schema = "red", nodata = "red" }
@@ -41,8 +41,8 @@ local NEWREL = "1.2.0"
 -- 1.2.2 (the owner 27 Nov): TWO tags. "new" (orange) = the section / page itself is new. "upd" (green,
 -- Persian "update") = an OLD section / page got something new or changed inside. A page tag goes away
 -- once the page is opened, a section tag once the player has used a row of that section.
-local NEW_PAGES = { game = "1.2.4", health = "1.2.2", quests = "1.2.2", dub = "1.2.4", more = "1.2.4" } -- page -> the release that put something new in it
-local PAGE_KIND = { game = "upd", health = "upd", quests = "upd", dub = "new", more = "new" }       -- page -> "new" or "upd"
+local NEW_PAGES = { game = "1.2.4", health = "1.2.2", quests = "1.2.2", dub = "1.2.4", more = "1.2.4", settings = "1.2.4" } -- page -> the release that put something new in it
+local PAGE_KIND = { game = "upd", health = "upd", quests = "upd", dub = "new", more = "new", settings = "upd" }       -- page -> "new" or "upd"
 
 local function new_pill(parent, kind)
     local upd = kind == "upd"
@@ -447,6 +447,9 @@ local function select_page(id)
     for nid, b in pairs(navbtns) do
         local on = nid == id
         local c = on and C.gold or C.muted
+        if nid == "dub" then
+            c = on and { 0.75, 0.97, 1 } or { 0.35, 0.9, 1 }
+        end
         b.label:SetTextColor(c[1], c[2], c[3])
         if b.mark then
             b.mark:SetShown(on)
@@ -928,6 +931,16 @@ local function build()
             end
             b.newPill = pill
         end
+        if id == "dub" then
+            -- the Persian dubbing stands out: a cyan tint and a bar (every other button is gold / grey)
+            local tint = b:CreateTexture(nil, "BACKGROUND")
+            tint:SetAllPoints()
+            tint:SetColorTexture(0.2, 0.85, 1, 0.16)
+            local dbar = b:CreateTexture(nil, "OVERLAY")
+            dbar:SetSize(3, 22)
+            dbar:SetPoint("LEFT", b, "LEFT", 0, 0)
+            dbar:SetColorTexture(0.2, 0.9, 1, 1)
+        end
         navbtns[id] = b
     end
 
@@ -1225,7 +1238,32 @@ local function build()
     end_page()
 
     -- ===================================================== Font sizes
-    begin_page("sizes")
+    begin_page("settings")
+    local tgt = {}
+    do
+        -- 1.2.4 (the owner 3 Dec): ONE Settings page: font and sizes, colours and outline, sharing.
+        -- Three buttons at the top jump to each part.
+        local jb = CreateFrame("Frame", nil, page.child)
+        jb:SetSize(PW - 16, 34)
+        local sfp = page
+        local function go(part)
+            local t = tgt[part]
+            local ct, tt = sfp.child:GetTop(), t and t:GetTop()
+            if ct and tt and sfp.ScrollTo then
+                sfp:ScrollTo(math.max(0, ct - tt - 4))
+            end
+        end
+        local x = -4
+        for _, part in ipairs({ "sizes", "colors", "share" }) do
+            local jbtn = UI.Button(jb, L["sec_" .. part] or part, 148, 28, function()
+                go(part)
+            end)
+            jbtn:SetPoint("RIGHT", jb, "RIGHT", x, 0)
+            x = x - 154
+        end
+        place(jb, 34, 6)
+    end
+    tgt.sizes = header(L.sec_sizes or " ")
     header(PN.h_size)
     panel.fontSize = slider(PN.fontSize, 9, 20, 1,
         function() return F.db.fontSize end,
@@ -1258,10 +1296,8 @@ local function build()
             F.db.fontAll = v and true or false
             F:Fire("options", "fontAll")
         end, "font")
-    end_page()
-
-    -- ===================================================== Colours and outline
-    begin_page("colors")
+    -- Colours and outline (the same Settings page)
+    tgt.colors = header(L.sec_colors or " ")
     panel.colOn = tog(PN.colOn, PN.colOn_d,
         function() return F.db.col and F.db.col.on and true or false end,
         function(v) F.ColSetOn(v) end, "text")
@@ -1308,10 +1344,8 @@ local function build()
             function() return F.OlOn(k) end,
             function(v) F.OlSet(k, v) end, k == "text" and "text" or nil)
     end
-    end_page()
-
-    -- ===================================================== Profiles and share
-    begin_page("share")
+    -- Profiles and share (the same Settings page)
+    tgt.share = header(L.sec_share or " ")
     header(L.pf_hdr)
     note(L.pf_d)
     local pn = CreateFrame("Frame", nil, page.child)
@@ -1326,8 +1360,8 @@ local function build()
     end
     local function pf_redo()
         refresh()
-        if pages.share then
-            restack(pages.share)
+        if pages.settings then
+            restack(pages.settings)
         end
     end
     local pb = CreateFrame("Frame", nil, page.child)

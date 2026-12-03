@@ -128,6 +128,72 @@ def lua_tests(rep):
         rep.add("- tests/run.lua not present yet")
 
 
+def wotlk_into(rep, store):
+    """docs/WOTLK_PORT.md W1: build the 3.3.5a lane on every run. Hard gates: it builds, every
+    Lua file parses (luac 5.1), the zip has WoWFA/WoWFA.toc for Interface 30300 and none of
+    the Forever-only TOC keys. The smoke run on the 3.3.5 mock is a worklist (W3), not a gate."""
+    import hashlib
+    import zipfile
+    path = os.path.join(ROOT, "policy_wotlk.json")
+    if not os.path.exists(path):
+        return
+    wp = read_json(path)
+    rep.h("WotLK 3.3.5a lane (W1: built and checked, never released)")
+    try:
+        counts, zpath, notes, dist = B.build_flavour(store, wp)
+    except Exception as e:  # noqa: BLE001 - a broken lane must be loud
+        rep.fail("wotlk build: %s" % e)
+        return
+    for n in notes:
+        rep.add("- " + n)
+    rep.table(sorted(counts.items()), ["table", "rows"])
+    with open(zpath, "rb") as f:
+        digest = hashlib.sha256(f.read()).hexdigest()[:16]
+    rep.ok("%s (%d bytes, sha256 %s)" % (os.path.basename(zpath), os.path.getsize(zpath), digest))
+    with zipfile.ZipFile(zpath) as z:
+        names = z.namelist()
+        toc = z.read("WoWFA/WoWFA.toc").decode("utf-8") if "WoWFA/WoWFA.toc" in names else ""
+    if not toc:
+        rep.fail("wotlk zip has no WoWFA/WoWFA.toc (3.3.5 reads only <Folder>.toc)")
+    elif "## Interface: %s" % wp["interface"] not in toc:
+        rep.fail("wotlk TOC does not say Interface %s" % wp["interface"])
+    else:
+        rep.ok("WoWFA/WoWFA.toc, Interface %s" % wp["interface"])
+    bad = [n for n in names if n.endswith(".toc") and n != "WoWFA/WoWFA.toc"]
+    if bad:
+        rep.fail("extra TOC files in the wotlk zip: %s" % ", ".join(bad))
+    for key in ("AllowLoadGameType", "ExcludeLoadGameType", "AddonCompartmentFunc", "IconTexture"):
+        if "## " + key in toc:
+            rep.fail("wotlk TOC carries the Forever-only key %s" % key)
+    if not have_lua():
+        rep.add("- %s not installed here: wotlk Lua checks skipped" % LUA)
+        if os.environ.get("CI"):
+            rep.fail("lua missing on CI")
+        return
+    nlua = 0
+    for base, _, files in os.walk(dist):
+        for fn in sorted(files):
+            if fn.endswith(".lua"):
+                nlua += 1
+                full = os.path.join(base, fn)
+                p = subprocess.run(["luac5.1" if LUA == "lua5.1" else "luac", "-p", full],
+                                   capture_output=True, text=True)
+                if p.returncode:
+                    rep.fail("wotlk luac %s: %s" % (os.path.relpath(full, dist), p.stderr.strip()[:300]))
+    rep.add("- luac -p: %d Lua files" % nlua)
+    smoke = os.path.join(ROOT, "tests", "wotlk", "smoke.lua")
+    if not os.path.exists(smoke):
+        return
+    p = subprocess.run([LUA, smoke, dist], capture_output=True, text=True, cwd=ROOT)
+    lines = (p.stdout + p.stderr).strip().splitlines()
+    done = [ln for ln in lines if ln.startswith("SMOKE done") or ln.startswith("SMOKE files")]
+    if p.returncode:
+        rep.add("- smoke harness exit %d (harness problem, not a gate in W1)" % p.returncode)
+    rep.add("- smoke on the 3.3.5 mock (worklist for W3): " + ("; ".join(done) or "no summary"))
+    rep.add("<details><summary>smoke output (%d lines)</summary>\n\n```\n%s\n```\n\n</details>"
+            % (len(lines), "\n".join(lines[-120:])))
+
+
 def cmd_ci(a):
     pol = policy()
     rep = Report("CI: WoWFA %s" % pol["version"])
@@ -151,6 +217,7 @@ def cmd_ci(a):
         rep.add("- " + n)
     rep.ok("%s (%d bytes)" % (os.path.basename(zpath), os.path.getsize(zpath)))
     lua_tests(rep)
+    wotlk_into(rep, store)
     return finish(rep, a)
 
 

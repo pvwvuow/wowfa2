@@ -1,0 +1,1 @@
+{"id": "0787-grep-pages", "kind": "script", "why": "3 Dec: the colours page is part of the Settings page now; which tests open the old page ids", "args": {"module": "src_grep", "args": {"grep": ["colours page opens", "\"colors\"", "\"sizes\"", "PanelPage"], "ctx": 3, "limit": 30}}}

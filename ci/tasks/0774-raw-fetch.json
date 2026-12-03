@@ -1,0 +1,1 @@
+{"id": "0774-raw-fetch", "kind": "script", "why": "3 Dec: capture the newest Forever build into wow-raw and read its change report", "args": {"module": "raw_fetch_now", "args": {"build": "auto", "push": true}}}

@@ -25,7 +25,7 @@ local panel, page, rows, health
 local pages, navbtns, active = {}, {}, nil
 local SHIPPED = { "quests", "tracker", "dungeons", "npc", "spellbook", "talents" }
 local ROOM_KEYS = { "namesZone", "namesSpell", "namesClass", "namesQuest", "terms", "questText", "npcSay", "faDigits", "namesNpc" }
-local SECTIONS = { "general", "quests", "map", "npc", "chat", "game", "spellbook", "sizes", "colors", "share", "health", "about" }
+local SECTIONS = { "general", "quests", "map", "npc", "chat", "game", "spellbook", "sizes", "colors", "share", "dub", "more", "health", "about" }
 -- the ids of the older panels still work (F.OpenPanel("health"), the tests)
 local ALIAS = { room = "general", mods = "general", display = "general", home = "general", welcome = "general",
     tracker = "quests", dialog = "npc", talents = "spellbook" }
@@ -41,8 +41,8 @@ local NEWREL = "1.2.0"
 -- 1.2.2 (the owner 27 Nov): TWO tags. "new" (orange) = the section / page itself is new. "upd" (green,
 -- Persian "update") = an OLD section / page got something new or changed inside. A page tag goes away
 -- once the page is opened, a section tag once the player has used a row of that section.
-local NEW_PAGES = { game = "1.2.4", health = "1.2.2", quests = "1.2.2" } -- page -> the release that put something new in it
-local PAGE_KIND = { game = "upd", health = "upd", quests = "upd" }       -- page -> "new" or "upd"
+local NEW_PAGES = { game = "1.2.4", health = "1.2.2", quests = "1.2.2", dub = "1.2.4", more = "1.2.4" } -- page -> the release that put something new in it
+local PAGE_KIND = { game = "upd", health = "upd", quests = "upd", dub = "new", more = "new" }       -- page -> "new" or "upd"
 
 local function new_pill(parent, kind)
     local upd = kind == "upd"
@@ -1655,6 +1655,46 @@ local function build()
     end
     health.errList = eb
     place(el, 90, 4)
+    end_page()
+
+    -- ===================================================== Dubbing + our other add-ons (1.2.4, the owner 3 Dec)
+    -- texts, links and sizes: L.PROMO (Locale_Promo.lua); the pictures: Media/promo/*.tga (job fetch_media).
+    -- Plain information only: no pop-up, no chat line, no icon in the game, nothing that asks for money
+    -- (Blizzard's add-on policy: no advertising, no donation requests in the game).
+    local PR = L.PROMO or {}
+    local function promo_img(name, w, h)
+        local f = CreateFrame("Frame", nil, page.child)
+        f:SetSize(PW - 16, h + 10)
+        local t = f:CreateTexture(nil, "ARTWORK")
+        t:SetTexture(F.MEDIA .. "promo/" .. name .. ".tga")
+        t:SetSize(w, h)
+        t:SetPoint("TOP", f, "TOP", 0, -5)
+        return place(f, h + 10, 6)
+    end
+
+    begin_page("dub")
+    header((PR.dub and PR.dub.title) or " ")
+    if PR.dub and PR.dub.img then
+        promo_img(PR.dub.img, PR.dub.w or 300, PR.dub.h or 400)
+    end
+    note((PR.dub and PR.dub.text) or " ")
+    end_page()
+
+    begin_page("more")
+    header((PR.more and PR.more.title) or " ")
+    note((PR.more and PR.more.intro) or " ")
+    for _, it in ipairs((PR.more and PR.more.items) or {}) do
+        header(it.name or " ")
+        note(it.text or " ")
+        for _, im in ipairs(it.imgs or {}) do
+            promo_img(im[1], im[2], im[3])
+        end
+        local ub = CreateFrame("Frame", nil, page.child)
+        ub:SetSize(PW - 16, 26)
+        local box = code_box(ub, false)
+        box:SetFixed(tostring(it.url or ""))
+        place(ub, 26, 8)
+    end
     end_page()
 
     -- ===================================================== About

@@ -1,11 +1,11 @@
 -- WoWFA Forever - 1.2.4 (the owner 3 Dec 2026): two pages of the settings panel.
---   dub  = the Persian dubbing (the poster the owner designed + one short line: soon, if people want it)
---   more = our other add-ons: name, two lines, screenshots, a box with the CurseForge link.
+--   dub  = the Persian dubbing: the poster of the site (hero of dub.html) + a big title + a few plain lines
+--   more = our other add-ons: name, a relaxed description, screenshots, a box with the CurseForge link.
 -- Plain information only. Blizzard's add-on policy (4: no advertising of goods or services, 5: no
 -- donation requests in the game) is why: free add-ons of the same authors, shown on a page the player
 -- opens by himself; no pop-up, no chat line, no icon, no words that ask for something.
--- The pictures are Media/promo/<name>.tga (job fetch_media): power-of-two textures, shown at the
--- size given here (w, h), so the real picture is not stretched.
+-- The pictures are Media/promo/<name>.tga (jobs fetch_media / fetch_image): power-of-two textures, shown at
+-- the size given here (w, h), so the real picture is not stretched.
 -- In the Persian text ~ is a half-space (ZWNJ).
 
 local L = WoWFAF_L
@@ -19,23 +19,30 @@ L.sec_more = fa("اد~آن~های دیگر ما")
 
 L.PROMO = {
     dub = {
-        title = fa("دوبلهٔ فارسی NPC~ها"),
-        text = fa("به~زودی، در صورت استقبال شما."),
-        -- img = "dub_poster", w = 300, h = 400, -- the poster, when its file is in Media/promo
+        img = "dub_poster", w = 440, h = 176,
+        big = fa("دوبلهٔ فارسی وارکرفت"),
+        soon = fa("به~زودی؛ اگر استقبال کنید، زودتر می~رسد"),
+        lines = {
+            fa("NPCها داخل خود بازی با صدای فارسی حرف می~زنند؛ هر نژاد با لحن و شخصیت خودش."),
+            fa("خطی که هنوز دوبله نشده، همان صدای انگلیسی بازی را دارد؛ هیچ NPCی ساکت نمی~ماند."),
+            fa("نمونهٔ صدا را همین حالا در سایت بشنو:"),
+        },
+        url = "https://wowfarsi.ir/dub.html",
+        small = fa("افزونهٔ جداگانه است و فایل بازی را عوض نمی~کند. هر وقت خواستی خاموشش می~کنی."),
     },
     more = {
         title = fa("اد~آن~های دیگر ما"),
-        intro = fa("اد~آن~های رایگان دیگری که ساخته~ایم، فقط برای آشنایی. هر کدام جدا نصب می~شود و به WoWFA ربطی ندارد."),
+        intro = fa("دو تا اد~آنِ رایگانِ دیگر که خودمان ساخته~ایم. فقط برای آشنایی گذاشتیمشان اینجا؛ هر کدام جدا نصب می~شود و به WoWFA ربطی ندارد."),
         items = {
             {
                 name = "Aurelia: Emote Wheel",
-                text = fa("چرخ ایموت مینیمال با آیکن مخصوص هر کدام از ۲۵۸ ایموت. کلید را نگه دار، ماوس را به سمت ایموت ببر و رها کن. روی همهٔ نسخه~های بازی کار می~کند. دستور: /aur"),
+                text = fa("یک چرخِ ایموتِ ساده و خوشگل. کلید را (پیش~فرض: Alt+G) نگه می~داری، ماوس را سمت ایموتی که می~خواهی می~بری و ول می~کنی؛ تمام! برای هر کدام از ۲۵۸ تا ایموت یک آیکن جدا دارد، پس لازم نیست اسمشان را یادت باشد. روی همهٔ نسخه~های بازی کار می~کند. تنظیماتش: /aur"),
                 url = "https://www.curseforge.com/projects/1846425",
-                imgs = { { "aur_wheel", 384, 216 } },
+                imgs = { { "aur_wheel", 360, 240 } },
             },
             {
                 name = "Bag Notebook",
-                text = fa("یادداشت~ها و لیست وسایل کیف در یک پنجره. اگر چیزی از لیست کم باشد، دکمه قرمز می~شود و قبل از نیاز خبرت می~کند. یادآور برای یادداشت، چند لیست (مثل Raid و Fishing) و فرستادن لیست برای گروه. دستور: /bnote"),
+                text = fa("یک دفترچه و یک لیستِ چکِ کیف. می~نویسی چه چیزهایی همیشه باید توی کیفت باشد (مثلاً Potion، تیر، غذا)؛ اگر چیزی کم باشد دکمه قرمز می~شود و قبل از اینکه لازمش شوی خبرت می~کند. یادداشت و یادآور هم دارد و می~توانی لیستت را برای هم~گروهی~هایت بفرستی. بازش کردن: /bnote"),
                 url = "https://www.curseforge.com/projects/1841884",
                 imgs = { { "bn_list", 210, 270 }, { "bn_hover", 358, 200 } },
             },

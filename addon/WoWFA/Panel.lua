@@ -877,7 +877,7 @@ local function build()
     end)
     panel:SetScale(F.db.scale or 1)
     UI.Glass(panel, 0.97)
-    if UISpecialFrames then
+    if F.EscClose then
         F.EscClose(panel) -- Esc closes it (never UISpecialFrames: taint, see Core)
     end
 
@@ -1729,6 +1729,9 @@ local function build()
     end
     panel.page = pages.general
     panel:SetScript("OnShow", function()
+        if panel.wfaPass then
+            panel.wfaPass(panel) -- SetScript can drop the hook of F.EscClose: arm Esc again on every show
+        end
         refresh()
         local sf = pages[active or "general"]
         F.After(0, function()

@@ -10,6 +10,7 @@
 "dazes the target, slowing movement speed by #% for # sec":"هدف را دچار {{tm:daze|گیجی}} می‌کند و {{tm:movement speed|سرعت حرکتش}} را برای {1} ثانیه {0}% کاهش می‌دهد.",
 "dealing # holy damage every # sec":"هر {1} ثانیه {0} {{tm:Holy damage|آسیب مقدس}} وارد می‌کند.",
 "deals # damage every # sec":"هر {1} ثانیه {0} {{tm:damage|آسیب}} وارد می‌کند.",
+"deals # to # fire damage to a target":"به هدف {0} تا {1} {{tm:Fire damage|آسیب آتش}} وارد می‌کند.",
 "deals # to # fire damage to your target and an additional #% damage if the target is afflicted by immolate":"به هدف شما {0} تا {1} {{tm:Fire damage|آسیب آتش}} وارد می‌کند؛ اگر هدف گرفتار {{sp:Immolate}} باشد، {2}% {{tm:damage|آسیب}} بیشتر می‌زند.",
 "deals # to # frost damage to an enemy target. deals #% increased damage to frozen targets":"به هدف دشمن {0} تا {1} {{tm:Frost damage|آسیب یخ}} وارد می‌کند. به هدف‌های {{tm:Frozen|منجمد}} {2}% {{tm:damage|آسیب}} بیشتر وارد می‌کند.",
 "deals # to # holy damage":"{0} تا {1} {{tm:Holy damage|آسیب مقدس}} وارد می‌کند.",

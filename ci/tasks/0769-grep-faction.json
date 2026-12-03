@@ -1,0 +1,1 @@
+{"id": "0769-grep-faction", "kind": "script", "why": "3 Dec: the line You are now Neutral with X stayed English: how the code and rows handle FACTION_STANDING_CHANGED", "args": {"module": "src_grep", "args": {"grep": ["FACTION_STANDING_CHANGED", "You are now", "Transfer Aborted", "FACTION_STANDING_LABEL"], "ctx": 4, "limit": 12}}}

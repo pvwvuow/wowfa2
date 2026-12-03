@@ -17,6 +17,11 @@ end
 L.sec_dub = fa("دوبلهٔ فارسی")
 L.sec_more = fa("اد~آن~های دیگر ما")
 
+L.sec_settings = fa("تنظیمات")
+L.sec_sizes = fa("فونت و اندازه~ها")
+L.sec_colors = fa("رنگ و حاشیه")
+L.sec_share = fa("اشتراک~گذاری")
+
 L.PROMO = {
     dub = {
         img = "dub_poster", w = 440, h = 176,

@@ -420,7 +420,7 @@ local okRc9, errRc9 = pcall(function()
 
     F.OpenPanel("colors")
     local PF = F.PanelFrame()
-    check("colours page opens", F.PanelPage() == "colors", F.PanelPage())
+    check("colours page opens", F.PanelPage() == "settings", F.PanelPage())
     F.db.col = nil
     Click(PF.col.zn)
     check("a colour choice cycles and is saved", F.db.col and F.db.col.zn == "blue", F.db.col and F.db.col.zn)

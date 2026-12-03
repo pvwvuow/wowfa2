@@ -156,3 +156,67 @@ def _write(path, text):
         text += "\n"
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
+
+
+# ------------------------------------------------------------------ second client lane (W1)
+def build_flavour(store, fpol):
+    """docs/WOTLK_PORT.md W1: build a second client lane (policy_<flavour>.json) into
+    out/dist-<flavour>/WoWFA + out/WoWFA-<flavour>-<version>.zip. It never touches out/dist,
+    the Forever zip or addon/WoWFA: the Forever build above is unchanged byte for byte.
+    Files: every file the lane TOC lists, from addon/<flavour>/ when it exists there, else from
+    addon/WoWFA/ (shared code). Data: the same rows minus the lane's excluded quest ids."""
+    import types
+    name = fpol["flavour"]
+    dist = os.path.join(OUT, "dist-" + name)
+    if os.path.isdir(dist):
+        shutil.rmtree(dist)
+    dst = os.path.join(dist, "WoWFA")
+    shared = os.path.join(ROOT, "addon", "WoWFA")
+    lane = os.path.join(ROOT, "addon", name)
+    with open(os.path.join(lane, "WoWFA.toc.in"), encoding="utf-8") as f:
+        toc = f.read()
+    toc = toc.replace("@VERSION@", fpol["version"]).replace("@INTERFACE@", str(fpol["interface"]))
+    listed = [ln.strip() for ln in toc.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+    notes = []
+    own = 0
+    for rel in listed:
+        rp = rel.replace("\\", "/")
+        if rp.startswith("Data/"):
+            continue
+        src = os.path.join(lane, rp)
+        if os.path.isfile(src):
+            own += 1
+        else:
+            src = os.path.join(shared, rp)
+        if not os.path.isfile(src):
+            raise ValueError("%s TOC lists %s but neither addon/%s nor addon/WoWFA has it" % (name, rel, name))
+        d = os.path.join(dst, rp)
+        os.makedirs(os.path.dirname(d), exist_ok=True)
+        shutil.copyfile(src, d)
+    for media in fpol.get("copy_dirs", []):
+        s = os.path.join(shared, media)
+        if os.path.isdir(s):
+            shutil.copytree(s, os.path.join(dst, media), ignore=shutil.ignore_patterns(".*"))
+    _write(os.path.join(dst, "WoWFA.toc"), toc)
+    ranges = fpol.get("exclude", {}).get("quests", [])
+    quests = {q: r for q, r in store.quests.items() if not any(a <= q <= b for a, b in ranges)}
+    view = types.SimpleNamespace(names=store.names, quests=quests, tpl=store.tpl, ui=store.ui)
+    counts = emit_data(view, fpol, os.path.join(dst, "Data"))
+    for rel in listed:
+        rp = rel.replace("\\", "/")
+        if rp.startswith("Data/") and not os.path.isfile(os.path.join(dst, rp)):
+            raise ValueError("%s TOC lists %s but the build does not generate it" % (name, rel))
+    notes.append("%d files listed, %d lane-own (addon/%s), the rest shared" % (len(listed), own, name))
+    notes.append("quests excluded (ids %s): %d of %d" % (ranges, len(store.quests) - len(quests), len(store.quests)))
+    zpath = os.path.join(OUT, "WoWFA-%s-%s.zip" % (name, fpol["version"]))
+    if os.path.exists(zpath):
+        os.remove(zpath)
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for base, _, files in sorted(os.walk(dist)):
+            for fn in sorted(files):
+                full = os.path.join(base, fn)
+                info = zipfile.ZipInfo(os.path.relpath(full, dist).replace(os.sep, "/"), (2026, 1, 1, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                with open(full, "rb") as f:
+                    z.writestr(info, f.read())
+    return counts, zpath, notes, dst

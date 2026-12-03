@@ -1,0 +1,31 @@
+{
+ "flavour": "wotlk",
+ "version": "0.1.0-beta",
+ "interface": 30300,
+ "game_build": "3.3.5.12340",
+ "ship": {
+  "surfaces": [
+   "quests",
+   "tracker",
+   "zones"
+  ],
+  "names": [
+   "boss",
+   "class",
+   "npc",
+   "spell",
+   "tree",
+   "zone"
+  ]
+ },
+ "exclude": {
+  "quests": [
+   [99000, 99999]
+  ]
+ },
+ "copy_dirs": [
+  "Fonts",
+  "Media"
+ ],
+ "note": "W1 build lane only (docs/WOTLK_PORT.md): built and checked on every CI run, never released before W3."
+}

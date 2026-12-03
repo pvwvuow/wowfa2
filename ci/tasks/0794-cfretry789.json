@@ -1,0 +1,1 @@
+{"id":"0794-cfretry789","kind":"script","why":"789 upload failed: curl -F cut the notes at a semicolon","args":{"module":"cf_retry","args":{"tag":"forever-v1.2.2.789-beta","retag":false,"notes_replace":[[";",","]]}}}

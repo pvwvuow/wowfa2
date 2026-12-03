@@ -60,6 +60,7 @@
 "how perfect of you to come by, shaman. my name is lotwil veriatus, founding member of the enlightened assembly of arcanology, alchemy, and engineering sciences: we seek to blend the intelligent sciences of azeroth together into one comprehensive school":"چه عالی که سر زدی، شمن. اسم من لوتویل وریاتوس است، از اعضای مؤسس مجمع روشن‌بین جادو‌شناسی، کیمیاگری و علوم مهندسی: ما می‌خواهیم علوم هوشمند آزروت را در یک مکتب جامع به هم بیامیزیم.",
 "how's it going? i love the smell of leather; don't you?":"چطوری؟ من عاشق بوی چرمم؛ تو نه؟",
 "howl, causing # enemies within # yds to flee in terror for # sec. damage caused may interrupt the effect":"زوزه می‌کشد و باعث می‌شود {0} دشمن در شعاع {1} یاردی به مدت {2} ثانیه با وحشت فرار کنند. {{tm:Damage|آسیب}} واردشده ممکن است اثر را {{tm:interrupt|قطع}} کند.",
+"hurl a thrown weapon at the target":"یک سلاح پرتابی را به سمت هدف پرتاب می‌کند.",
 "hurls a fiery ball that causes # to # fire damage and an additional # fire damage over # sec":"گوی آتشینی پرتاب می‌کند که {0} تا {1} {{tm:Fire damage|آسیب آتش}} و {2} {{tm:Fire damage|آسیب آتش}} دیگر طی {3} ثانیه وارد می‌کند.",
 "hurls a hammer that strikes an enemy for # to # holy damage":"چکشی پرتاب می‌کند که به دشمن {0} تا {1} {{tm:Holy damage|آسیب مقدس}} می‌زند.",
 "hurls a hammer that strikes an enemy for # to # holy damage. only usable on enemies that have #% or less health":"چکشی پرتاب می‌کند که به دشمن {0} تا {1} {{tm:Holy damage|آسیب مقدس}} می‌زند. فقط می‌توان آن را علیه دشمنانی به‌کار برد که {2}% یا کمتر {{tm:health|سلامتی}} دارند.",

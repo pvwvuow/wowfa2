@@ -1,0 +1,1 @@
+{"id": "0816-raw-fetch-5dec", "kind": "script", "why": "5 Dec: the owner says the game updated (talents, spells): capture the newest Forever build and read its change report", "args": {"module": "raw_fetch_now", "args": {"build": "auto", "push": true}}}

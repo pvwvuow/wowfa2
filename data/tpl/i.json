@@ -143,6 +143,7 @@
 "increases spell critical chance by #%":"{0}% {{tm:Critical strike chance|شانس ضربهٔ بحرانی}} {{tm:spell|اسپل}} را افزایش می‌دهد.",
 "increases spirit by #":"{{tm:Spirit|روح}} را {0} واحد افزایش می‌دهد.",
 "increases stamina by #":"{{tm:Stamina|استقامت}} را {0} افزایش می‌دهد.",
+"increases stats by #%":"{{tm:All Stats|همهٔ ویژگی‌ها}} {0}٪ افزایش می‌یابد.",
 "increases stealth detection and shows hidden units within detection range on the minimap. only one form of tracking can be active at a time":"تشخیص {{tm:stealth|مخفی‌کاری}} را افزایش می‌دهد و واحدهای پنهان را در محدودهٔ تشخیص روی نقشهٔ کوچک نشان می‌دهد. در هر زمان فقط یک نوع ردیابی می‌تواند فعال باشد.",
 "increases the amount healed by your healing wave spell by #%":"{0}% میزان شفای {{sp:heal}} با {{tm:spell|اسپل}} {{sp:healing wave}} را افزایش می‌دهد.",
 "increases the amount healed by your holy light, flash of light, and holy shock spells by #%":"میزان شفای انجام‌شده توسط {{tm:spell|اسپل‌های}} {{sp:holy light}}، {{sp:flash of light}} و {{sp:holy shock}} را {0}% افزایش می‌دهد.",

@@ -145,6 +145,12 @@ L.ALERTS = {
     { "No nearby herbs to cultivate.", "گیاه دارویی‌ای در این نزدیکی برای پرورش نیست." },
     { "Mail sent.", "نامه فرستاده شد." },
     { "You do not have the required proficiency for that item.", "مهارت لازم برای این آیتم را نداری." },
+    -- 1.2.2 (the owner's report 4 Dec, build 789)
+    { "Must have a Ranged Weapon equipped", "باید یک سلاح دوربرد مجهز کرده باشی." },
+    { "Duel canceled.", "دوئل لغو شد." },
+    { "Friend request has been sent", "درخواست دوستی فرستاده شد." },
+    { "Out of ammo", "مهمات تمام شد." },
+    { "You can't use that here.", "اینجا نمی‌توانی از این استفاده کنی." },
     -- 1.2.2 (the owner's report 30 Nov, build 714)
     { "You must choose a reward.", "باید یک پاداش انتخاب کنید." },
     -- 1.1.8 (the owner's report 27 Nov, build 71139)

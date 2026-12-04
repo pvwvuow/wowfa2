@@ -1,0 +1,1 @@
+{"id": "0817-raw-status-5dec", "kind": "script", "why": "5 Dec: the client build is still 71139, so look at the hotfix feed and wago builds", "args": {"module": "raw_status", "args": {}}}

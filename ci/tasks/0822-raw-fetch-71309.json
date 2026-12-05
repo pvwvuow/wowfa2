@@ -1,0 +1,1 @@
+{"id": "0822-raw-fetch-71309", "kind": "script", "why": "5 Dec: foreverchanges lists client build 1.60.1.71309 (written hotfixes: tier 1 set bonuses). Capture it and read the change report", "args": {"module": "raw_fetch_now", "args": {"build": "auto", "push": true}}}

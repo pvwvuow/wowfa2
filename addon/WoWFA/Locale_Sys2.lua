@@ -143,6 +143,8 @@ local ROWS = {
     { "You aren't in a party.", "شما در گروه نیستید." },
     { "You have invited %s to join your group.", "{1} را به گروهتان دعوت کردید." },
     { "You have been inactive for some time and will be logged out of the game. If you wish to remain logged in, hit the cancel button.", "مدتی است غیرفعال بوده~اید و از بازی خارج می~شوید. اگر می~خواهید در بازی بمانید، دکمهٔ لغو را بزنید." },
+    -- 1.2.2 (report of 5 Dec, build 831)
+    { "BATTLE_PET_NEW_PET", "{1} به دفترچهٔ حیوانات خانگی~ات اضافه شد!" },
     -- mounts
     { "ERR_MOUNT_ALREADYMOUNTED", "همین حالا سوار هستید." },
     { "ERR_MOUNT_LOOTING", "هنگام Loot کردن نمی~توانید سوار شوید!" },

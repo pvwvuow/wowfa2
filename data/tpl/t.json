@@ -54,6 +54,7 @@
 "the path of the protector":"راهِ محافظ",
 "the pleasant smoke of a campfire drifts in the air from somewhere nearby":"دود دل‌نشین آتش کمپ از جایی نزدیک در هوا پخش می‌شود.",
 "the portal will shift slightly, at this point if you cast a binding cantrip you will solidify it in place":"درگاه کمی جابه‌جا می‌شه؛ تو این لحظه اگه یه افسون مهارکننده بزنی، سر جاش ثابتش می‌کنی.",
+"the power of the emerald dream seeps out of nythus, increasing mana regeneration for all players by #%. haste is also increased by #%":"قدرت {{tm:Emerald Dream|رؤیای زمردی}} از نایتوس بیرون می‌تراود و {{tm:mana regeneration|بازیابی مانا}} همهٔ بازیکن‌ها را {0}٪ افزایش می‌دهد. هیست هم {1}٪ بیشتر می‌شود.",
 "the priest becomes surrounded with anti-magic energy. any successful spell cast against the priest will burn # of the attacker's mana, causing # shadow damage for each point of mana burned. lasts # sec":"{{tm:energy|انرژی}} ضدجادو روحانی را فرامی‌گیرد. هر {{tm:spell|اسپل}} موفقی که علیه روحانی اجرا شود، {0} {{tm:Mana|مانا}} از مهاجم می‌سوزاند و به‌ازای هر واحد {{tm:Mana|مانای}} سوخته، {1} {{tm:Shadow damage|آسیب سایه}} وارد می‌کند. اثر {2} ثانیه باقی می‌ماند.",
 "the ring of the earth-friendly":"نیازمند جایگاه {{tm:friendly|دوستانه}} نزد حلقهٔ زمین",
 "the rogue's dodge chance will increase by #% for # sec":"{0}% شانس {{tm:dodge|جاخالی}} راهزن را افزایش می‌دهد و این اثر {1} ثانیه دوام دارد.",

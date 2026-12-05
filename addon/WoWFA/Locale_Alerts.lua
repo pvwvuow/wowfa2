@@ -145,6 +145,8 @@ L.ALERTS = {
     { "No nearby herbs to cultivate.", "گیاه دارویی‌ای در این نزدیکی برای پرورش نیست." },
     { "Mail sent.", "نامه فرستاده شد." },
     { "You do not have the required proficiency for that item.", "مهارت لازم برای این آیتم را نداری." },
+    -- 1.2.2 (the owner's report 5 Dec, build 831)
+    { "You cannot place a feature that close to a creature or object.", "نمی‌توانی چنین چیزی را این‌قدر نزدیک به یک موجود یا شیء قرار بدهی." },
     -- 1.2.2 (the owner's report 4 Dec, build 789)
     { "Must have a Ranged Weapon equipped", "باید یک سلاح دوربرد مجهز کرده باشی." },
     { "Duel canceled.", "دوئل لغو شد." },

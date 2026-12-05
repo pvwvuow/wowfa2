@@ -32,6 +32,7 @@
 "blasts the target with holy energy, causing # to # holy damage to an enemy, or # to # healing to an ally":"{{tm:energy|انرژی}} مقدس را به هدف می‌کوبد و به دشمن {0} تا {1} {{tm:Holy damage|آسیب مقدس}} می‌زند یا هم‌پیمان را به‌اندازهٔ {2} تا {3} {{tm:healing|شفا}} می‌دهد.",
 "blinds the target, causing it to wander disoriented for up to # sec. any damage caused will remove the effect":"هدف را کور می‌کند و باعث می‌شود تا {0} ثانیه سرگردان و گیج شود. هر آسیبی اثر را از بین می‌برد.",
 "blood and souls for hakkar! hahahah!":"خون و روح برای هکار! هاهاهاها!",
+"breathes putrid rot and decay, inflicting # nature damage to all players within # yds. increased nature damage taken by #%":"بوی گندیدگی و پوسیدگی را می‌دمد و به همهٔ {{tm:players|بازیکن‌ها}}ی در شعاع {1} یارد {0} {{tm:Nature damage|آسیب طبیعت}} وارد می‌کند.\n{{tm:Nature damage|آسیب طبیعت}} دریافتی {2}% افزایش می‌یابد.",
 "brings a dead player back to life with # health and # mana. cannot be cast when in combat":"بازیکن مرده را با {0} {{tm:health|سلامتی}} و {1} {{tm:mana|مانا}} به زندگی بازمی‌گرداند. هنگام درگیری {{tm:in combat|درگیر نبرد}} نمی‌توان آن را اجرا کرد.",
 "brzt... click... whir..":"برزت... تیک... ویز...",
 "burn the enemy's soul, causing # to # fire damage":"جان دشمن را می‌سوزاند و {0} تا {1} {{tm:Fire damage|آسیب آتش}} وارد می‌کند.",

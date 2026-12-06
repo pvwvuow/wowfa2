@@ -1,6 +1,7 @@
 {
 "damage caused by holy shield causes #% additional threat":"{{tm:Damage|آسیب}} {{sp:Holy Shield}} {0}% {{tm:threat|تهدید}} اضافه ایجاد می‌کند.",
 "damage increased by #%":"{{tm:damage|آسیب}} {0}% افزایش یافته است.",
+"damage increased by #% while you have no pet":"تا وقتی پتی نداری، آسیبت {0}٪ بیشتر است.",
 "damage per second increased by #":"{{tm:Damage per second|آسیب در ثانیه}} به‌اندازهٔ {0} افزایش می‌یابد.",
 "damage per second increased by #.#":"{{tm:Damage|آسیب}} در هر ثانیه {0} افزایش می‌یابد.",
 "damaging melee attacks against you have a #% chance to increase your chance to block by #%. lasts # sec or # blocks":"حملات نزدیکِ آسیب‌زننده به تو {0}% شانس دارند شانس {{tm:block|بلوک}} تو را {1}% افزایش دهند. {2} ثانیه یا {3} {{tm:block|بلوک}} دوام دارد.",
@@ -56,5 +57,6 @@
 "drains the soul of the target, causing # shadow damage over # sec. non-trivial targets damaged by drain soul have a chance to grant you a soul shard. non-trivial targets killed by drain soul will always grant you a soul shard. soul shards are required for other spells":"جان هدف را می‌مکد و طی {1} ثانیه {0} {{tm:Shadow damage|آسیب سایه}} وارد می‌کند. اهداف قابل‌توجهی که با {{sp:Drain Soul}} {{tm:damage|آسیب}} ببینند شانس دارند یک {{it:Soul Shard}} به تو بدهند. اهداف قابل‌توجهی که با {{sp:Drain Soul}} کشته شوند همیشه یک تراشهٔ روح به تو می‌دهند. {{it:Soul Shard}} برای {{tm:spell|اسپل‌های}} دیگر لازم است.",
 "dramatically increases stealth detection for # sec":"تشخیص استتار را به مدت {0} ثانیه به‌شدت افزایش می‌دهد.",
 "draws on the soul of the party member to shield them, absorbing # damage. lasts # sec. while the shield holds, spellcasting will not be interrupted by damage. once shielded, the target cannot be shielded again for # sec":"روح عضو {{tm:the party|گروه}} را فرامی‌خواند تا از او {{tm:Shield|سپر}} بسازد و {0} {{tm:damage|آسیب}} را جذب کند. اثر به مدت {1} ثانیه باقی می‌ماند. تا وقتی {{tm:Shield|سپر}} پابرجاست، {{tm:damage|آسیب}} {{tm:spellcasting|اجرای اسپل}} را {{tm:interrupt|قطع}} نمی‌کند. پس از سپرگرفتن، هدف تا {2} ثانیه نمی‌تواند دوباره {{tm:Shield|سپر}} بگیرد.",
+"duration of stun effects on you reduced by #%":"مدت اثرهای منگ‌کننده روی تو {0}٪ کوتاه‌تر می‌شود.",
 "dwarf, human only":"فقط دورف و انسان."
 }

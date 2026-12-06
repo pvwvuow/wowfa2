@@ -1,10 +1,12 @@
 {
 "calls down a fiery rain to burn enemies in the area of effect for # fire damage over # sec":"باران آتشینی فرومی‌آورد که طی {1} ثانیه {0} {{tm:Fire damage|آسیب آتش}} به دشمنان محدوده وارد می‌کند.",
 "calls down a pillar of fire, burning all enemies within the area for # to # fire damage and an additional # fire damage over # sec. only one flamestrike can be active per mage at a time":"ستونی از {{tm:fire|آتش}} فرومی‌فرستد و همهٔ دشمنان محدوده را می‌سوزاند؛ {0} تا {1} {{tm:Fire damage|آسیب آتش}} و {2} {{tm:Fire damage|آسیب آتش}} دیگر طی {3} ثانیه وارد می‌کند. هر {{cls:Mage}} در هر زمان فقط می‌تواند یک {{sp:Flamestrike}} فعال داشته باشد.",
+"camp chair: critical strike chance with all spells and attacks increased by #%":"صندلی اردوگاه: شانس ضربهٔ بحرانیِ همهٔ طلسم‌ها و حمله‌ها {0}٪ بیشتر می‌شود.",
 "can you not see that i am busy here?":"نمی‌بینی که اینجا سرم شلوغ است؟",
 "can't cast healing or curing spells":"نمی‌توانید {{tm:spell|اسپل‌های}} {{tm:healing|شفابخش}} یا درمانی بزنید.",
 "cannibalize # of your own health over # sec to gain # mana":"{0} واحد از {{tm:Health|سلامتی}} خودت را طی {1} ثانیه مصرف می‌کنی تا {2} {{tm:Mana|مانا}} به دست آوری.",
 "cannot be cast while forbearance is active":"وقتی اثر پرهیز فعال است، نمی‌توان این {{tm:spell|اسپل}} را اجرا کرد.",
+"cannot use stealth or invisibility":"نمی‌تواند از پنهان‌کاری یا نامرئی شدن استفاده کند.",
 "care to purchase some piratey items?":"چند تا جنس دزدان دریایی نمی‌خری؟",
 "carrying a shipment of exotic goods. handle with care to avoid an unsafe trip":"محموله‌ای از کالاهای کمیاب همراه دارید. با احتیاط جابه‌جایش کنید تا سفرتان بی‌خطر بماند.",
 "casts a bolt of lightning at the target for # to # nature damage":"به سوی هدف صاعقه‌ای پرتاب می‌کند که {0} تا {1} {{tm:Nature damage|آسیب طبیعت}} وارد می‌کند.",

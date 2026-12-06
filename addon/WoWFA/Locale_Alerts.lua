@@ -145,6 +145,22 @@ L.ALERTS = {
     { "No nearby herbs to cultivate.", "گیاه دارویی‌ای در این نزدیکی برای پرورش نیست." },
     { "Mail sent.", "نامه فرستاده شد." },
     { "You do not have the required proficiency for that item.", "مهارت لازم برای این آیتم را نداری." },
+    -- 1.2.2 (the owner's report 6 Dec, build 841, and the site reports of 4-5 Dec)
+    { "No equipment slot is available for that item.", "هیچ جای خالی تجهیزات برای این آیتم نیست." },
+    { "Can't do that while incapacitated", "وقتی از کار افتاده‌ای نمی‌توانی این کار را بکنی" },
+    { "Can't attack while incapacitated.", "وقتی از کار افتاده‌ای نمی‌توانی حمله کنی." },
+    { "Can't do that while banished", "وقتی تبعید شده‌ای نمی‌توانی این کار را بکنی" },
+    { "Can't attack while polymorphed.", "وقتی مسخ شده‌ای نمی‌توانی حمله کنی." },
+    { "You can't do that while rooted.", "وقتی درجا میخکوب شده‌ای نمی‌توانی این کار را بکنی." },
+    { "Must be in Battle Stance", "باید در حالت نبرد باشی" },
+    { "Must be in Defensive Stance", "باید در حالت دفاعی باشی" },
+    { "You must be in stealth mode.", "باید در حالت پنهان‌کاری باشی." },
+    { "Trade target is too far away.", "طرف معامله خیلی دور است." },
+    { "Your cast didn't land in fishable water", "قلابت در آبی نیفتاد که بشود در آن ماهی گرفت" },
+    { "All Nameplates Turned On", "همهٔ نوارهای نام روشن شدند" },
+    { "There are no nearby corpses to eat", "جسدی برای خوردن در این نزدیکی نیست" },
+    { "Could not send ping: too many pings sent at once.", "پینگ فرستاده نشد: پینگ‌های هم‌زمان خیلی زیاد است." },
+    { "Only Herbs can be placed in that.", "فقط گیاهان دارویی را می‌شود در این گذاشت." },
     -- 1.2.2 (the owner's report 5 Dec, build 831)
     { "You cannot place a feature that close to a creature or object.", "نمی‌توانی چنین چیزی را این‌قدر نزدیک به یک موجود یا شیء قرار بدهی." },
     -- 1.2.2 (the owner's report 4 Dec, build 789)

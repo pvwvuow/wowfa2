@@ -1,0 +1,126 @@
+## task 0851-tr-6dec-names (script)
+
+**GREEN**
+
+
+### Names
+
+- ok: npc: felguard sentinel -> نگهبان پلیدِ پاسدار
+- ok: npc: defiling hound -> تازی آلاینده
+- ok: npc: orokai -> اوروکای
+- ok: npc: velician -> ولیشن
+- ok: npc: ve'han talongrasp -> وِهان تالون‌گرَسپ
+- ok: npc: wildbreath chimaerok -> چیماروکِ وحشی‌دم
+- ok: npc: witherbeard -> ریش‌پژمرده
+- ok: npc: fayran elthas -> فایران اِلتاس
+- ok: npc: forgotten soldier -> سرباز فراموش‌شده
+- ok: npc: brashann grimdark -> براشان گریم‌دارک
+- ok: npc: battlescarred steelbeak -> منقارپولادِ زخم‌خورده
+- ok: npc: elaena moonwhisper -> اِلینا مون‌ویسپر
+- ok: npc: fleshflay ravener -> درندهٔ گوشت‌کَن
+- ok: npc: hyjal protector -> محافظ هایجال
+- ok: npc: thisalee crow -> تیسالی کرو
+- ok: npc: tyaeha darkoath -> تیاها دارک‌اوث
+- ok: npc: wriggling slime -> لجن لولنده
+- ok: npc: ridgeshade lurker -> کمین‌گر سایه‌ستیغ
+- ok: npc: ridgeshade creeper -> خزندهٔ سایه‌ستیغ
+- ok: npc: spitelash scout -> پیشاهنگ شلاق‌کینه
+- ok: npc: spitelash attendant -> ملازم شلاق‌کینه
+- ok: npc: hailspite -> هیل‌اسپایت
+- ok: npc: bethra'zel -> بِترازل
+- ok: npc: mazzogore -> مازوگور
+- ok: npc: ukorsbane -> یوکورزبین
+- ok: npc: aggor the young -> آگورِ جوان
+- ok: npc: ancient irontree walker -> رهروِ کهنِ درخت‌آهنین
+- ok: npc: naia moonsong -> نایا مون‌سانگ
+- ok: npc: boramu -> بورامو
+- ok: npc: riptear -> ریپ‌تیر
+- ok: npc: sarna brownhorn -> سارنا شاخ‌قهوه‌ای
+- ok: npc: arrgrah stonewall -> آرگرا دیوارسنگی
+- ok: npc: elyquen starwatch -> الیکوئن استارواچ
+- ok: npc: felino -> فلینو
+- ok: npc: kihea ragetotem -> کیهیا توتم‌خشم
+- ok: npc: kirin tor guard -> نگهبان کرین تور
+- ok: npc: kuroma -> کوروما
+- ok: npc: off-duty pack kodo -> کودوی باربرِ بیکار
+- ok: npc: blackmaw shaman -> شمن سیاه‌آرواره
+- ok: npc: brenth arder -> برنت آردر
+- ok: npc: kamuro -> کامورو
+- ok: npc: pelluk -> پلوک
+- ok: npc: seyth -> سیث
+- ok: npc: violet riding raptor -> راپتور سواری بنفش
+- ok: npc: yiyo nightwalker -> ییو شب‌پیما
+- ok: spell: unstable fuel cell -> سلول سوخت ناپایدار
+- ok: spell: diseased slime -> لجن بیمار
+- ok: spell: shoot -> شلیک
+- ok: spell: cannibalize -> جسدخواری
+- ok: spell: will of the forsaken -> ارادهٔ فراموش‌شدگان
+- ok: spell: feral charge (cat) -> یورش وحشی (گربه)
+- ok: spell: feral charge (bear) -> یورش وحشی (خرس)
+- ok: spell: smelting -> ذوب‌گری
+- ok: spell: staves -> عصاها
+- ok: spell: thrown -> سلاح‌های پرتابی
+- ok: spell: bows -> کمان‌ها
+- ok: spell: hardiness -> تاب‌آوری
+- ok: spell: festering rash -> جوش چرکین
+- ok: spell: lesser strength -> قدرت کمتر
+- ok: spell: greater agility -> چابکی برتر
+- ok: spell: authority -> اقتدار
+- ok: spell: greater armor -> زره برتر
+- ok: spell: stolen power -> قدرت دزدیده‌شده
+- ok: spell: headmaster's charge -> فرمانِ مدیر مدرسه
+- ok: spell: desert rose -> رز صحرا
+- ok: spell: decayed agility -> چابکی پوسیده
+- ok: spell: ochre skeletal warhorse -> اسب جنگی اسکلتیِ اُخرایی
+- ok: spell: worg pup -> تولهٔ وُرگ
+- ok: spell: shatter curse -> شکستن نفرین
+- ok: zone: eldre'thalas -> اِلدره‌تالاس
+- ok: zone: valley of wisdom -> درهٔ خرد
+- ok: zone: hall of binding -> تالار بند
+- ok: zone: tazz'alaor -> تاز آلائور
+
+### Templates
+
+- ok: tpl: reckless handling! -> بی‌احتیاطی در جابه‌جایی!
+- ok: tpl: something popped open in the crate! -> چیزی درون جعبه ناگهان باز شد!
+- ok: tpl: time between attacks increased by #% -> فاصلهٔ بین حمله‌ها {0}٪ بیشتر شده است.
+- ok: tpl: unlock at your class trainer -> نزد استاد کلاست باز می‌شود
+- ok: tpl: when activated, regenerates #% of total health and #% of total mana every # sec for # sec. only works on humanoid or undead corpses within # yds. any movement, action, or damage taken while cannibalizing will cancel the effect -> وقتی فعال شود، به مدت {3} ثانیه هر {2} ثانیه {0}٪ از کل جان و {1}٪ از کل مانا را بازمی‌گرداند. فقط روی جسد انسان‌نماها یا آن‌دیدها در فاصلهٔ {4} یاردی کار می‌کند. هر حرکت، کار یا آسیبی که هنگام جسدخواری بگیری، اثر را لغو می‌کند.
+- ok: tpl: camp chair: critical strike chance with all spells and attacks increased by #% -> صندلی اردوگاه: شانس ضربهٔ بحرانیِ همهٔ طلسم‌ها و حمله‌ها {0}٪ بیشتر می‌شود.
+- ok: tpl: power infuses all party and raid members, increasing their spirit by # for # hrs -> نیرو در همهٔ اعضای گروه و رید جاری می‌شود و به مدت {1} ساعت {{tm:Spirit|روح}} آن‌ها را {0} واحد افزایش می‌دهد.
+- ok: tpl: power infuses all party and raid members, increasing their spirit by # for # hour -> نیرو در همهٔ اعضای گروه و رید جاری می‌شود و به مدت {1} ساعت {{tm:Spirit|روح}} آن‌ها را {0} واحد افزایش می‌دهد.
+- ok: tpl: power infuses all party and raid members, increasing their stamina by # for # hrs -> نیرو در همهٔ اعضای گروه و رید جاری می‌شود و به مدت {1} ساعت {{tm:Stamina|استقامت}} آن‌ها را {0} واحد افزایش می‌دهد.
+- ok: tpl: power infuses all party and raid members, increasing their stamina by # for # hour -> نیرو در همهٔ اعضای گروه و رید جاری می‌شود و به مدت {1} ساعت {{tm:Stamina|استقامت}} آن‌ها را {0} واحد افزایش می‌دهد.
+- ok: tpl: power infuses the target, increasing their stamina by # for # hrs -> نیرو در هدف جاری می‌شود و به مدت {1} ساعت {{tm:Stamina|استقامت}} او را {0} واحد افزایش می‌دهد.
+- ok: tpl: power infuses the target, increasing their stamina by # for # hour -> نیرو در هدف جاری می‌شود و به مدت {1} ساعت {{tm:Stamina|استقامت}} او را {0} واحد افزایش می‌دهد.
+- ok: tpl: holy power infuses the target, increasing their spirit by # for # hour -> نیروی مقدس در هدف جاری می‌شود و به مدت {1} ساعت {{tm:Spirit|روح}} او را {0} واحد افزایش می‌دهد.
+- ok: tpl: holy power infuses the target, increasing their spirit by # for # hrs -> نیروی مقدس در هدف جاری می‌شود و به مدت {1} ساعت {{tm:Spirit|روح}} او را {0} واحد افزایش می‌دهد.
+- ok: tpl: nearby mineral veins appear on the minimap. only one type of thing can be tracked at a time -> رگه‌های معدنیِ نزدیک روی مینی‌مپ دیده می‌شوند. هر بار فقط یک نوع چیز را می‌شود ردیابی کرد.
+- ok: tpl: instantly removes all charm, fear and sleep effects -> فوراً همهٔ اثرهای افسون، ترس و خواب را از بین می‌برد.
+- ok: tpl: summons and dismisses a rideable skeletal warhorse. this is a very fast mount -> یک اسب جنگی اسکلتیِ سواری را احضار یا مرخص می‌کند. این مرکب بسیار تندرو است.
+- ok: tpl: increases size, and melee attack power by # -> اندازه را بزرگ‌تر و {{tm:Attack Power|قدرت حمله}}ٔ نزدیک‌زن را {0} واحد بیشتر می‌کند.
+- ok: tpl: increases the friendly target's armor by #, all attributes by # and all resistances by # for # hrs -> به مدت {3} ساعت زره هدف دوست را {0}، همهٔ ویژگی‌ها را {1} و همهٔ مقاومت‌ها را {2} واحد افزایش می‌دهد.
+- ok: tpl: increases the friendly target's armor by #, all attributes by # and all resistances by # for # hour -> به مدت {3} ساعت زره هدف دوست را {0}، همهٔ ویژگی‌ها را {1} و همهٔ مقاومت‌ها را {2} واحد افزایش می‌دهد.
+- ok: tpl: allows an enchanter to enchant basic items up to a maximum potential skill of #. requires dusts and essences found by disenchanting magic items -> به افسونگر اجازه می‌دهد آیتم‌های ساده را افسون کند، تا حداکثر مهارتِ بالقوهٔ {0}. به گردها و جوهرهایی نیاز دارد که از تجزیهٔ جادوی آیتم‌های جادویی به دست می‌آیند.
+- ok: tpl: yanks the caster through the twisting nether back to everlook. speak to an innkeeper in a different place to change your home location -> طلسم‌گر را از میان نِدِرِ پرپیچ‌وتاب به اورلوک برمی‌گرداند. برای عوض کردن خانه‌ات با مسافرخانه‌دارِ جای دیگری حرف بزن.
+- ok: tpl: yanks the caster through the twisting nether back to valormok. speak to an innkeeper in a different place to change your home location -> طلسم‌گر را از میان نِدِرِ پرپیچ‌وتاب به والورموک برمی‌گرداند. برای عوض کردن خانه‌ات با مسافرخانه‌دارِ جای دیگری حرف بزن.
+- ok: tpl: your agility is increased by # -> {{tm:Agility|چابکی}} تو {0} واحد بیشتر شده است.
+- ok: tpl: how to find and gather more difficult to harvest herbs. gives a potential herbalism skill of # -> چگونه گیاهان دارویی‌ای را که چیدنشان دشوارتر است پیدا و جمع کنی. مهارت بالقوهٔ گیاه‌شناسی را تا {0} می‌رساند.
+- ok: tpl: the basics of how to gather herbs from bushes and other plants for use in alchemy. gives a potential herbalism skill of # -> اصول جمع‌آوری گیاهان دارویی از بوته‌ها و گیاهان دیگر برای استفاده در کیمیاگری. مهارت بالقوهٔ گیاه‌شناسی را تا {0} می‌رساند.
+- ok: tpl: damage increased by #% while you have no pet -> تا وقتی پتی نداری، آسیبت {0}٪ بیشتر است.
+- ok: tpl: duration of stun effects on you reduced by #% -> مدت اثرهای منگ‌کننده روی تو {0}٪ کوتاه‌تر می‌شود.
+- ok: tpl: summons and dismisses your worg pup -> تولهٔ وُرگت را احضار یا مرخص می‌کند.
+- ok: tpl: tracking dragonkin -> در حال ردیابی اژدهاتباران.
+- ok: tpl: regenerate # health every # sec -> هر {1} ثانیه {0} جان بازمی‌گردانی.
+- ok: tpl: agility reduced by # -> چابکی {0} واحد کم شده است.
+- ok: tpl: #% increased movement speed. dazed if struck -> سرعت حرکت {0}٪ بیشتر. اگر ضربه بخوری گیج می‌شوی.
+- ok: tpl: allows a cook to make delicious recipes up to a maximum potential skill of # -> به آشپز اجازه می‌دهد غذاهای خوشمزه بپزد، تا حداکثر مهارتِ بالقوهٔ {0}.
+- ok: tpl: allows an alchemist to brew basic potions up to a maximum potential skill of #. requires herbs found with the herbalism skill -> به کیمیاگر اجازه می‌دهد معجون‌های ساده بسازد، تا حداکثر مهارتِ بالقوهٔ {0}. به گیاهان دارویی‌ای نیاز دارد که با مهارت گیاه‌شناسی پیدا می‌شوند.
+- ok: tpl: allows an alchemist to brew standard potions up to a maximum potential skill of # -> به کیمیاگر اجازه می‌دهد معجون‌های معمولی بسازد، تا حداکثر مهارتِ بالقوهٔ {0}.
+- ok: tpl: tools: skinning knife -> ابزار: چاقوی پوست‌کنی
+- ok: tpl: advanced skills in skinning the leather from beasts for use in leatherworking. gives a potential skinning skill of #. requires a skinning knife -> مهارت پیشرفته در کندن چرم جانوران برای استفاده در چرم‌دوزی. مهارت بالقوهٔ پوست‌کنی را تا {0} می‌رساند. به چاقوی پوست‌کنی نیاز دارد.
+- ok: tpl: expert skill in skinning the hides from beasts for use in leatherworking. gives a potential skinning skill of #. requires a skinning knife -> مهارت استادانه در کندن پوست جانوران برای استفاده در چرم‌دوزی. مهارت بالقوهٔ پوست‌کنی را تا {0} می‌رساند. به چاقوی پوست‌کنی نیاز دارد.
+- ok: tpl: cannot use stealth or invisibility -> نمی‌تواند از پنهان‌کاری یا نامرئی شدن استفاده کند.
+- ok: tpl: instantly convert # mana into # energy. shifting power's cost is reduced by effects that reduce the cost of shapeshifting -> فوراً {0} مانا را به {1} انرژی تبدیل می‌کند. هر اثری که هزینهٔ تغییر شکل را کم کند، هزینهٔ {{sp:Shifting Power}} را هم کم می‌کند.
+- ok: tpl: instantly removes all curses and banes, and reduces all magical damage taken by #% for # sec -> فوراً همهٔ نفرین‌ها و طلسم‌های شوم را از بین می‌برد و به مدت {1} ثانیه همهٔ آسیب جادویی دریافتی را {0}٪ کم می‌کند.
+- ok: 115 entries added

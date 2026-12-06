@@ -114,6 +114,7 @@
 "#% discount from: undercity (honored)":"{0}٪ تخفیف از: آندرسیتی (محترم)",
 "#% discount from: windshapers (neutral)":"{0}٪ تخفیف از: باد‌آفرینان (بی‌طرف)",
 "#% increased movement speed. dazed if damage is taken":"{{tm:movement speed|سرعت حرکت}} {0}% افزایش می‌یابد. اگر {{tm:damage|آسیب}} ببینی، {{tm:Dazed|گیجی}} می‌شوی.",
+"#% increased movement speed. dazed if struck":"سرعت حرکت {0}٪ بیشتر. اگر ضربه بخوری گیج می‌شوی.",
 "#-cell ammo bag":"کیف مهمات {0} خانه‌ای",
 "#-cell backpack":"کوله‌پشتی {0} خانه‌ای",
 "#-cell herbal bag":"کیف گیاهان {0} خانه‌ای",

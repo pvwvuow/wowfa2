@@ -1,6 +1,7 @@
 {
 "raaaaaaaaaaaaaaaaaaaaaaaaaaaaaar!!! me smash tauren!":"رااااااااااااااااااار!!! من تورن‌ها رو له می‌کنم!",
 "raaaaaaaaaaaaaaaaaaaaaaaaaaaaaar!!! me smash undead!":"رااااااااااااار!!! من آندد رو له کنه!",
+"raaaaaaar!":"غرررررررر!",
 "race: orcs, undead, tauren, troll":"نژاد: {{tm:Orcs|اورک}}، {{tm:Undead|مرده‌متحرک}}، {{tm:Tauren|تورن}}، {{tm:Troll|ترول}}",
 "race: tauren":"نژاد: {{tm:Tauren|تورن}}",
 "rains starshards down on the enemy target's head, causing # arcane damage over # sec":"{{sp:Starshards|خرده‌ستارگان}} را بر سر دشمن می‌باراند و {0} {{tm:Arcane damage|آسیب اسرار}} را طی {1} ثانیه وارد می‌کند.",
@@ -171,6 +172,7 @@
 "restores # mana per # sec":"هر {1} ثانیه {0} {{tm:mana|مانا}} بازیابی می‌کند.",
 "restores # mana per second":"هر ثانیه {0} {{tm:mana|مانا}} بازیابی می‌کند.",
 "return the amulet! return to me what was stolen!!":"گردن‌آویز را برگردانید! آنچه دزدیده شده به من برگردانید!!",
+"return to starblaze and tell him what you've learned, little mortal":"نزد ستاره‌شعله برگرد و آنچه فهمیدی را به او بگو، فانیِ کوچک.",
 "returns the spirit to the body, restoring a dead target to life with # health and # mana":"{{tm:spirit|روح}} را به بدن بازمی‌گرداند و هدف مرده را با {0} {{tm:health|سلامتی}} و {1} {{tm:mana|مانا}} زنده می‌کند.",
 "returns the spirit to the body, restoring a dead target to life with # health and # mana. cannot be cast when in combat":"{{tm:spirit|روح}} را به بدن بازمی‌گرداند و هدف مرده را با {0} {{tm:health|سلامتی}} و {1} {{tm:mana|مانا}} زنده می‌کند. هنگام نبرد قابل اجرا نیست.",
 "returns your totems to the earth, giving you #% of the mana required to cast each totem destroyed by totemic recall":"{{tm:Totem|توتم‌هایت}} را به زمین بازمی‌گرداند و {0}% از {{tm:mana|مانای}} لازم برای اجرای هر توتمی را که {{sp:Totemic Recall}} نابود کرده است به تو بازمی‌گرداند.",

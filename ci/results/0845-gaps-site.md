@@ -1,0 +1,424 @@
+## task 0845-gaps-site (script)
+
+**GREEN**
+
+
+### Reports
+
+- 6kgm6ahzqi: 32 lines
+- dh2p8v7rid: 46 lines
+- ektaw5nsp3: 33 lines
+- et9imiydz3: 32 lines
+- nbwi557ihd: 33 lines
+- r6tfitdb2k: 18 lines
+- ujbpsmwxgv: 33 lines
+- vmqpqvpfar: 102 lines
+- 6ntqc34vbx: 40 lines
+- exeesa9dky: 21 lines
+- jng6r426yr: 7 lines
+- kysugtmgru: 239 lines
+- pa4nqj3aqx: 42 lines
+- wcurzvp9zm: 13 lines
+
+### Still English (455), already Persian (32)
+
+- `tpl` x2170 Touch of Weakness | Target:  Level 63 ! 3731 Armor ! 0 Res
+- `tpl` x2166 Touch of Weakness | ! Hit +0.0%->17.0% Miss ! Mitigated 0.0% !
+- `quest` x1804 detail | Shroud of the Winter Wilds
+- `tpl` x1603 Touch of Weakness | Expected execution time: 1.500 sec
+- `tpl` x1439 Shadow Word: Death | Critical (4.57%!!1.50x): 841 to 886
+- `tpl` x1432 Touch of Weakness | Direct:    0.107 coef * 1.050 mod * 211 SP = 23.7
+- `spell` x1365  | Shoot
+- `tpl` x1061 Shadow Word: Pain | Critical (7.52%!!1.50x): 1606.5 over 18.0s (267.8 every 3.0s x 6)
+- `tpl` x1059 Shadow Word: Pain | = 6 ticks * 45.2 = 270.9
+- `tpl` x999 Shadow Word: Pain | DPS: 617.1 by execution time ! 51.4 periodic for 18 sec
+- `tpl` x999 Shadow Word: Pain | Damage (75.48%): 1071.0 over 18.0s (178.5 every 3.0s x 6)
+- `tpl` x997 Shadow Word: Pain | Periodic: 6 ticks * 0.200 coef * 1.050 mod * 215 SP
+- `spell` x903  | Cannibalize
+- `tpl` x899 Cannibalize | When activated, regenerates 7% of total Health and 7% of total Mana every 2 sec for 10 sec. Only works on Humanoid or Undead corpses within 5 yds. Any movement, action, or damage taken while Cannibalizing will cancel the effect.
+- `tpl` x774 Camp Benefits | Camp Chair: Critical strike chance with all spells and attacks increased by 2%.
+- `tpl` x720 Prayer of Spirit | Power infuses all party and raid members, increasing their Spirit by 40 for 1 hrs.
+- `tpl` x686 Prayer of Fortitude | Power infuses all party and raid members, increasing their Stamina by 70 for 1 hrs.
+- `tpl` x663 Find Minerals | Nearby mineral veins appear on the minimap.   Only one type of thing can be tracked at a time.
+- `aura` x472 BuffFrame<UIParent#1 | Lesser Strength
+- `tpl` x378 Prayer of Mending | Places a spell on the target that heals them for 830 the next time they take damage or receive non-periodic healing. When the heal occurs, Prayer of Mending jumps to a party or raid member within 20 yds. Jumps up to 5 times and lasts 30 sec after each jump. This spell can only be placed on one targe [CUT]
+- `quest` x354 list | The Missing Kor'kron
+- `spell` x328  | Will of the Forsaken
+- `tpl` x328 Will of the Forsaken | Instantly removes all Charm, Fear and Sleep effects.
+- `tpl` x323 Ochre Skeletal Warhorse | Summons and dismisses a rideable skeletal warhorse. This is a very fast mount.
+- `quest` x308 detail | Halt the Hail
+- `aura` x296 BuffFrame<UIParent#2 | Increases size, and melee attack power by 35.
+- `tpl` x287 Prayer of Healing | Direct:    0.286 coef * 1.100 mod * 652 HP = 205.1
+- `tpl` x269 Holy Fire | Eval mode 1/3: Combined direct & periodic
+- `tpl` x269 Holy Fire | Expected: 443.8 (74.1% direct ! 25.9% periodic)
+- `tpl` x247 Power Word: Fortitude | Power infuses the target, increasing their Stamina by 70 for 1 hrs.
+- `quest` x245 list | The Source of the Corruption
+- `tpl` x229 Prayer of Fortitude | Power infuses all party and raid members, increasing their Stamina by 70 for 1 hour.
+- `tpl` x224 Power Word: Fortitude | Power infuses the target, increasing their Stamina by 70 for 1 hour.
+- `tpl` x221 Divine Spirit | Holy power infuses the target, increasing their Spirit by 40 for 1 hour.
+- `tpl` x205 Prayer of Spirit | Power infuses all party and raid members, increasing their Spirit by 40 for 1 hour.
+- `quest` x203 detail | Two-Headed Ravagers
+- `tpl` x195 Dark Sacrifice | Mana: 1920.0 over 15.0s (384.0 every 3.0s x 5)
+- `tpl` x193 Divine Spirit | Holy power infuses the target, increasing their Spirit by 40 for 1 hrs.
+- `tpl` x185 Prayer of Healing | Optimistic: 4534.9 (5.00x effect)
+- `aura` x166 LibDBIcon10_ForeverAuras<Minimap<UIParen | ForeverAuras
+- `aura` x166 LibDBIcon10_ForeverAuras<Minimap<UIParen | Left-Click to toggle showing the main window.
+- `aura` x166 LibDBIcon10_ForeverAuras<Minimap<UIParen | Middle-Click to toggle the minimap icon on or off.
+- `tpl` x166 ForeverAuras | Right-Click to toggle performance profiling window.
+- `tpl` x166 ForeverAuras | Shift-Click to pause addon execution.
+- `tpl` x155 Mark of the Wild | Increases the friendly target's armor by 203, all attributes by 8 and all resistances by 7 for 1 hrs.
+- `tpl` x153 Enchanting | Allows an enchanter to enchant basic items up to a maximum potential skill of 75.  Requires Dusts and Essences found by disenchanting magic items.
+- `tpl` x105 Outfit 2 | !cnNORMAL_FONT_COLOR:Transmogrify the appearance of your weapons and armor / Lock Appearance: / !cnNORMAL_FONT_COLOR:Prevent this appearance from being replaced by a Situation / !cnGREEN_FONT_COLOR:<Right Click to toggle lock appearance>
+- `quest` x84 detail | Shardtooth Pulling
+- `tpl` x79 Strider Kick | A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec. Strider Kick shares its cooldown with Aimed Shot and Multi-Shot. /
+- `zone` x76  | Eldre' Thalas
+- `tpl` x71 Astral Recall | Yanks the caster through the twisting nether back to Everlook.  Speak to an Innkeeper in a different place to change your home location.
+- `aura` x70 DebuffFrame<UIParent#1 | Festering Rash
+- `quest` x68 list | Sawyer's Legacy
+- `tpl` x67 Well Fed | Your Agility is increased by 20.
+- `npc` x64  | Ridgeshade Lurker
+- `tpl` x63 Mark of the Wild | Increases the friendly target's armor by 203, all attributes by 8 and all resistances by 7 for 1 hour.
+- `tpl` x62 Renew | HPS: 1227.7 by execution time ! 122.8 periodic for 15 sec
+- `tpl` x62 Renew | Heal (85.69%): 1718.6 over 15.0s (343.7 every 3.0s x 5)
+- `tpl` x62 Renew | Periodic: 5 ticks * 0.200 coef * 1.300 mod * 652 HP
+- `npc` x61  | Ridgeshade Creeper
+- `spell` x61  | Outfit 2
+- `quest` x56 detail | Too Bad to Bear
+- `quest` x56 list | Wrap Return
+- `tpl` x56 Revenge | Instantly counterattack an enemy for 67 to 72 damage and a high amount of threat.  Revenge must follow a block, dodge or parry. /
+- `zone` x56  | Valley of Wisdom
+- `spell` x52  | Feral Charge (Cat)
+- `spell` x48  | Smelting
+- `dlg` x46 Donova Snowden | Hello! What brings you to Winterspring? These cold and vast lands may seem dismal, but this is a place of many secrets...
+- `tpl` x45 Herbalism | How to find and gather more difficult to harvest herbs.   Gives a potential herbalism skill of 225.
+- `aura` x40 BuffFrame<UIParent#1 | Authority
+- `spell` x39  | Shatter Curse
+- `tpl` x39 Shatter Curse | Instantly removes all Curses and Banes, and reduces all Magical damage taken by 5% for 8 sec.
+- `npc` x38  | Spitelash Scout
+- `aura` x36 BuffFrame<UIParent#2 | Damage increased by 20% while you have no pet.
+- `aura` x36 BuffFrame<UIParent#1 | Greater Agility
+- `tpl` x34 Frostbrand Weapon | 10% discount from: Thunder Bluff (Revered)
+- `aura` x30 WeakAurasNewButton16#2 | Shows a 3D model from the game files
+- `quest` x30 list | Drawing Down the Malevolent
+- `spell` x30  | Model
+- `dlg` x26 Evie Whirlbrew | Greetings.
+- `aura` x24 BuffFrame<UIParent#1 | Stolen Power
+- `aura` x22 WeakAurasNewButton18#1 | Icon
+- `tpl` x22 Icon | Shows a spell icon with an optional cooldown overlay
+- `tpl` x21 Herbalism | The basics of how to gather herbs from bushes and other plants for use in Alchemy.  Gives a potential herbalism skill of 75.
+- `tpl` x21 Astral Recall | Yanks the caster through the twisting nether back to Valormok.  Speak to an Innkeeper in a different place to change your home location.
+- `aura` x20 WeakAurasNewButton17#2 | Shows a custom texture
+- `quest` x20 list | Lifted by Legacy
+- `zone` x20  | Hall of Binding
+- `npc` x19  | Hailspite
+- `aura` x18 WeakAurasNewButton15#2 | Shows a texture that changes based on duration
+- `npc` x18  | Spitelash Attendant
+- `spell` x18  | Progress Texture
+- `npc` x17 objective | Bethra'zel
+- `npc` x17 objective | Mazzogore
+- `npc` x16  | Ukorsbane
+- `zone` x16  | Tazz'Alaor
+- `dlg` x15 Frang | Are you here for training? Or are you just here to waste a warrior's time.
+- `quest` x15 list | Barkskin Beginnings
+- `quest` x15 list | Now We're Cooking
+- `aura` x14 WeakAurasNewButton18#1 | Cast
+- `spell` x14  | Always Active
+- `tpl` x14 Armor | !A:NPE_RightClick:14:14!a Options
+- `dlg` x13 Witch Doctor Mau'ari | Ah, tauren... I possess great knowledge a' da world and how ta create charms a' great power.
+- `quest` x13 list | Rubble Rummage
+- `quest` x13 list | To the Summit of Eternity
+- `quest` x13 list | Trail Assist
+- `aura` x12 BuffFrame<UIParent#1 | Greater Armor
+- `aura` x12 WeakAurasLoadedHeaderButton4#1 | View
+- `tip` x12 Hardiness<PlayerSpellsFrame | Hardiness
+- `tpl` x12 Worg Pup | Summons and dismisses your Worg Pup.
+- `dlg` x11 Orgnil Soulscar | Hail. Be brief, for we both have much to do.
+- `alert` x10  | Can't do that while incapacitated
+- `aura` x10 WeakAurasNewButton2#1 | Modern Aura Group
+- `aura` x10 WeakAurasNewButton16#1 | Pet alive
+- `aura` x10 WeakAurasNewButton14#1 | Text
+- `dlg` x10 Aska Mistrunner | Cooking is a life long pursuit and I see we share the same passion!
+- `dlg` x10 Gar'Thok | Throm'ka, warrior. There is little time for talk and much work to be done.
+- `dlg` x10 Sergeant Yohwa | You watch where you step around here, lass. You might not be a part of our outfit, but that doesn't mean I won't take a cane to you if you fall out of line!
+- `npc` x10  | Aggor the Young
+- `npc` x10  | Ancient Irontree Walker
+- `qtext` x10 obj | Zimmix's Great Escape / Escort Zimmix Sputterspark away from the Ruins of Zul'Kunda then tell Wharfmaster Lozgil in Booty Bay of your successful rescue.
+- `qtext` x10 details | Zimmix's Great Escape / Wait, wait, don't go yet! / I know I said I just needed the key but... well, they caught me once, they could do it again, right? I'm just one goblin, and there's hundreds of trolls around here! / You've already put enough of a dent in their numbers to get this key, so it sh [CUT]
+- `say` x10 Zimmix Sputterspark | I thought you were supposed to be the one protecting me!
+- `spell` x10  | Premade Auras
+- `tpl` x10 Modern Aura Group | A group whose Aura (Modern) displays grow together, also in combat
+- `tpl` x10 Premade Auras | Offer a guided way to create auras for your character
+- `tpl` x10 Text | Shows one or more lines of text, which can include dynamic information such as progress or stacks
+- `tpl` x10 View | Toggle the visibility of all loaded displays
+- `aura` x9 BuffFrame<UIParent#3 | Tracking Dragonkin.
+- `dlg` x9 Warlord Goretooth | I am a warrior of the Horde, $n. It fills me with rage to know that our enemies sit in a fortress, less than a day's ride from Kargath, plotting against us. How I long to break free from the bonds of duty and destroy them all in the name of the Warchief. Alas, we all have roles we must fulfill.
+- `dlg` x9 Thrall | It would be wise to explain to you the depths at which our enemies will go to to hide themselves under our noses. Know this first and foremost: our enemy is the Shadow Council. No matter what task I give you, or who I ask you to act against, know that one simple fact. Many cults exist within the Cou [CUT]
+- `dlg` x9 Salfa | We Timbermaw can grant you safe passage through the hold, however, you must prove yourself worthy of our aid.
+- `alert` x8  | Must be in Battle Stance
+- `aura` x8 WeakAurasLoadedHeaderButton3#2 | Collapse all loaded displays
+- `aura` x8 BuffFrame<UIParent#3 | Regenerate 2 health every 5 sec.
+- `aura` x8 WeakAurasNewButton13#2 | Shows a progress bar with name, timer, and icon
+- `dlg` x8 Bena Winterhoof | Can you not sense the anguish of the Earth Mother for her lost children, the undead? Speak quickly, $n. Every second costs me dearly. We must help them find their way back to her!
+- `dlg` x8 Thork | Welcome to the Crossroads, warrior. My name is Thork--I lead the defenses here in the name of the Warchief. Please, feel free to make yourself at home. As long as you mind your business, no one should have any problem with you taking up some space. There are many threats to our safety here. If you'v [CUT]
+- `quest` x8 detail | Notarized Claim
+- `quest` x8 detail | Wood Remains
+- `say` x8 Zimmix Sputterspark | Don't worry, this'll be quick! There's a path down the hill right here. I just need you to keep the path clear.
+- `say` x8 Zimmix Sputterspark | Sheesh, look at the tusks on this one!
+- `spell` x8  | Progress Bar
+- `tpl` x8 Feral Charge | !CFFFF2020Requires Bear Form, Dire Bear Form!R / Charge an enemy, immobilizing them and interrupting any spell they are casting for 4 sec. /
+- `tpl` x8 Herbalism | How to find and gather more difficult to harvest herbs.   Gives a potential herbalism skill of 300.
+- `tpl` x8 Shifting Power | Instantly convert 412 Mana into 40 Energy. Shifting Power's cost is reduced by effects that reduce the cost of Shapeshifting.
+- `tpl` x8 Shifting Power | Instantly convert 428 Mana into 40 Energy. Shifting Power's cost is reduced by effects that reduce the cost of Shapeshifting.
+- `tpl` x8 Always Active | Trigger:
+- `alert` x7  | Can't do that while banished
+- `dlg` x7 Jessir Moonbow | Hello, shaman. I am Jessir Moonbow. I have come from Darnassus seeking two friends who came looking for signs of the Shadow Council in Felwood. It seems those vile creatures who claim responsibility for much of the orcish race's suffering seeks to regain some of its power. My two friends went lookin [CUT]
+- `dlg` x7 Master Gadrin | There is something you wish to discuss, warrior... come, sit by me.
+- `npc` x7  | Naia Moonsong
+- `quest` x7 detail | Blood and Thunder
+- `aura` x6 WeakAurasNewButton8#2 | Shows nothing, except sub elements
+- `dlg` x6 Karang Amakkar | Greeting mage - welcome to the front lines in our conquest of Ashenvale! If you are looking for something to do, then you've come to the right place. I'm always looking for able-bodied individuals to help bring glory to the Horde!
+- `dlg` x6 Gregor Greystone | Greetings, my friend. May the Dawn keep you well in these troubled times.
+- `dlg` x6 Rumstag Proudstrider | Hail sister... I'd like a moment of your time, if I may. We tauren have endured much in our trials and tribulations in establishing our homeland. We now find ourselves in a dire shortage of cloth. If you have the materials to spare, I ask that you please donate them. You certainly would earn the gra [CUT]
+- `dlg` x6 Hanashi | Heya mon. You come right place learn how ta wield a new weapon.
+- `dlg` x6 Neeru Fireblade | Listen closely to what you are told and do not quickly trust, or distrust. For even friends serve their own ends, warrior. Our great Warchief knows this, and to prove that there are warlocks within the Horde who do not wish to destroy it from within or gain control over it, I have volunteered to aid [CUT]
+- `dlg` x6 Gornek | The Valley of Trials will temper even the weakest into a warrior worthy to join the Horde. Those who cannot rise to its tests will be left to bake in the scorching desert sun.
+- `dlg` x6 Horde Warbringer | War is upon us, $n. It's time for every member of the Horde to answer the call and join the fight against the cowardly Alliance.
+- `dlg` x6 Abigail Sawyer | Words are like arrows. Once loosed, you cannot call them back.
+- `npc` x6  | Boramu
+- `npc` x6  | Riptear
+- `qtext` x6 progress | Where's the Key? / Listen, I like you and all, but you standing around here is making us look suspicious! If you don't have the key then, I dunno, GO GET IT! / Please?
+- `say` x6 Zimmix Sputterspark | I could use some help here!
+- `spell` x6  | Empty Base Region
+- `spell` x6  | Feral Charge (Bear)
+- `tip` x6 Stances<PlayerSpellsFrame | Stances
+- `tpl` x6 Hardiness | Duration of Stun effects on you reduced by 20%.
+- `tpl` x6 Revenge | Instantly counterattack an enemy for 47 to 51 damage and a high amount of threat.  Revenge must follow a block, dodge or parry. /
+- `tpl` x6 Skinning | Tools: Skinning Knife
+- `dlg` x5 Thrall | All members of the Horde are equal in my eyes, $n. We have all suffered many burdens, and if it were not for wisdom and honor, then we would be no better than the Scourge or my people while our blood was tainted by the demon Mannoroth. It is your duty to aid the Horde and to defend our way of life.
+- `dlg` x5 Innkeeper Vizzie | Come in, come in. Just don't sit too close to the stove. It hasn't exploded yet today, but just to be safe I think you should sit elsewhere.
+- `dlg` x5 Lexlort | I have no time for interruptions.
+- `dlg` x5 Umi Rumplesnicker | Mighty fine weather we're having here, wouldn't you say?
+- `dlg` x5 Sandahl | The arcane only corrupts those who are weak. Keep up on your training, or you may find a similar fate.
+- `dlg` x5 Kibler | Welcome to Kibler's Exotic Pets! How can you help me today??
+- `npc` x5  | Sarna Brownhorn
+- `aura` x4 WeakAurasNewButton20#2 | A 20x20 pixels icon
+- `aura` x4 WeakAurasNewButton4#1 | Dynamic Group
+- `aura` x4 WeakAurasNewButton11#1 | Group
+- `aura` x4 WeakAurasNewButton14#2 | Shows a stop motion texture
+- `aura` x4 BuffFrame<UIParent#1 | The Desert Rose
+- `aura` x4 WeakAurasNewButton20#1 | Tiny Icon
+- `dlg` x4 Varimathras | Do not presume to speak to me as though you are my equal, warrior. Sylvanas is my queen, and I will do as she bids. If you do not show the proper respect, I assure you, we can find a more than suitable place for you in the Nether. But there is no reason we cannot have words if you wish to aid the Da [CUT]
+- `dlg` x4 Private Thorsen | This is a dangerous place, $n. Be careful around here.
+- `dlg` x4 Sheldras Moontree | Welcome, my sister. If you are here to train, then I would be delighted to train you. There will be a time soon where the call of the Emerald Dream will take hold in you. You will hibernate for many years and walk amongst the purest of forms. It is there and then that your ultimate training will tak [CUT]
+- `dlg` x4 Umi Rumplesnicker | Why is it that there's never a gyrochronatom lying around when you need one?
+- `dlg` x4 Karus | Would you rather trust your goods with a goblin?
+- `dlg` x4 Gakin the Darkbinder | Yes, warlock?
+- `qtext` x4 completion | Where's the Key? / Is that the key? / <Zimmix lunges forward against the front of the cage and he repeatedly attempts to swipe the key from your possession.> / Just hand it over!
+- `say` x4 Scarlet Disciple | The light condemns all who harbor evil. Now you will die!
+- `say` x4 Scarlet Disciple | You carry the taint of the scourge. Prepare to enter the twisting nether.
+- `spell` x4  | Stop Motion
+- `tip` x4 PlayerSpellsFrame<UIParent | Undo Pending Changes
+- `tpl` x4 Dynamic Group | A group that dynamically controls the positioning of its children
+- `tpl` x4 Group | Controls the positioning and configuration of multiple displays at the same time
+- `alert` x3  | Can't attack while incapacitated.
+- `alert` x3  | Trade target is too far away.
+- `alert` x3  | Your cast didn't land in fishable water
+- `aura` x3 BuffFrame<UIParent#2 | Damage increased by 15% while you have no pet.
+- `aura` x3 BuffFrame<UIParent#1 | Headmaster's Charge
+- `book` x3 Warosh's Scroll p1 | Oh, I am cursed! Once a great ogre mage of the Spirestone clan, I challenged Urok Doomhowl and he stole my magic and cursed me. Now, I must walk the halls of Hordemar as this wretched creature! Aid me! Face Urok and steal back my magic! It will not be easy, for Urok stays in the shadows and can only [CUT]
+- `dlg` x3 Maxwort Uberglint | $n quest for wealth is the only goal for a respectable goblin. Well, maybe wealth... and a big, loud death!
+- `dlg` x3 Yelmak | Another student, eh? All right. I'll see what I can do to help you out.
+- `dlg` x3 Mak | Cairne himself lives here, they say. Once I have finished crafting a fitting gift, I will seek him out. Perhaps he will have words of wisdom for me.
+- `dlg` x3 Whuut | Can't help you. You know more about potions than I do. Besides, I have pots to watch. Talk to Yelmak over there. He knows a lot about potions.
+- `dlg` x3 Kaita Deepforge | Don't let the humans in the Bazaar fool ye lass, with the subway those gnomes built it's easier than ye might think to transport goods from Ironforge. If they try to tack on import fees just tell them yer gonna buy yer gear from me.
+- `dlg` x3 Cairne Bloodhoof | Greetings young one, and welcome to Thunder Bluff. You'll find safe refuge from the burdens of the world here. All denizens of the Horde are welcome here. The spirits of the present and past come alive here in this sacred place, my friend. Honor them, and in doing so honor yourself.
+- `dlg` x3 Bashana Runetotem | Greetings, noble mage. This humble servant of the Cenarion Circle wishes blessings and bounties be given unto you and yours.
+- `dlg` x3 Brakk | Greetings, traveler.
+- `dlg` x3 Sayoc | Here to learn how to wield a new weapon, or just to waste my time?
+- `dlg` x3 Royal Overseer Bauhaus | I am an officer of the city, working in the capacity of the Undercity's census. Since our liberation from the Scourge, we have tried to keep an accurate track of our city's populace. Through arcane methods and sharpened mental discipline, I am able to access these records. If you have business with [CUT]
+- `dlg` x3 Ormak Grimshot | I have much knowledge to impress upon you, hunter. You must learn to hunt with honor.
+- `dlg` x3 Vel'rin Fang | I make sure Sen'jin is supplied with materials from the local beasts. It is an honorable role.
+- `dlg` x3 Nara Wildmane | If we are to protect nature, then we must embrace its strength. And we must show this strength to those who would harm the land.
+- `dlg` x3 Master Vornal | The sands of Durotar are tough and dry compared to the tropical and lush lands we're from, but we Darkspear persevere. Where chief Vol'jin leads, we will follow.
+- `dlg` x3 Tonga Runetotem | The times we live in are as fickle as the shifting winds, warrior. It is important to remember what is true and lasting in this world, and to preserve that. Everything else is a waste.
+- `dlg` x3 Whuut | They called me stupid, but I'll show them. I'm going to watch every pot I have and prove that they can all boil stuff anyway. Yeah, I'm on a roll! Who's stupid now, huh? Huh!?
+- `dlg` x3 Nazeer Bloodpike | We may not be in open war with the Alliance, but blood is still shed between us.
+- `dlg` x3 Rahauro | Well met, warrior. You may speak to me unless you have direct business with my mistress Magatha. I deal with most of her tasks for her so she can concentrate on more important matters. Perhaps there are some things we could discuss before you seek audience with her?
+- `dlg` x3 Deathguard Kristof | What are you looking for?
+- `npc` x3  | Arrgrah Stonewall
+- `quest` x3 list | Swift as the Wind
+- `say` x3 Legacki | %s jumps in fright!
+- `say` x3 Umi's Mechanical Yeti | %s marches around, roaring and making a ruckus.
+- `say` x3 Blackhand Summoner | %s summons a Blackhand Dreadweaver to his aid!
+- `say` x3 Legacki | Ahhhhh!!!
+- `say` x3 Umi's Mechanical Yeti | RAAAAAAAR!
+- `spell` x3  | New
+- `spell` x3  | Staves
+- `spell` x3  | Thrown
+- `sys` x3 system | You have joined a raid group. (While in a raid, you cannot earn credit towards most non-raid quests.)
+- `tpl` x3 Feral Charge | !CFFFF2020Requires Bear Form, Dire Bear Form!R
+- `tpl` x3 Aspect of the Cheetah | 30% increased movement speed.  Dazed if struck.
+- `tpl` x3 Cooking | Allows a cook to make delicious recipes up to a maximum potential skill of 150.
+- `tpl` x3 Alchemy | Allows an alchemist to brew basic potions up to a maximum potential skill of 75.  Requires Herbs found with the Herbalism skill.
+- `tpl` x3 Alchemy | Allows an alchemist to brew standard potions up to a maximum potential skill of 150.
+- `tpl` x3 Revenge | Instantly counterattack an enemy for 43 to 47 damage and a high amount of threat.  Revenge must follow a block, dodge or parry. /
+- `tpl` x3  | Nea
+- `alert` x2  | All Nameplates Turned On
+- `alert` x2  | Escort Zimmix Sputterspark to safety (Complete)
+- `alert` x2  | Must be in Defensive Stance
+- `alert` x2  | There are no nearby corpses to eat
+- `alert` x2  | You can't do that while rooted.
+- `alert` x2  | You must be in stealth mode.
+- `aura` x2 DebuffFrame<UIParent#3 | Agility reduced by 5.
+- `aura` x2 DebuffFrame<UIParent#1 | Decayed Agility
+- `dlg` x2  | $n Burning Steppes is a dangerous place, but scholars like me will do almost anything to advance our knowledge.
+- `dlg` x2 Eridan Bluewind | $n Emerald Circle strives to heal the wounded land of Felwood. Although the land is named for the very thing that has corrupted it, we hope that one day we will be able to eradicate the corruption from this land.
+- `dlg` x2  | As long as those dwarves stay over there we'll have no trouble. Where are you heading $n?
+- `dlg` x2 Kruban Darkblade | Be sure to catch all the amazing sights and wonders of the Darkmoon Faire when it comes to town!
+- `dlg` x2 Jandia | Hail, friend. Can I interest you in any of my trade supplies?
+- `dlg` x2  | I'll get the last laugh... they'll see! Oh, hi shaman, I didn't see you there.
+- `dlg` x2 Mastok Wrilehiss | If you want to know about the comings and goings of caravans and merchants here in Splintertree Post, then I am fortunately the orc you are looking for. Unfortunately for you though, I don't like people. If you want something, make it quick.
+- `dlg` x2  | Invention, my dear shaman, is two percent bottled inspiration, four percent solar exposure, six percent chance of thunderstorms clearing by mid-afternoon, and ninety-three percent Rumplesnicker. Wait, did that add to one hundred? I've got my notes around here somewhere.
+- `dlg` x2 Talo Thornhoof | Listen to the stories of an elder. $n. I have many to speak of...
+- `dlg` x2 Ker Ragetotem | No matter how much one learns, there is always more to know.
+- `dlg` x2 Watcher Biggs | The Swamp of Sorrows is well named. The only more-apt name would be the swamp of lonely sorrows...
+- `dlg` x2 Sergra Darkthorn | The land, the water, and the sky are all as one. It is your eyes that deceive you with such separation. The Earthmother is all those things and more.
+- `dlg` x2 Silverwing Emissary | Warlock, we are not ashamed to say that we are in need of all of the assistance that we can get in our fight at Warsong Gulch. But there is greater honor to be had now than at any time in the past if you so choose to lend us your skills. As well, the Silverwing Sentinels are sure to look more favora [CUT]
+- `dlg` x2 Xar'Ti | You need to be exalted with the trolls of the Darkspear tribe before I will teach you a riding skill, warrior.
+- `npc` x2  | Elyquen Starwatch
+- `npc` x2  | Felino
+- `npc` x2  | Kihea Ragetotem
+- `npc` x2  | Kirin Tor Guard
+- `npc` x2  | Kuroma
+- `npc` x2  | Off-Duty Pack Kodo
+- `qtext` x2 progress | Ka-Boom! / Have you brought something to add to our collection?
+- `qtext` x2 completion | Ka-Boom! / Thank you, The. Our knowledge expands through your efforts. / If you discover more magical works that might benefit the library, please bring them to me.
+- `qtext` x2  | Pigments for Paints / Greetings, friend. I wonder if I may ask a favor of you? I have just run out of red pigment for my paints, and I am looking for one with younger hooves to make the long journey into the Stonetalon Mountains on my behalf. / In the middle of the mountain pass there lies a l
+- `qtext` x2 progress | The Cook in the Cage / <The young man in the cage is wracked with panic. He can hardly put words together.>
+- `qtext` x2 completion | Threat from Below / Hopefully that sends them packing back to the north. I'll have some grunts keep an eye out for any stragglers or funny business.
+- `quest` x2 progress | Taking the Bait Back
+- `say` x2 Kul Tiras Sailor | %s charges!
+- `say` x2 Blackhand Summoner | %s summons a Blackhand Veteran to his aid!
+- `say` x2 Donova Snowden | And I am determined to find out more... So if you need my help again, you know where I'll be.
+- `say` x2 Short John Mithril | Arrr, Me Hearties! I be havin' some extra Treasure that I be givin' away at the Gurubashi Arena! All ye need do to collect it is open the chest I leave on the arena floor!
+- `say` x2 Zimmix Sputterspark | Close enough. I can make the rest of my way from here. I'm fast on my feet now that I've had a good stretch. Hey, tell Wharfmaster Lozgil you rescued me. I'm sure he'll be thrilled to hear I'm still alive!
+- `say` x2 Zimmix Sputterspark | How about we go around instead? This place isn't THAT big.
+- `say` x2 Orgnil Soulscar | Smashes the dead, twisted claw.
+- `say` x2 Scarlet Trainee | The master has fallen! Avenge him, my brethren!
+- `say` x2 Zimmix Sputterspark | Trouble. That's what it was. Heh... sorry.
+- `say` x2 Zimmix Sputterspark | Uhh, on second thought, that cliff is pretty steep. Imagine if I slipped and broke my ankle! I couldn't ask you to carry me.
+- `say` x2 Orgnil Soulscar | We will suffer no demon's servant in our lands!
+- `say` x2 Zimmix Sputterspark | Whoa, whoa, whoa, hold on, what was that?
+- `spell` x2  | Bows
+- `spell` x2  | Health
+- `sys` x2 system | You have suggested that Hurja Kuoripoika join your group.
+- `sys` x2 system | Zimmix's Great Escape failed.
+- `tip` x2 TrainerSpellsPlayerSpellsModeTabs<Player | TrainerSpells
+- `tip` x2 PlayerSpellsFrame<UIParent | Unlock at your class trainer
+- `tpl` x2 Skinning | Advanced skills in skinning the leather from beasts for use in Leatherworking.  Gives a potential skinning skill of 150. Requires a Skinning Knife.
+- `tpl` x2 Faerie Fire | Cannot use stealth or invisibility.
+- `tpl` x2 Skinning | Expert skill in skinning the hides from beasts for use in Leatherworking.  Gives a potential skinning skill of 225.  Requires a Skinning Knife.
+- `tpl` x2  | In
+- `tpl` x2 View | Toggle the visibility of all non-loaded displays
+- `ui` x2 CharacterFrame | Mohamadamin Entekhabi
+- `alert` x1  | Can't attack while polymorphed.
+- `alert` x1  | Could not send ping: too many pings sent at once.
+- `alert` x1  | Discover Darkwhisper Gorge (Complete)
+- `alert` x1  | Escort Galen out of the Fallow Sanctuary. (Complete)
+- `alert` x1  | Only Herbs can be placed in that.
+- `alert` x1  | Protect Arko'narin out of Shadow Hold (Complete)
+- `alert` x1  | Speak to Warlord Goretooth to serve the Kargath Expeditionary Force (Complete)
+- `aura` x1  | El
+- `aura` x1  | The
+- `dlg` x1 Salfa | $n Winterfall furbolg that reside here in Winterspring were once our allies... But one day, that all changed. Driven by the strange demands of their high chief, they began to attack all others that they came in contact with, including our tribe. They keep to themselves now...
+- `dlg` x1 Whuut | All the bottles on this table are potions I brewed today. And they say a watched pot never boils. Ha!
+- `dlg` x1 Warlord Goretooth | And modest too... Perhaps it is your time, then, $n. Are you prepared to enter the fortress of the Blackrock orcs? To wreak havoc? To tear asunder the foundation of the mountain citadel?
+- `dlg` x1 Warlord Goretooth | Aye, I could tell just by looking at you, $n. You remind me very much of myself as a young warrior of the Horde. You will undoubtedly go far in life and even further in death.
+- `dlg` x1 Jalane Ayrole | Between the light and the dark, there is shadow... and those shadows have powers you have yet to see.
+- `dlg` x1 Jandia | Hail, friend. Can I interest you in any of my tradesupplies?
+- `dlg` x1 Warlord Goretooth | I did not doubt you for even one second, $n. Here are your orders, $n. I know that you will not let me down.
+- `dlg` x1 Warlord Goretooth | I dream, $n... oh yes, I dream. In my dreams I die a thousand times in a thousand different ways. Some would call dreams such as mine nightmares. NOT I! In dreams I die in the thick of battle. For each single death of my own, ten thousand enemies of the Horde fall before me. It is glorious!
+- `dlg` x1 Rezlak | I'm happy Gazlowe gave me the opportunity to be here and all, but this place is more dangerous than I thought it'd be. It's also really hot. And dusty. And it smells kinda weird. Ah, well! Hopefully it will be good for business.
+- `dlg` x1 Sheldras Moontree | If you desire, in addition to training, I have it within my power to erase the knowledge of your talents from your mind. Be warned that every time you undergo this procedure the more difficult it is to perform, and therefore the more expensive it becomes.
+- `dlg` x1 Yuka Screwspigot | Need some supplies?
+- `dlg` x1 Captured Arko'narin | So cold... and hungry. My poor friend, I hope you've found peace. I can't stand to think about what they could have done to you. You! You there! Please, you have to help me escape. One of them has a key, can you find it? I know they have it. If you get it, you can help me get out of here. Trey is pr [CUT]
+- `dlg` x1 Kruban Darkblade | The Darkmoon Faire is coming to town! Don't miss it!
+- `dlg` x1 Je'neu Sancrea | The elements speak to us, mage. They share knowledge that we must learn, and they share secrets that must be kept.
+- `dlg` x1 Una | The needle is small, but the thread is strong, and the stitches are fine. Our pact with Thrall and the others will hold. The Horde will not be driven from these lands.
+- `dlg` x1 Mot Dawnstrider | There are many secrets that may be unlocked with patience and determination. Now, let us begin...
+- `dlg` x1 Dreka'Sur | Throm-Ka, shaman. My mood is poor this day, so please, unless you can help me, I would prefer to be alone.
+- `dlg` x1 Ormak Grimshot | Through rigorous retraining I have had to break many students of all they had previously learned so that I might teach them anew. The service I offer becomes increasingly difficult to perform each time it is done. It is for that reason that it becomes increasingly expensive with each retraining. Do [CUT]
+- `dlg` x1 Omusa Thunderhorn | Treat the wind rider well as it takes you to your destination. May your ancestors watch over you $n.
+- `dlg` x1 Stormwind City Guard | Warlocks, eh. Well, you didn't hear it from me, but I've heard rumors that those types gather at a bar called the Slaughtered Lamb in the Mage Quarter.
+- `dlg` x1 Cliffwatcher Longhorn | We cannot take care of all the threats in this area alone. We could use another fighting hand, $n.
+- `dlg` x1 Stormwind City Guard | What do you need directions to?
+- `dlg` x1 Kruban Darkblade | When the Darkmoon Faire opens, it will be located in Mulgore. We'll be pitching our tents just southwest of Thunder Bluff!
+- `dlg` x1 Omusa Thunderhorn | Where can I send you today warrior?
+- `dlg` x1 Stormwind City Guard | Which class trainer are you looking for?
+- `dlg` x1 Kray | Your capacity for learning has outstripped mine. You will need to talk to Bena Winterhoof over there for further instruction. Please don't take too much of her time, though. She needs her rest.
+- `npc` x1  | Blackmaw Shaman
+- `npc` x1  | Brenth Arder
+- `npc` x1  | Kamuro
+- `npc` x1  | Pelluk
+- `npc` x1  | Seyth
+- `npc` x1  | Violet Riding Raptor
+- `npc` x1  | Yiyo Nightwalker
+- `qold` x1 detail | WANTED: Arnak Grimtotem
+- `qtext` x1 completion | A Missing Hand / Heglan's body lies cold within the wreckage of the hut. / Whatever killed her doesn't seem to be human. There may be signs of what happened nearby.
+- `qtext` x1 details | A Simmering Storm / <Before you is a strange orb with a dull surface. When picked up a small electrical current seems to vibrate from within.Upon closer inspection, it looks as if a dark mist swirls within and every so often a small electrical spark can be seen. / It is clear the harpy was using i [CUT]
+- `qtext` x1 completion | A Simmering Storm / Woah, where did you find a neat thing like that? Ya know it reminds me of the other thing my boss Gazlowe always used to tell me...
+- `qtext` x1 completion | Blood of My Blood / Thank you for keeping The Harborage safe, and keeping the blood of our kin from our hands.
+- `qtext` x1 completion | Bloodtalon Matriarch / Thank you, Sos. I am happy we will be able to preserve her bloodline and raise them to be our allies. You have done a great service for our tribe.
+- `qtext` x1 completion | Camping 101: Herbalism / Dere ya have it, ya be craftin' your very own Incense Candle. Most folk don't be carin' much for camps being set up in da center of town, so ya be needin' ta head into da wilderness if ya be wantin' to try it out. / No camp is complete without a campfire, mon. Ya be needin'
+- `qtext` x1 details | Camping 101: Herbalism / Looks to me like you've gained some skill in herbalism. Picking flowers isn't just for dilly-dallying, you know. It can be useful... and profitable. / I reckon I know someone that can teach you how to craft an Incense Candle for your camp. High spirits are a key component t [CUT]
+- `qtext` x1 obj | Camping 101: Herbalism / Speak with Jandi in Orgrimmar to learn to craft a camping item for your profession once you have shown proficiency in your skill.
+- `qtext` x1  | Favorite Food / Borstan's Meats? Is that for one of us? / Oh! / Wow... this smells really good! Yummy. / Thanks for bringing me my lunch. I can tell what Borstan is going to be serving dail
+- `qtext` x1 completion | Forgotten Loa Idols / You have done a great deed for our tribe today. / Unlike some tribes, our kinship with our loa is one of reverence and respect, and we owe them much. / I would not want the Darkspear to fall out of favor with them.
+- `qtext` x1 completion | Friend of the Library / Thanks to your donations, the library is thriving. / Please, take this.
+- `qtext` x1 completion | Lost in the Shadows / Ah, Pal'juh got herself in trouble again, did she? / Hopefully she learns her lesson about going alone this time. Thank you for helping her. She's a promising hunter, just tends to act more like a raptor than a tiger.
+- `qtext` x1 progress | Northern Kalimdor - A Comprehensive Guide / Have you brought something to add to our collection?
+- `qtext` x1 completion | Northern Kalimdor - A Comprehensive Guide / Thank you, The. Our knowledge expands through your efforts. / If you discover more magical works that might benefit the library, please bring them to me.
+- `qtext` x1 details | Pigments for Paints / Greetings, friend. I wonder if I may ask a favor of you? I have just run out of red pigment for my paints, and I am looking for one with younger hooves to make the long journey into the Stonetalon Mountains on my behalf. / In the middle of the mountain pass there lies a large [CUT]
+- `qtext` x1  | Rocks to Rests / How can you even hold all of those boulders! / Those are great. Most ev
+- `qtext` x1 details | Stormy Potential / "Rezlack, when an opportunity comes knocking make sure you're ready to seize it." That's another gem Gazlowe taught me and that's exactly what I intend to do. / This orb doesn't seem damaged, it just looks like it's out of juice, but I've the idea to supercharge it back to full s [CUT]
+- `qtext` x1 completion | Stormy Potential / Hey, thanks pal! You've been a really big help to me here and I appreciate it. / Here's to hoping I can get this all charged up using these organs. I bet it'll make those no good harpies think twice about attacking my caravan again. I sure hope this works. / Either way you've do [CUT]
+- `qtext` x1 progress | Stormy Potential / It might come as a surprise that with a name like thunder lizard they shoot lightning instead of roaring like thunder. / Well, they do. Shoot lightning, I mean. / Trust me, it's a lesson you only get to learn once if you're lucky.
+- `qtext` x1 progress | Threat from Below / Did you find her?
+- `qtext` x1 progress | Threat from Below / Give 'em blood and thunder!
+- `qtext` x1 completion | Threat from Below / Ha! I could hear his body fall from here! / Be proud of your kill today; not many can claim they survived a fight with a sea giant.
+- `qtext` x1 progress | Threat from Below / Hopefully those snake scum aren't giving you trouble?
+- `qtext` x1 details | Threat from Below / It wouldn't be the first time those snakes bothered us. They need to be taught that their presence is not tolerated here. / Find where their scouts are setting up camp and slaughter them. Bring me back their fins as proof. We need to act fast to make sure they understand.
+- `qtext` x1 completion | Threat from Below / This banner and blade piece belong to the naga! They must have come down the coast from the north. / We cannot let them establish a foothold here. The pressure from both directions would be too much for Razor Hill.
+- `quest` x1 list | Blackmaw Magic
+- `quest` x1 detail | Get to the Roots of It
+- `quest` x1 complete | Praise from the Emerald Circle <NYI> <TXT>
+- `quest` x1 detail | The Elite of the Elite
+- `quest` x1 list | Unstable Magic
+- `quest` x1 list | Witch Doctor Ti'ik
+- `say` x1 Witch Doctor Uzer'i | $n muisek vessels are now ready, Hafizy.
+- `say` x1 Witch Doctor Uzer'i | $n muisek vessels are now ready, Hoya.
+- `say` x1 Witch Doctor Uzer'i | $n muisek vessels are now ready, Terresci.
+- `say` x1 Warosh | %s cries.
+- `say` x1 Galen Goodward | %s disappears into the swamp.
+- `say` x1 Margoz | %s enters a trance...
+- `say` x1 Deadwood Avenger | %s goes into a rage after seeing a friend fall in battle!
+- `say` x1 Neeru Fireblade | %s inspects the Searing Collar...
+- `say` x1 Orgnil Soulscar | %s listens to Shoot's report...
+- `say` x1 Donova Snowden | %s looks around nervously.
+- `say` x1 Shy-Rotam | %s roars out for her mate!
+- `say` x1 Quixxil | %s runs quickly away from Umi's Mechanical Yeti.
+- `say` x1 Donova Snowden | %s tosses the sword into the shallow pool.
+- `say` x1 Galen Goodward | %s whispers to Noctara the secret to opening his strongbox.
+- `say` x1 Arko'narin | Ah! Fresh air at last! I never thought I'd see the day...
+- `say` x1 Sprinkle | Ahhhh!!! What is that thing?!
+- `say` x1 Arko'narin | All I need now is a golden lasso.
+- `say` x1 Imp Minion | Alright I'm going! Stop yelling!
+- `say` x1 Donova Snowden | Are you sure you weren't followed here? I have a very bad feeling all of a sudden...
+- `say` x1 Spirit of Trey Lightforge | BETRAYER!
+- `say` x1 Chol'aruk | BLOOD AND BOOOOONES! CHOL'ARUK HUNGERS!
+- `say` x1 Donova Snowden | Be on your guard!
+- `say` x1 Erich Lohan | Best drinks in Stormwind!
+- `say` x1 Opus | Bijou knows where treasures are hidden.
+- `say` x1 Aeigelyges | By your command.
+- `say` x1 Griniblix the Spectator | Can that be $n Razza down there in the Maul? This is going to be exciting!
+- `say` x1 Arko'narin | DIE, DEMON DOGS!

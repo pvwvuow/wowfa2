@@ -1,0 +1,76 @@
+## task 0849-quest-titles-6dec (script)
+
+**GREEN**
+
+
+### Quest titles
+
+- ok: 90487 Ancient Allies -> متحدان کهن
+- ok: 91688 To the Summit of Eternity -> به قلهٔ جاودانگی
+- ok: 91754 Rub Some Dirt In It -> کمی خاک بمال رویش
+- ok: 91755 Leaves to Ligatures -> از برگ تا بخیه
+- ok: 91770 Bark Bite -> گازِ پوست‌درخت
+- ok: 91881 The Western Post -> پاسگاه غربی
+- ok: 91923 Celastrus the Bitter -> سلاستروسِ تلخ
+- ok: 91952 The Source of the Corruption -> سرچشمهٔ فساد
+- ok: 92008 Premiere Parts -> قطعات درجه‌یک
+- ok: 92009 Crate Expectations -> جعبه‌های پرانتظار
+- ok: 92011 Rubble Rummage -> زیرورو کردن آوار
+- ok: 92101 Lifted by Legacy -> برکشیده با میراث
+- ok: 92343 Get to the Roots of It -> تا ریشه‌اش برو
+- ok: 92344 Get to the Roots of It -> تا ریشه‌اش برو
+- ok: 92433 Now We're Cooking -> حالا کار راه افتاد
+- ok: 92594 Kindling, Kinda -> تقریباً هیزم
+- ok: 92612 Aid from Moonglade -> یاری از مون‌گلید
+- ok: 92859 Shroud of the Winter Wilds -> ردای وحشی‌زارهای زمستانی
+- ok: 92959 The Dying Ancients -> درختان کهنِ رو به مرگ
+- ok: 92960 Siphoned Ephemeral Essence -> جوهرهٔ گذرای مکیده‌شده
+- ok: 93430 Taking the Bait Back -> پس گرفتن طعمه
+- ok: 93747 Violence Into Verdure -> از خشونت تا سرسبزی
+- ok: 93759 The Bounty of Nature -> نعمت طبیعت
+- ok: 93773 The Pact -> پیمان
+- ok: 94479 One Person's Trash -> آشغال یکی، گنج دیگری
+- ok: 94504 Barkskin Beginnings -> آغاز پوست‌درختی
+- ok: 94782 The Western Post -> پاسگاه غربی
+- ok: 95006 Stolen Power -> قدرت دزدیده‌شده
+- ok: 95248 To the Summit of Eternity -> به قلهٔ جاودانگی
+- ok: 95283 The Missing Kor'kron -> کورکرون‌های گمشده
+- ok: 95284 The Elite of the Elite -> نخبهٔ نخبه‌ها
+- ok: 95316 The Experimental Method -> روش آزمایشی
+- ok: 95317 Notation, Notation, Notation -> یادداشت، یادداشت، یادداشت
+- ok: 95320 A Curious Question -> پرسشی کنجکاوانه
+- ok: 95378 The Hydra's Head -> سرِ هیدرا
+- ok: 95379 A Revenge So Sweet -> انتقامی چنین شیرین
+- ok: 95380 A Prolific Source -> سرچشمه‌ای پربار
+- ok: 95568 Seeds for a New Season -> بذرهایی برای فصلی نو
+- ok: 95569 Hope for Hatchlings -> امیدی برای جوجه‌ها
+- ok: 95611 Rites of Respect -> آیین‌های احترام
+- ok: 95766 Fine Feathered Friend -> رفیق خوش‌پروبال
+- ok: 95793 Stemming the Demon Tide -> مهار موج اهریمنان
+- ok: 96003 Drawing Down the Malevolent -> به زیر کشیدن بدخواهان
+- ok: 96131 An Oldstone But An Old Friend -> سنگی کهنه، دوستی کهن
+- ok: 96209 The Ancient, Orokai -> اوروکای، درخت کهن
+- ok: 96255 Amalgamated Marrow -> مغز استخوانِ آمیخته
+- ok: 96262 Prickly Pinecones -> میوه‌های کاجِ خاردار
+- ok: 96321 The Dying God -> خدای رو به مرگ
+- ok: 96435 A Fitting End -> پایانی درخور
+- ok: 96603 Unstable Magic -> جادوی ناپایدار
+- ok: 96796 Woods Workshop -> کارگاه جنگل
+- ok: 96833 Venom Maws -> آرواره‌های زهرآگین
+- ok: 96991 Trail Assist -> کمک در مسیر
+- ok: 96999 Wrap Return -> پس‌فرستادن بسته
+- ok: 97001 Sawyer's Legacy -> میراث ساویر
+- ok: 97006 Notarized Claim -> ادعای محضری
+- ok: 97007 Wood Remains -> بقایای چوب
+- ok: 97119 Now We're Cooking -> حالا کار راه افتاد
+- ok: 97173 Blackmaw Magic -> جادوی سیاه‌آرواره
+- ok: 97198 Blackmaw Magic -> جادوی سیاه‌آرواره
+- ok: 97264 Shardtooth Pulling -> دندان‌کشیِ شاردتوث‌ها
+- ok: 97403 Two-Headed Ravagers -> ویرانگرهای دوسر
+- ok: 97404 Too Bad to Bear -> خرس‌های تحمل‌ناپذیر
+- ok: 97490 Halt the Hail -> تگرگ را متوقف کن
+- ok: 98203 Witch Doctor Ti'ik -> جادوپزشک تی‌ایک
+- ok: 98325 Blood and Thunder -> خون و تندر
+- ok: 98462 Shroud of the Winter Wilds -> ردای وحشی‌زارهای زمستانی
+- ok: 98477 Unstable Magic -> جادوی ناپایدار
+- ok: 68 titles added, 0 kept

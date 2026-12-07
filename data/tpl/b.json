@@ -4,6 +4,7 @@
 "backstab the target, causing #% weapon damage plus # to the target. must be behind the target. requires a dagger in the main hand. awards # combo points":"از پشت به هدف ضربه می‌زنی و {0}% {{tm:weapon damage|آسیب سلاح}} به‌علاوهٔ {1} به او وارد می‌کنی. باید پشت هدف باشی و در دست اصلی {{tm:dagger|خنجر}} داشته باشی. {2} {{tm:combo points|امتیاز ترکیبی}} می‌دهد.",
 "bane of havoc is limited to # target, and only one bane per warlock can be active on any one target":"{{sp:bane of havoc}} فقط می‌تواند روی {0} هدف باشد و هر احضارکننده فقط می‌تواند یک {{tm:Curse|نفرین}} را هم‌زمان روی هر هدف فعال نگه دارد.",
 "banishes the enemy target, preventing all action but making it invulnerable for up to # sec. only one target can be banished at a time. only works on demons and elementals":"هدف دشمن را {{sp:Banish|تبعید}} می‌کند و همهٔ کنش‌هایش را متوقف می‌سازد، اما تا {0} ثانیه آن را آسیب‌ناپذیر می‌کند. در هر لحظه فقط یک هدف را می‌توان {{sp:Banish|تبعید}} کرد. فقط روی {{tm:Demons|اهریمن‌ها}} و {{tm:Elementals|موجودات بنیادی}} اثر می‌کند.",
+"barkskin survive because we honor the mountain, and heed what it says. are you calm enough inside to listen?":"پوست‌درخت‌ها زنده ماندند، چون به کوه احترام می‌گذاریم و به حرفش گوش می‌دهیم. آن‌قدر درونت آرام هست که گوش بدهی؟",
 "base price: #":"قیمت پایه: {0}",
 "base price: # #":"قیمت پایه: {0} {1}",
 "bash 'em good!":"حسابی بکوبشون!",

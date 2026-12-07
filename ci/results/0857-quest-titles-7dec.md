@@ -1,0 +1,191 @@
+## task 0857-quest-titles-7dec (script)
+
+**GREEN**
+
+
+### Quest titles
+
+- ok: 90647 The Staff of the Mountain -> عصای کوهستان
+- ok: 90702 Disturbed Grave -> گورِ به‌هم‌ریخته
+- ok: 90750 More Work? -> باز هم کار؟
+- ok: 90854 Leather for Inclement Weather -> چرم برای هوای بد
+- ok: 90865 Eyes of the Watchers -> چشمان دیده‌بانان
+- 91564 Itching for a Fixing: has a record, not changed
+- ok: 91696 Open Season -> فصل شکار
+- ok: 91697 Meet the Elders -> دیدار با پیران
+- ok: 91698 Barkskin Breakout -> فرار پوست‌درخت‌ها
+- ok: 91794 Flags of Our Forebears -> پرچم‌های نیاکانمان
+- ok: 91883 Spear of the Skylord -> نیزهٔ آسمان‌سالار
+- ok: 92014 Fox Hole -> لانهٔ روباه
+- ok: 92015 Area Denial Skunks -> راسوهای منطقهٔ ممنوعه
+- ok: 92016 Rootwork -> کار ریشه‌ها
+- ok: 92017 Cleansing Winds -> بادهای پاک‌کننده
+- ok: 92064 Tree Free -> رهایی از درخت
+- ok: 92094 Rocket Gnomes -> گنوم‌های موشکی
+- ok: 92100 Anywhere But Here -> هر جا جز این‌جا
+- ok: 92102 Praise -> ستایش
+- ok: 92111 Of Friend and Fur -> از دوست و خز
+- ok: 92147 Highfeather Helper -> یاور پرِبلندها
+- ok: 92169 Paying Back the Pact -> تسویه‌حساب با پیمان
+- ok: 92171 Taking to New Heights -> پرواز تا بلندی‌های تازه
+- ok: 92189 Back to the Grind -> برگشت به کار هرروزه
+- ok: 92317 Stolen Life -> زندگیِ دزدیده‌شده
+- ok: 92328 Siegecraft -> فن محاصره
+- ok: 92329 Drum Up Trouble -> طبل دردسر
+- ok: 92335 Ashes of the Legion Ascent -> خاکستر صعود لژیون
+- ok: 92446 Head Scratcher -> معمای گیج‌کننده
+- ok: 92449 Blight No More -> پایان آفت
+- ok: 92500 A Bit of the Sky -> تکه‌ای از آسمان
+- ok: 92521 The Demon Tower -> برج اهریمن
+- ok: 92533 Twisted Tools -> ابزارهای پیچ‌خورده
+- ok: 92545 Ravenlock's Quest -> جست‌وجوی ریون‌لاک
+- ok: 92591 Final Death -> مرگ نهایی
+- ok: 92592 Final Death -> مرگ نهایی
+- ok: 92593 Avalanche of Corruption -> بهمن فساد
+- ok: 92609 Feathers in Flight -> پرهای در پرواز
+- ok: 92702 Branch Out -> دست به شاخه
+- ok: 92833 Ve'han's Fall -> سقوط وه‌هان
+- ok: 93127 Summit Sentries -> پاسداران قله
+- ok: 93197 Mending Communications -> ترمیم ارتباطات
+- ok: 93269 Top of the Post -> بالای پاسگاه
+- ok: 93383 Contents Under Pressure -> محتوای تحت فشار
+- ok: 93406 Unfrozen Deliveries -> محموله‌های از یخ درآمده
+- ok: 93407 A Thorn in the Paw -> خاری در پنجه
+- ok: 93422 Blackthorne Blackout -> خاموشیِ بلک‌تورن
+- ok: 93444 Bait the Beast -> طعمه برای جانور
+- ok: 93510 Wake Memories -> بیدار کردن خاطره‌ها
+- ok: 93521 Challenger of the Gods -> هماوردِ خدایان
+- ok: 93547 A Thorny Solution -> راه‌حلی خاردار
+- ok: 93551 Praise -> ستایش
+- ok: 93567 Ends Meet -> دخل و خرج
+- ok: 93584 Cult Closure -> پایان فرقه
+- ok: 93615 Kits and Cats -> بچه‌گربه‌ها و گربه‌ها
+- ok: 93617 Prey and Predator -> شکار و شکارچی
+- ok: 93799 The Eyes of the Spire -> چشمان مناره
+- ok: 93825 Barkbound Blessings -> برکت‌های پوست‌درختی
+- ok: 93826 Deal Dread to Deadwood -> وحشت به جان چوب‌مرده‌ها
+- ok: 93827 Windswept Wards -> حرزهای بادخورده
+- ok: 93828 Herbs of the Hollow -> گیاهان گودال
+- ok: 93830 Water of Hyjal -> آب هایجال
+- ok: 93831 Sweetpaw Jam -> مربای شیرین‌پنجه
+- ok: 93832 Shatter the Stonewatchers -> درهم‌شکستن سنگ‌پاسبانان
+- ok: 93833 Wicked Wisdom -> خردِ شریر
+- ok: 93834 Burrow Beetles -> سوسک‌های لانه
+- ok: 93848 Work Well Done -> کاری درست و حسابی
+- ok: 93952 Balance Through Strength -> تعادل از راه قدرت
+- ok: 95026 Blight No More -> پایان آفت
+- ok: 95027 Feathers in Flight -> پرهای در پرواز
+- ok: 95107 Deeproar Down -> سرنگونی دیپ‌رور
+- ok: 95108 Mystic Mix -> آمیزهٔ رازآلود
+- ok: 95218 More of the Same -> باز هم همان
+- ok: 95273 Water of Hyjal -> آب هایجال
+- ok: 95318 Taste of Ash -> طعم خاکستر
+- ok: 95319 Crystalline Collection -> مجموعهٔ بلورین
+- ok: 95769 Threading a Solution -> راه‌حلی سوزن‌ونخی
+- ok: 96025 As the Crow Flies -> در امتداد پرواز کلاغ
+- ok: 96077 Belle's Ring -> انگشتر بل
+- ok: 96145 Past Wing and Claw -> گذر از بال و چنگال
+- ok: 96252 Tarnished Treasures -> گنج‌های تیره‌شده
+- ok: 96296 Fetid Corruption -> فسادِ گندیده
+- ok: 96301 Power Wash -> شست‌وشوی پرقدرت
+- ok: 96302 Arch Absolution -> رهایی طاق
+- ok: 96303 Memory Mist -> مه خاطره
+- ok: 96322 A Revenge Now Bitter -> انتقامی که حالا تلخ است
+- ok: 96344 Friendly Advice -> پند دوستانه
+- ok: 96351 Skill Issue -> مشکل از مهارت خودته
+- ok: 96366 Honorable Mentions -> یادکردهای افتخارآمیز
+- ok: 96367 A Crafter's Reverence -> احترام یک صنعتگر
+- ok: 96368 Exalted At Last -> سرانجام در بالاترین اعتبار
+- ok: 96404 A Useful Concoction -> معجونی به‌دردبخور
+- ok: 96405 Another Useful Concoction -> یک معجون به‌دردبخور دیگر
+- ok: 96406 Yet Another Useful Concoction -> باز هم یک معجون به‌دردبخور
+- ok: 96407 One Last Useful Concoction -> آخرین معجون به‌دردبخور
+- ok: 96414 Choice Ammunition -> مهمات برگزیده
+- ok: 96415 Your Aim is Always True -> تیرت همیشه به هدف می‌خورد
+- ok: 96422 Dust to Dust -> خاک به خاک
+- ok: 96423 Essence to Essence -> جوهر به جوهر
+- ok: 96424 Shards to Shards -> تکه به تکه
+- ok: 96425 Crystals to Crystals -> بلور به بلور
+- ok: 96494 Gathering Storm -> طوفان در راه
+- ok: 96529 A Shaw Deal -> معاملهٔ شاو
+- ok: 96550 Battle Recall -> یادآوری نبرد
+- ok: 96558 Soldier's Solace -> تسلای سرباز
+- ok: 96559 Supply Drop -> بستهٔ تدارکاتی
+- ok: 96561 Last Wishes -> آخرین آرزوها
+- ok: 96616 Herbs for the Bruised and Weary -> گیاهانی برای زخمی‌ها و خسته‌ها
+- ok: 96666 Burrow Bonding -> پیوند لانه
+- ok: 96676 Unsealing Blackthorne Pact -> گشودن مُهر پیمان بلک‌تورن
+- ok: 96769 The Darkened Glaive -> گلیوِ تیره‌شده
+- ok: 96830 Farsight Guided -> با هدایت دوربینی
+- ok: 96930 The Capricious Corvid -> کلاغ دمدمی‌مزاج
+- ok: 96931 Heading Up the Mountain -> رو به بالای کوه
+- ok: 96939 The Balance of Life and Death -> تعادل مرگ و زندگی
+- ok: 96957 Bone Sweet Bone -> استخوان، خانهٔ شیرین
+- ok: 96959 Blademaster's Bonfires -> آتش‌های استاد شمشیر
+- ok: 96964 A Clever Creature -> موجودی زیرک
+- ok: 96971 To Outfox a Demon -> زرنگ‌تر از اهریمن
+- ok: 96978 Violent Venison -> گوزن‌های خشن
+- ok: 96979 Sacred Refreshment -> جرعهٔ مقدس
+- ok: 96983 Yashiro's Windwalk -> بادپیماییِ یاشیرو
+- ok: 96992 Resupply -> تدارک دوباره
+- ok: 96998 Tribal Colors -> رنگ‌های قبیله
+- ok: 97000 Grain of Memory -> دانهٔ خاطره
+- ok: 97009 Maerion's Misery -> بدبختیِ مائریون
+- ok: 97010 Blind Vengeance -> انتقام کور
+- ok: 97272 The Darkened Glaive -> گلیوِ تیره‌شده
+- ok: 98968 The Eyes of the Spire -> چشمان مناره
+- ok: 98969 The Eyes of the Spire -> چشمان مناره
+- ok: 98970 The Eyes of the Spire -> چشمان مناره
+- ok: 98971 The Eyes of the Spire -> چشمان مناره
+- ok: 98972 The Eyes of the Spire -> چشمان مناره
+- ok: 98974 The Eyes of the Spire -> چشمان مناره
+- ok: 98975 The Eyes of the Spire -> چشمان مناره
+- ok: 98976 The Eyes of the Spire -> چشمان مناره
+- ok: 98978 The Weight of the World -> سنگینی دنیا
+- ok: 98979 The Weight of the World -> سنگینی دنیا
+- ok: 98980 The Weight of the World -> سنگینی دنیا
+- ok: 98981 The Weight of the World -> سنگینی دنیا
+- ok: 98982 The Weight of the World -> سنگینی دنیا
+- ok: 98985 The Weight of the World -> سنگینی دنیا
+- ok: 99004 The Weight of the World -> سنگینی دنیا
+- ok: 99005 The Weight of the World -> سنگینی دنیا
+- ok: 99006 The Weight of the World -> سنگینی دنیا
+- ok: 99007 Blood Pact -> پیمان خون
+- ok: 99008 Blood Pact -> پیمان خون
+- ok: 99009 Blood Pact -> پیمان خون
+- ok: 99010 Blood Pact -> پیمان خون
+- ok: 99011 Blood Pact -> پیمان خون
+- ok: 99012 Blood Pact -> پیمان خون
+- ok: 99013 Blood Pact -> پیمان خون
+- ok: 99014 Blood Pact -> پیمان خون
+- ok: 99015 Blood Pact -> پیمان خون
+- ok: 99016 Heart of Flesh, Heart of Stone -> دلی از گوشت، دلی از سنگ
+- ok: 99017 A Kingly Tribute -> خراجی شاهانه
+- ok: 99018 Heart of Flesh, Heart of Stone -> دلی از گوشت، دلی از سنگ
+- ok: 99019 Heart of Flesh, Heart of Stone -> دلی از گوشت، دلی از سنگ
+- ok: 99020 Heart of Flesh, Heart of Stone -> دلی از گوشت، دلی از سنگ
+- ok: 99021 Heart of Flesh, Heart of Stone -> دلی از گوشت، دلی از سنگ
+- ok: 99022 Heart of Flesh, Heart of Stone -> دلی از گوشت، دلی از سنگ
+- ok: 99023 Heart of Flesh, Heart of Stone -> دلی از گوشت، دلی از سنگ
+- ok: 99024 Heart of Flesh, Heart of Stone -> دلی از گوشت، دلی از سنگ
+- ok: 99025 Heart of Flesh, Heart of Stone -> دلی از گوشت، دلی از سنگ
+- ok: 99026 A Kingly Tribute -> خراجی شاهانه
+- ok: 99027 A Kingly Tribute -> خراجی شاهانه
+- ok: 99028 A Kingly Tribute -> خراجی شاهانه
+- ok: 99029 A Kingly Tribute -> خراجی شاهانه
+- ok: 99030 A Kingly Tribute -> خراجی شاهانه
+- ok: 99031 A Kingly Tribute -> خراجی شاهانه
+- ok: 99032 A Kingly Tribute -> خراجی شاهانه
+- ok: 99033 A Kingly Tribute -> خراجی شاهانه
+- ok: 99034 The Path of Frost -> راه یخ
+- ok: 99035 The Path of Frost -> راه یخ
+- ok: 99036 The Path of Frost -> راه یخ
+- ok: 99037 The Path of Frost -> راه یخ
+- ok: 99038 The Path of Frost -> راه یخ
+- ok: 99039 The Path of Frost -> راه یخ
+- ok: 99040 The Path of Frost -> راه یخ
+- ok: 99041 The Path of Frost -> راه یخ
+- ok: 99042 The Path of Frost -> راه یخ
+- ok: 99203 Swift as the Wind -> تیزرو چون باد
+- ok: 99670 Return to Jereman -> بازگشت نزد جرمن
+- ok: 182 titles added, 1 kept

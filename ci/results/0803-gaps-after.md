@@ -1,0 +1,140 @@
+## task 0803-gaps-after (script)
+
+**GREEN**
+
+
+### Reports
+
+- byyxcu4pkf: 74 lines
+- jev6tyrusn: 0 lines
+- tajpeaxp5w: 198 lines
+- 275h5v2hfq: 16 lines
+- 3tp94i5exf: 183 lines
+- 8d3t5w6shb: 77 lines
+- e3pzq29gkr: 182 lines
+- ept8reskfy: 51 lines
+- qgtivsph8t: 58 lines
+- zj5xcwzty7: 89 lines
+
+### Still English (359), already Persian (205)
+
+- `aura` x818 BuffFrame<UIParent#2 | Gained the following camp benefits: / Fish Bowl: All stats increased by 8%. /
+- `aura` x772 DebuffFrame<UIParent#1 | Ghoul Plague
+- `quest` x720 detail | Remote Contact
+- `aura` x588 BuffFrame<UIParent#2 | Gained the following camp benefits: / Fish Bowl: All stats increased by 8%. / Lodestone: Melee Attack Power increased by 67. /
+- `aura` x576 DebuffFrame<UIParent#1 | Corrosive Acid
+- `quest` x324 detail | Gritty Business
+- `quest` x236 detail | Witch Doctor Ti'ik
+- `quest` x220 list | Head Scratcher
+- `quest` x206 detail | Final Death
+- `quest` x195 list | Rubble Rummage
+- `quest` x195 list | Windswept Wards
+- `quest` x175 list | Herbs for the Bruised and Weary
+- `quest` x165 detail | Siphoned Ephemeral Essence
+- `quest` x150 list | Flags of Our Forebears
+- `aura` x138 BuffFrame<UIParent#1 | Remorseless
+- `quest` x138 detail | Maerion's Misery
+- `quest` x135 detail | Drawing Down the Malevolent
+- `aura` x134 BuffFrame<UIParent#2 | Critical strike chance for your next Sinister Strike, Backstab, Ambush, Mutilate, or Ghostly strike increased by 40%.
+- `quest` x132 detail | Feathers in Flight
+- `npc` x129  | Defiling Hound
+- `quest` x123 detail | Eyes of the Watchers
+- `quest` x108 detail | Show Me the Money!
+- `quest` x107 detail | Stemming the Demon Tide
+- `quest` x103 list | Barkskin Beginnings
+- `quest` x97 detail | Kits and Cats
+- `aura` x96 BuffFrame<UIParent#1 | Stolen Power
+- `npc` x96  | Deadwood Totemic
+- `quest` x93 list | Now We're Cooking
+- `quest` x92 detail | Fragments of the Pylons
+- `npc` x90 objective | Deadwood Den Guardian
+- `npc` x90 objective | Felguard Sentinel
+- `quest` x89 list | On the Other Side
+- `quest` x88 list | Lifted by Legacy
+- `quest` x87 detail | Deal Dread to Deadwood
+- `quest` x84 list | Aid from Moonglade
+- `quest` x84 list | Crystalline Elements
+- `zone` x84  | The Salty Sailor Tavern
+- `quest` x83 list | Essence of Seeping Slimes
+- `quest` x83 list | The Dark Crystal
+- `quest` x82 detail | Highfeather Helper
+- `quest` x82 detail | Sacred Refreshment
+- `quest` x77 detail | Lost for Words
+- `quest` x74 list | To the Summit of Eternity
+- `npc` x73  | Eternal Sentry
+- `quest` x70 detail | Strange Pylons
+- `quest` x65 detail | Blind Vengeance
+- `npc` x64  | Deadwood Fel-Tender
+- `quest` x64 detail | Blight No More
+- `npc` x61  | Fleshflay Ravener
+- `aura` x60 BuffFrame<UIParent#1 | Authority
+- `quest` x60 detail | Sawyer's Legacy
+- `tpl` x59 Astral Recall | Yanks the caster through the twisting nether back to Gadgetzan.  Speak to an Innkeeper in a different place to change your home location.
+- `tpl` x56 Astral Recall | Yanks the caster through the twisting nether back to Revantusk Village.  Speak to an Innkeeper in a different place to change your home location.
+- `quest` x50 detail | Tribal Colors
+- `dlg` x46 Smith Slagtree | If it's broke, Slagtree can fix it!
+- `quest` x46 detail | Barkbound Blessings
+- `quest` x44 list | Balance Through Strength
+- `dlg` x43 Chief Engineer Bilgewhizzle | $n name's Bilgewhizzle, and I am the chief engineer of the Gadgetzan Water Company. What can I assist you with?
+- `aura` x40 DebuffFrame<UIParent#1 | Infected Wound
+- `dlg` x38 Huntsman Markhor | Zul'jin shall return one day, tauren. Mark my words. Until then, we all hold our positions and do what we can to keep the forest troll population intact. With that said, as master huntsman of Revantusk Village, it is my responsibility to insure that the world around us is safe for habitation. $n bea [CUT]
+- `npc` x35  | Hyjal Owl
+- `npc` x30 objective | Bethra'zel
+- `npc` x30 objective | Mazzogore
+- `tpl` x30 Astral Recall | Yanks the caster through the twisting nether back to Ratchet.  Speak to an Innkeeper in a different place to change your home location.
+- `tip` x29 TrainerSpellsProfessionsTab<ProfessionsF | TrainerSpells
+- `tpl` x29  | Yanks the caster through the twisting nether back to Camp Mojache.  Speak to an Innkeeper in a different place to change your home location.:: Astral Recall
+- `quest` x27 detail | Meet the Elders
+- `dlg` x26 Marvon Rivetseeker | I know, I know, I'm out here in the middle of nowhere! My home is actually in Ratchet, but after crashing my zeppelin here, I thought I might as well start the research I came here to do!
+- `dlg` x26 Master Gadrin | There is something you wish to discuss, shaman... come, sit by me.
+- `npc` x25  | Forgotten Soldier
+- `quest` x25 detail | Blademaster's Bonfires
+- `quest` x25 detail | Tarnished Treasures
+- `quest` x24 detail | Anywhere But Here
+- `zone` x24  | Valley of Wisdom
+- `dlg` x22 Primal Torntusk | Welcome to Revantusk Village, stranger. I am Primal Torntusk, leader of the Revantusk trolls.
+- `dlg` x21 Talo Thornhoof | Listen to the stories of an elder. $n. I have many to speak of...
+- `npc` x21  | Wormwing Harpy
+- `quest` x21 detail | Yashiro's Windwalk
+- `dlg` x20 Katoom the Angler | Fishing is just so pleasant, mon. You know? I owe my state of bliss to my mentor, the greatest angler in the whole world - Nat Pagle. Have you heard of him, mon? If you be looking for enlightenment, Nat Pagle be the one who gonna show you the way.
+- `dlg` x20 Krazek | Rogue, eh? I am Krazek, Baron Revilgaz's secretary. I know everything about the goings on in this jungle and beyond. Perhaps you'd be interested in knowing the going price on oil in Ratchet? No? Looking for work, maybe? I can help you there.
+- `zone` x20  | The Salty Sailor
+- `dlg` x18 Apothecary Lydon | We are but so close to developing the New Plague that our Dark Lady desires with such fervor.
+- `npc` x18  | Chagrak Hammerstrike
+- `npc` x18  | Wormwing Windwitch
+- `quest` x18 list | Farsight Guided
+- `aura` x16 BuffFrame<UIParent#2 | Gained the following camp benefits: / Lodestone: Melee Attack Power increased by 67. /
+- `dlg` x16 Yeh'kinya | Greetings, shaman. Though time and drink have dulled my outer senses, my inner eyes remain strong.
+- `dlg` x16 Mystic Yayo'jin | Mystical goods and commodities is my business, stranger.
+- `quest` x16 detail | Fetid Corruption
+- `quest` x16 list | Grain of Memory
+- `quest` x16 detail | Oasis
+- `quest` x15 list | A Revenge Now Bitter
+- `dlg` x14 Call to Arms! | Jobs/Lost & Found/Wanted:
+- `dlg` x14 Lard | Lard keep peace here. Lard also sell fish. Want fish?
+- `quest` x14 list | The Western Post
+- `npc` x13  | Predatory Hyjal Stag
+- `dlg` x12 Otho Moji'ko | I've got all the cooking supplies you'll ever need, mon!
+- `dlg` x12 Baron Revilgaz | Welcome to Booty Bay, partner. I hope your stay in my town is enjoyable and uneventful - emphasis on the latter. We've got plenty of drink if you're thirsty, and plenty of bouncers if you're antsy. Now then... what can this humble servant of the Steamwheedle Cartel do for you? Better still - what ca [CUT]
+- `npc` x12  | Brerufa
+- `quest` x12 detail | Trail Assist
+- `tpl` x12 Shatter Curse | Instantly removes all Curses and Banes, and reduces all Magical damage taken by 5% for 8 sec.
+- `tpl` x12 Astral Recall | Yanks the caster through the twisting nether back to Booty Bay.  Speak to an Innkeeper in a different place to change your home location.
+- `dlg` x11 Deputy Willem | Hello there, warlock. Normally I'd be out on the beat looking after the folk of Stormwind, but a lot of the Stormwind guards are fighting in other lands. So here I am, deputized and offering bounties when I'd rather be on patrol...
+- `dlg` x11 Trenton Lighthammer | Sul'thraze... the first time I heard the word uttered I was around your age. It meant nothing to me then, as it means nothing to you now. It was not until a warband of trolls coming from Zul'Farrak laid waste to the land that I understood... and feared. Many will tell you that the Splitblade of Suff [CUT]
+- `quest` x11 detail | A Rest Without Pain
+- `aura` x10  | Causes 158 Nature damage to attacker on hit.:: BuffFrame<UIParent#2
+- `dlg` x10 Zet'gan | Dem great battles come an' go. Now alls we left wit be da pains o' war and da cleanup needed to make sure none of them scourge be creepin' towards us no longer.
+- `dlg` x10 Elder Torntusk | Get the key and unlock these chains! Hitah'ya the Keeper holds it... back of cave...
+- `dlg` x10 Brerufa | We are last of our kind. Barkskin still stand, with no rot like Deadwood. Yet same doom weigh on us. You folk think all furbolg foul. Doubt makes hearts hard. My kin strike at all who come near, in fear of tricks. But, you may walk soft, show true, grow trust. Prove self strong. Then Barkskin call y [CUT]
+- `dlg` x10 Karus | Would you rather trust your goods with a goblin?
+- `npc` x10  | Brie
+- `npc` x10  | Child of Tortolla
+- `npc` x10  | Scourge Reanimator
+- `npc` x10  | Zarrat Wormwing
+- `quest` x10 progress | Beads for Brerufa
+- `quest` x10 log | In Demand - Titan Relics
+- `spell` x10  | Shatter Curse
+- `dlg` x9 Rok Orhan | $n Gordunni Ogres encroach upon our lands. We send as many as are willing to face them in the desecrated ruins of Feralas.
+- `dlg` x9 Ortak Lomgok | Aka'Magos, outsider.
+- `dlg` x9 Elder Mistpaw | Barkskin survive because we honor the mountain, and heed what it says. Are you calmenough inside to listen?

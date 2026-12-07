@@ -125,6 +125,7 @@
 "$n humans claimed much of the dustwallow marsh for themselves, but the stonemaul clan, with our help, has been able to push them back":"انسان‌ها بخش بزرگی از مرداب داست‌والو رو برای خودشون برداشتن، ولی قبیلهٔ استون‌مال با کمک ما تونسته عقبشون برونه.",
 "%s attacks the pike!":"%s به نیزه حمله می‌کند!",
 "%s attempts to run away in fear!":"%s از {{tm:fear|ترس}} پا به فرار می‌گذارد!",
+"%s awakens from its slumber to attack":"$N از خواب بیدار می‌شود تا حمله کند.",
 "%s becomes enraged!":"$N خشمگین می‌شود!",
 "%s begins the ritual":"%s مراسم را آغاز می‌کند.",
 "%s begins to cast a spell over the hearts and tongues":"%s شروع به خواندن افسونی بر دل‌ها و زبان‌ها می‌کند.",

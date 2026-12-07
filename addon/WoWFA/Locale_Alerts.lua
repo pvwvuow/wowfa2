@@ -145,6 +145,12 @@ L.ALERTS = {
     { "No nearby herbs to cultivate.", "گیاه دارویی‌ای در این نزدیکی برای پرورش نیست." },
     { "Mail sent.", "نامه فرستاده شد." },
     { "You do not have the required proficiency for that item.", "مهارت لازم برای این آیتم را نداری." },
+    -- 1.2.2 (the owner's report 7 Dec, build 841)
+    { "No path available for your pet", "راهی برای رسیدن پِتت نیست" },
+    { "You cannot sell items to this merchant", "نمی‌توانی به این فروشنده آیتم بفروشی" },
+    { "Your pet doesn't like that food.", "پِتت این غذا را دوست ندارد." },
+    { "Security Countdown Elapsed (Complete)", "شمارش معکوس امنیتی به پایان رسید (انجام شد)" },
+    { "Shipment delivered to Mount Hyjal before it expires (Complete)", "محموله پیش از تمام شدن مهلت به کوه هایجال رسید (انجام شد)" },
     -- 1.2.2 (the owner's report 6 Dec, build 841, and the site reports of 4-5 Dec)
     { "No equipment slot is available for that item.", "هیچ جای خالی تجهیزات برای این آیتم نیست." },
     { "Can't do that while incapacitated", "وقتی از کار افتاده‌ای نمی‌توانی این کار را بکنی" },

@@ -1,0 +1,1 @@
+{"id": "0860-publish859", "kind": "script", "why": "the owner said release (7 Dec)", "args": {"module": "steps", "args": {"steps": [{"module": "publish_release", "args": {"tag": "forever-v1.2.2.859-beta"}}]}}}

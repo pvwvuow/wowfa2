@@ -143,6 +143,14 @@ local ROWS = {
     { "You aren't in a party.", "شما در گروه نیستید." },
     { "You have invited %s to join your group.", "{1} را به گروهتان دعوت کردید." },
     { "You have been inactive for some time and will be logged out of the game. If you wish to remain logged in, hit the cancel button.", "مدتی است غیرفعال بوده~اید و از بازی خارج می~شوید. اگر می~خواهید در بازی بمانید، دکمهٔ لغو را بزنید." },
+    -- 1.2.2 (the site reports of 6-8 Dec)
+    { "%s's attempt to share quest \"%s\" failed. You have completed that quest.", "تلاش {1} برای اشتراک مأموریت «{2}» ناموفق بود. شما این مأموریت را قبلاً تمام کرده~اید." },
+    { "%s's attempt to sharequest \"%s\" failed. You have completed that quest.", "تلاش {1} برای اشتراک مأموریت «{2}» ناموفق بود. شما این مأموریت را قبلاً تمام کرده~اید." },
+    { "%s is already on that quest.", "{1} از قبل در این مأموریت است." },
+    { "%s hasn't completed all of the prerequisite quests required for that quest.", "{1} هنوز همهٔ مأموریت~های پیش~نیاز این مأموریت را تمام نکرده است." },
+    { "%s has left the guild.", "{1} از گیلد بیرون رفت." },
+    { "%s failed: Inventory is full.", "{1} ناموفق بود: کیف پر است." },
+    { "You have suggested that %s join your group.", "پیشنهاد دادی که {1} به گروهت بپیوندد." },
     -- 1.2.2 (owner's report of 8 Dec, build 859)
     { "Your group has joined the queue for Alterac Valley.", "گروهت وارد صف درهٔ آلتراک شد." },
     { "Your group has joined the queue for Arathi Basin.", "گروهت وارد صف حوضهٔ آراتی شد." },

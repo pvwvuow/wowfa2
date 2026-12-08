@@ -1,0 +1,329 @@
+## task 0868-site-gaps-8dec (script)
+
+**GREEN**
+
+
+### Reports
+
+- ujqtq495nm: 33 lines
+- gm4gxnj9u3: 51 lines
+- iwwtyqg2tc: 73 lines
+- 5xmvkdbyba: 49 lines
+- gz3e4f9h8e: 0 lines
+- k3hsi76tct: 0 lines
+- mekpftvjba: 147 lines
+- pa3tjsq5h9: 66 lines
+- rdskve6uzh: 39 lines
+- twpe4dgabx: 0 lines
+- upmrietdf4: 0 lines
+- xh5gd2985n: 5 lines
+- y3tzvctgk6: 37 lines
+
+### Still English (306), already Persian (63)
+
+- `aura` x1540 BuffFrame<UIParent#1 | Attuned
+- `aura` x1540 BuffFrame<UIParent#2 | Attuned to nearby leylines, increasing the benefit of your Read Leyline ability by 100%.
+- `aura` x440 BuffFrame<UIParent#1 | Energized
+- `aura` x440 BuffFrame<UIParent#2 | Mana and health regeneration rate increased by 100%.
+- `aura` x306 BuffFrame<UIParent#2 | Increases Armor by 200 and may slow attackers.
+- `tpl` x150 Well Fed | Your Intellect is increased by 1.
+- `tpl` x114 Well Fed | Your Strength is increased by 1.
+- `quest` x105 list | Show Me the Money!
+- `tpl` x97 Swipe | 0% discount from: Cenarion Circle (Neutral)
+- `tpl` x97 Swipe | 0% discount from: Darnassus (Friendly)
+- `tpl` x97 Swipe | 0% discount from: Gnomeregan Exiles (Friendly)
+- `tpl` x97 Swipe | 0% discount from: High Order (Friendly)
+- `tpl` x97 Swipe | 0% discount from: Ironforge (Friendly)
+- `tpl` x97 Swipe | 0% discount from: Kirin Tor (Friendly)
+- `tpl` x97 Swipe | 0% discount from: Stormwind (Friendly)
+- `tpl` x97 Swipe | Costs: 43
+- `aura` x76 LibDBIcon10_ForeverAuras<Minimap<UIParen | Left-Click to toggle showing the main window.
+- `aura` x76 LibDBIcon10_ForeverAuras<Minimap<UIParen | Right-Click to toggle performance profiling window.
+- `spell` x76  | ForeverAuras
+- `tpl` x76 ForeverAuras | Middle-Click to toggle the minimap icon on or off.
+- `tpl` x76 ForeverAuras | Shift-Click to pause addon execution.
+- `spell` x57  | Read Leyline
+- `quest` x50 list | A Cousin Abroad
+- `npc` x35  | Stormwind Crier
+- `aura` x32 BuffFrame<UIParent#3 | Increases your melee attack power by 115.
+- `tpl` x29 Read Leyline | Attempt to tap into the power of a nearby leyline, increasing your Health and Mana regeneration by 50% for 15 sec. If a leyline is nearby, you will become Attuned for the next 1 hour and the effect of this ability will be increased by 100%.
+- `tpl` x27 Read Leyline | Attempt to tap into the power of a nearby leyline, increasing your Health and Mana regeneration by 50% for 15 sec. If a leyline is nearby, you will become Attuned for the next 1 hrs and the effect of this ability will be increased by 100%.
+- `aura` x26 BuffFrame<UIParent#1 | Violet Flames
+- `tip` x22 TrainerSpellsPlayerSpellsModeTabs<Player | TrainerSpells
+- `tpl` x22 Feral Charge | !CFFFF2020Requires Bear Form, Dire Bear Form!R
+- `quest` x21 list | Crystalline Elements
+- `alert` x19  | Immune
+- `npc` x18  | Bruuz
+- `spell` x16  | Walk on Air
+- `dlg` x14 Marshal Marris | I don't have time to chat, citizen, but if you're willing to give us a hand against the orcs, then I'll find a use for you.
+- `quest` x14 detail | River Ends
+- `tpl` x14 Walk on Air | Glide downward through the air for 10 sec while controlling your direction of travel.
+- `tpl` x14 Swipe | Own gold: 81 37
+- `quest` x13 detail | Rapid Escape
+- `alert` x12  | Can't attack while banished.
+- `aura` x12 DebuffFrame<UIParent#2 | You left a battleground before it was complete and must wait before entering another one.
+- `npc` x11  | Darah
+- `npc` x10  | Plague Eater
+- `alert` x9  | There is no direct path to that destination!
+- `say` x9 Blackrock Summoner | Maka kek magan gi kek Osh'kazil Tago!
+- `tpl` x9 Armor | !A:NPE_RightClick:14:14!a Options
+- `tpl` x9 Tailoring | Allows a tailor to make fashionable cloth shirts and armors up to a maximum potential skill of 150.
+- `dlg` x8 Fyrenz Vishonar | Greetings, druid. I can show you how to weave magic about yourself to change the appearance of your equipment, if you so desire. Do you wish to utilize my services?
+- `dlg` x8 Mebok Mizzyrix | Yes yes yes! You're just the skyborne I'm looking for! Sit! We have much to discuss!!
+- `say` x8 Blackrock Tracker | Ogg lok ha golar kil kek Osh'kazil Tago!
+- `tip` x8 Elemental Insight<PlayerSpellsFrame | Elemental Insight
+- `tpl` x8 Strider Kick | A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec. Strider Kick shares its cooldown with Aimed Shot and Multi-Shot. /
+- `dlg` x7 Magar | About time you showed me some results! Now I'll show you results!
+- `dlg` x7 Collin Mauren | Hello, friend. What can I do for you?
+- `dlg` x7 Thorgrum Borrelson | Mark my words! You won't find faster gryphons anywhere in the Eastern Kingdoms than the ones right here in Thelsamar!
+- `dlg` x7 Dockmaster Baren | Well met, Druid. If you're here for business, then get yourself a brew and we'll have ourselves a talk.
+- `npc` x7  | Fyrenz Vishonar
+- `alert` x6  | Take “Crest of Lordaeron” first
+- `aura` x6 BuffFrame<UIParent#2 | Main hand attacks deal an additional 18 to 55 Fire damage.
+- `aura` x6 BuffFrame<UIParent#3 | Tracking Undead.
+- `aura` x6 DebuffFrame<UIParent#1 | Weakened Soul
+- `dlg` x6 Vosur Brakthel | Put your back into it, lass. Hard work and determination--that's the way! Don't let anyone tell you book learnin' is all ye need.
+- `dlg` x6 Shelene Rhobart | Skin, glorious skin. It holds your insides... in. You might've noticed my skin's not doing so well. To think I used to worry about my pores. Hardly any skin left to worry about these days. In a way, it's very freeing.
+- `dlg` x6 High Executor Derrington | Welcome to the front lines, hunter. While politicians may connive and scheme amongst themselves, they'll find no such luxury afforded to them here. This is the Bulwark, and we fight for our continued survival on a daily basis here. If you've come here looking for a chance to prove yourself as a hero [CUT]
+- `dlg` x6 Argent Officer Garush | Well met, friend. I am Officer Garush, and I am a proud member of a world-wide organization known as the Argent Dawn. Our cause is to fight swiftly and mercilessly against any element of evil that surfaces in Azeroth. We are not a political body, nor do we ever wish to become one. Our cause is singu [CUT]
+- `dlg` x6 Pa'zula | What business do you have in the Echo Isles, priest?
+- `dlg` x6 Shadow Priestess Vandis | With the cauldrons breeched, we are now able to introduce the counter agent into the environment. This should give the scourge a taste of their own medicine, as it were! Check with Apothecary Dithers on information regarding the reagents needed to use in the cauldrons. I will be handling all informa [CUT]
+- `say` x6 Unfinished Abomination | UUUUUuuuuurrrgh!!
+- `tip` x6 Talented<LegacySystemFrame<UIParent | Talented
+- `dlg` x5 Cook Torka | I can teach you how to cook!
+- `dlg` x5 Neeru Fireblade | Listen closely to what you are told and do not quickly trust, or distrust. For even friends serve their own ends, priest. Our great Warchief knows this, and to prove that there are warlocks within the Horde who do not wish to destroy it from within or gain control over it, I have volunteered to aid [CUT]
+- `dlg` x5 Tirion Fordring | Race does not dictate honor, orc. While you remain on my farmstead, I ask that you remember and respect this credo. I have known orcs who have been as honorable as the most noble of knights and humans who have been as vile as the most ruthless of Scourge. But I shall not bore you with tales of my yo [CUT]
+- `dlg` x5 Tally Berryfizz | That's nice, $n. Go show whatever it is to Vosur over there. He'll answer any questions you have.
+- `dlg` x5 Master Gadrin | There is something you wish to discuss, priest... come, sit by me.
+- `dlg` x5 Gar'Thok | Throm'ka, priest. There is little time for talk and much work to be done.
+- `dlg` x5 Loganaar | Welcome, my sister. If you are here to train, then I would be delighted to train you. There will be a time soon where the call of the Emerald Dream will take hold in you. You will hibernate for many years and walk amongst the purest of forms. It is there and then that your ultimate training will tak [CUT]
+- `dlg` x5 Magistrate Solomon | Who is this druid who goes before the Court of Lakshire in the Kingdom of Stormwind? State your business within this township, High Order Skyborne. The orc threat to the Kingdom is far too great to squander time in idle conversation.
+- `npc` x5  | Angela Ward
+- `say` x5 Calder Gray | Yes... YES! IT LIVES!!
+- `tpl` x5 Violet Flames | Campfire effects gained while affected have increased duration.
+- `tpl` x5 Violet Flames | The enchanted flame resonates within you.
+- `dlg` x4 Nissa Firestone | Are you a student of the medical sciences?
+- `dlg` x4 Chromie | Hello once again, $n. I sense that the flow of time remains threatened by forces that are quite powerful indeed. Your continued assistance is always welcomed by the bronze dragonflight. While the past is set in its ways, the future is always changing. The decisions you make in the here and now help [CUT]
+- `dlg` x4 Alanndarian Nightsong | Hello skyborne, it is a pleasure to make your acquaintance.
+- `dlg` x4 Mulgris Deepriver | Please, help me brother... I will soon pass from this world, and though I suffer I know I shall not any more once I pass. The wildlife though, my brother... the wildlife suffers too, and it knows no release. I ask for your aid with my last breaths of life.
+- `dlg` x4 Alessandro Luca | Welcome to Blue Moon Odds and Ends, priest. If you have any questions, please let me know.
+- `npc` x4  | Halikor
+- `tip` x4 TrainerSpellsScrollBox<TrainerSpellsFram | Available Now
+- `tpl` x4 Elemental Insight | Damage dealt versus Elementals increased by 5%.
+- `alert` x3  | Must be in Bear Form, Dire Bear Form
+- `alert` x3  | You are busy looting
+- `aura` x3 BuffFrame<UIParent#2 | Allows for acquisition of Scourgestones on behalf of the Argent Dawn.
+- `aura` x3 BuffFrame<UIParent#1 | Boosted Disenchanting
+- `aura` x3 BuffFrame<UIParent#3 | Tracking Humanoids.
+- `dlg` x3 Tai'jin | I do what me can to train you in the priestly ways, if that what you be here for.
+- `dlg` x3 Lavinia Crowe | I don't get many visitors. You're looking for something specific, yes?
+- `dlg` x3 Fritz Fizzle | Pleased to meet you! If you like to tinker, you have come to the right place!
+- `dlg` x3 Bubulo Acerbus | The exiles of Gnomeregan find ourselves in even more dire straits by running low on cloth reserves! Perhaps you can help us, eh?! Bring me extra cloth pieces you might have to help us replenish our stocks. By donating them, you'll be earning the respect and trust of gnomes everywhere. That's somethi [CUT]
+- `dlg` x3 Jhag | To die in battle is glorious! But, with what I teach you, maybe you not die so quickly, hm?
+- `dlg` x3 Alessandro Luca | Welcome to Blue Moon Odds and Ends, mage. If you have any questions, please let me know.
+- `dlg` x3 Aelthalyste | What can this insignificant servant do for you, $n? Training perhaps?
+- `dlg` x3 Unfinished Abomination | What... You... Want... Filthy... orc...
+- `dlg` x3 Gnoarn | Where Troggs and Leper Gnomes roam stands our home - Gnomeregan. Our families lost, our homes displaced. Scattered. Oh how I long for the days of carefree Gnomeregan life, but those days are no more. We must make our stand! We must save Gnomeregan!
+- `npc` x3  | Ardelle Dralta
+- `quest` x3 detail | Argent Arbiter
+- `tip` x3 TrainerSpellsScrollBox<TrainerSpellsFram | Not Yet Available
+- `tpl` x3 Tailoring | Allows a tailor to make shirts and armors that are the height of style up to a maximum potential skill of 225.
+- `tpl` x3 First Aid | Allows the creation and use of bandages up to a potential skill of 150.   The cloth used to make those bandages are found on humanoids in the world.
+- `tpl` x3 Cat Form | Immunity to Polymorph effects.  Increases Attack Power by 48 plus Agility.
+- `alert` x2  | You can't loot right now.
+- `dlg` x2 Terenthis | $n, I've come to find out how rampant the effects of Fel Moss are throughout Darkshore. The corruption of Teldrassil and our surrounding lands really concerns the druids of the Cenarian Circle, and all Night elves. It is my goal to find out why this has happened and to put an end to it.
+- `dlg` x2 Lexington Mortaim | As a mage, you are one of a select group that can conjure a portal to transport you back to this very place. I can teach you if you are ready.
+- `dlg` x2 Varimathras | Do not presume to speak to me as though you are my equal, priest. Sylvanas is my queen, and I will do as she bids. If you do not show the proper respect, I assure you, we can find a more than suitable place for you in the Nether. But there is no reason we cannot have words if you wish to aid the Dar [CUT]
+- `dlg` x2 High Tinker Mekkatorque | Hello there, druid. I am High Tinker Mekkatorque of the exiles of Gnomeregan.
+- `dlg` x2 Tinkmaster Overspark | I am Tinkmaster Overspark, and I am the chief architect for modern gnomish engineering principles in the world today. It is my job to ensure that the power of invention continues to shine brightest from our arclight spanners than anywhere else! Also, if you happen to know a good schematic for radiat [CUT]
+- `dlg` x2  | I came to the Crossroads from the south seeking help, mage, but I find only cowards who turn their backs on me--even the mighty Thork insults me so. He is a good leader, but his dismissal of my plea causes me greater anger. He claims my rage makes me hasty--that it clouds my judgement--but I will no [CUT]
+- `dlg` x2 Malcomb Wynn | I do not have time to waste, stranger. State your business or be off!
+- `dlg` x2 Yelmak | I'm busy, $n. Tell Whuut to handle whatever it is. That young pup has been stewing all day long. He spends much more time like that, and he's going to hurt something.
+- `dlg` x2 Argent Medic | I've got too much to do and not enough time to do it in, orc! Please, get out of my way.
+- `dlg` x2 Thrall | It would be wise to explain to you the depths at which our enemies will go to to hide themselves under our noses. Know this first and foremost: our enemy is the Shadow Council. No matter what task I give you, or who I ask you to act against, know that one simple fact. Many cults exist within the Cou [CUT]
+- `dlg` x2 Doctor Martin Felben | Once, it is true, I was human. What might otherwise be a shortcoming works to our advantage, $n, for I know human weaknesses intimately.
+- `dlg` x2 Master Apothecary Faranell | The Royal Apothecary Society shall heed The Dark Lady's call to uncover the New Plague and drive Arthas and his heathen Scourge Army from the world once and for all.
+- `dlg` x2 Stondry Darkhammer | The ingots are for display only!
+- `dlg` x2 Night Elf Courier | The night elf is motionless, with multiple wounds and discoloration emblematic of suffering from poison.
+- `dlg` x2 Tonga Runetotem | The times we live in are as fickle as the shifting winds, mage. It is important to remember what is true and lasting in this world, and to preserve that. Everything else is a waste.
+- `dlg` x2 Gerrig Bonegrip | Welcome to Bonegrip's Runes and Dooms, druid. You may look, but do not touch. Some of the knowledge here is not meant for the...uninitiated.
+- `dlg` x2 Theocritus | Welcome to the Tower of Azora, young Druid. I am Theocritus. Do you have business with me? Or...do I have business with you, perhaps?
+- `dlg` x2 Thor | Where are you going? Well if you're looking to get there quickly, then look no further!
+- `dlg` x2 Tally Berryfizz | Who are you and why are you bothering me? Oh, right--potions student. Right. What can I do for you?
+- `npc` x2  | Bob McNaught
+- `npc` x2  | Crimeon
+- `npc` x2  | Elder Snow Leopard
+- `npc` x2  | Fallen Skyborne
+- `qtext` x2 details | A Lack of Virtue / Bart Tidewater's a no-good cheapskate, I tell ya! / "Captain of the Maiden's Virtue" he calls himself. That ship's sailed as far as a rock in Tanaris! He's no captain, he's an actor who won enough hands of poker to buy the Virtue in the first place! / If you ever find yourself i [CUT]
+- `qtext` x2 obj | A Lack of Virtue / Deliver Tom's Gift to Bart Tidewater in Menethil Harbor in the Wetlands.
+- `qtext` x2 completion | Alther's Mill / The mill is that bad? That's worse than I thought. / I'm not particularly squeamish, but work's bad enough without spiders snatching up my workers. Thanks for the help, Ulyciana!
+- `qtext` x2 completion | Blackrock Blockade / Excellent work, Ulyciana. With the Blackrock orcs cut off from their allies in the Burning Steppes, they will have no hope of maintaining their foothold here without proper supplies.
+- `qtext` x2 progress | Blackrock Blockade / Most of what you find will have been raided from Lakeshire anyway. It will do me good to know our people will thrive while the orcs wither.
+- `qtext` x2 completion | Favorite Food / Borstan's Meats? Is that for one of us? / Oh! / Wow... this smells really good! Yummy. / Thanks for bringing me my lunch. I can tell what Borstan is going to be serving daily when my friends and I walk the road to Grommash Hold, by the smells alone. This tastes like my favorite, t [CUT]
+- `qtext` x2 details | Gleaming Crescent Necklace / <The silver necklace in your hands gleams gently as you examine it. The small crescent moon shape seems similar to other night elf symbols you've seen before. / Upon flipping the necklace over there is a small inscription: "Alor'lormah, Maliynn". Perhaps it belongs to M [CUT]
+- `qtext` x2 completion | Threat from Below / Hopefully that sends them packing back to the north. I'll have some grunts keep an eye out for any stragglers or funny business.
+- `qtext` x2 progress | Threat from Below / Hopefully those snake scum aren't giving you trouble?
+- `qtext` x2 completion | WANTED: Incinerator Gar'im / Excellent work, Ulyciana! Incinerator Gar'im was preparing to bolster the defenses at Stonewatch Keep. With this victory, we may yet succeed in reclaiming the keep!
+- `qtext` x2 progress | WANTED: Incinerator Gar'im / What do you have there, skyborne?
+- `qtext` x2 details | Your Package Has Arrived / <Several misplaced packages have been left by the mailbox. You note that one of them is marked for delivery from Aerie Peak, to Ironforge, to Eldrun Stormbreaker. It is marked "urgent.">
+- `quest` x2 list | Claws That Rend, Tusks that Gore
+- `tip` x2 Wind Blessed<PlayerSpellsFrame | Wind Blessed
+- `tpl` x2 Feral Charge | !CFFFFFFFFRequires Bear Form, Dire Bear Form!R
+- `tpl` x2 Weakened Soul | Cannot benefit from Power Word: Shield.
+- `tpl` x2 Aquatic Form | Immune to Polymorph effects.  Increases swim speed by 50% and allows underwater breathing.
+- `ui` x2 LFGParentFrame | Create Listing
+- `ui` x2 LFGParentFrame | Custom
+- `ui` x2 LFGParentFrame | Delist
+- `ui` x2 LFGParentFrame | Group Browser
+- `ui` x2 LFGParentFrame | List Self
+- `ui` x2 LFGParentFrame | Quests & Zones
+- `ui` x2 LFGParentFrame | Show All Level Ranges
+- `ui` x2 LFGParentFrame | Your group is currently listed for:
+- `alert` x1  | Can only use while swimming
+- `alert` x1  | Can't do that while moving.
+- `alert` x1  | Escort Corporal Keeshan back to Redridge (Complete)
+- `alert` x1  | Must be in Cat Form
+- `alert` x1  | Only Arrows can be placed in that.
+- `alert` x1  | Tobin's spot visited (Complete)
+- `alert` x1  | You are already at full Health
+- `alert` x1  | You don't own that item.
+- `aura` x1  | At
+- `aura` x1  | In
+- `book` x1 Advisor Emerson's Instructions p1 | Greetings, As a guest of the Alliance, you have been given leave to travel freely throughout Alliance lands. This document will serve as a guide to help you reach the other member cities of our alliance.
+- `book` x1 Missing: Corporal Keeshan p1 | Missing: Corporal Keeshan Last seen during the bloody battle at Stonewatch Keep, Corporal Keeshan was reported to have been dragged away by Blackrock Orcs. It is believed that Corporal Keeshan is being held as a prisoner of war at the Blackrock encampment north of Lakeshire, just west of the pass le [CUT]
+- `book` x1 Beyond the Dark Portal p1 | Only a few months after Nethergarde's completion, the energies of the dark portal coalesced and opened up a new gateway to Draenor. The remaining orc clans, under the leadership of the elder shaman, Ner'zhul, charged forth into Azeroth once again. Intent on stealing a number of magical artifacts tha [CUT]
+- `book` x1 Aftermath of the Second War p1 | The devastating Second War against the orcish horde left the Alliance of Lordaeron in a state of shock and disarray. The bloodthirsty orcs, led by the mighty warchief, Orgrim Doomhammer, not only smashed their way through the dwarf-held lands of Khaz Modan, but had razed many of Lordaeron's central [CUT]
+- `dlg` x1 Mulgris Deepriver | "..." The body of the tauren druid lies still and unmoving. It would seem as though he has finally passed from this world to his promised great beyond.
+- `dlg` x1  | Greetings. I'm an undead mage trainer, and y
+- `dlg` x1 Verner Osgood | Hey ma'am, do you think you could give me a hand with something? I'm really in dire straits here...
+- `dlg` x1 Jemma Quikswitch | I heard the new Henweigh 6000 will be rolling off the assembly line soon. I can barely contain my excitement!
+- `dlg` x1 Smokey LaRue | I'm what you call a capitalist, orc.
+- `dlg` x1 Gaxim Rustfizzle | If I can get the proper ingredients, we can create some explosives that will not only allow me to damage the Venture's Co.'s operations, but also cause a distraction. I know you're impressed, but it gets better... I'll tell you more soon enough.
+- `dlg` x1 Shadow Pries | The time has come, my brother in arms, to take back the night from the Scourge!
+- `npc` x1  | Arde
+- `npc` x1  | Boborus Overvolt
+- `npc` x1  | Brog
+- `npc` x1  | Dro'zem the Blasphemous
+- `npc` x1  | Drowned Skyborne
+- `npc` x1  | Incinerator Gar'im
+- `npc` x1  | Jaston Valarias
+- `npc` x1  | Jelinek Sharpshear
+- `npc` x1  | Kalsey Sanden
+- `npc` x1  | Night Elf Courier
+- `npc` x1  | Nina Surefire
+- `npc` x1  | Ri
+- `npc` x1  | Stondry Darkhammer
+- `npc` x1  | Tobin Wheeldon
+- `qtext` x1 details | Alther's Mill / Orcs, gnolls, murlocs. Everything seems to be out to stop me from getting this bridge done on time. Now we have word there's an infestation of tarantulas at our lumber mill! / If you're up to earn a bit more coin, would you head over to Alther's Mill to the east and clear out their [CUT]
+- `qtext` x1 obj | Alther's Mill / Slay 12 Greater Tarantulas and destroy 6 Tarantula Eggs in Alther's Mill for Foreman Oslow in Redridge.
+- `qtext` x1 obj | Blackrock Blockade / Bring 8 Stolen Weapons and 10 Blackrock Supplies to Marshal Marris in Lakeshire.
+- `qtext` x1 details | Blackrock Blockade / You can't fight a war without weapons. / Though the Blackrock orcs have encroached upon these lands, their brazen efforts are not without certain vulnerabilities. / Head southeast below Stonewatch Keep, seek out their encampments, and target their weapons and supplies. / We'l [CUT]
+- `qtext` x1 details | Camping 101: Alchemy / Now that you've taken up Alchemy, I can also teach you how to craft a Mana Well for your camp once you've learned a bit. Build one of these and all of the healers and spellcaster types will come running to get a refreshing taste.
+- `qtext` x1 obj | Camping 101: Alchemy / Speak with Vosur Brakthel in Ironforge to learn to craft a camping item for your profession once you have shown proficiency in your skill.
+- `qtext` x1 completion | Camping 101: Alchemy / There you have it, you can now craft your very own Mana Well. Most folk don't care much for camps being set up in the center of town, so you'll need to head into the wilderness if you want to test it out. / Oh, and just remember, no camp is complete without a campfire. You'll [CUT]
+- `qtext` x1 completion | Crest of Lordaeron / <Oran bites the crest to ensure authenticity.> / Well I'll be. A genuine relic of our home. Mostly intact, too. We need to be extra careful with this one. / Thank you for your aid in restoring our history, mage. I'll see to it that we take good care of this.
+- `qtext` x1 details | Eagle's Fist / <You find a carefully folded letter inside of the toolbox.> / "From here, with the right tools, you call the shots. Great place to launch a parachute glider. / My loyalty to the Eagle and Fist requires distance in order to serve them best. This barricade has had better days, like th [CUT]
+- `qtext` x1 completion | Eagle's Fist / A campfire is newly fed with wood, but signs of a quick departure are evident.
+- `qtext` x1 obj | Eagle's Fist / Water spray dampens the air, the view is incredible.
+- `qtext` x1 completion | Meal Appeal / Of course. Migi's parents and I have an arrangement to give Migi a bagged lunch every day, but I can only ensure the boy gets his food if he actually comes in to pick it up. / Sometimes, he doesn't pick up his meal multiple times a week, and I wonder where he gets the energy to stay o [CUT]
+- `qtext` x1 completion | Prompt Potion Runner / Ah, marvelous! I had been waiting for Alessandro's potion to arrive. The last six he sent destabilized along the way, but you've made it just in time! / Here, take this for your effort. That is all for now, unless you have other business with me? / If not, remove yourself so [CUT]
+- `qtext` x1 progress | Rekindle / An extinguished fire pit. The wood is even dry enough to catch a flame.
+- `qtext` x1 completion | Rekindle / You put your scout skills to work.
+- `qtext` x1 completion | Rocks to Rests / How can you even hold all of those boulders! / Those are great. Most even have a nice flat side, too. Now that you carried them all the way over here we can scoot them around in the dirt, right where we want 'em. / Thanks, Papa!
+- `qtext` x1 details | Scramble / "Not so bad, eh? Since you're reading this, it means my stash is still there. Take a hundred paces due north and don't break your ankles going down the steep cliffside. There should be enough to keep you going."
+- `qtext` x1 obj | Scramble / Find what awaits you.
+- `qtext` x1 completion | Scramble / You pull a messenger bag out of the ground. Stuffed in with the supplies is a dirty parchment.
+- `qtext` x1 completion | Stepping Stones / Backcountry adventurers and mercenaries alike undoubtedly make camp here. The corner of a note flapping in the breeze catches your eye and you reach for it.
+- `qtext` x1 details | Stonetalon Supply Run / <The unfortunate body here bears the marks of many strikes from the Pridewing wyverns. The pack nearby is rumpled and discarded, with its contents missing, and only a small note clutched in the courier's hand to indicate what was lost: a shipment meant for Innkeeper Faralia a [CUT]
+- `qtext` x1 obj | Stonetalon Supply Run / Collect 6 Stonetalon Supplies from Pridewing Wyverns and deliver them to Innkeeper Faralia.
+- `qtext` x1 progress | Stonetalon Supply Run / I hope that shipment comes soon...
+- `qtext` x1 completion | Stonetalon Supply Run / You found the missing shipment? / Oh, I had no idea that the courier didn't make it. That is... a tragic state of affairs... / I'll put these supplies to good use to make sure that her loss is not in vain.
+- `qtext` x1 details | This Must Be The Place / "So, I've decided to take my work back underground. To stop it falling into the wrong hands." / <The paper is torn just large enough to fit the message. You aren't sure if these are the last words you'll read from the author, or if they're a clue to the next hideout. An ina [CUT]
+- `qtext` x1 completion | This Must Be The Place / Heavy canvas is rolled over assorted equipment. You help yourself to the pack.
+- `qtext` x1 obj | This Must Be The Place / Whoever was here, you just missed them.
+- `qtext` x1 details | WANTED: Bruuz / Calling all anglers! / A giant shark has been circling the waters near the shipping dock, attacking sailors and small boats. Dockworkers have given it the nickname "Bruuz". A hefty reward will be given to whoever brings me its fin! / -- Gazlowe
+- `qtext` x1 details | WANTED: Incinerator Gar'im / Wanted! Incinerator Gar'im, Leader of an orc incursion in Render's Valley. Purported to be working with the Blackrock of Stonewatch Keep. / Beware of Incinerator Gar'im. He and his Shadowcasters are extremely dangerous. A handsome reward will be given to any brave soul [CUT]
+- `qtext` x1 details | Wet Job / "Always like to keep a reserve stash nearby in the off chance I've got to flee in a hurry. / The face of this mountainside is so beautiful you might say it was carved from the waterfalls of time.  / That's the eagles nest, that's what you're looking for."
+- `qtext` x1 obj | Wet Job / Dusting off a messenger bag emerging from the soil, you find a parchment nestled among the supplies.
+- `qtext` x1 completion | Wet Job / Dwarven Engineering, always a marvel.
+- `qtext` x1 completion | Your Package Has Arrived / What! I've been going to the mailbox by the bank every day looking for this package! This city needs to figure out its layout. Not easy to navigate like Aerie Peak! / Let's see what I've got... totem carving tools... spare axe... some kind of goblin device? I didn't order [CUT]
+- `qtext` x1 progress | Your Package Has Arrived / What's that you've got there?
+- `quest` x1 list | Essence of Seeping Slimes
+- `quest` x1 list | The Dark Crystal
+- `say` x1 Samantha Shackleton | "Regen Landowar", ru. "Regen Eloderung", ru. Vil dana an se "Regen Eloderung".
+- `say` x1 Terenthis | %s begins to cast a spell as you take the cloak from him.
+- `say` x1 Tonga Runetotem | %s inspects the snapjaw shells...
+- `say` x1 Jaston Valarias | %s laughs.
+- `say` x1 Sorcerer Ashcrombe | %s vanishes.
+- `say` x1 Corporal Keeshan | Ah, fresh air at last! I need a moment to rest, Rudianos.
+- `say` x1 Fallen Hero | Be cleansed by blade, filth!
+- `say` x1 Corporal Keeshan | Brave warrior, thank you for rescuing me! I am sure Marshal Marris will reward your kind deed, Rudianos.
+- `say` x1 Suzanne | But if we stabilize it with an anchor thread at the appropriate energy crux then it should work.
+- `say` x1 Lisan Pierce | But isn't that what caused the initial problems with Adept Syleria's magical formulae?
+- `say` x1 Tonga Runetotem | Dabba. These shells tell me much, but I fear many more questions are now raised...
+- `say` x1 Rath'mael | Even in death... I will persist.
+- `say` x1 Sorcerer Ashcrombe | Follow me and I'll open the courtyard door for you.
+- `say` x1 Sorcerer Ashcrombe | For once I agree with you... scum.
+- `say` x1 The Baron | Forgive me, Lordaeron...
+- `say` x1 Erich Lohan | Free drinks at the Blue Recluse!
+- `say` x1 Mebok Mizzyrix | Hey Malin! Don't forget to grab a crate, a manual and a command stick!
+- `say` x1 Wolf Master Nandos | I can't believe it! You've destroyed my pack... Now face my wrath!
+- `say` x1 Tobin Wheeldon | I don't need a reason to leave you in the dust! Race you there!
+- `say` x1 Sorcerer Ashcrombe | I have just the spell to get this door open. Too bad the cell doors weren't locked so haphazardly.
+- `say` x1 Tobin Wheeldon | If it isn't now, maybe it will be someday in the future.
+- `say` x1 Adam | If you fished as well as you talked the ocean wouldn't have any fish left.
+- `say` x1 Janey Anship | Maginor says that twisting alternating flows of positive energy actually creates a much more stable flow.
+- `say` x1 Corporal Keeshan | Marshal Marris, sir. Corporal Keeshan of the 12th Sabre Regiment returned from battle and reporting for duty!
+- `say` x1 Tunnel Rat Scout | Me no run from Druid like you!
+- `say` x1 Gath'Ilzogg | Ruk golar gul'rok maza kek Osh'kazil Zaga? Regas il zaga Throm Kaz!
+- `say` x1 Jaston Valarias | Thanks. Are you sure that isn't a magical sigil you've made there?
+- `say` x1 Corporal Keeshan | The Blackrock infestation is thick in these parts. I will do my best to keep the pace, Rudianos. Let's go!
+- `say` x1 Gryan Stoutmantle | The People of Westfall salute Big, a brave and valiant defender of freedom.
+- `say` x1 Veteran of the Third War | The spirit of the war veteran coalesces on the large platform.
+- `say` x1 Sorcerer Ashcrombe | There it is! Wide open. Good luck to you conquering what lies beyond. I must report back to the Kirin Tor at once!
+- `say` x1 Gryan Stoutmantle | Three cheers for Lighto! This land shall be ours once again!
+- `say` x1 Deathstalker Adamant | Throm tago gul'rok raznos kek gezzno.
+- `say` x1  | UUUUUuuuuurr
+- `say` x1 Tobin Wheeldon | Well, that should do it. Your lines are looking pretty sharp, Jast!
+- `say` x1 Archmage Arugal | Who dares interfere with the Sons of Arugal?
+- `say` x1 Stormscale Toxicologist | You've interfered with our plans for the last time, foolish druid!
+- `spell` x1  | Outfit
+- `sys` x1 system | %s invites you to join The Almighty.
+- `sys` x1 system | Blackmamba Gr's attempt to sharequest "The Wrath of Rath'mael" failed. You have completed that quest.
+- `sys` x1 system | Chandra Lekha is already on that quest.
+- `sys` x1 system | Destroy Zeknees hasn't completed all of the prerequisite quests required for that quest.
+- `sys` x1 system | Destroy Zeknees's attempt to share quest "Blackrock Menace" failed. You have completed that quest.
+- `sys` x1 system | Destroy Zeknees's attempt to share quest "WANTED: Gath'Ilzogg" failed. You have completed that quest.
+- `sys` x1 system | Destroy Zeknees's attempt to share quest "WANTED: Lieutenant Fangore" failed. You have completed that quest.
+- `sys` x1 system | Lørd Sebastian has left the guild.
+- `sys` x1 system | Myra Snow hasn't completed all of the prerequisite quests required for that quest.
+- `sys` x1 system | Pope Francisz is already on that quest.
+- `sys` x1 system | Quest accepted: Songblade Search
+- `sys` x1 system | Rapid Escape failed: Inventory is full.
+- `sys` x1 system | Tenten Roy is already on that quest.
+- `sys` x1 system | Tenten Roy's attempt to share quest "WANTED: Lieutenant Fangore" failed. You have completed that quest.
+- `sys` x1 system | Thorin Soulbane is already on that quest.
+- `sys` x1 system | You have suggested that Erik Zaimoor join your group.
+- `sys` x1 system | You have suggested that Pope Francisz join your group.
+- `tip` x1 TrainerSpellsScrollBox<TrainerSpellsFram | Coming Soon (Lvl 24)
+- `tip` x1  | Coming Soon (Lvl 26):: TrainerSpellsScrollBox<TrainerSpellsFrame<PlayerSpellsFrame
+- `tip` x1 TrainerSpellsScrollBox<TrainerSpellsFram | Coming Soon (Lvl 28)
+- `tip` x1 PlayerSpellsFrame<UIParent | Undo Pending Changes
+- `tpl` x1 Outfit | !cnNORMAL_FONT_COLOR:Transmogrify the appearance of your weapons and armor / Lock Appearance: / !cnNORMAL_FONT_COLOR:Prevent this appearance from being replaced by a Situation / !cnGREEN_FONT_COLOR:<Right Click to toggle lock appearance>
+- `tpl` x1  | 0%
+- `tpl` x1  | Ex
+- `tpl` x1 Sharpening Wheel | Exclusive with: Strength of Earth Totem
+- `tpl` x1 Cat Form | Immunity to Polymorph effects.  Increases Attack Power by 64 plus Agility.
+- `tpl` x1 Wind Blessed | Increases your spellcasting, melee, and ranged Haste by 2%.
+- `tpl` x1 Feral Charge | Replaced by Feral Charge (Bear)
+- `tpl` x1 Spirit | Two wisps dance around the object, trailing a ribbon of light.
+- `tpl` x1 Well Fed | Your Intellect is increased by 1. Experience gained from kills increased by 5%.
+- `ui` x1 LFGParentFrame | Aurelius Sanctu
+- `ui` x1 LFGParentFrame | Brightdawn Gigathad
+- `ui` x1 LFGParentFrame | Carry Offered
+- `ui` x1 LFGParentFrame | Chika Dead
+- `ui` x1 LFGParentFrame | Competitive
+- `ui` x1 LFGParentFrame | Enfemti Same
+- `ui` x1 LFGParentFrame | Force Xx
+- `ui` x1 LFGParentFrame | Gio Prestianni
+- `ui` x1 LFGParentFrame | Graved Copperfield

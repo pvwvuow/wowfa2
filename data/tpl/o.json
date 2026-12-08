@@ -9,6 +9,7 @@
 "ok, let's take a look at this thing..":"باشه، ببینیم این چیه...",
 "old gods master! you die!":"ارباب خدایان کهن! تو بمیر!",
 "once protected, the target cannot be made invulnerable by divine shield, divine protection or blessing of protection again for # min":"پس از محافظت، تا {0} دقیقه نمی‌توان با {{sp:divine shield}}، {{sp:Divine Protection}} یا {{tm:Blessing|برکت}} حفاظت دوباره هدف را آسیب‌ناپذیر کرد.",
+"once, it is true, i was human. what might otherwise be a shortcoming works to our advantage, $n, for i know human weaknesses intimately":"درست است، زمانی انسان بودم. چیزی که در حالت عادی نقطه‌ضعف بود به سود ما تمام می‌شود، $N، چون ضعف‌های انسان‌ها را از نزدیک می‌شناسم.",
 "one day i'll be a real boy":"یک روز پسر واقعی می‌شم.",
 "only one judgement per paladin can be active at any one time":"از هر {{cls:Paladin}} هم‌زمان فقط یک اثر {{sp:Judgement}} می‌تواند فعال باشد.",
 "only one seal can be active on the paladin at any one time":"{{cls:Paladin}} هم‌زمان فقط می‌تواند یک مهر فعال داشته باشد.",

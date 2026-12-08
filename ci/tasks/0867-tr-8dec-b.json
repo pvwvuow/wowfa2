@@ -1,0 +1,1 @@
+{"id": "0867-tr-8dec-b", "kind": "script", "why": "owner's 8 Dec report (build 859, second copy): the two Herald lines not in 864", "args": {"module": "add_names", "args": {"names": {}, "tpl": {"The Alliance wins!": "اتحاد پیروز شد!", "The Frostwolf General is dead!": "ژنرال فراست~ولف کشته شد!"}}}}

@@ -145,6 +145,10 @@ L.ALERTS = {
     { "No nearby herbs to cultivate.", "گیاه دارویی‌ای در این نزدیکی برای پرورش نیست." },
     { "Mail sent.", "نامه فرستاده شد." },
     { "You do not have the required proficiency for that item.", "مهارت لازم برای این آیتم را نداری." },
+    -- 1.2.2 (the owner's report 8 Dec, build 859)
+    { "Your group has joined the queue for Alterac Valley.", "گروهت وارد صف درهٔ آلتراک شد." },
+    { "Your group has joined the queue for Arathi Basin.", "گروهت وارد صف حوضهٔ آراتی شد." },
+    { "Can't do that while frozen", "وقتی یخ زده‌ای نمی‌توانی این کار را بکنی" },
     -- 1.2.2 (the owner's report 7 Dec, build 841)
     { "No path available for your pet", "راهی برای رسیدن پِتت نیست" },
     { "You cannot sell items to this merchant", "نمی‌توانی به این فروشنده آیتم بفروشی" },

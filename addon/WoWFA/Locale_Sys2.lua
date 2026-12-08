@@ -143,6 +143,11 @@ local ROWS = {
     { "You aren't in a party.", "شما در گروه نیستید." },
     { "You have invited %s to join your group.", "{1} را به گروهتان دعوت کردید." },
     { "You have been inactive for some time and will be logged out of the game. If you wish to remain logged in, hit the cancel button.", "مدتی است غیرفعال بوده~اید و از بازی خارج می~شوید. اگر می~خواهید در بازی بمانید، دکمهٔ لغو را بزنید." },
+    -- 1.2.2 (owner's report of 8 Dec, build 859)
+    { "Your group has joined the queue for Alterac Valley.", "گروهت وارد صف درهٔ آلتراک شد." },
+    { "Your group has joined the queue for Arathi Basin.", "گروهت وارد صف حوضهٔ آراتی شد." },
+    { "Your group has joined the queue for %s.", "گروهت وارد صف {1} شد." },
+    { "%s has left the instance group.", "{1} از گروه اینستنس بیرون رفت." },
     -- 1.2.2 (owner's report of 7 Dec, build 841)
     { "ERR_INVITED_TO_GUILD_SS", "{1} تو را به پیوستن به گیلد {2} دعوت می~کند." },
     -- 1.2.2 (report of 5 Dec, build 831)

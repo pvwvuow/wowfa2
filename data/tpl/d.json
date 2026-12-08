@@ -1,5 +1,7 @@
 {
+"dabba. these shells tell me much, but i fear many more questions are now raised..":"دابا. این لاک‌ها چیزهای زیادی به من می‌گویند، اما می‌ترسم حالا سؤال‌های خیلی بیشتری پیش آمده باشد...",
 "damage caused by holy shield causes #% additional threat":"{{tm:Damage|آسیب}} {{sp:Holy Shield}} {0}% {{tm:threat|تهدید}} اضافه ایجاد می‌کند.",
+"damage dealt versus elementals increased by #%":"آسیبت به عنصری‌ها {0}% بیشتر می‌شود.",
 "damage increased by #%":"{{tm:damage|آسیب}} {0}% افزایش یافته است.",
 "damage increased by #% while you have no pet":"تا وقتی پتی نداری، آسیبت {0}٪ بیشتر است.",
 "damage per second increased by #":"{{tm:Damage per second|آسیب در ثانیه}} به‌اندازهٔ {0} افزایش می‌یابد.",
@@ -28,6 +30,7 @@
 "decreases the mana lost per point of damage taken when your mana shield spell is active by #% and increases the resistances granted by your mage armor spell by #%":"{{tm:the mana|مانای}} از دست‌رفته به‌ازای هر واحد {{tm:Damage|آسیب}} دریافتی را هنگام فعال بودن {{tm:spell|اسپل}} {{sp:mana shield}} {0}% کاهش می‌دهد و {1}% {{tm:resistances|مقاومت‌ها}} اعطاشده توسط {{tm:spell|اسپل}} {{sp:mage armor}} را افزایش می‌دهد.",
 "deja vu. for a moment, i thought i was back home... before the plague..":"دژاوو. لحظه‌ای فکر کردم به خانه برگشته‌ام... پیش از طاعون...",
 "deja vu. for a moment, i thought i was back home... before the plague...":"دژاوو. لحظه‌ای فکر کردم به خانه برگشته‌ام... پیش از طاعون...",
+"delist":"حذف آگهی",
 "derak nightfall, at your service!":"{{npc:Derak Nightfall}}، در خدمت شما!",
 "detect elemental spirits":"ارواح عنصری را آشکار می‌کند.",
 "die, demon dogs!":"بمیرید، سگ‌های اهریمنی!",

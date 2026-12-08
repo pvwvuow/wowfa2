@@ -1,0 +1,160 @@
+## task 0870-tr-site8 (script)
+
+**GREEN**
+
+
+### Names
+
+- ok: spell: read leyline -> خواندن رگهٔ جادو
+- ok: spell: attuned -> هماهنگ
+- ok: spell: energized -> سرشار از انرژی
+- ok: spell: violet flames -> شعله‌های بنفش
+- ok: spell: walk on air -> گام بر هوا
+- ok: spell: weakened soul -> روح ضعیف‌شده
+- ok: spell: elemental insight -> بینش عنصری
+- ok: spell: wind blessed -> برکت‌یافتهٔ باد
+- ok: spell: boosted disenchanting -> افسون‌زدایی تقویت‌شده
+- ok: npc: stormwind crier -> جارچی استورم‌ویند
+- ok: npc: bruuz -> بروز
+- ok: npc: darah -> داراه
+- ok: npc: plague eater -> طاعون‌خوار
+- ok: npc: fyrenz vishonar -> فایرنز ویشونار
+- ok: npc: angela ward -> آنجلا وارد
+- ok: npc: halikor -> هالیکور
+- ok: npc: ardelle dralta -> آردل درالتا
+- ok: npc: bob mcnaught -> باب مک‌ناوت
+- ok: npc: crimeon -> کرایمیون
+- ok: npc: elder snow leopard -> پلنگ برفی پیر
+- ok: npc: fallen skyborne -> آسمان‌زاد افتاده
+- ok: npc: drowned skyborne -> آسمان‌زاد غرق‌شده
+- ok: npc: boborus overvolt -> بوبوروس اوورولت
+- ok: npc: brog -> براگ
+- ok: npc: dro'zem the blasphemous -> دروزم کفرگو
+- ok: npc: incinerator gar'im -> گارئیم سوزاننده
+- ok: npc: jaston valarias -> جستون والاریاس
+- ok: npc: jelinek sharpshear -> جلینک شارپ‌شیر
+- ok: npc: kalsey sanden -> کالسی سندن
+- ok: npc: night elf courier -> پیک نایت‌الف
+- ok: npc: nina surefire -> نینا شورفایر
+- ok: npc: stondry darkhammer -> استاندری دارک‌همر
+- ok: npc: tobin wheeldon -> توبین ویلدن
+
+### Templates
+
+- ok: tpl: attuned to nearby leylines, increasing the benefit of your read leyline ability by #% -> با رگه‌های جادوی نزدیک هماهنگ شده‌ای و اثر توانایی خواندن رگهٔ جادو {0}% بیشتر می‌شود.
+- ok: tpl: mana and health regeneration rate increased by #% -> سرعت بازیابی مانا و سلامتی {0}% بیشتر شده است.
+- ok: tpl: increases armor by # and may slow attackers -> زره را {0} واحد افزایش می‌دهد و ممکن است مهاجمان را کند کند.
+- ok: tpl: your intellect is increased by # -> هوشت {0} واحد افزایش یافته است.
+- ok: tpl: your strength is increased by # -> قدرتت {0} واحد افزایش یافته است.
+- ok: tpl: your intellect is increased by #. experience gained from kills increased by #% -> هوشت {0} واحد افزایش یافته است. تجربهٔ کشتن دشمن‌ها {1}% بیشتر می‌شود.
+- ok: tpl: increases your melee attack power by # -> قدرت حملهٔ نزدیکت را {0} واحد افزایش می‌دهد.
+- ok: tpl: attempt to tap into the power of a nearby leyline, increasing your health and mana regeneration by #% for # sec. if a leyline is nearby, you will become attuned for the next # hour and the effect of this ability will be increased by #% -> تلاش می‌کنی از نیروی یک رگهٔ جادوی نزدیک بهره بگیری و بازیابی سلامتی و مانایت به مدت {1} ثانیه {0}% بیشتر می‌شود. اگر رگهٔ جادویی نزدیک باشد، تا {2} ساعت هماهنگ می‌شوی و اثر این توانایی {3}% بیشتر می‌شود.
+- ok: tpl: attempt to tap into the power of a nearby leyline, increasing your health and mana regeneration by #% for # sec. if a leyline is nearby, you will become attuned for the next # hrs and the effect of this ability will be increased by #% -> تلاش می‌کنی از نیروی یک رگهٔ جادوی نزدیک بهره بگیری و بازیابی سلامتی و مانایت به مدت {1} ثانیه {0}% بیشتر می‌شود. اگر رگهٔ جادویی نزدیک باشد، تا {2} ساعت هماهنگ می‌شوی و اثر این توانایی {3}% بیشتر می‌شود.
+- ok: tpl: glide downward through the air for # sec while controlling your direction of travel -> به مدت {0} ثانیه در هوا رو به پایین سُر می‌خوری و جهت حرکتت را خودت کنترل می‌کنی.
+- ok: tpl: you left a battleground before it was complete and must wait before entering another one -> میدان نبرد را پیش از تمام شدنش ترک کردی و باید پیش از ورود به میدان بعدی صبر کنی.
+- ok: tpl: main hand attacks deal an additional # to # fire damage -> حمله‌های دست اصلی {0} تا {1} آسیب آتش اضافه وارد می‌کنند.
+- ok: tpl: tracking undead -> ردیابی آنددها.
+- ok: tpl: tracking humanoids -> ردیابی انسان‌نماها.
+- ok: tpl: allows for acquisition of scourgestones on behalf of the argent dawn -> اجازه می‌دهد از طرف سپیدهٔ نقره‌ای سنگ طاعون جمع کنی.
+- ok: tpl: campfire effects gained while affected have increased duration -> اثرهای آتش اردوگاه که در این حالت می‌گیری مدت بیشتری می‌مانند.
+- ok: tpl: the enchanted flame resonates within you -> شعلهٔ افسون‌شده درونت طنین می‌اندازد.
+- ok: tpl: damage dealt versus elementals increased by #% -> آسیبت به عنصری‌ها {0}% بیشتر می‌شود.
+- ok: tpl: cannot benefit from power word: shield -> نمی‌تواند از {{sp:Power Word: Shield}} بهره ببرد.
+- ok: tpl: increases your spellcasting, melee, and ranged haste by #% -> شتاب جادو، حملهٔ نزدیک و دوربردت را {0}% افزایش می‌دهد.
+- ok: tpl: immunity to polymorph effects. increases attack power by # plus agility -> در برابر اثرهای مسخ مصون است. قدرت حمله را {0} به‌اضافهٔ چابکی افزایش می‌دهد.
+- ok: tpl: immune to polymorph effects. increases swim speed by #% and allows underwater breathing -> در برابر اثرهای مسخ مصون است. سرعت شنا را {0}% افزایش می‌دهد و نفس کشیدن زیر آب را ممکن می‌کند.
+- ok: tpl: allows a tailor to make fashionable cloth shirts and armors up to a maximum potential skill of # -> به خیاط اجازه می‌دهد پیراهن‌ها و زره‌های پارچه‌ای شیک بسازد، تا سقف مهارت {0}.
+- ok: tpl: allows a tailor to make shirts and armors that are the height of style up to a maximum potential skill of # -> به خیاط اجازه می‌دهد پیراهن‌ها و زره‌هایی در اوج مد بسازد، تا سقف مهارت {0}.
+- ok: tpl: allows the creation and use of bandages up to a potential skill of #. the cloth used to make those bandages are found on humanoids in the world -> ساختن و استفاده از بانداژ را تا سقف مهارت {0} ممکن می‌کند. پارچهٔ لازم برای این بانداژها از انسان‌نماهای دنیا به دست می‌آید.
+- ok: tpl: two wisps dance around the object, trailing a ribbon of light -> دو شبح نورانی دور این شیء می‌رقصند و نواری از نور پشت سرشان می‌ماند.
+- ok: tpl: available now -> الان در دسترس
+- ok: tpl: not yet available -> هنوز در دسترس نیست
+- ok: tpl: coming soon (lvl #) -> به‌زودی (سطح {0})
+- ok: tpl: undo pending changes -> لغو تغییرات در انتظار
+- ok: tpl: create listing -> ساخت آگهی
+- ok: tpl: custom -> سفارشی
+- ok: tpl: delist -> حذف آگهی
+- ok: tpl: group browser -> جست‌وجوی گروه
+- ok: tpl: list self -> ثبت خودم
+- ok: tpl: quests & zones -> کوئست‌ها و منطقه‌ها
+- ok: tpl: show all level ranges -> نمایش همهٔ بازه‌های سطح
+- ok: tpl: your group is currently listed for: -> گروهت الان برای این‌ها ثبت شده است:
+- ok: tpl: competitive -> رقابتی
+- ok: tpl: i don't have time to chat, citizen, but if you're willing to give us a hand against the orcs, then i'll find a use for you -> وقت گپ زدن ندارم، شهروند، اما اگر حاضری در برابر اورک‌ها کمکمان کنی، کاری برایت پیدا می‌کنم.
+- ok: tpl: greetings, druid. i can show you how to weave magic about yourself to change the appearance of your equipment, if you so desire. do you wish to utilize my services? -> درود، دروید. اگر بخواهی، می‌توانم یادت بدهم چطور جادو را دور خودت ببافی تا ظاهر تجهیزاتت عوض شود. می‌خواهی از خدماتم استفاده کنی؟
+- ok: tpl: yes yes yes! you're just the skyborne i'm looking for! sit! we have much to discuss!! -> آره آره آره! تو دقیقاً همان آسمان‌زادی هستی که دنبالش بودم! بنشین! کلی حرف داریم!!
+- ok: tpl: about time you showed me some results! now i'll show you results! -> وقتش بود یک نتیجه‌ای نشانم بدهی! حالا من نتیجه نشانت می‌دهم!
+- ok: tpl: hello, friend. what can i do for you? -> سلام، دوست. چه کاری از دستم برمی‌آید؟
+- ok: tpl: mark my words! you won't find faster gryphons anywhere in the eastern kingdoms than the ones right here in thelsamar! -> حرفم یادت باشد! در کل پادشاهی‌های شرقی گریفونی سریع‌تر از همین‌های تلسامار پیدا نمی‌کنی!
+- ok: tpl: well met, druid. if you're here for business, then get yourself a brew and we'll have ourselves a talk -> خوش آمدی، دروید. اگر برای کار آمده‌ای، یک نوشیدنی برای خودت بگیر تا حسابی حرف بزنیم.
+- ok: tpl: put your back into it, lass. hard work and determination--that's the way! don't let anyone tell you book learnin' is all ye need -> با تمام زورت کار کن، دخترجان. سخت‌کوشی و اراده، راهش همین است! نگذار کسی بگوید فقط درس کتابی کافی است.
+- ok: tpl: skin, glorious skin. it holds your insides... in. you might've noticed my skin's not doing so well. to think i used to worry about my pores. hardly any skin left to worry about these days. in a way, it's very freeing -> پوست، پوست باشکوه. دل و روده‌ات را... داخل نگه می‌دارد. شاید دیده باشی پوست من حال خوبی ندارد. فکرش را بکن، یک زمانی نگران منافذ پوستم بودم. این روزها دیگر پوستی نمانده که نگرانش باشم. یک جورهایی خیلی رهایی‌بخش است.
+- ok: tpl: what business do you have in the echo isles, priest? -> در جزایر اکو چه کار داری، کشیش؟
+- ok: tpl: i can teach you how to cook! -> می‌توانم آشپزی یادت بدهم!
+- ok: tpl: that's nice, $n. go show whatever it is to vosur over there. he'll answer any questions you have -> خوب است، $N. هر چه هست ببر به ووسور، همان‌جا، نشان بده. او به همهٔ سؤال‌هایت جواب می‌دهد.
+- ok: tpl: there is something you wish to discuss, priest... come, sit by me -> چیزی هست که می‌خواهی درباره‌اش حرف بزنی، کشیش... بیا، کنارم بنشین.
+- ok: tpl: throm'ka, priest. there is little time for talk and much work to be done -> ترومکا، کشیش. وقت حرف زدن کم است و کار زیاد.
+- ok: tpl: who is this druid who goes before the court of lakshire in the kingdom of stormwind? state your business within this township, high order skyborne. the orc threat to the kingdom is far too great to squander time in idle conversation -> این دروید کیست که در برابر دادگاه لیک‌شایر در پادشاهی استورم‌ویند ایستاده؟ کارت را در این شهرک بگو، آسمان‌زاد فرقهٔ والا. خطر اورک‌ها برای پادشاهی بزرگ‌تر از آن است که وقت را با حرف بیهوده هدر بدهیم.
+- ok: tpl: are you a student of the medical sciences? -> دانشجوی علوم پزشکی هستی؟
+- ok: tpl: hello skyborne, it is a pleasure to make your acquaintance -> سلام آسمان‌زاد، از آشنایی با تو خوشحالم.
+- ok: tpl: please, help me brother... i will soon pass from this world, and though i suffer i know i shall not any more once i pass. the wildlife though, my brother... the wildlife suffers too, and it knows no release. i ask for your aid with my last breaths of life -> خواهش می‌کنم، کمکم کن برادر... به‌زودی از این دنیا می‌روم و با اینکه رنج می‌کشم، می‌دانم وقتی بروم دیگر رنجی نخواهم داشت. اما جانوران، برادرم... جانوران هم رنج می‌کشند و راه رهایی ندارند. با آخرین نفس‌هایم از تو کمک می‌خواهم.
+- ok: tpl: welcome to blue moon odds and ends, priest. if you have any questions, please let me know -> به خرده‌فروشی ماه آبی خوش آمدی، کشیش. اگر سؤالی داشتی، خبرم کن.
+- ok: tpl: welcome to blue moon odds and ends, mage. if you have any questions, please let me know -> به خرده‌فروشی ماه آبی خوش آمدی، جادوگر. اگر سؤالی داشتی، خبرم کن.
+- ok: tpl: i do what me can to train you in the priestly ways, if that what you be here for -> هر کاری از من بربیاد می‌کنم تا راه‌ورسم کشیشی یادت بدم، اگه برای همین اومدی.
+- ok: tpl: i don't get many visitors. you're looking for something specific, yes? -> زیاد مهمان ندارم. دنبال چیز خاصی هستی، نه؟
+- ok: tpl: pleased to meet you! if you like to tinker, you have come to the right place! -> از دیدنت خوشحالم! اگر به ور رفتن با ابزار علاقه داری، جای درستی آمده‌ای!
+- ok: tpl: to die in battle is glorious! but, with what i teach you, maybe you not die so quickly, hm? -> مردن در نبرد افتخار است! ولی با چیزی که من یادت می‌دم، شاید به این زودی نمیری، هوم؟
+- ok: tpl: what can this insignificant servant do for you, $n? training perhaps? -> این خادم ناچیز چه کاری می‌تواند برایت بکند، $N؟ شاید آموزش؟
+- ok: tpl: what... you... want... filthy... orc.. -> چی... تو... می‌خوای... اورک... کثیف...
+- ok: tpl: where troggs and leper gnomes roam stands our home - gnomeregan. our families lost, our homes displaced. scattered. oh how i long for the days of carefree gnomeregan life, but those days are no more. we must make our stand! we must save gnomeregan! -> جایی که تراگ‌ها و گنوم‌های جذامی پرسه می‌زنند، خانهٔ ما ایستاده: گنومرگان. خانواده‌هایمان را از دست دادیم، از خانه‌هایمان آواره شدیم. پراکنده شدیم. آه که چقدر دلم برای روزهای بی‌دغدغهٔ گنومرگان تنگ است، اما آن روزها دیگر برنمی‌گردند. باید بایستیم! باید گنومرگان را نجات دهیم!
+- ok: tpl: $n, i've come to find out how rampant the effects of fel moss are throughout darkshore. the corruption of teldrassil and our surrounding lands really concerns the druids of the cenarian circle, and all night elves. it is my goal to find out why this has happened and to put an end to it -> $N، آمده‌ام بفهمم اثر خزهٔ فل در سراسر دارک‌شور چقدر گسترش پیدا کرده. فاسد شدن تلدراسیل و سرزمین‌های اطرافمان دروییدهای حلقهٔ سنارین و همهٔ نایت‌الف‌ها را حسابی نگران کرده. هدفم این است که بفهمم چرا این اتفاق افتاده و جلویش را بگیرم.
+- ok: tpl: as a mage, you are one of a select group that can conjure a portal to transport you back to this very place. i can teach you if you are ready -> تو به‌عنوان جادوگر جزو گروه برگزیده‌ای هستی که می‌توانند دروازه‌ای احضار کنند تا به همین‌جا برگردند. اگر آماده‌ای، یادت می‌دهم.
+- ok: tpl: hello there, druid. i am high tinker mekkatorque of the exiles of gnomeregan -> سلام، دروید. من های تینکر مکاتورک هستم، از تبعیدی‌های گنومرگان.
+- ok: tpl: i do not have time to waste, stranger. state your business or be off! -> وقتی برای هدر دادن ندارم، غریبه. کارت را بگو یا برو!
+- ok: tpl: i'm busy, $n. tell whuut to handle whatever it is. that young pup has been stewing all day long. he spends much more time like that, and he's going to hurt something -> سرم شلوغ است، $N. هر چه هست بگو ووت رسیدگی کند. آن تولهٔ جوان تمام روز توی خودش جوش می‌زند. اگر بیشتر این‌طوری بماند، یک چیزی را خراب می‌کند.
+- ok: tpl: i've got too much to do and not enough time to do it in, orc! please, get out of my way -> کلی کار دارم و وقت کافی برای انجامش ندارم، اورک! لطفاً از سر راهم برو کنار.
+- ok: tpl: once, it is true, i was human. what might otherwise be a shortcoming works to our advantage, $n, for i know human weaknesses intimately -> درست است، زمانی انسان بودم. چیزی که در حالت عادی نقطه‌ضعف بود به سود ما تمام می‌شود، $N، چون ضعف‌های انسان‌ها را از نزدیک می‌شناسم.
+- ok: tpl: the royal apothecary society shall heed the dark lady's call to uncover the new plague and drive arthas and his heathen scourge army from the world once and for all -> انجمن سلطنتی داروسازان به ندای بانوی تاریکی پاسخ می‌دهد تا طاعون جدید را کشف کند و آرتاس و ارتش کافر اسکورجش را برای همیشه از این دنیا بیرون براند.
+- ok: tpl: the ingots are for display only! -> این شمش‌ها فقط برای نمایش‌اند!
+- ok: tpl: the night elf is motionless, with multiple wounds and discoloration emblematic of suffering from poison -> نایت‌الف بی‌حرکت افتاده؛ زخم‌های زیادی دارد و رنگ پوستش نشان می‌دهد که از زهر رنج برده است.
+- ok: tpl: the times we live in are as fickle as the shifting winds, mage. it is important to remember what is true and lasting in this world, and to preserve that. everything else is a waste -> روزگار ما مثل بادهای متغیر بی‌ثبات است، جادوگر. مهم است آنچه را در این دنیا راستین و ماندگار است به یاد داشته باشیم و حفظش کنیم. باقی‌اش هدر دادن است.
+- ok: tpl: welcome to bonegrip's runes and dooms, druid. you may look, but do not touch. some of the knowledge here is not meant for the...uninitiated -> به رون‌ها و نفرین‌های بون‌گریپ خوش آمدی، دروید. می‌توانی نگاه کنی، اما دست نزن. بعضی از دانش‌های این‌جا برای... ناآشنایان نیست.
+- ok: tpl: welcome to the tower of azora, young druid. i am theocritus. do you have business with me? or...do i have business with you, perhaps? -> به برج آزورا خوش آمدی، دروید جوان. من تئوکریتوس هستم. با من کاری داری؟ یا... شاید من با تو کار دارم؟
+- ok: tpl: where are you going? well if you're looking to get there quickly, then look no further! -> کجا می‌روی؟ خب اگر می‌خواهی زود برسی، دیگر دنبال کس دیگری نگرد!
+- ok: tpl: who are you and why are you bothering me? oh, right--potions student. right. what can i do for you? -> تو کی هستی و چرا مزاحمم می‌شوی؟ آهان، درسته، شاگرد معجون‌سازی. درسته. چه کاری برایت بکنم؟
+- ok: tpl: "..." the body of the tauren druid lies still and unmoving. it would seem as though he has finally passed from this world to his promised great beyond -> «...» جسد دروید تائورن بی‌حرکت افتاده است. انگار سرانجام از این دنیا به جهان موعود آن‌سو رفته.
+- ok: tpl: hey ma'am, do you think you could give me a hand with something? i'm really in dire straits here.. -> خانم، می‌شود در یک کاری کمکم کنی؟ واقعاً این‌جا گیر افتاده‌ام...
+- ok: tpl: i heard the new henweigh # will be rolling off the assembly line soon. i can barely contain my excitement! -> شنیده‌ام هِن‌وِی {0} جدید به‌زودی از خط تولید بیرون می‌آید. نمی‌توانم جلوی هیجانم را بگیرم!
+- ok: tpl: i'm what you call a capitalist, orc -> من همانی هستم که بهش می‌گویند سرمایه‌دار، اورک.
+- ok: tpl: if i can get the proper ingredients, we can create some explosives that will not only allow me to damage the venture's co.'s operations, but also cause a distraction. i know you're impressed, but it gets better... i'll tell you more soon enough -> اگر مواد درست را گیر بیاورم، می‌توانیم مواد منفجره‌ای بسازیم که هم به کار و بار شرکت ونچر ضربه بزند و هم حواس‌ها را پرت کند. می‌دانم تحت تأثیر قرار گرفته‌ای، اما بهترش هم هست... به‌زودی بیشتر برایت می‌گویم.
+- ok: tpl: uuuuuuuuuurrrgh!! -> اووووووررررغ!!
+- ok: tpl: yes... yes! it lives!! -> آره... آره! زنده است!!
+- ok: tpl: %s begins to cast a spell as you take the cloak from him -> وقتی شنل را از او می‌گیری، $N شروع به خواندن یک طلسم می‌کند.
+- ok: tpl: %s inspects the snapjaw shells.. -> $N لاک‌های اسنپ‌جا را وارسی می‌کند...
+- ok: tpl: %s laughs -> $N می‌خندد.
+- ok: tpl: %s vanishes -> $N ناپدید می‌شود.
+- ok: tpl: marshal marris, sir. corporal keeshan of the #th sabre regiment returned from battle and reporting for duty! -> قربان، مارشال ماریس. سرجوخه کیشان از هنگ {0}م سابر، از نبرد برگشته و آمادهٔ خدمت است!
+- ok: tpl: be cleansed by blade, filth! -> با تیغ پاک شو، کثافت!
+- ok: tpl: but if we stabilize it with an anchor thread at the appropriate energy crux then it should work -> اما اگر با یک رشتهٔ لنگر در گره درست انرژی پایدارش کنیم، باید کار کند.
+- ok: tpl: but isn't that what caused the initial problems with adept syleria's magical formulae? -> ولی مگر همین باعث مشکلات اولیهٔ فرمول‌های جادویی ادپت سیلریا نشد؟
+- ok: tpl: dabba. these shells tell me much, but i fear many more questions are now raised.. -> دابا. این لاک‌ها چیزهای زیادی به من می‌گویند، اما می‌ترسم حالا سؤال‌های خیلی بیشتری پیش آمده باشد...
+- ok: tpl: even in death... i will persist -> حتی در مرگ... باقی می‌مانم.
+- ok: tpl: follow me and i'll open the courtyard door for you -> دنبالم بیا تا در حیاط را برایت باز کنم.
+- ok: tpl: for once i agree with you... scum -> برای یک بار هم که شده با تو موافقم... پست‌فطرت.
+- ok: tpl: i have just the spell to get this door open. too bad the cell doors weren't locked so haphazardly -> دقیقاً همان طلسمی را دارم که این در را باز می‌کند. حیف که درهای سلول‌ها این‌قدر سرسری قفل نشده بودند.
+- ok: tpl: there it is! wide open. good luck to you conquering what lies beyond. i must report back to the kirin tor at once! -> بفرما! کاملاً باز است. در فتح آنچه آن طرف است موفق باشی. باید فوراً به کیرین تور گزارش بدهم!
+- ok: tpl: forgive me, lordaeron.. -> مرا ببخش، لردائرون...
+- ok: tpl: free drinks at the blue recluse! -> نوشیدنی مجانی در بلو رکلوس!
+- ok: tpl: hey malin! don't forget to grab a crate, a manual and a command stick! -> هی مالین! یادت نرود یک جعبه، یک دفترچهٔ راهنما و یک چوب فرمان برداری!
+- ok: tpl: i can't believe it! you've destroyed my pack... now face my wrath! -> باورم نمی‌شود! گله‌ام را نابود کردی... حالا با خشم من روبه‌رو شو!
+- ok: tpl: i don't need a reason to leave you in the dust! race you there! -> برای جا گذاشتنت دلیل لازم ندارم! تا آن‌جا مسابقه!
+- ok: tpl: if it isn't now, maybe it will be someday in the future -> اگر الان نه، شاید یک روزی در آینده.
+- ok: tpl: well, that should do it. your lines are looking pretty sharp, jast! -> خب، این باید کافی باشد. خط‌هایت حسابی تمیز شده‌اند، جست!
+- ok: tpl: if you fished as well as you talked the ocean wouldn't have any fish left -> اگر به همان خوبی که حرف می‌زنی ماهی می‌گرفتی، دیگر ماهی‌ای در اقیانوس نمی‌ماند.
+- ok: tpl: maginor says that twisting alternating flows of positive energy actually creates a much more stable flow -> ماجینور می‌گوید پیچاندن جریان‌های متناوب انرژی مثبت در واقع جریانی خیلی پایدارتر می‌سازد.
+- ok: tpl: me no run from druid like you! -> من از دروید مثل تو فرار نکنم!
+- ok: tpl: thanks. are you sure that isn't a magical sigil you've made there? -> ممنون. مطمئنی چیزی که آن‌جا کشیدی یک نشان جادویی نیست؟
+- ok: tpl: the spirit of the war veteran coalesces on the large platform -> روح کهنه‌سرباز روی سکوی بزرگ شکل می‌گیرد.
+- ok: tpl: who dares interfere with the sons of arugal? -> چه کسی جرئت کرده در کار پسران آروگال دخالت کند؟
+- ok: tpl: you've interfered with our plans for the last time, foolish druid! -> این آخرین باری بود که در نقشه‌هایمان دخالت کردی، دروید احمق!
+- ok: 149 entries added

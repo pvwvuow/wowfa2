@@ -1,6 +1,7 @@
 {
 "uhh, on second thought, that cliff is pretty steep. imagine if i slipped and broke my ankle! i couldn't ask you to carry me":"اوم، حالا که فکرش را می‌کنم، آن صخره خیلی شیب‌دار است. فکرش را بکن پایم لیز بخورد و قوزکم بشکند! نمی‌توانم از تو بخواهم کولم کنی.",
 "underwater breath lasts #% longer than normal":"تنفس زیر آب {0}٪ بیشتر از حالت عادی دوام می‌آورد.",
+"undo pending changes":"لغو تغییرات در انتظار",
 "unique equipment: battle rune (#)":"تجهیز یکتا: رون {{tm:Battle|نبرد}} ({0})",
 "unique equipment: battle seal (#)":"تجهیز یکتا: مهر {{tm:Battle|نبرد}} ({0})",
 "unique equipment: expert (#)":"تجهیز یکتا: کارشناس ({0})",
@@ -152,5 +153,6 @@
 "use: testing the quality of this sample requires a field kit":"استفاده: برای سنجش کیفیت این نمونه به کیت میدانی نیاز است.",
 "use: turn you into a bear monster for # min.(# minute cooldown)":"استفاده: به مدت {0} دقیقه تو را به یک هیولای خرس تبدیل می‌کند. ({{tm:cooldown|کول‌داون}} {1} دقیقه)",
 "use: weakens a minion of polluter rutherlake. must be close enough to the target to use":"استفاده: خدمت‌گزاری از آلوده‌گر روترلِیک را ضعیف می‌کند. برای استفاده باید به هدف نزدیک باشید.",
-"use: when applied to a target weapon, increases spell damage and healing by up to #. lasts # min":"استفاده: با اعمال روی سلاح هدف، {{tm:spell damage|آسیب اسپل}} و {{tm:healing|شفا}} را تا {0} افزایش می‌دهد. {1} دقیقه دوام دارد."
+"use: when applied to a target weapon, increases spell damage and healing by up to #. lasts # min":"استفاده: با اعمال روی سلاح هدف، {{tm:spell damage|آسیب اسپل}} و {{tm:healing|شفا}} را تا {0} افزایش می‌دهد. {1} دقیقه دوام دارد.",
+"uuuuuuuuuurrrgh!!":"اووووووررررغ!!"
 }

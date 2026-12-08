@@ -14,6 +14,7 @@
 "be bathed in my power! drink in my might! battle for the glory of the horde!":"در نیروی من غرق شوید! از توان من سیراب شوید! برای شکوه هورد بجنگید!",
 "be bathed in the power of the warchief! drink in his might! battle for the glory of the horde!":"غرق قدرت رهبر جنگ بشید! قدرتش رو بنوشید! برای شکوه هورد بجنگید!",
 "be careful where you put that foot of yours, mister. we're not all blessed with the lofty height of a tauren":"مواظب باش پات رو کجا می‌ذاری، آقا. همهٔ ما قد بلند یه تاورن رو نداریم.",
+"be cleansed by blade, filth!":"با تیغ پاک شو، کثافت!",
 "be on your guard!":"مراقب باش!",
 "be sure to catch all the amazing sights and wonders of the darkmoon faire when it comes to town!":"وقتی نمایشگاه دارک‌مون به شهر آمد، حتماً همهٔ دیدنی‌ها و شگفتی‌هایش را ببین!",
 "begins a ritual that creates a summoning portal. the summoning portal can be used by # party or raid members to summon a targeted party or raid member. the ritual portal requires the caster and # additional party or raid members to complete. in order to participate, all players must be out of combat and right-click the portal and not move until the ritual is complete":"آیینی را آغاز می‌کند که درگاه {{tm:summon|احضار}} می‌سازد. {0} عضو {{tm:party|گروه}} یا {{tm:raid|رید}} می‌توانند از درگاه برای {{tm:summon|احضار}} عضو انتخاب‌شدهٔ {{tm:party|گروه}} یا {{tm:raid|رید}} استفاده کنند. برای تکمیل آیین درگاه، به اجراکننده و {1} عضو دیگر {{tm:party|گروه}} یا {{tm:raid|رید}} نیاز است. برای شرکت، همهٔ بازیکنان باید {{tm:out of combat|بیرون از نبرد}} باشند، روی درگاه کلیک راست کنند و تا پایان آیین حرکت نکنند.",
@@ -47,6 +48,8 @@
 "burning":"در آتش می‌سوزید.",
 "burns the enemy for # fire damage and then an additional # fire damage over # sec":"دشمن را با {0} {{tm:Fire damage|آسیب آتش}} می‌سوزاند و سپس طی {2} ثانیه {1} {{tm:Fire damage|آسیب آتش}} دیگر وارد می‌کند.",
 "burns the enemy for # to # arcane damage and then an additional # arcane damage over # sec":"دشمن را با {0} تا {1} {{tm:Arcane damage|آسیب اسرار}} می‌سوزاند و سپس {2} {{tm:Arcane damage|آسیب اسرار}} دیگر طی {3} ثانیه وارد می‌کند.",
+"but if we stabilize it with an anchor thread at the appropriate energy crux then it should work":"اما اگر با یک رشتهٔ لنگر در گره درست انرژی پایدارش کنیم، باید کار کند.",
+"but isn't that what caused the initial problems with adept syleria's magical formulae?":"ولی مگر همین باعث مشکلات اولیهٔ فرمول‌های جادویی ادپت سیلریا نشد؟",
 "by the grace of elune, i am pleased to offer you the finest steed found anywhere in teldrassil, and perhaps the world - the nightsaber. for years, the sentinel army has relied on the value of these companions. take your time friend and examine each one to your satisfaction. i am sure you will not be disappointed":"به لطف الیون، خوشحالم که بهترین مرکب سراسر {{zn:Teldrassil|تلدراسیل}} و شاید جهان را به تو عرضه می‌کنم: شمشیردندان شبانه. سال‌هاست که ارتش نگهبانان به ارزش این همراهان تکیه کرده است. دوست من، با خیال راحت هرکدام را بررسی کن تا راضی شوی. مطمئنم ناامید نمی‌شوی.",
 "by your command":"به فرمان تو."
 }

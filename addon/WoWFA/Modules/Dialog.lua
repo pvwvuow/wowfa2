@@ -22,10 +22,18 @@ F.Dialog = D
 D.MAXH = 2000 -- harvested texts kept at most (1.0.9: 2000 x 2000 letters, a full file stays small)
 
 local function str(v)
-    if type(v) == "string" and v ~= "" and F.Usable(v) then
-        return v
+    -- 1.2.2 (report of 9 Dec, build 71346): Usable first. A secret string may never be
+    -- compared (the old v ~= "" check came first and broke the gossip handler).
+    if type(v) ~= "string" or not F.Usable(v) then
+        return nil
     end
-    return nil
+    local ok, empty = pcall(function()
+        return v == ""
+    end)
+    if not ok or empty then
+        return nil
+    end
+    return v
 end
 
 local function has_fa(s)

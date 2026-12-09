@@ -43,6 +43,7 @@
 "blinds the target, causing it to wander disoriented for up to # sec. any damage caused will remove the effect":"هدف را کور می‌کند و باعث می‌شود تا {0} ثانیه سرگردان و گیج شود. هر آسیبی اثر را از بین می‌برد.",
 "blood and booooones! chol'aruk hungers!":"خون و استخوووووان! چول‌آروک گرسنه است!",
 "blood and souls for hakkar! hahahah!":"خون و روح برای هکار! هاهاهاها!",
+"brambles crush their victim, killing them instantly":"خارها قربانی‌شان را له می‌کنند و فوراً می‌کشند.",
 "breathes putrid rot and decay, inflicting # nature damage to all players within # yds. increased nature damage taken by #%":"بوی گندیدگی و پوسیدگی را می‌دمد و به همهٔ {{tm:players|بازیکن‌ها}}ی در شعاع {1} یارد {0} {{tm:Nature damage|آسیب طبیعت}} وارد می‌کند.\n{{tm:Nature damage|آسیب طبیعت}} دریافتی {2}% افزایش می‌یابد.",
 "brings a dead player back to life with # health and # mana. cannot be cast when in combat":"بازیکن مرده را با {0} {{tm:health|سلامتی}} و {1} {{tm:mana|مانا}} به زندگی بازمی‌گرداند. هنگام درگیری {{tm:in combat|درگیر نبرد}} نمی‌توان آن را اجرا کرد.",
 "brzt... click... whir..":"برزت... تیک... ویز...",

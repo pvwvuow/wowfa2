@@ -1,0 +1,1 @@
+{"id": "0888-studio16", "kind": "script", "why": "owner 9 Dec: delete a take that went wrong; drop marks whose file is gone; check the Dwarf packs after the sex split", "onto": "studio-16-delete-take", "args": {"module": "steps", "args": {"steps": [{"module": "studio_patch16", "args": {}}, {"module": "studio_check", "args": {}}]}}}

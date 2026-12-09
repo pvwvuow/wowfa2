@@ -124,7 +124,52 @@
         if (best) g[2] = best;
       }
     });
-    return { cats: CATS, groups: groups, lines: out, v: 1 };
+    var split = splitSex(groups, out);
+    return { cats: CATS, groups: groups, lines: out, split: split, v: 2 };
+  }
+  // 1.6 (the owner 9 Dec: a female voice sat in the Dwarf male pack): one pack holds one sex. A line's sex comes from its
+  // own file name; a line without one takes the sex in the group name, else it goes to a pack with no sex. The group
+  // name is kept (it is also the folder fa/<group>/), so earlier recordings stay where they are. Returns, per split
+  // group, the old skip key and the new group indexes, so a pack set aside before stays set aside.
+  function splitSex(groups, out) {
+    var rows = groups.map(function () { return []; }), res = [], n0 = groups.length;
+    out.forEach(function (r, ri) { rows[r[1]].push(ri); });
+    for (var gi = 0; gi < n0; gi++) {
+      var g = groups[gi], ns = gender(g[0], []), parts = {}, order = [];
+      rows[gi].forEach(function (ri) { var s = out[ri][5] || ns; if (!parts[s]) { parts[s] = []; order.push(s); } parts[s].push(ri); });
+      if (!order.length || (order.length === 1 && order[0] === (g[2] || ''))) continue;
+      var oldKey = g[0] + '|' + g[1] + '|' + (g[2] || '') + '|' + (g[3] || ''), oldMin = g[4];
+      var main = parts[g[2] || ''] ? (g[2] || '') : order.slice().sort(function (a, b) { return parts[b].length - parts[a].length; })[0];
+      var kids = [gi];
+      g[2] = main; g[4] = minFid(out, parts[main]);
+      order.forEach(function (s) {
+        if (s === main) return;
+        var ng = g.slice(); ng[2] = s; ng[4] = minFid(out, parts[s]);
+        var ni = groups.length; groups.push(ng); kids.push(ni);
+        parts[s].forEach(function (ri) { out[ri][1] = ni; });
+      });
+      res.push([oldKey, kids, oldMin]);
+    }
+    return res;
+  }
+  function minFid(out, ris) { var m = Infinity; ris.forEach(function (ri) { if (out[ri][0] < m) m = out[ri][0]; }); return m; }
+  // packs set aside before the split: each new pack of that group is set aside once (kept in wfadub_skipmig, so a pack
+  // the owner brings back later is not set aside again)
+  function migrateSkip(D) {
+    if (!D.split || !D.split.length) return;
+    try {
+      var sk = JSON.parse(localStorage.getItem('wfadub_skip') || '{}') || {}, mg = JSON.parse(localStorage.getItem('wfadub_skipmig') || '{}') || {}, ch = 0;
+      D.split.forEach(function (x) {
+        if (!(sk[x[0]] || sk[x[0] + '#' + x[2]])) return;
+        x[1].forEach(function (gi) {
+          var g = D.groups[gi]; if (!g) return;
+          var k = g[0] + '|' + g[1] + '|' + (g[2] || '') + '|' + (g[3] || ''), m = x[0] + '>' + k;
+          if (mg[m]) return;
+          mg[m] = 1; sk[k] = 1; sk[k + '#' + g[4]] = 1; ch = 1;
+        });
+      });
+      if (ch) { localStorage.setItem('wfadub_skip', JSON.stringify(sk)); localStorage.setItem('wfadub_skipmig', JSON.stringify(mg)); }
+    } catch (e) {}
   }
   function parsePage(html) {
     var gi = html.indexOf('GROUPS=['), li = html.indexOf('LINES=[');
@@ -143,6 +188,7 @@
   function kvSet(k, v) { return idb().then(function (db) { return new Promise(function (res, rej) { var t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = res; t.onerror = function () { rej(t.error); }; }); }); }
   function start(D) {
     var ov = document.getElementById('import'); if (ov) ov.style.display = 'none';
+    migrateSkip(D);
     window.VO_DATA = D;
     var fa = function (n) { return String(n).replace(/\d/g, function (d) { return '\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9'[+d]; }); };
     var old = D.lines.filter(function (l) { return l[0] < 600000; }).length;
@@ -177,6 +223,6 @@
       start(D);
       return;
     }
-    kvGet('vo').then(function (D) { if (D && D.lines && D.lines.length && D.v === 1) start(D); else showImport(); });
+    kvGet('vo').then(function (D) { if (D && D.lines && D.lines.length && D.v === 2) start(D); else showImport(D && D.lines ? '\u0641\u0647\u0631\u0633\u062a \u0635\u062f\u0627\u0647\u0627 \u0628\u0647\u200c\u0631\u0648\u0632 \u0634\u062f\u061b \u0641\u0627\u06cc\u0644 \u0631\u0627 \u06cc\u06a9 \u0628\u0627\u0631 \u062f\u06cc\u06af\u0631 \u0627\u0646\u062a\u062e\u0627\u0628 \u06a9\u0646.' : ''); });
   });
 })();

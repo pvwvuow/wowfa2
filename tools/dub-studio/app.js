@@ -182,7 +182,7 @@ window.wfaStart = function () {
       '<button class="ic" data-act="play" title="پخش صدای اصلی">\u25b6</button><span class="tx"><span class="nm" title="' + esc(l[3]) + '">' + esc(l[3]) + '</span>' + txHTML(l[0]) + '</span>' +
       (l[6] !== 'old' ? '<span class="era">' + (ERA_FA[l[6]] || l[6]) + '</span>' : '') +
       '<span class="ct c' + l[2] + '">' + CAT_FA[CATS[l[2]]] + '</span>' +
-      '<button class="ic" data-act="dl" title="دانلود صدای اصلی">\u2b07</button><button class="ic mine" data-act="mine" title="پخش ضبط خودم">\u25b6</button><button class="ic rc" data-act="rec" title="ضبط دوبله برای همین خط">\u25cf</button></div>';
+      '<button class="ic" data-act="dl" title="دانلود صدای اصلی">\u2b07</button><button class="ic mine" data-act="mine" title="پخش ضبط خودم">\u25b6</button><button class="ic del" data-act="del" title="' + DELT + '">\u2715</button><button class="ic rc" data-act="rec" title="ضبط دوبله برای همین خط">\u25cf</button></div>';
   }
   // 1.5.1: the bar number leaves out packs set aside (it is also called when a pack is set aside without a full re-render)
   function countBar() {
@@ -302,6 +302,7 @@ window.wfaStart = function () {
     if (act === 'gdl') { dlGroup(+b.dataset.g, b); return; }
     if (act === 'glinks') { linkList(+b.dataset.g); return; }
     var i = +b.closest('.row').dataset.i;
+    if (act === 'del') { delTake(i); return; }
     if (act === 'play') playOrig(i);
     else if (act === 'dl') dlOrig(i, b);
     else if (act === 'mine') playMine(i);
@@ -534,7 +535,8 @@ window.wfaStart = function () {
   // or by its name alone when the group folder has another name. The toast says how many were found.
   function faDir(create) { return root.name.toLowerCase() === 'fa' ? Promise.resolve(root) : root.getDirectoryHandle('fa', { create: create }); }
   var scanRes = null;
-  function scanMsg() {
+  function scanMsg() { var m0 = scanMsg0(); return m0 && scanRes && scanRes.gone ? m0 + '\u060c ' + fa(scanRes.gone) + ' \u0639\u0644\u0627\u0645\u062a \u0642\u062f\u06cc\u0645\u06cc \u06a9\u0647 \u0641\u0627\u06cc\u0644\u0634 \u062f\u0631 \u067e\u0648\u0634\u0647 \u0646\u0628\u0648\u062f \u0628\u0631\u062f\u0627\u0634\u062a\u0647 \u0634\u062f' : m0; }
+  function scanMsg0() {
     var r = scanRes; if (!r) return '';
     if (r.err) return 'خواندن پوشه نشد: ' + r.err;
     return 'پوشه بررسی شد: ' + fa(r.found) + ' ضبط قبلی پیدا و علامت خورد' + (r.miss ? '، ' + fa(r.miss) + ' فایل با هیچ خطی جور نشد' : '') + (r.found ? '' : ' (پوشه\u0654 اصلی دوبله یا خود fa را انتخاب کن)');
@@ -543,13 +545,13 @@ window.wfaStart = function () {
     if (!root) return;
     var byPath = {}, byName = {};
     L.forEach(function (l) { var n = String(l[3]).toLowerCase(); byPath[safe(G[l[1]][0]).toLowerCase() + '/' + n] = l[0]; (byName[n] = byName[n] || []).push(l[0]); });
-    var res = { found: 0, miss: 0, err: '' };
+    var res = { found: 0, miss: 0, gone: 0, err: '' }, seenF = {};
     function hit(dir, file) {
       var f = file.toLowerCase(); if (!/\.(wav|ogg|mp3|webm)$/.test(f)) return;
       var n = f.replace(/\.[a-z0-9]+$/, ''), d = String(dir || '').toLowerCase();
       if (n.indexOf('__') > 0) { var p = n.split('__'); if (!d) d = p[0]; n = p.slice(1).join('__'); }
       var fid = byPath[d + '/' + n], a = byName[n];
-      if (fid) done[fid] = 1; else if (a) a.forEach(function (x) { done[x] = 1; }); else { res.miss++; return; }
+      if (fid) { done[fid] = 1; seenF[fid] = 1; } else if (a) a.forEach(function (x) { done[x] = 1; seenF[x] = 1; }); else { res.miss++; return; }
       res.found++;
     }
     async function walk(dh, dir, depth) {
@@ -559,6 +561,8 @@ window.wfaStart = function () {
       }
     }
     walk(root, '', 0).catch(function (e) { res.err = (e && e.message) || String(e); }).then(function () { scanRes = res;
+      // 1.6: the folder is the truth: a mark whose file is gone is dropped (never when nothing was found: wrong folder)
+      if (!res.err && res.found) Object.keys(done).forEach(function (k) { if (!seenF[k]) { delete done[k]; res.gone++; } });
     }).then(function () { save('wfadub_done', done); render(); toast(scanMsg() || 
 'پوشه بررسی شد: ضبط\u200cهای قبلی علامت خوردند'); }).catch(function () {});
   }
@@ -650,12 +654,35 @@ window.wfaStart = function () {
     readTake(i).then(function (t) { playPCM(t.x, t.sr); })
       .catch(function (e) { toast(e && e.message === 'nofolder' ? 'برای شنیدن ضبط‌های قبلی، پوشهٔ دوبله باید انتخاب و اجازه داده شده باشد' : 'فایل این خط توی پوشه پیدا نشد'); });
   }
+  // 1.6 (the owner 9 Dec: a take recorded by mistake must go): delete the take of a line. The file goes from
+  // fa/<group>/ and a download-style <group>__<line> copy in the folder; the line counts as not recorded again.
+  // Without a folder only the mark goes (the browser cannot delete a downloaded file).
+  var DELT = '\u062d\u0630\u0641 \u0636\u0628\u0637 \u0627\u06cc\u0646 \u062e\u0637', DELQ = '\u0636\u0628\u0637 \u0627\u06cc\u0646 \u062e\u0637 \u067e\u0627\u06a9 \u0634\u0648\u062f\u061f \u0641\u0627\u06cc\u0644\u0634 \u0627\u0632 \u067e\u0648\u0634\u0647 \u062d\u0630\u0641 \u0645\u06cc\u200c\u0634\u0648\u062f \u0648 \u062e\u0637 \u062f\u0648\u0628\u0627\u0631\u0647 \u0636\u0628\u0637\u200c\u0646\u0634\u062f\u0647 \u062d\u0633\u0627\u0628 \u0645\u06cc\u200c\u0634\u0648\u062f.';
+  function rmIn(dir, name) { return dir.removeEntry(name).then(function () { return 1; }, function () { return 0; }); }
+  function delTake(i) {
+    var l = L[i], g = G[l[1]], exts = ['wav', 'ogg', 'mp3', 'webm'];
+    if (!window.confirm(DELQ + '\n' + l[3])) return;
+    var p = !(root && rootOk) ? Promise.resolve(-1) : faDir(false).then(function (fd) {
+      return Promise.all([
+        fd.getDirectoryHandle(safe(g[0])).then(function (d) { return Promise.all(exts.map(function (e) { return rmIn(d, l[3] + '.' + e); })); }, function () { return []; }),
+        Promise.all(exts.map(function (e) { return rmIn(fd, safe(g[0]) + '__' + l[3] + '.' + e); }))
+      ]).then(function (r) { var n = 0; r.forEach(function (a) { a.forEach(function (x) { n += x; }); }); return n; });
+    }, function () { return 0; });
+    p.then(function (n) {
+      delete done[l[0]]; save('wfadub_done', done);
+      var r = list.querySelector('.row[data-i="' + i + '"]'); if (r) { r.classList.remove('ok'); r.querySelector('.st').textContent = ''; }
+      if (sline === i) { $('sgroup').innerHTML = esc(g[0]) + ' \u00b7 ' + CAT_FA[CATS[l[2]]]; prepOld(i); }
+      progress(); summary(); packs(); facets();
+      toast(n > 0 ? '\u0636\u0628\u0637 \u067e\u0627\u06a9 \u0634\u062f: ' + l[3] : n === 0 ? '\u0641\u0627\u06cc\u0644\u06cc \u062f\u0631 \u067e\u0648\u0634\u0647 \u067e\u06cc\u062f\u0627 \u0646\u0634\u062f\u061b \u0641\u0642\u0637 \u0639\u0644\u0627\u0645\u062a \u0636\u0628\u0637 \u0628\u0631\u062f\u0627\u0634\u062a\u0647 \u0634\u062f' : '\u067e\u0648\u0634\u0647 \u0627\u0646\u062a\u062e\u0627\u0628 \u0646\u0634\u062f\u0647: \u0639\u0644\u0627\u0645\u062a \u0636\u0628\u0637 \u0628\u0631\u062f\u0627\u0634\u062a\u0647 \u0634\u062f\u060c \u0641\u0627\u06cc\u0644 \u062f\u0627\u0646\u0644\u0648\u062f\u0634\u062f\u0647 \u0631\u0627 \u062e\u0648\u062f\u062a \u067e\u0627\u06a9 \u06a9\u0646');
+    });
+  }
   function prepOld(i) {
-    oldTake = null; $('sold').classList.remove('on'); $('sedit').classList.remove('on');
+    oldTake = null; $('sold').classList.remove('on'); $('sedit').classList.remove('on'); $('sdel').classList.toggle('on', !!done[L[i][0]]);
     if (!done[L[i][0]] || !(root && rootOk)) return;
     readTake(i).then(function (t) { if (sline !== i) return; oldTake = t; $('sold').classList.add('on'); $('sedit').classList.add('on'); }).catch(function () {});
   }
   $('sold').addEventListener('click', function () { if (oldTake) playPCM(oldTake.x, oldTake.sr); });
+  $('sdel').addEventListener('click', function () { if (sline >= 0) delTake(sline); });
   $('sedit').addEventListener('click', function () {
     if (!oldTake) return;
     stopTake(); opt.trim = false; opt.norm = false; $('otrim').checked = false; $('onorm').checked = false;

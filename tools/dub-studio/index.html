@@ -127,8 +127,8 @@ details.g.skipped>summary{opacity:.55}
 .row .st{flex:0 0 18px;text-align:center;color:var(--ok);font-weight:800;font-size:.9em}
 .row .st:empty::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--line2)}
 .nm{flex:1;min-width:0;font-family:ui-monospace,Consolas,monospace;font-size:.84em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left}
-.row.ok .nm{color:var(--okT)}.row .mine{display:none}.row.ok .mine{display:inline-block;color:var(--ok)}
-#wave{cursor:ew-resize;touch-action:none}#scrop{font-size:12px;color:var(--mut);min-height:16px;margin-top:4px}#sold,#sedit{display:none}#sold.on,#sedit.on{display:inline-block}
+.row.ok .nm{color:var(--okT)}.row .mine{display:none}.row.ok .mine{display:inline-block;color:var(--ok)}.row .del{display:none}.row.ok .del{display:inline-block}.ic.del:hover{color:var(--bad)}
+#wave{cursor:ew-resize;touch-action:none}#scrop{font-size:12px;color:var(--mut);min-height:16px;margin-top:4px}#sold,#sedit,#sdel{display:none}#sold.on,#sedit.on,#sdel.on{display:inline-block}
 .ct{color:var(--mut);font-size:.76em;white-space:nowrap}
 .ct::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-inline-end:6px;background:var(--cc,#888)}
 .c0{--cc:#3fbf8a}.c1{--cc:#5b8def}.c2{--cc:#f08a4b}.c3{--cc:#e8545a}.c4{--cc:#a77bf3}.c5{--cc:#2fb5cc}.c6{--cc:#b8935a}.c7{--cc:#e49ad0}.c8{--cc:#8e96a3}.c9{--cc:#6b7480}.c10{--cc:#86b387}.c11{--cc:#e0aa2f}
@@ -244,7 +244,7 @@ details.adv summary{cursor:pointer;color:var(--mut);font-size:.84em}
 <div class="sx2"><button class="btn" id="sclose" title="Esc">بستن ✕</button><button class="btn" id="snext" title="خط ضبط‌نشدهٔ بعدی (N)">بعدی</button></div></div>
 <div class="sec">
 <p class="ptitle">ضبط</p>
-<div class="ctl"><button class="btn" id="sorig" title="O">▶ صدای اصلی</button><button class="btn" id="sold">▶ ضبط قبلی</button><button class="btn" id="sedit">✂ ویرایش ضبط قبلی</button><button class="btn" id="sdl" title="دانلود صدای اصلی">⬇ اصلی</button></div>
+<div class="ctl"><button class="btn" id="sorig" title="O">▶ صدای اصلی</button><button class="btn" id="sold">▶ ضبط قبلی</button><button class="btn" id="sedit">✂ ویرایش ضبط قبلی</button><button class="btn" id="sdel">&#x2715; &#x62d;&#x630;&#x641; &#x636;&#x628;&#x637;</button><button class="btn" id="sdl" title="دانلود صدای اصلی">⬇ اصلی</button></div>
 <div class="ctl" style="margin-top:10px"><button id="srec" title="R">● ضبط</button><div class="mwrap"><div id="meter"></div></div><span id="stime"></span></div>
 <canvas id="wave"></canvas><div id="scrop"></div>
 <div id="ostate"></div><div id="sdur"></div>

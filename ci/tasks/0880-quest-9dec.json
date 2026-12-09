@@ -1,0 +1,1 @@
+{"id": "0880-quest-9dec", "kind": "script", "why": "owner's report of 9 Dec: the objective of River Ends (7790), the only complete quest text part", "args": {"module": "add_quest_texts", "args": {"quests": {"7790": {"en": "River Ends", "obj": "دلیل درگیری آسمان~زادها را در امتداد {{zn:Thondroril River}} پیدا کن."}}}}}

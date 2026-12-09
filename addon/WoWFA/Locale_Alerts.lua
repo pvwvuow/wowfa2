@@ -145,6 +145,8 @@ L.ALERTS = {
     { "No nearby herbs to cultivate.", "گیاه دارویی‌ای در این نزدیکی برای پرورش نیست." },
     { "Mail sent.", "نامه فرستاده شد." },
     { "You do not have the required proficiency for that item.", "مهارت لازم برای این آیتم را نداری." },
+    -- 1.2.2 (build 71346, new GlobalString)
+    { "You cannot do that while in a party or raid group.", "وقتی در پارتی یا گروه رید هستی نمی‌توانی این کار را بکنی." },
     -- 1.2.2 (the owner's report 9 Dec, build 873)
     { "That is already being used", "این همین حالا در حال استفاده است" },
     { "Tirion's Tale (Complete)", "داستان تیریون (انجام شد)" },

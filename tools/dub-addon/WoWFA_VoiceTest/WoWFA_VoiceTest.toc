@@ -1,10 +1,11 @@
 ## Interface: 16001
 ## Title: WoWFA Voice Test |cfff0c75e(Persian dub)|r
-## Notes: Test: plays Persian dub files for NPCs (and the error voice of your own character). /wfv
+## Notes: Test: plays Persian dub files for NPCs (and your own character's error and emote voice). /wfv
 ## Author: WoWFarsi
-## Version: 0.5.0
+## Version: 0.6.0
 ## AllowLoadGameType: forever
 ## SavedVariables: WoWFAVoiceDB
 
 Data.lua
+Data_Dwarf.lua
 Voice.lua

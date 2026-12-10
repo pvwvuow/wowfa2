@@ -1,4 +1,4 @@
--- WoWFA voice test 0.4: plays Persian voice lines (NPC voices, and the player's own error voice).
+-- WoWFA voice test 0.6: plays Persian voice lines (NPC voices, and the player's own voice: errors and voice emotes).
 -- Which voice? 1) a named NPC (D.npcs), 2) the creature id (D.byEntry) checked against the model the game really shows,
 -- 3) any NPC whose model is a dubbed model (D.models), e.g. every male dwarf: one fixed voice per creature, never a mix.
 -- Triggers: opening a conversation (greeting, "pissed" after many clicks), closing it (farewell), first fight (aggro).
@@ -309,21 +309,33 @@ local ERR_TEXT = {
 local errPat = nil      -- kind -> list of lowercase texts (built at login)
 local errOn = false     -- this character is the one the error voice is for
 local lastErr = {}      -- kind -> time
+local PL = nil          -- 0.6: the own-voice set of this character (D.player or one of D.players), nil = none
 
-local function playerMatches()
-  local P = D.player
-  if not P or not P.errors then return false end
+-- 0.6: several own-voice sets (troll male, dwarf male, ...): the one of this character's race and sex is used
+local function pickPlayer()
   local okR, _, race = pcall(UnitRace, "player")
   local okS, sex = pcall(UnitSex, "player")
-  if not okR or not okS or type(race) ~= "string" then return false end
-  return race:lower() == P.race and ((sex == 2 and P.sex == "m") or (sex == 3 and P.sex == "f"))
+  if not okR or not okS or type(race) ~= "string" then return nil end
+  local want = (sex == 2 and "m") or (sex == 3 and "f") or nil
+  local list = {}
+  if D.player then list[#list + 1] = D.player end
+  for _, P in ipairs(D.players or {}) do list[#list + 1] = P end
+  for _, P in ipairs(list) do
+    if type(P) == "table" and P.race == race:lower() and P.sex == want then return P end
+  end
+  return nil
+end
+
+local function playerMatches()
+  return PL ~= nil and (PL.errors ~= nil or PL.emotes ~= nil)
 end
 
 local function buildErrors()
+  PL = pickPlayer()
   errPat, errOn = {}, playerMatches()
   local n = 0
   for _, kind in ipairs(ERR_ORDER) do
-    local e = D.player and D.player.errors and D.player.errors[kind]
+    local e = PL and PL.errors and PL.errors[kind]
     if e and e.dub and #e.dub > 0 and ERR_TEXT[kind] then
       local list = {}
       for _, t in ipairs(ERR_TEXT[kind]) do
@@ -344,7 +356,7 @@ local function muteErrors()
   local muted = 0
   if not (errOn and MuteSoundFile and errPat) then return muted end
   for kind in pairs(errPat) do
-    for _, id in ipairs(D.player.errors[kind].orig or {}) do
+    for _, id in ipairs(PL.errors[kind].orig or {}) do
       if pcall(MuteSoundFile, id) then muted = muted + 1 end
     end
   end
@@ -365,7 +377,7 @@ local function onError(ev, a, b)
           local now = GetTime()
           if lastErr[kind] and now - lastErr[kind] < 1.0 then return end
           lastErr[kind] = now
-          local dub = D.player.errors[kind].dub
+          local dub = PL.errors[kind].dub
           local id = dub[math.random(#dub)]
           local ok, err = pcall(PlaySoundFile, D.dir .. id .. ".ogg", "Dialog")
           dbg("error voice", kind, id, ok and "ok" or tostring(err))
@@ -375,6 +387,55 @@ local function onError(ev, a, b)
     end
   end
   dbg("error text without a dub voice:", msg)
+end
+
+-- ---------------------------------------------------------------- 0.6: the player's own voice emotes (/hello, /thank, /healme ...)
+-- PL.emotes = { kind = { dub = {ids}, orig = {ids} } }. The game's own sounds of a kind with a dub are muted at login,
+-- and when this character does that emote a dub line plays instead. A kind without a dub keeps the game's voice.
+local EMOTE_KIND = {
+  HELLO = "hello", HI = "hello", GREET = "hello", BYE = "goodbye", GOODBYE = "goodbye", FAREWELL = "goodbye",
+  THANK = "thankyou", THANKS = "thankyou", TY = "thankyou", WELCOME = "yourewelcome", YW = "yourewelcome",
+  YES = "yes", NO = "no", FLIRT = "flirt", CHICKEN = "chicken", TRAIN = "choochoo", CONGRATULATE = "congratulations",
+  CONGRATS = "congratulations", FLEE = "flee", FOLLOW = "followme", HEALME = "healme", HELPME = "help",
+  INCOMING = "incoming", INC = "incoming", OPENFIRE = "openfire", OOM = "outofmana", SIGH = "sigh", WAIT = "waithere",
+  YAWN = "yawn", CHEER = "cheer", LAUGH = "laugh", LOL = "laugh", CRY = "cry", CHARGE = "charge",
+  ATTACKMYTARGET = "attackmytarget", ATTACKTARGET = "attackmytarget", ROAR = "roar",
+}
+local emoOn = false
+local lastEmote = 0
+
+local function muteEmotes()
+  local muted, n = 0, 0
+  emoOn = errOn and PL and type(PL.emotes) == "table" or false
+  if not emoOn then return muted, n end
+  for _, e in pairs(PL.emotes) do
+    if e.dub and #e.dub > 0 then
+      n = n + 1
+      for _, id in ipairs(e.orig or {}) do
+        if MuteSoundFile and pcall(MuteSoundFile, id) then muted = muted + 1 end
+      end
+    end
+  end
+  return muted, n
+end
+
+local function onEmote(token)
+  if not emoOn or type(token) ~= "string" then return end
+  local kind = EMOTE_KIND[token:upper()]
+  local e = kind and PL.emotes[kind]
+  if not e or not e.dub or #e.dub == 0 then dbg("emote without a dub voice:", token) return end
+  local now = GetTime()
+  if now - lastEmote < 0.5 then return end   -- DoEmote and C_ChatInfo.PerformEmote can both fire for one emote
+  lastEmote = now
+  local id = e.dub[math.random(#e.dub)]
+  local ok, err = pcall(PlaySoundFile, D.dir .. id .. ".ogg", "Dialog")
+  dbg("emote voice", token, kind, id, ok and "ok" or tostring(err))
+end
+
+-- secure hooks only (they never taint the call): the emote itself still runs exactly as before
+if type(DoEmote) == "function" then hooksecurefunc("DoEmote", function(token) pcall(onEmote, token) end) end
+if C_ChatInfo and type(C_ChatInfo.PerformEmote) == "function" then
+  hooksecurefunc(C_ChatInfo, "PerformEmote", function(token) pcall(onEmote, token) end)
 end
 
 local f = CreateFrame("Frame")
@@ -416,12 +477,19 @@ f:SetScript("OnEvent", function(_, ev, ...)
     local muted, has = muteAll()
     local nErr = buildErrors()
     local mutedErr = muteErrors()
+    local mutedEmo, nEmo = muteEmotes()
+    mutedErr = mutedErr + mutedEmo
     local nEntry = 0
     for _ in pairs(D.byEntry) do nEntry = nEntry + 1 end
-    say(string.format("v0.5.0 loaded: %d named NPC, %d voice groups, %d creatures, %d original sounds muted%s, model check %s (/wfv)",
+    say(string.format("v0.6.0 loaded: %d named NPC, %d voice groups, %d creatures, %d original sounds muted%s, model check %s (/wfv)",
       D.count or 0, #D.generic, nEntry, muted + mutedErr, has and "" or " (MuteSoundFile missing)", modelAvailable() and "on" or "OFF"))
-    if D.player then
-      say(string.format("own voice (%s %s): %s, %d error kinds", tostring(D.player.race), tostring(D.player.sex), errOn and "ON for this character" or "off (other race or sex)", nErr))
+    if PL then
+      say(string.format("own voice (%s %s): ON for this character, %d error kinds, %d emote kinds", tostring(PL.race), tostring(PL.sex), nErr, nEmo))
+    elseif D.player or D.players then
+      local have = {}
+      for _, P in ipairs(D.players or {}) do have[#have + 1] = tostring(P.race) .. " " .. tostring(P.sex) end
+      if D.player then table.insert(have, 1, tostring(D.player.race) .. " " .. tostring(D.player.sex)) end
+      say("own voice: off (other race or sex); dubbed: " .. table.concat(have, ", "))
     end
     return
   end
@@ -449,10 +517,15 @@ SlashCmdList["WFV"] = function(msg)
     end)
     return
   end
+  if msg == "emotes" then
+    say("emote voice:", emoOn and "ON" or "off")
+    if emoOn then for kind, e in pairs(PL.emotes) do say(kind, #(e.dub or {}), "dub files") end end
+    return
+  end
   if msg == "errors" then
     say("own voice:", errOn and "ON" or "off", "- with /wfv debug on, every error text that has no dub is printed")
     for _, kind in ipairs(ERR_ORDER) do
-      if errPat and errPat[kind] then say(kind, #D.player.errors[kind].dub, "dub files") end
+      if errPat and errPat[kind] then say(kind, #PL.errors[kind].dub, "dub files") end
     end
     return
   end
@@ -475,5 +548,5 @@ SlashCmdList["WFV"] = function(msg)
     say("no voice files")
     return
   end
-  say("/wfv test | /wfv list | /wfv debug | /wfv info | /wfv bind | /wfv unbind (target an NPC) | /wfv errors")
+  say("/wfv test | /wfv list | /wfv debug | /wfv info | /wfv bind | /wfv unbind (target an NPC) | /wfv errors | /wfv emotes")
 end

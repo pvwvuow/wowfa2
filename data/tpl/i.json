@@ -197,7 +197,7 @@
 "increases damage done by your swipe ability by #% and reduces the chance enemies have to detect you while prowling as if you were # level higher":"{0}% {{tm:damage|آسیب}} توانایی {{sp:swipe}} تو را افزایش می‌دهد و شانس دشمنان برای تشخیص تو هنگام {{sp:prowl}} را طوری کم می‌کند که انگار {1} لِوِل بالاتر بودی.",
 "increases damage done by your swipe ability by #% and reduces the chance enemies have to detect you while prowling as if you were # levels higher":"{0}% {{tm:damage|آسیب}} توانایی {{sp:Swipe}} را افزایش می‌دهد و هنگام پنهان‌روی، احتمال شناسایی‌شدنت را طوری کاهش می‌دهد که انگار {1} لِوِل بالاتر هستی.",
 "increases fire resistance by #":"{{tm:resistance|مقاومت}} در برابر آتش {0} افزایش می‌یابد.",
-"increases frost damage done by #":"آسیب فراست واردشده {0} واحد بیشتر می‌شود",
+"increases frost damage done by #":"آسیب یخ واردشده {0} واحد بیشتر می‌شود",
 "increases frost resistance by #":"{{tm:resistance|مقاومت}} در برابر یخ {0} افزایش می‌یابد.",
 "increases ground speed by #%":"سرعت زمینیِ حرکت {0}% افزایش می‌یابد.",
 "increases health drained, damage done, or mana drained by your drain life, drain soul, and drain mana spells by #%":"{{tm:Health|سلامتی}} مکیده‌شده، {{tm:damage|آسیب}} واردشده یا {{tm:Mana|مانای}} تخلیه‌شده با {{tm:spell|اسپل‌های}} {{sp:Drain Life}}، {{sp:Drain Soul}} و {{sp:Drain Mana}} شما را {0}% افزایش می‌دهد.",

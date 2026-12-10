@@ -1,0 +1,180 @@
+## task 0897-gaps-recheck (script)
+
+**GREEN**
+
+
+### Reports
+
+- rpddp2uwu4: 75 lines
+- h2t6vsm2u2: 221 lines
+- tdba87y3mk: 181 lines
+- qqim6a7zap: 0 lines
+
+### Still English (166), already Persian (248)
+
+- `tpl` x158 Starfire | 0% discount from: Cenarion Circle (Neutral)
+- `tpl` x158 Starfire | 0% discount from: Gnomeregan Exiles (Friendly)
+- `tpl` x158 Starfire | 0% discount from: High Order (Friendly)
+- `tpl` x158 Starfire | 0% discount from: Ironforge (Friendly)
+- `tpl` x158 Starfire | 0% discount from: Kirin Tor (Friendly)
+- `tpl` x133 Starfire | 0% discount from: Darnassus (Friendly)
+- `aura` x112 LibDBIcon10_ForeverAuras<Minimap<UIParen | Middle-Click to toggle the minimap icon on or off.
+- `aura` x112 LibDBIcon10_ForeverAuras<Minimap<UIParen | Right-Click to toggle performance profiling window.
+- `spell` x112  | ForeverAuras
+- `tpl` x112 ForeverAuras | Left-Click to toggle showing the main window.
+- `tpl` x112 ForeverAuras | Shift-Click to pause addon execution.
+- `tpl` x86 Moonfire | 10% discount from: Stormwind (Honored)
+- `tpl` x72 Starfire | 0% discount from: Stormwind (Friendly)
+- `tpl` x72 Starfire | Costs: 44
+- `tpl` x60 Feral Charge | !CFFFF2020Requires Bear Form, Dire Bear Form!R
+- `aura` x42 BuffFrame<UIParent#3 | ID: 1243
+- `tpl` x25 Starfire | 10% discount from: Darnassus (Honored)
+- `tip` x24 TrainerSpellsProfessionsTab<ProfessionsF | TrainerSpells
+- `tip` x18 PIG_QuickButSpell<PIG_QuickButUI<UIParen | Left Mouse Button-随机使用坐骑 / Shift+Left Mouse Button-打开Recount/Details插件记录面板 / Right Mouse Button-展开职业辅助技能栏
+- `dlg` x15 Thork | Welcome to the Crossroads, paladin. My name is Thork--I lead the defenses here in the name of the Warchief. Please, feel free to make yourself at home. As long as you mind your business, no one should have any problem with you taking up some space. There are many threats to our safety here. If you'v [CUT]
+- `dlg` x7 Loganaar | Welcome, my sister. If you are here to train, then I would be delighted to train you. There will be a time soon where the call of the Emerald Dream will take hold in you. You will hibernate for many years and walk amongst the purest of forms. It is there and then that your ultimate training will tak [CUT]
+- `dlg` x6 Thrall | It would be wise to explain to you the depths at which our enemies will go to to hide themselves under our noses. Know this first and foremost: our enemy is the Shadow Council. No matter what task I give you, or who I ask you to act against, know that one simple fact. Many cults exist within the Cou [CUT]
+- `dlg` x5 Neeru Fireblade | Listen closely to what you are told and do not quickly trust, or distrust. For even friends serve their own ends, paladin. Our great Warchief knows this, and to prove that there are warlocks within the Horde who do not wish to destroy it from within or gain control over it, I have volunteered to aid [CUT]
+- `sys` x5 system | Experience gained: 450.
+- `qtext` x4 progress | Bloom of the Heavens / Have you been to the wreckage? It is a most somber sight.
+- `tpl` x4 Apprentice Riding | Allows you to ride basic ground mounts that require a riding skill of 75. / Known abilities: / Kodo Riding
+- `book` x3 Teronis' Journal p1 | I started this journal so I could keep notes on my quest to help Ashenvale. There is a mystery to some of the events that occurred not too long ago, and hopefully I will be able to unravel some of it in order to help my people. Let me start by putting down facts so they don't slip my mind at a later [CUT]
+- `dlg` x3 Varimathras | Do not presume to speak to me as though you are my equal, paladin. Sylvanas is my queen, and I will do as she bids. If you do not show the proper respect, I assure you, we can find a more than suitable place for you in the Nether. But there is no reason we cannot have words if you wish to aid the Da [CUT]
+- `qtext` x3 progress | Pristine Pesterhide Pelts / Were you able to collect the pelts? Rendow has promised to help me clean and tan them to send back home! I know my sisters will be very excited.
+- `qtext` x3 progress | Spoils of War / Keep your wits about you beneath the waves. There's plenty of nasties down there!
+- `say` x3 Dragonmaw Raider | Kil kek Ruk'ka'ha!
+- `sys` x3 system | Received 2 Silver.
+- `tpl` x3 Enchanted Lute | Exclusive with: Mark of the Wild
+- `tpl` x3 Starfire | Own gold: 16 99
+- `dlg` x2 Dendrite Starblaze | Greetings, druid. You are welcome in Nighthaven, as well as all of Moonglade. The Cenarion Circle welcomes all beings who respect the authority and command of nature. While you are here, please be sure to preserve the balance in all things. Disturbances are not welcome here, and our wardens are trai [CUT]
+- `dlg` x2 Morbin Lightbane | We paladins must earn our place amongst our Forsaken kin each day, lest we be judged as fanatics like the Scarlet Crusade. The light is not simply a tool of our foes, but a conduit for our righteous fury! It is in our devotion to the Dark Lady and the love of our home that we may channel the light t [CUT]
+- `qtext` x2 progress | Alchemical Hazards / Have you had any luck? I know it's a pain to ask, but I really do need a whole gland!
+- `qtext` x2 completion | Alchemical Hazards / Oh, perfect! This is exactly what I need. You're a real hero, you know. / Please, I'd be remiss if I didn't share some of the fruits of your labors with you. Stay safe out there!
+- `qtext` x2 progress | Baxtan: On Destructive Magics / Have you brought something to add to our collection?
+- `qtext` x2 completion | Baxtan: On Destructive Magics / Thank you, Ulyciana. Our knowledge expands through your efforts. / If you discover more magical works that might benefit the library, please bring them to me.
+- `qtext` x2 details | Bloom of the Heavens / I came to Menethil Harbor from Auberdine, from the great tree Teldrassil, to recover a bloom of great import to my people. / My people's ship the Flying Osprey crashed here many moons ago, joined with the Kul Tiran Third Fleet. Among its cargo was the flower known as Nord'el- [CUT]
+- `qtext` x2 completion | Bloom of the Heavens / It has survived! Oh, Elune be praised! / A thousand thanks, Ulyciana. If you are willing, I do have one more favor to ask of you...
+- `qtext` x2 progress | Crocs of the Sky / Ah, Ulyciana! Do you have those scales?
+- `qtext` x2 completion | Crocs of the Sky / You're a real natural talent! Say, if you ever decide to take a break from the adventuring life, you come on back to your buddy James. I'll put you right to work! / Although, I suppose you'll be even older by then. Oh well!
+- `qtext` x2 details | Forced Disarmament / The Dragonmaw are stockpiling all manner of weaponry. It would be wise to relieve them of these before more soldiers can be armed. / Captain Stoutfist in Menethil Keep would surely be interested in these.
+- `qtext` x2 completion | Pristine Pesterhide Pelts / Thank you, Ulyciana! These hides are in perfect condition. I can't imagine it was easy to get so many, but I am very grateful to you for your work.
+- `qtext` x2 details | Razormaw Needling / I don't know who I hate more: the bloody Dark Irons, the Dragonmaw, or the drakes they rode. / <Howin spits.> / I aim tae make things right. But we're gonna need some supplies. / These whelp scales will protect against dragonfire a good bit, but they're a pain in the arse tae [CUT]
+- `qtext` x2 completion | Shared Fury / There was a welling up of... Elune's light within and around me. I feel Kurothel has witnessed your act of battle within this war that rages within our land, and within our hearts.  / My hopes are that with time, the efforts of our Sentinels and our wayward druids will eliminate the d [CUT]
+- `qtext` x2 completion | Slowing the Orc Advance / Excellent work, Ulyciana. / I deplore the situation that requires us to resort to this kind of violence, but if the orcs aren't stopped, they'll invade Astranaar and cut down the whole wood. At least we can reuse the metal of their crude weapons to make defenses of our own [CUT]
+- `sys` x2 system | Received 2 Silver, 25 Copper.
+- `dlg` x1 Neeru Fireblade | Ah, one of our own. It is good to see our numbers are growing so rapidly that I can no longer keep track of the faces of our members. That fool Thrall thinks I am working hard to cleanse the image of warlocks and prove we are his servants. Idiot! The Burning Legion will make ash of this entire world [CUT]
+- `dlg` x1 Neeru Fireblade | Haha! Save for their leaders--the satyr, Bazzalan, and the warlock Jergosh--yes, all of them. That is why I constantly send Thrall's worshippers at them. It gives Thrall the impression that I am weeding out the evil in the bowels of his great city. The victory is in reality two-fold: kill Thrall's f [CUT]
+- `dlg` x1 Neeru Fireblade | I will make it known to you. You are obviously already proving yourself in our ranks to become a lieutenant so quickly. Perhaps you can return to me later and I will have tasks for you. The council adores those skilled in the arcane, but servants of all kinds are always welcome, no matter their prof [CUT]
+- `dlg` x1 Neeru Fireblade | Naive fool. The Burning Blade IS the Shadow Council! There are many cults and organizations under the Council's rule, but all of them are just extensions of their will. I may lead the Burning Blade, but I am still just as much a pawn to the Council as you are to me! Look at the Searing Blade--most o [CUT]
+- `qtext` x1  | Slowing
+- `sys` x1 system | A Lesson in Divinity completed.
+- `sys` x1 system | A Task Unfinished completed.
+- `sys` x1 system | Arugal's Folly completed.
+- `sys` x1 system | Attack on Camp Narache completed.
+- `sys` x1 system | Attack on Camp Narache failed: Inventory is full.
+- `sys` x1 system | Border Crossings completed.
+- `sys` x1 system | Break Sharptusk! completed.
+- `sys` x1 system | Buci seems a little tipsy from the !cnIQ1:%s.
+- `sys` x1 system | Camping 101: Cooking completed.
+- `sys` x1 system | Chakuyak completed.
+- `sys` x1 system | Chen's Empty Keg completed.
+- `sys` x1 system | Conscript of the Horde completed.
+- `sys` x1 system | Crossroads Conscription completed.
+- `sys` x1 system | Delivery to Silverpine Forest completed.
+- `sys` x1 system | Discovered Bloodhoof Village: 45 experience gained
+- `sys` x1 system | Discovered Far Watch Post: 76 experience gained
+- `sys` x1 system | Discovered Olsen's Farthing: 90 experience gained
+- `sys` x1 system | Discovered Palemane Rock: 45 experience gained
+- `sys` x1 system | Discovered Ratchet: 105 experience gained
+- `sys` x1 system | Discovered Razor Hill: 29 experience gained
+- `sys` x1 system | Discovered Skull Rock: 85 experience gained
+- `sys` x1 system | Discovered The Crossroads: 105 experience gained
+- `sys` x1 system | Discovered The Dead Field: 90 experience gained
+- `sys` x1 system | Discovered The Merchant Coast: 85 experience gained
+- `sys` x1 system | Discovered Thorn Hill: 90 experience gained
+- `sys` x1 system | Discovered Thunder Bluff: 80 experience gained
+- `sys` x1 system | Discovered Valgan's Field: 90 experience gained
+- `sys` x1 system | Discovered Winterhoof Water Well: 55 experience gained
+- `sys` x1 system | Disrupt the Attacks completed.
+- `sys` x1 system | Hidden Enemies completed.
+- `sys` x1 system | Jade Samurai is already on that quest.
+- `sys` x1 system | Jade Samurai's attempt to share quest "Hidden Enemies" failed. You are already on that quest.
+- `sys` x1 system | Jade Samurai's attempt to share quest "Slaying the Beast" failed. You are already on that quest.
+- `sys` x1 system | Jade Samurai's attempt to share quest "Testing an Enemy's Strength" failed. You are already on that quest.
+- `sys` x1 system | Jov Ent has accepted your quest.
+- `sys` x1 system | Longwalker Malah completed.
+- `sys` x1 system | Mega Janne is already on that quest.
+- `sys` x1 system | Michael Garrett completed.
+- `sys` x1 system | Myrddin Conocht declines your group invitation.
+- `sys` x1 system | Mäster Ölbryggaren declines your group invitation.
+- `sys` x1 system | Parts and Pieces completed.
+- `sys` x1 system | Plainstrider Menace completed.
+- `sys` x1 system | Poison Water completed.
+- `sys` x1 system | Prove Your Worth completed.
+- `sys` x1 system | Przemo Tarczownik has accepted your quest.
+- `sys` x1 system | Quest accepted: A Frightened Request
+- `sys` x1 system | Quest accepted: A Lesson in Divinity
+- `sys` x1 system | Quest accepted: A Recipe For Death
+- `sys` x1 system | Quest accepted: A Task Unfinished
+- `sys` x1 system | Quest accepted: Arugal's Folly
+- `sys` x1 system | Quest accepted: Attack on Camp Narache
+- `sys` x1 system | Quest accepted: Border Crossings
+- `sys` x1 system | Quest accepted: Camping 101: Cooking
+- `sys` x1 system | Quest accepted: Camping 101: Herbalism
+- `sys` x1 system | Quest accepted: Camping 101: Mining
+- `sys` x1 system | Quest accepted: Chakuyak
+- `sys` x1 system | Quest accepted: Chen's Empty Keg
+- `sys` x1 system | Quest accepted: Conscript of the Horde
+- `sys` x1 system | Quest accepted: Crossroads Conscription
+- `sys` x1 system | Quest accepted: Dangers of the Windfury
+- `sys` x1 system | Quest accepted: Disrupt the Attacks
+- `sys` x1 system | Quest accepted: Dwarven Digging
+- `sys` x1 system | Quest accepted: Harpy Raiders
+- `sys` x1 system | Quest accepted: Hidden Enemies
+- `sys` x1 system | Quest accepted: Light's Justice
+- `sys` x1 system | Quest accepted: Longwalker Malah
+- `sys` x1 system | Quest accepted: Maps and Runes
+- `sys` x1 system | Quest accepted: Mazzranache
+- `sys` x1 system | Quest accepted: Michael Garrett
+- `sys` x1 system | Quest accepted: Miner's Fortune
+- `sys` x1 system | Quest accepted: Parts and Pieces
+- `sys` x1 system | Quest accepted: Plainstrider Menace
+- `sys` x1 system | Quest accepted: Poison Water
+- `sys` x1 system | Quest accepted: Prove Your Worth
+- `sys` x1 system | Quest accepted: Prowlers of the Barrens
+- `sys` x1 system | Quest accepted: Raptor Thieves
+- `sys` x1 system | Quest accepted: Return to Podrig
+- `sys` x1 system | Quest accepted: Return to Quinn
+- `sys` x1 system | Quest accepted: Return to Quinn (Again)
+- `sys` x1 system | Quest accepted: Ride to the Undercity
+- `sys` x1 system | Quest accepted: Rite of Vision
+- `sys` x1 system | Quest accepted: Rites of the Earthmother
+- `sys` x1 system | Quest accepted: Samophlange
+- `sys` x1 system | Quest accepted: Sample for Helbrim
+- `sys` x1 system | Quest accepted: Searching for the Lost Satchel
+- `sys` x1 system | Quest accepted: Sharing the Land
+- `sys` x1 system | Quest accepted: Slaying the Beast
+- `sys` x1 system | Quest accepted: Southsea Freebooters
+- `sys` x1 system | Quest accepted: Sparring Match
+- `sys` x1 system | Quest accepted: Speak with Renferrel
+- `sys` x1 system | Quest accepted: Stolen Booty
+- `sys` x1 system | Quest accepted: Supplies for the Crossroads
+- `sys` x1 system | Quest accepted: Supplying the Sepulcher
+- `sys` x1 system | Quest accepted: Swoop Hunting
+- `sys` x1 system | Quest accepted: Testing an Enemy's Strength
+- `sys` x1 system | Quest accepted: The Adventurer
+- `sys` x1 system | Quest accepted: The Dead Fields
+- `sys` x1 system | Quest accepted: The Disruption Ends
+- `sys` x1 system | Quest accepted: The Forgotten Pools
+- `sys` x1 system | Quest accepted: The Great Outdoors
+- `sys` x1 system | Quest accepted: The Longwalkers
+- `sys` x1 system | Quest accepted: The Missing Shipment
+- `sys` x1 system | Quest accepted: The Power to Destroy...
+- `sys` x1 system | Quest accepted: The Ravaged Caravan
+- `sys` x1 system | Quest accepted: The Zhevra
+- `sys` x1 system | Quest accepted: Thunderhorn Totem
+- `sys` x1 system | Quest accepted: WANTED: Baron Longshore
+- `sys` x1 system | Quest accepted: Wharfmaster Dizzywig
+- `sys` x1 system | Quest accepted: Wild Eyes
+- `sys` x1 system | Quest accepted: Winterhoof Cleansing
+- `sys` x1  | Quest accepted: Zinge's D

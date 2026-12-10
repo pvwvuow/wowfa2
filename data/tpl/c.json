@@ -15,6 +15,8 @@
 "cannot use stealth or invisibility":"نمی‌تواند از پنهان‌کاری یا نامرئی شدن استفاده کند.",
 "care to purchase some piratey items?":"چند تا جنس دزدان دریایی نمی‌خری؟",
 "carrying a shipment of exotic goods. handle with care to avoid an unsafe trip":"محموله‌ای از کالاهای کمیاب همراه دارید. با احتیاط جابه‌جایش کنید تا سفرتان بی‌خطر بماند.",
+"casting speed reduced by #%":"سرعت کست {0}% کم شده است.",
+"casting speed reducedby #%":"سرعت کست {0}% کم شده است.",
 "casts a bolt of lightning at the target for # to # nature damage":"به سوی هدف صاعقه‌ای پرتاب می‌کند که {0} تا {1} {{tm:Nature damage|آسیب طبیعت}} وارد می‌کند.",
 "casts a bolt of shadow at the target for # shadow damage":"تیری از سایه به سوی هدف پرتاب می‌کند و {0} {{tm:Shadow damage|آسیب سایه}} وارد می‌کند.",
 "causes # damage, stops your attack, and incapacitates the target for # sec. the target must be facing you. any damage taken will break the effect. awards # combo point":"{0} {{tm:damage|آسیب}} وارد می‌کند، حمله‌ات را متوقف می‌کند و هدف را {1} ثانیه از کار می‌اندازد. هدف باید رو به تو باشد. هر آسیبی اثر را می‌شکند. {2} {{tm:combo point|امتیاز ترکیبی}} می‌دهد.",

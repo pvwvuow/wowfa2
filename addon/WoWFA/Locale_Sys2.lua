@@ -143,6 +143,14 @@ local ROWS = {
     { "You aren't in a party.", "شما در گروه نیستید." },
     { "You have invited %s to join your group.", "{1} را به گروهتان دعوت کردید." },
     { "You have been inactive for some time and will be logged out of the game. If you wish to remain logged in, hit the cancel button.", "مدتی است غیرفعال بوده~اید و از بازی خارج می~شوید. اگر می~خواهید در بازی بمانید، دکمهٔ لغو را بزنید." },
+    -- 1.2.2 (site reports 9-10 Dec)
+    { "Discovered %s: %d experience gained", "{1} کشف شد: {2} تجربه گرفتی" },
+    { "Experience gained: %d.", "تجربه گرفتی: {1}." },
+    { "Received %d Silver.", "{1} نقره گرفتی." },
+    { "Received %d Silver, %d Copper.", "{1} نقره و {2} مس گرفتی." },
+    { "You have learned a new spell: %s.", "اسپل تازه~ای یاد گرفتی: {1}." },
+    { "You have learned a new ability: %s.", "توانایی تازه~ای یاد گرفتی: {1}." },
+    { "%s has accepted your quest.", "{1} مأموریتت را پذیرفت." },
     -- 1.2.2 (the site reports of 6-8 Dec)
     { "%s's attempt to share quest \"%s\" failed. You have completed that quest.", "تلاش {1} برای اشتراک مأموریت «{2}» ناموفق بود. شما این مأموریت را قبلاً تمام کرده~اید." },
     { "%s's attempt to sharequest \"%s\" failed. You have completed that quest.", "تلاش {1} برای اشتراک مأموریت «{2}» ناموفق بود. شما این مأموریت را قبلاً تمام کرده~اید." },

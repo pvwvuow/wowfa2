@@ -147,6 +147,14 @@ L.ALERTS = {
     { "You do not have the required proficiency for that item.", "مهارت لازم برای این آیتم را نداری." },
     -- 1.2.2 (build 71346, new GlobalString)
     { "You cannot do that while in a party or raid group.", "وقتی در پارتی یا گروه رید هستی نمی‌توانی این کار را بکنی." },
+    -- 1.2.2 (site reports 9-10 Dec)
+    { "Cannot use while swimming", "هنگام شنا نمی‌توانی از این استفاده کنی" },
+    { "Cannot use on the ground", "روی زمین نمی‌توانی از این استفاده کنی" },
+    { "Cleanse the Thunderhorn Water Well (Complete)", "چاه آب تاندرهورن را پاک کن (انجام شد)" },
+    { "Cleanse the Winterhoof Water Well (Complete)", "چاه آب وینترهوف را پاک کن (انجام شد)" },
+    { "Enter the Dead Fields (Complete)", "وارد دشت‌های مرده شو (انجام شد)" },
+    { "Escort Perith Stormhoof out of Palemane Rock (Complete)", "پریت استورم‌هوف را از پیل‌مین راک بیرون ببر (انجام شد)" },
+    { "Gauge Neeru Fireblade's reaction to you being a member of the Burning Blade (Complete)", "واکنش نیرو فایربلید به عضویتت در تیغهٔ سوزان را بسنج (انجام شد)" },
     -- 1.2.2 (the owner's report 9 Dec, build 873)
     { "That is already being used", "این همین حالا در حال استفاده است" },
     { "Tirion's Tale (Complete)", "داستان تیریون (انجام شد)" },

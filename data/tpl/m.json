@@ -8,8 +8,10 @@
 "mana regeneration increased by #%. haste increased by #%":"{{tm:mana regeneration|بازیابی مانا}} {0}٪ و هیست {1}٪ افزایش می‌یابد.",
 "mark my words! you won't find faster gryphons anywhere in the eastern kingdoms than the ones right here in thelsamar!":"حرفم یادت باشد! در کل پادشاهی‌های شرقی گریفونی سریع‌تر از همین‌های تلسامار پیدا نمی‌کنی!",
 "marshal marris, sir. corporal keeshan of the #th sabre regiment returned from battle and reporting for duty!":"قربان، مارشال ماریس. سرجوخه کیشان از هنگ {0}م سابر، از نبرد برگشته و آمادهٔ خدمت است!",
+"master apothecary faranell sighs exasperatedly":"استاد داروساز فارانل با کلافگی آه می‌کشد.",
 "master nesingwary has a big hunt ahead of him. i find helping him prepare for a day in the jungle is much more relaxing than helping him ready for combat. although i do miss some of those glorious moments on the battlefield":"استاد {{npc:Nesingwary|نسینگواری}} شکار بزرگی در پیش دارد. آماده‌کردنش برای یک روز در جنگل را بسیار آرام‌بخش‌تر از آماده‌کردنش برای جنگ می‌یابم، هرچند دلم برای آن لحظه‌های باشکوه میدان نبرد تنگ می‌شود.",
 "master, where have all the trees gone?":"ارباب، همهٔ درخت‌ها کجا رفتن؟",
+"may the ancestors watch over us":"باشد که نیاکان مراقب ما باشند.",
 "may the light guide your path and aid you in your journies. if you need any assistance browsing, i will be right over here":"باشد که نور راهت را روشن کند و در سفرهایت یاریت کند. اگر برای گشتن کمک خواستی، همین‌جا هستم.",
 "may the spirits be with you":"ارواح همراهت باشن.",
 "maybe this wasn't the best place for a shop after all..":"شاید اینجا بهترین جا برای مغازه نبود...",
@@ -33,8 +35,12 @@
 "movement speed reduced by #%. physical and magical damage dealt is reduced by #":"{{tm:movement speed|سرعت حرکت}} {0}٪ کاهش یافته است. {{tm:damage|آسیب}} فیزیکی و جادویی وارد‌شده {1} واحد کم می‌شود.",
 "movement speed, attack speed, and casting speed reduced by #%":"{{tm:movement speed|سرعت حرکت}}، سرعت حمله و سرعت اجرای اسپل {0}% کم شده است.",
 "muahahahaha! what is this pathetic spectacle i see before me? well, what are you waiting for? i hunger, and you look as if you may make for a passable appetizer!":"موهاهاهاها! این چه نمایش رقت‌انگیزی است که پیش رویم می‌بینم؟ خب، منتظر چه هستید؟ گرسنه‌ام، و به نظر می‌رسد پیش‌غذای بدی نباشید!",
+"mulgore belongs to the galak!":"{{zn:Mulgore}} مال گالاک‌هاست!",
 "my axes thirst for twilight blood. we must find an opening and strike with vengeance":"تبرهای من تشنهٔ خون گرگ‌ومیش‌اند. باید رخنه‌ای پیدا کنیم و با انتقام ضربه بزنیم.",
 "my beautiful storm!":"طوفان زیبای من!",
+"my lord. from father lankester":"سرورم. از پدر لنکستر.",
+"my mind. . .my flesh. . .i'm. . .rotting. . . .!":"ذهنم... تنم... دارم... می‌پوسم...!",
+"my skill at creating potions is inferior to yours. you are ready to speak with ainethil, just over there. she will understand that you are ready for further instruction":"مهارت من در ساخت معجون از تو کمتر است. آماده‌ای با آینتیل حرف بزنی، همان آن‌جا. او می‌فهمد که برای آموزش بیشتر آماده‌ای.",
 "my wind riders are trained to fly quickly through the hot barrens air":"بادسوارهای من آموزش دیدن تا توی هوای گرم بارنز تند پرواز کنن.",
 "my, my, my. if it isn't a mortal! it is good to see new faces on the mountain once again. what brings you to hyjal?":"خب، خب، خب. ببین کی این‌جاست، یک فانی! خوب است باز چهره‌های تازه روی کوه می‌بینم. چه چیزی تو را به هایجال کشانده؟"
 }

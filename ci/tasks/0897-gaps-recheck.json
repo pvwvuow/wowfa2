@@ -1,0 +1,1 @@
+{"id": "0897-gaps-recheck", "kind": "script", "why": "site reports 9-10 Dec: verify the still-English list shrank after the translations (read-only)", "args": {"module": "report_gaps", "args": {"ids": ["rpddp2uwu4", "h2t6vsm2u2", "tdba87y3mk", "qqim6a7zap"], "max": 400}}}

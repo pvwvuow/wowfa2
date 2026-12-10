@@ -30,6 +30,7 @@
 "betsy! give me betsy back!":"بتسی! بتسی‌ام رو پس بده!",
 "between the light and the dark, there is shadow... and those shadows have powers you have yet to see":"میان نور و تاریکی، سایه هست... و آن سایه‌ها نیروهایی دارند که هنوز ندیده‌ای.",
 "bijou knows where treasures are hidden":"بیژو می‌داند گنج‌ها کجا پنهان شده‌اند.",
+"bite the enemy, causing # to # damage":"دشمن را گاز می‌گیرد و {0} تا {1} آسیب وارد می‌کند.",
 "bite the target, dealing #% normal damage plus # and generating a high amount of threat":"هدف را گاز می‌گیری و {0}% {{tm:damage|آسیب}} عادی به‌علاوهٔ {1} وارد می‌کنی و {{tm:threat|تهدید}} بسیار بالا ایجاد می‌کنی.",
 "blasts enemies near the caster for # to # frost damage and freezes them in place for up to # sec. damage caused may interrupt the effect":"به دشمنان نزدیک اجراکننده {0} تا {1} {{tm:Frost damage|آسیب یخ}} وارد می‌کند و آن‌ها را تا {2} ثانیه در جای خود منجمد می‌سازد. {{tm:Damage|آسیب}} واردشده ممکن است اثر را {{tm:interrupt|قطع}} کند.",
 "blasts nearby enemies with thunder increasing, the time between their attacks by #% for # sec and doing # damage to them. will affect up to # targets":"با رعد به دشمنان نزدیک ضربه می‌زند، فاصلهٔ میان حمله‌هایشان را {1} ثانیه {0}% افزایش می‌دهد و {2} {{tm:damage|آسیب}} به آن‌ها وارد می‌کند. حداکثر روی {3} هدف اثر می‌گذارد.",

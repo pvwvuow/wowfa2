@@ -5,6 +5,7 @@
 "performs a feint, causing no damage but lowering your threat by a medium amount, making the enemy less likely to attack you":"ترفندی می‌زند که آسیبی وارد نمی‌کند، اما {{tm:threat|تهدید}} را به‌مقدار متوسط کم می‌کند و احتمال حملهٔ دشمن به تو را کمتر می‌کند.",
 "performs a feint, causing no damage but lowering your threat by a small amount, making the enemy less likely to attack you":"ترفندی می‌زند که آسیبی وارد نمی‌کند، اما {{tm:threat|تهدید}} را اندکی کم می‌کند و احتمال حملهٔ دشمن به تو را کمتر می‌کند.",
 "physical damage caused by the target is reduced by # for # min. only one curse per warlock can be active on any one target":"{{tm:Physical damage|آسیب فیزیکی}} هدف را به مدت {1} دقیقه {0} کم می‌کند. هر {{cls:Warlock}} فقط می‌تواند یک {{tm:Curse|نفرین}} را روی هر هدف فعال داشته باشد.",
+"physical damage done reduced by #":"آسیب فیزیکی واردشده {0} واحد کم شده است.",
 "physical damage taken is increased by #":"{{tm:physical damage|آسیب فیزیکی}} دریافتی {0} افزایش می‌یابد.",
 "physical threat detected! evasive action! cluck!":"{{tm:threat|تهدید}} فیزیکی شناسایی شد! عملیات فرار! قدقد!",
 "pick the target's pocket":"جیب هدف را خالی می‌کند.",
@@ -52,5 +53,6 @@
 "purifies the friendly target, removing # disease effect and # poison effect":"هدف هم‌پیمان را پالایش می‌کند و {0} {{tm:disease effect|اثر بیماری}} و {1} {{tm:poison effect|اثر زهر}} را از بین می‌برد.",
 "put your back into it, lass. hard work and determination--that's the way! don't let anyone tell you book learnin' is all ye need":"با تمام زورت کار کن، دخترجان. سخت‌کوشی و اراده، راهش همین است! نگذار کسی بگوید فقط درس کتابی کافی است.",
 "puts the enemy target in a state of meditation, incapacitating them for up to # sec":"هدف دشمن را در حالت مراقبه قرار می‌دهد و تا {0} ثانیه از کار می‌اندازد.",
-"puts the enemy target in a state of meditation, incapacitating them for up to # sec. any damage caused will awaken the target. only works against humanoids":"هدف دشمن را در حالت مراقبه قرار می‌دهد و تا {0} ثانیه از کار می‌اندازد. هر {{tm:Damage|آسیب}} واردشده، هدف را بیدار می‌کند. فقط روی {{tm:Humanoids|انسان‌نماها}} کار می‌کند."
+"puts the enemy target in a state of meditation, incapacitating them for up to # sec. any damage caused will awaken the target. only works against humanoids":"هدف دشمن را در حالت مراقبه قرار می‌دهد و تا {0} ثانیه از کار می‌اندازد. هر {{tm:Damage|آسیب}} واردشده، هدف را بیدار می‌کند. فقط روی {{tm:Humanoids|انسان‌نماها}} کار می‌کند.",
+"puts your pet in stealth mode, but slows its movement speed by #%. the first attack from stealth receives a #% bonus to damage. lasts until cancelled":"پتت را در حالت پنهان‌کاری می‌گذارد، ولی سرعت حرکتش را {0}% کم می‌کند. اولین حمله از حالت پنهان‌کاری {1}% آسیب اضافه دارد. تا وقتی لغوش کنی می‌ماند."
 }

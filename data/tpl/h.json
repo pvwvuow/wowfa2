@@ -66,6 +66,7 @@
 "hmm, i guess i can take on another student. well, don't just stand there. tell me what you're looking to learn.":"هوم، گمانم بتوانم شاگرد دیگری هم بپذیرم. خب، همین‌طور آنجا نایست. بگو می‌خواهی چه یاد بگیری.",
 "hmm..":"هوم...",
 "hmm... well you seem capable enough. if you truly desire to learn, then nothing will stand in your way! i will guide you through your first steps on what i hope will be a long and fulfilling path":"هوم... خب، به نظر به‌اندازهٔ کافی توانایی. اگر واقعاً می‌خواهی یاد بگیری، هیچ چیز جلویت را نمی‌گیرد! در اولین قدم‌هایت در راهی که امیدوارم طولانی و پربار باشد راهنمایی‌ات می‌کنم.",
+"holding the night watchman's torch":"مشعل نگهبان شب را در دست داری.",
 "holy power infuses the target, increasing their spirit by # for # hour":"نیروی مقدس در هدف جاری می‌شود و به مدت {1} ساعت {{tm:Spirit|روح}} او را {0} واحد افزایش می‌دهد.",
 "holy power infuses the target, increasing their spirit by # for # hr":"{{sp:holy power}} هدف را سرشار می‌کند و {{tm:Spirit|روح}} او را به مدت {1} ساعت، {0} افزایش می‌دهد.",
 "holy power infuses the target, increasing their spirit by # for # hrs":"نیروی مقدس در هدف جاری می‌شود و به مدت {1} ساعت {{tm:Spirit|روح}} او را {0} واحد افزایش می‌دهد.",

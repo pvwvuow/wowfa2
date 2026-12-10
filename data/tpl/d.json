@@ -1,6 +1,7 @@
 {
 "dabba. these shells tell me much, but i fear many more questions are now raised..":"دابا. این لاک‌ها چیزهای زیادی به من می‌گویند، اما می‌ترسم حالا سؤال‌های خیلی بیشتری پیش آمده باشد...",
 "damage caused by holy shield causes #% additional threat":"{{tm:Damage|آسیب}} {{sp:Holy Shield}} {0}% {{tm:threat|تهدید}} اضافه ایجاد می‌کند.",
+"damage dealt versus beasts increased by #%":"آسیب واردشده به {{tm:Beasts|جانوران}} {0}٪ بیشتر می‌شود.",
 "damage dealt versus elementals increased by #%":"آسیبت به عنصری‌ها {0}% بیشتر می‌شود.",
 "damage increased by #%":"{{tm:damage|آسیب}} {0}% افزایش یافته است.",
 "damage increased by #% while you have no pet":"تا وقتی پتی نداری، آسیبت {0}٪ بیشتر است.",

@@ -1,0 +1,1 @@
+{"id": "0900-grep-sys2", "kind": "script", "why": "review of 0896: do literal Sys2 rows accept %d as well as %s (read-only)", "args": {"module": "src_grep", "args": {"grep": ["Sys2", "%%d", "%%s"], "ctx": 3, "limit": 25}}}

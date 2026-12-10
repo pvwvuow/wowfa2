@@ -39,7 +39,7 @@
 "finishing move that stuns the target. lasts longer per combo point: # point : # second # points: # sec # points: # sec # points: # sec # points: # sec":"{{tm:Finishing move|حرکت پایانی}} که هدف را {{tm:stun|فلج}} می‌کند. به‌ازای هر {{tm:combo point|امتیاز ترکیبی}} مدت آن بیشتر می‌شود:\n {0} امتیاز: {1} ثانیه\n {2} امتیاز: {3} ثانیه\n {4} امتیاز: {5} ثانیه\n {6} امتیاز: {7} ثانیه\n {8} امتیاز: {9} ثانیه",
 "fire damage taken is increased by #":"{{tm:Fire damage|آسیب آتش}} دریافتی {0} افزایش می‌یابد.",
 "fires several missiles, hitting # targets. multi-shot shares its cooldown with aimed shot":"چندین پرتابه شلیک می‌کند و به {0} هدف برخورد می‌کند. {{tm:cooldown|کول‌داون}} {{sp:Multi-Shot}} با {{sp:Aimed Shot}} مشترک است.",
-"fish bowl: all stats increased by #%":"{{sp:Fish Bowl|تنگ ماهی}}: {{tm:All Stats|همهٔ ویژگی‌ها}} {0}٪ افزایش یافته است.",
+"fish bowl: all stats increased by #%":"{{sp:Fish Bowl|تنگ ماهی}}: {{tm:All Stats|همهٔ ویژگی‌ها}} {0}% افزایش یافته است.",
 "five and five years, and she still searches for her, though she was no beauty, and there were many ladies that would take her place":"ده سال گذشته و هنوز دنبالش می‌گردد، با اینکه زیبا نبود و بانوان بسیاری حاضر بودند جایش را بگیرند.",
 "flee while you still have a chance, mortals. you will pray for a swift death should i enter the arena":"تا فرصت دارید فرار کنید، ای فانی‌ها. اگر وارد میدان شوم، آرزوی یک مرگ سریع خواهید کرد.",
 "follow me and i'll open the courtyard door for you":"دنبالم بیا تا در حیاط را برایت باز کنم.",

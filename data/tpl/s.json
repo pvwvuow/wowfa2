@@ -77,7 +77,7 @@
 "strength increased by #":"{{tm:Strength|قدرت بدنی}} {0} واحد افزایش یافته است.",
 "strikes fear in the enemy, causing it to run in fear for up to # sec. damage caused may interrupt the effect. only # target can be feared at a time":"دشمن را دچار {{tm:fear|ترس}} می‌کند و باعث می‌شود تا {0} ثانیه با وحشت فرار کند. {{tm:Damage|آسیب}} واردشده ممکن است اثر را {{tm:interrupt|قطع}} کند. در هر لحظه فقط {1} هدف را می‌توان ترساند.",
 "stunned":"{{tm:stun|فلج}} شده‌اید.",
-"stunned. armor increased by #%":"فلج‌شده.\n{{tm:Armor|زره}} {0}٪ افزایش می‌یابد.",
+"stunned. armor increased by #%":"فلج‌شده.\n{{tm:Armor|زره}} {0}% افزایش می‌یابد.",
 "stuns the target for # sec":"هدف را به مدت {0} ثانیه {{tm:stun|فلج}} می‌کند.",
 "stuns the target for # sec. must be stealthed. awards # combo points":"هدف را به‌مدت {0} ثانیه {{tm:stun|فلج}} می‌کند. باید در {{sp:Stealth|مخفی‌کاری}} باشید. {1} {{tm:combo points|امتیاز ترکیبی}} می‌گیری.",
 "stuns up to # enemies within # yds for # sec":"تا {0} دشمن در فاصلهٔ {1} یارد را به مدت {2} ثانیه {{tm:stun|فلج}} می‌کند.",

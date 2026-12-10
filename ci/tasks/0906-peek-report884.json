@@ -1,0 +1,163 @@
+{
+ "id": "0906-peek-report884",
+ "kind": "script",
+ "why": "peek existing terms for pasted report misses",
+ "args": {
+  "module": "steps",
+  "args": {
+   "steps": [
+    {
+     "module": "data_peek",
+     "args": {
+      "words": [
+       "treasure",
+       "minimap",
+       "dwarf"
+      ],
+      "limit": 8
+     }
+    },
+    {
+     "module": "data_peek",
+     "args": {
+      "words": [
+       "stoneform",
+       "bleed",
+       "poison",
+       "disease"
+      ],
+      "limit": 8
+     }
+    },
+    {
+     "module": "data_peek",
+     "args": {
+      "words": [
+       "physical",
+       "beast",
+       "block"
+      ],
+      "limit": 8
+     }
+    },
+    {
+     "module": "data_peek",
+     "args": {
+      "words": [
+       "seal",
+       "paladin",
+       "holy"
+      ],
+      "limit": 8
+     }
+    },
+    {
+     "module": "data_peek",
+     "args": {
+      "words": [
+       "arathi",
+       "queue",
+       "brom"
+      ],
+      "limit": 8
+     }
+    },
+    {
+     "module": "data_peek",
+     "args": {
+      "words": [
+       "artisan",
+       "precision",
+       "hunter",
+       "wedding"
+      ],
+      "limit": 8
+     }
+    },
+    {
+     "module": "have",
+     "args": {
+      "items": [
+       [
+        "spell",
+        "Find Treasure"
+       ],
+       [
+        "spell",
+        "Stoneform"
+       ],
+       [
+        "spell",
+        "Artisan's Precision"
+       ],
+       [
+        "spell",
+        "Big Game Hunter"
+       ],
+       [
+        "spell",
+        "Block"
+       ],
+       [
+        "spell",
+        "Seal of Righteousness"
+       ],
+       [
+        "npc",
+        "Aedis Brom"
+       ],
+       [
+        "zone",
+        "Arathi Basin"
+       ],
+       [
+        "tpl",
+        "Allows the dwarf to sense nearby treasure, making it appear on the minimap and sometimes increase treasure found. Lasts until canceled."
+       ],
+       [
+        "tpl",
+        "Instantly removes and grants immunity to all Bleed, Poison, and Disease effects, and reduces all Physical damage taken by 10% for 8 sec."
+       ],
+       [
+        "tpl",
+        "Ahh yes, now I remember, your wedding night wasn't it?"
+       ],
+       [
+        "tpl",
+        "Damage dealt versus Beasts increased by 5%."
+       ],
+       [
+        "tpl",
+        "Gives a chance to block enemy melee and ranged attacks."
+       ],
+       [
+        "tpl",
+        "Increases your chance to hit with all spells and attacks by 1%."
+       ],
+       [
+        "tpl",
+        "Fills the Paladin with holy spirit for 30 sec, granting each melee attack an additional 1 to 4 Holy damage.  Slower weapons cause more Holy damage per swing.  Only one Seal can be active on the Paladin at any one time."
+       ],
+       [
+        "tpl",
+        "Fills the Paladin with holy spirit for 30 sec, granting each melee attack an additional 1 to 4 Holy damage. Slower weapons cause more Holy damage per swing. Only one Seal can be active on the Paladin at any one time."
+       ]
+      ]
+     }
+    },
+    {
+     "module": "src_grep",
+     "args": {
+      "grep": [
+       "joined the queue",
+       "queue for",
+       "Arathi Basin"
+      ],
+      "ctx": 2,
+      "limit": 60
+     }
+    }
+   ]
+  }
+ }
+}

@@ -41,6 +41,7 @@
 "power infuses the target, increasing their stamina by # for # hour":"نیرو در هدف جاری می‌شود و به مدت {1} ساعت {{tm:Stamina|استقامت}} او را {0} واحد افزایش می‌دهد.",
 "power infuses the target, increasing their stamina by # for # hr":"قدرت درون هدف جاری می‌شود و {{tm:Stamina|استقامت}} او را به‌اندازهٔ {0} برای {1} ساعت افزایش می‌دهد.",
 "power infuses the target, increasing their stamina by # for # hrs":"نیرو در هدف جاری می‌شود و به مدت {1} ساعت {{tm:Stamina|استقامت}} او را {0} واحد افزایش می‌دهد.",
+"praise to the banshee queen, it isn't often i have visitors out here":"ستایش بر ملکهٔ بنشی، این‌جا کمتر مهمان دارم.",
 "prepare to be malowned!":"آماده شو که مالونی‌ات کنم!",
 "protect master!":"از ارباب محافظت کن!",
 "protects the caster, increasing armor by # and increases health regeneration by # health per # sec. for # min":"از اجراکننده محافظت می‌کند، {{tm:armor|زره}} را {0} افزایش می‌دهد و بازسازی {{tm:health|سلامتی}} را به {1} {{tm:health|سلامتی}} در هر {2} ثانیه می‌رساند. به مدت {3} دقیقه ادامه دارد.",

@@ -147,6 +147,8 @@ L.ALERTS = {
     { "You do not have the required proficiency for that item.", "مهارت لازم برای این آیتم را نداری." },
     -- 1.2.2 (build 71346, new GlobalString)
     { "You cannot do that while in a party or raid group.", "وقتی در پارتی یا گروه رید هستی نمی‌توانی این کار را بکنی." },
+    -- 1.2.2 (report 884, 10 Dec)
+    { "You have joined the queue for Arathi Basin.", "وارد صف حوضهٔ آراتی شدی." },
     -- 1.2.2 (site reports 9-10 Dec)
     { "Cannot use while swimming", "هنگام شنا نمی‌توانی از این استفاده کنی" },
     { "Cannot use on the ground", "روی زمین نمی‌توانی از این استفاده کنی" },

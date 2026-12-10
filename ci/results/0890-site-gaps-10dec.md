@@ -1,0 +1,362 @@
+## task 0890-site-gaps-10dec (script)
+
+**GREEN**
+
+
+### Reports
+
+- qqim6a7zap: 0 lines
+- rpddp2uwu4: 75 lines
+- h2t6vsm2u2: 221 lines
+- tdba87y3mk: 181 lines
+
+### Still English (348), already Persian (66)
+
+- `aura` x362 DebuffFrame<UIParent#1 | Blessing of Blackfathom
+- `aura` x234 BuffFrame<UIParent#1 | Furbolg Form
+- `aura` x234 BuffFrame<UIParent#2 | Transformed into a Furbolg.
+- `tpl` x176 Blessing of Blackfathom | Increases Frost damage done by 15
+- `tpl` x158 Starfire | 0% discount from: Cenarion Circle (Neutral)
+- `tpl` x158 Starfire | 0% discount from: Gnomeregan Exiles (Friendly)
+- `tpl` x158 Starfire | 0% discount from: High Order (Friendly)
+- `tpl` x158 Starfire | 0% discount from: Ironforge (Friendly)
+- `tpl` x158 Starfire | 0% discount from: Kirin Tor (Friendly)
+- `tpl` x133 Starfire | 0% discount from: Darnassus (Friendly)
+- `tpl` x126 Night Watchman's Torch | Holding the Night Watchman's Torch.
+- `tpl` x126 Night Watchman's Torch | This effect will end if you enter combat.
+- `aura` x112 LibDBIcon10_ForeverAuras<Minimap<UIParen | Middle-Click to toggle the minimap icon on or off.
+- `aura` x112 LibDBIcon10_ForeverAuras<Minimap<UIParen | Right-Click to toggle performance profiling window.
+- `spell` x112  | ForeverAuras
+- `tpl` x112 ForeverAuras | Left-Click to toggle showing the main window.
+- `tpl` x112 ForeverAuras | Shift-Click to pause addon execution.
+- `aura` x98 DebuffFrame<UIParent#2 | Physical damage done reduced by 12.
+- `tpl` x86 Moonfire | 10% discount from: Stormwind (Honored)
+- `aura` x76 DebuffFrame<UIParent#1 | Wandering Plague
+- `tpl` x72 Starfire | 0% discount from: Stormwind (Friendly)
+- `tpl` x72 Starfire | Costs: 44
+- `tpl` x60 Feral Charge | !CFFFF2020Requires Bear Form, Dire Bear Form!R
+- `aura` x56 DebuffFrame<UIParent#1 | Plague Mind
+- `aura` x44 DebuffFrame<UIParent#2 | 19 mana leeched every 10 sec.
+- `npc` x44  | Goaz Warder
+- `aura` x42 BuffFrame<UIParent#3 | ID: 1243
+- `npc` x36 objective | Dragonmaw Infiltrator
+- `tpl` x25 Starfire | 10% discount from: Darnassus (Honored)
+- `tip` x24 TrainerSpellsProfessionsTab<ProfessionsF | TrainerSpells
+- `aura` x22 DebuffFrame<UIParent#1 | Mind Tremor
+- `tpl` x22 Wandering Plague | 10% chance to spread Wandering Plague on hit.
+- `tpl` x22 Wandering Plague | Stamina reduced by 3.
+- `aura` x18 DebuffFrame<UIParent#1 | Cursed Blood
+- `dlg` x18 Lilyssia Nightbreeze | Listen carefully, $n, for I have much knowledge to impart.
+- `tip` x18 PIG_QuickButSpell<PIG_QuickButUI<UIParen | Left Mouse Button-随机使用坐骑 / Shift+Left Mouse Button-打开Recount/Details插件记录面板 / Right Mouse Button-展开职业辅助技能栏
+- `tpl` x16 White Kodo | Summons and dismisses a rideable white kodo.
+- `dlg` x15 Thork | Welcome to the Crossroads, paladin. My name is Thork--I lead the defenses here in the name of the Warchief. Please, feel free to make yourself at home. As long as you mind your business, no one should have any problem with you taking up some space. There are many threats to our safety here. If you'v [CUT]
+- `aura` x14 DebuffFrame<UIParent#2 | Intellect reduced by 15.
+- `dlg` x14 Sentinel Velene Starstrike | Have you seen the befouled water elementals in our lake, $n? It is a sorry sight, but I do not know where they are coming from. Your name has been mentioned in conversations past, perhaps you could help me with this problem. The first thing we must learn is who is in control of these elementals.
+- `dlg` x13 Delgren the Purifier | Good day, Druid.
+- `npc` x13  | Herak the Pillager
+- `npc` x13  | Snarlsnout
+- `npc` x12  | Venture Co. Clearclutter
+- `tpl` x12 Poised | While at maximum Energy, and out of combat, reduce the Energy cost of your next ability by 10.
+- `aura` x11 DebuffFrame<UIParent#2 | Casting speed reducedby 20%.
+- `dlg` x11 Commander Althea Ebonlocke | At ease, Druid. If you are just passing though I suggest you stick to the roads and only travel by day. If your business is here in Darkshire, consider lending your abilities to The Night Watch. Our skill is unquestionable but our numbers are small.
+- `dlg` x11 Madame Eva | I have sensed your coming for quite some time, $n. It was written in the pattern of the stars.
+- `dlg` x11 Captain Stoutfist | Menethil Harbor enjoys a bit of peace these days, thanks to the mountaineers. But we must be ever watchful of new threats from our enemies.
+- `dlg` x11 Baine Bloodhoof | The land has been good to our people, warrior. We must be thankful for our good fortune.
+- `say` x11 Dark Iron Saboteur | %s's eyes glow red as he lights his dynamite and begins to cackle madly!
+- `aura` x10 DebuffFrame<UIParent#1 | Curse of Stalvan
+- `aura` x10 BuffFrame<UIParent#2 | Increases armor by 160.
+- `tpl` x10 Bite | Bite the enemy, causing 20 to 19 damage.
+- `dlg` x9 Sirra Von'Indi | Greetings, druid! I have but one goal: the cataloging and recording of all knowledge related to the history of Duskwood and Darkshire. Perhaps you could help me in my endeavor?
+- `dlg` x8 James Halloran | Greetings, druid. I'm in a bit of a pinch right now, running very low on hides.
+- `dlg` x8 Apothecary Renferrel | The Dark Lady has put the challenge forth. Now it is up to the Royal Apothecary Society to develop a new plague. We shall bring Arthas and his wretched army to their knees.
+- `dlg` x8 Shindrell Swiftfire | We elves have a long history. Let us hope this history does not return to haunt us.
+- `dlg` x8 Ainethil | Your education is progressing well. You should be proud of your accomplishments.
+- `npc` x8  | Eleyna Duskbreeze
+- `dlg` x7 Caitlin Grassman | Alchemy can help so many people! It's my life's passion.
+- `dlg` x7 Loganaar | Welcome, my sister. If you are here to train, then I would be delighted to train you. There will be a time soon where the call of the Emerald Dream will take hold in you. You will hibernate for many years and walk amongst the purest of forms. It is there and then that your ultimate training will tak [CUT]
+- `npc` x7  | Bear
+- `tpl` x7 Mind Tremor | Casting speed reduced by 20%.
+- `dlg` x6 Maria Lumere | I sell only the finest arcane gear, made by the crafters and mages here in the city of Stormwind.
+- `dlg` x6 Thrall | It would be wise to explain to you the depths at which our enemies will go to to hide themselves under our noses. Know this first and foremost: our enemy is the Shadow Council. No matter what task I give you, or who I ask you to act against, know that one simple fact. Many cults exist within the Cou [CUT]
+- `dlg` x6 Maria Lumere | Since the fall of Dalaran and the destruction of Quel'Thalas, wares of this sort have been hard to come by. But Lucan Cordell and some of our other Tradesman have been doing a fine job of filling our orders with quality merchandise.
+- `dlg` x6 Howin Kindfeather | So many Wildhammer lives lost... whole families erased...
+- `npc` x6  | Sylassa Moonglow
+- `tpl` x6 Prowl | Puts your pet in stealth mode, but slows its movement speed by 45%. The first attack from stealth receives a 35% bonus to damage.  Lasts until cancelled.
+- `dlg` x5 Shadow Priest Allister | Information... With our scouts and agents, we control the flow of information in Lordaeron. Scourge movements, their holdings, all underneath our watchful eyes...
+- `dlg` x5 Neeru Fireblade | Listen closely to what you are told and do not quickly trust, or distrust. For even friends serve their own ends, paladin. Our great Warchief knows this, and to prove that there are warlocks within the Horde who do not wish to destroy it from within or gain control over it, I have volunteered to aid [CUT]
+- `dlg` x5 Shaina Fuller | Oh, a fellow Physician. I would be glad to teach you anything that would aid your journeys.
+- `say` x5 Dark Iron Saboteur | Feel the power of the Dark Iron Dwarves!
+- `say` x5 Dark Iron Tunneler | Never cross a Dark Iron, Druid.
+- `say` x5 Town Crier | The abomination has come! Forward!
+- `say` x5 Town Crier | The abomination has overrun the Night Watch camp! Quickly, we must intercept it before it reaches town!
+- `sys` x5 system | Experience gained: 450.
+- `tpl` x5 Travel Form | Immune to Polymorph effects.  Movement speed increased by 40%.
+- `dlg` x4 Yaw Sharpmane | I do not have the knowledge you seek.
+- `dlg` x4 Elaine Carevin | It's dark times that have come, druid... All too soon will we lose everything... When the Light will forsake all but those who truly walk under the Light.
+- `dlg` x4 Wharfmaster Dizzywig | Something I can help you with, $n? There's a shipment I've got to see to otherwise.
+- `dlg` x4 Morin Cloudstalker | The Outrunners' duty is to ensure the safety of those who travel across the plains of Mulgore. Those that would threaten the safety of the tauren homeland risk punishment at our hands.
+- `dlg` x4 Ashlan Stonesmirk | What did ya say, missy? You're going to have to speak up if ya want me to hear a blasted word you're saying! All those years in the artillery have left my ears ringing!
+- `qtext` x4 progress | Bloom of the Heavens / Have you been to the wreckage? It is a most somber sight.
+- `say` x4 Tapoke "Slim" Jahn | I have a few notes from the job back at my place. I'll get them and then meet you back in the inn.
+- `say` x4 Tapoke "Slim" Jahn | Okay, okay! No need to get all violent. I'll talk. I'll talk!
+- `spell` x4  | Apprentice Riding
+- `tpl` x4 Apprentice Riding | Allows you to ride basic ground mounts that require a riding skill of 75. / Known abilities: / Kodo Riding
+- `alert` x3  | Cannot use while swimming
+- `aura` x3 BuffFrame<UIParent#2 | Resting.
+- `book` x3 Teronis' Journal p1 | I started this journal so I could keep notes on my quest to help Ashenvale. There is a mystery to some of the events that occurred not too long ago, and hopefully I will be able to unravel some of it in order to help my people. Let me start by putting down facts so they don't slip my mind at a later [CUT]
+- `dlg` x3 Varimathras | Do not presume to speak to me as though you are my equal, paladin. Sylvanas is my queen, and I will do as she bids. If you do not show the proper respect, I assure you, we can find a more than suitable place for you in the Nether. But there is no reason we cannot have words if you wish to aid the Da [CUT]
+- `dlg` x3 Chef Grual | Hello, hello! Welcome to my kitchen, m'lady! This is where all of the Scarlet Raven Tavern's finest delicacies are made. Ah, just smell the wonderful aroma!
+- `dlg` x3 Vira Younghoof | I can train you in First Aid techniques.
+- `dlg` x3 First Mate Fitzsimmons | If you're willing to endure tales that will shiver your timbers and sog your skivvies, then get yourself a drink and sit for a spell...
+- `dlg` x3 Grimand Elmore | If you've come looking for the finest craftsmanship on this or any other continent in the world, then you've come to the right place! Grimand Elmore, at your service!
+- `dlg` x3 Eldraeith | Made by the finest craftsmen in all of Teldrassil, carried by hand from Kalimdor to Azeroth as a sign of the growing alliance between the people of the Great Tree and the humans of this land. If there is anything you require, you have but to ask.
+- `dlg` x3 Brother Cassius | May the light guide your path and aid you in your journies. If you need any assistance browsing, I will be right over here.
+- `dlg` x3 Tabitha Heartweaver | Praise to the Banshee Queen, it isn't often I have visitors out here.
+- `dlg` x3 Rethiel the Greenwarden | The roots and ferns speak well of you, small one. Although I have many names, I answer to few. But you may call me Rethiel. And you must harken... for these lands weep from festered wounds, and I would charge you to heal them.
+- `dlg` x3 Denatharion | Welcome, my sister. If you are here to train, then I would be delighted to train you. There are rumors of strife within the Cenarion Circle, but you should pay such loose talk no heed. Our Arch Druid, Fandral Staghelm, leads us and all of Teldrassil to glory!
+- `dlg` x3 Rahauro | Well met, paladin. You may speak to me unless you have direct business with my mistress Magatha. I deal with most of her tasks for her so she can concentrate on more important matters. Perhaps there are some things we could discuss before you seek audience with her?
+- `dlg` x3 Silva Fil'naveth | Would you like a flight to Rut'theran Village, courtesy of the Cenarion Circle?
+- `dlg` x3 Tel'Athir | You must choose a more experienced teacher, for you have surpassed my abilities. I advise you to speak with Lilyssia Nightbreeze here: she has much knowledge to offer.
+- `npc` x3  | Lost Defender
+- `npc` x3  | Mayhoa Skyhoof
+- `qtext` x3 progress | Pristine Pesterhide Pelts / Were you able to collect the pelts? Rendow has promised to help me clean and tan them to send back home! I know my sisters will be very excited.
+- `qtext` x3 progress | Spoils of War / Keep your wits about you beneath the waves. There's plenty of nasties down there!
+- `say` x3 Orendil Broadleaf | %s mixes the Bathran's Hair...
+- `say` x3 Forsaken Scout | A paladin! Slaying him would please the master. Attack!
+- `say` x3 Feero Ironhand | Assassins from that cult you found... Let's get moving before someone else finds us out here.
+- `say` x3 Watcher Cutford | Beware! Beware! A threat lurks in the wild! Night Watchers, be on the alert!
+- `say` x3 Feero Ironhand | Hold! I sense an evil presence... Undead!
+- `say` x3 Town Crier | It isn't enough! Defenders, gather in the center of town. Together we will stand against the undead monster!
+- `say` x3 Feero Ironhand | It looks like we're in trouble. Look lively, here they come!
+- `say` x3 Dragonmaw Raider | Kil kek Ruk'ka'ha!
+- `say` x3 Tapoke "Slim" Jahn | Oh, it's on now! Bet you thought I'd be alone too, huh?!
+- `say` x3 Dark Iron Saboteur | Time to die, Druid.
+- `say` x3 Feero Ironhand | We must move quickly. Auberdine isn't too far away, but many enemies lurk in the forest.
+- `say` x3 Slim's Friend | Whoa! This is way more than what I bargained for, you're on your own, Slim!
+- `say` x3 Twilight Acolyte | Your blood shall be the catalyst for the Old Gods' return!
+- `sys` x3 system | Received 2 Silver.
+- `tpl` x3 Enchanted Lute | Exclusive with: Mark of the Wild
+- `tpl` x3 Curse of Recklessness | Melee attack power increased by 45.
+- `tpl` x3 Starfire | Own gold: 16 99
+- `alert` x2  | Cannot use on the ground
+- `dlg` x2 Magistrate Sevren | Ah, you there! I have tasks to give, and I need not waste time explaining their crucial nature. Listen close.
+- `dlg` x2 Skorn Whitecloud | Come closer, young one. In my time I could hear the flutter of a prey's beating heart, but now you must speak up if you want your words heard.
+- `dlg` x2 Grull Hawkwind | Greetings, $n, and welcome to Camp Narache. News of your arrival spread quickly among the tribe.
+- `dlg` x2 Dendrite Starblaze | Greetings, druid. You are welcome in Nighthaven, as well as all of Moonglade. The Cenarion Circle welcomes all beings who respect the authority and command of nature. While you are here, please be sure to preserve the balance in all things. Disturbances are not welcome here, and our wardens are trai [CUT]
+- `dlg` x2 Chief Hawkwind | Hail, warrior. In my years I have seen many eager tauren who wish to prove their worth to the tribe. It should not be forgotten that eagerness is no substitute for wisdom and experience.
+- `dlg` x2 High Executor Hadrec | Hello, Paladin. If you're here, then you must know that Silverpine is saturated with our enemies. To survive, the Forsaken must drive them back!
+- `dlg` x2 Samuel Hawke | I am Samuel Hawke, the main supplier for the League of Arathor posted here at Arathi Basin. As you improve your standing with us, I will make available to you a fine selection of goods that you might find useful. Should you find yourself in need of item repair, I also provide those services.
+- `dlg` x2 Novice Warrior | I am ready.
+- `dlg` x2 Martin Lindsey | I am sorry paladin, but you need to be more powerful before I can allow you to enter Arathi Basin.
+- `dlg` x2 Fayran Elthas | It takes a well-trained mount to navigate Mount Hyjal's squalls.
+- `dlg` x2 Sylvanna Forestmoon | My skill at creating potions is inferior to yours. You are ready to speak with Ainethil, just over there. She will understand that you are ready for further instruction.
+- `dlg` x2 Apothecary Helbrim | The Barrens holds a wealth of substances for which we, the apothecaries or Lordaeron, may find use.
+- `dlg` x2 Tonga Runetotem | The times we live in are as fickle as the shifting winds, paladin. It is important to remember what is true and lasting in this world, and to preserve that. Everything else is a waste.
+- `dlg` x2 Gazlowe | Thrall paid me and my boys well for helping out with the construction of Orgrimmar, so I decided to set up a port here. We do most of our business through Booty Bay and Baron Revilgaz.
+- `dlg` x2 Morbin Lightbane | We paladins must earn our place amongst our Forsaken kin each day, lest we be judged as fanatics like the Scarlet Crusade. The light is not simply a tool of our foes, but a conduit for our righteous fury! It is in our devotion to the Dark Lady and the love of our home that we may channel the light t [CUT]
+- `dlg` x2 Gennia Runetotem | We work to preserve the balance as Cenarius teaches, warrior. His is the light of a beacon that shows the way for us, and we must do everything in our power to preserve that light.
+- `dlg` x2 Danitha Morr | Welcome to Bandarion Keep, paladin.
+- `npc` x2  | Bandarion Keep Paladin
+- `npc` x2  | Daleco Leafbinder
+- `npc` x2  | Gray Fox
+- `npc` x2  | Grey Riding Kodo
+- `npc` x2  | Mesa Brave
+- `npc` x2  | Renegade Fire Elemental
+- `npc` x2  | Terunne Bearshaper
+- `qtext` x2 progress | Alchemical Hazards / Have you had any luck? I know it's a pain to ask, but I really do need a whole gland!
+- `qtext` x2 completion | Alchemical Hazards / Oh, perfect! This is exactly what I need. You're a real hero, you know. / Please, I'd be remiss if I didn't share some of the fruits of your labors with you. Stay safe out there!
+- `qtext` x2 progress | Baxtan: On Destructive Magics / Have you brought something to add to our collection?
+- `qtext` x2 completion | Baxtan: On Destructive Magics / Thank you, Ulyciana. Our knowledge expands through your efforts. / If you discover more magical works that might benefit the library, please bring them to me.
+- `qtext` x2 details | Bloom of the Heavens / I came to Menethil Harbor from Auberdine, from the great tree Teldrassil, to recover a bloom of great import to my people. / My people's ship the Flying Osprey crashed here many moons ago, joined with the Kul Tiran Third Fleet. Among its cargo was the flower known as Nord'el- [CUT]
+- `qtext` x2 completion | Bloom of the Heavens / It has survived! Oh, Elune be praised! / A thousand thanks, Ulyciana. If you are willing, I do have one more favor to ask of you...
+- `qtext` x2 progress | Crocs of the Sky / Ah, Ulyciana! Do you have those scales?
+- `qtext` x2 completion | Crocs of the Sky / You're a real natural talent! Say, if you ever decide to take a break from the adventuring life, you come on back to your buddy James. I'll put you right to work! / Although, I suppose you'll be even older by then. Oh well!
+- `qtext` x2 details | Forced Disarmament / The Dragonmaw are stockpiling all manner of weaponry. It would be wise to relieve them of these before more soldiers can be armed. / Captain Stoutfist in Menethil Keep would surely be interested in these.
+- `qtext` x2 completion | Pristine Pesterhide Pelts / Thank you, Ulyciana! These hides are in perfect condition. I can't imagine it was easy to get so many, but I am very grateful to you for your work.
+- `qtext` x2 details | Razormaw Needling / I don't know who I hate more: the bloody Dark Irons, the Dragonmaw, or the drakes they rode. / <Howin spits.> / I aim tae make things right. But we're gonna need some supplies. / These whelp scales will protect against dragonfire a good bit, but they're a pain in the arse tae [CUT]
+- `qtext` x2 completion | Shared Fury / There was a welling up of... Elune's light within and around me. I feel Kurothel has witnessed your act of battle within this war that rages within our land, and within our hearts.  / My hopes are that with time, the efforts of our Sentinels and our wayward druids will eliminate the d [CUT]
+- `qtext` x2 completion | Slowing the Orc Advance / Excellent work, Ulyciana. / I deplore the situation that requires us to resort to this kind of violence, but if the orcs aren't stopped, they'll invade Astranaar and cut down the whole wood. At least we can reuse the metal of their crude weapons to make defenses of our own [CUT]
+- `say` x2 Tainted Shrubbery | %s awakens.
+- `say` x2 Apothecary Renferrel | %s concocts a potion for $n.
+- `say` x2 Cursed Sailor | A living skyborne... soon to be a dead like me.
+- `say` x2 Cursed Sailor | Brains...
+- `say` x2 Barithras Moonshade | Cliffspring Falls lies along the mountains to the east and north.
+- `say` x2 Brother Sarno | Greetings, druid! Welcome to the Cathedral of Light!
+- `say` x2 Warden Thelwater | How could this happen?
+- `say` x2 Deathguard Cyrus | I will double up my efforts.
+- `say` x2 Dragonmaw Soulbinder | I will pave the streets with your entrails, skyborne.
+- `say` x2 Master Apothecary Faranell | Master Apothecary Faranell sighs exasperatedly.
+- `say` x2 Novice Warrior | Prepare yourself!
+- `say` x2 Master Apothecary Faranell | This is not the first time I have had to reprimand you! The electrical pulses of this heart are much too strong. This new heart has seared almost all of the flesh and ligaments of this construct!
+- `say` x2 Master Apothecary Faranell | We will have to start over, once more. At least we might be able to salvage that giant electrical heart for the next abomination.
+- `sys` x2 system | Received 2 Silver, 25 Copper.
+- `sys` x2 system | You have learned a new ability: %s.
+- `sys` x2 system | You have learned a new spell: %s.
+- `tpl` x2 Alchemy | Allows an alchemist to brew amazing potions up to a maximum potential skill of 225.
+- `tpl` x2 Curse of Recklessness | Ignoring fear effects.
+- `alert` x1  | Cleanse the Thunderhorn Water Well (Complete)
+- `alert` x1  | Cleanse the Winterhoof Water Well (Complete)
+- `alert` x1  | Enter the Dead Fields (Complete)
+- `alert` x1  | Escort Perith Stormhoof out of Palemane Rock (Complete)
+- `alert` x1  | Gauge Neeru Fireblade's reaction to you being a member of the Burning Blade (Complete)
+- `dlg` x1 Neeru Fireblade | Ah, one of our own. It is good to see our numbers are growing so rapidly that I can no longer keep track of the faces of our members. That fool Thrall thinks I am working hard to cleanse the image of warlocks and prove we are his servants. Idiot! The Burning Legion will make ash of this entire world [CUT]
+- `dlg` x1 Novice Warrior | Are you here to prove yourself as well?
+- `dlg` x1 Gordon Wendham | Greetings, and welcome. I am not very good at smiling, but trust me; I am happy to serve you.
+- `dlg` x1 Neeru Fireblade | Haha! Save for their leaders--the satyr, Bazzalan, and the warlock Jergosh--yes, all of them. That is why I constantly send Thrall's worshippers at them. It gives Thrall the impression that I am weeding out the evil in the bowels of his great city. The victory is in reality two-fold: kill Thrall's f [CUT]
+- `dlg` x1 Novice Warrior | I can do this.
+- `dlg` x1  | I can teach you the finer points of Kodo Riding, provided you have enough gold to cover the lesson!
+- `dlg` x1 Archibald | I suppose you are here to be trained in the use of a new weapon? Make it fast, I'm very busy!
+- `dlg` x1 Neeru Fireblade | I will make it known to you. You are obviously already proving yourself in our ranks to become a lieutenant so quickly. Perhaps you can return to me later and I will have tasks for you. The council adores those skilled in the arcane, but servants of all kinds are always welcome, no matter their prof [CUT]
+- `dlg` x1 Ansekhwa | I would be honored to train you in the use of the weapons that I have mastered should you have the ability to learn within you.
+- `dlg` x1 Neeru Fireblade | Naive fool. The Burning Blade IS the Shadow Council! There are many cults and organizations under the Council's rule, but all of them are just extensions of their will. I may lead the Burning Blade, but I am still just as much a pawn to the Council as you are to me! Look at the Searing Blade--most o [CUT]
+- `npc` x1  | Alodan the Hopeful
+- `npc` x1  | Darkspear Emissary
+- `npc` x1  | Dea
+- `npc` x1  | Foothills Duskbat
+- `npc` x1  | Gevreka
+- `npc` x1  | Kyle the Frenzied
+- `qtext` x1  | Slowing
+- `say` x1 Mull Thunderhorn | %s begins a rite of creation...
+- `say` x1 Zarlman Two-Moons | %s begins chanting as he mixes the well stones and ambercorn before the Tribal Fire.
+- `say` x1 Apothecary Renferrel | %s concocts a potion for Grandmother.
+- `say` x1 Rift Spawn | %s escapes into the void!
+- `say` x1 Apothecary Keever | %s feeds the squirrel some of the viscous fluid.
+- `say` x1 Rift Spawn | %s is sucked into the coffer!
+- `say` x1 Nightlash | %s lets out a high pitched screech, calling for help.
+- `say` x1 Sunscale Screecher | %s lets out a shriek, calling for help!
+- `say` x1 Mull Thunderhorn | %s transforms the items $n gave him into a totem of cleansing...
+- `say` x1 Perith Stormhoof | Ahhh, An'she's warmth is most welcome. Thank you for aiding me.
+- `say` x1 Kaga Wildhoof | All you need to start a camp of your own is a basic campfire. Cooks can generally teach you how to make one of those.
+- `say` x1 Deathguard Morris | As the Dark Lady wills.
+- `say` x1 Master Apothecary Faranell | Calder! Again?!
+- `say` x1 Thontek Rumblehoof | Do not push me, or I will impale you on my horns!
+- `say` x1 Krang Stonehoof | Enough talk you two! Commence fighting!
+- `say` x1 Kaga Wildhoof | Every trade has something they can contribute to your camp, even fishermen!
+- `say` x1 Enraged Orgrimmar Grunt | For the Warchief!
+- `say` x1 Kaga Wildhoof | Go on and have a seat near the fire and we can get started.
+- `say` x1 Krang Stonehoof | Good job you two. Now go have a seat.
+- `say` x1 Krang Stonehoof | Hulfnar! Thontek! Stand and address me.
+- `say` x1 Perith Stormhoof | I feared I would perish here. A moment while I tend to my wounds.
+- `say` x1 Perith Stormhoof | I must return to my task. I'm afraid I must continue alone--such is the secrecy of the Longwalkers.
+- `say` x1 Krang Stonehoof | I want you both to demonstrate the techniques I have taught you for the benefit of the younger students here. Ready... begin!
+- `say` x1 Novice Warrior | I will try my best.
+- `say` x1 Captured Scarlet Zealot | I. . .I. . .don't. . .feel. . .right. . .
+- `say` x1 Kaga Wildhoof | If you just sit still and rest for a few more moments, you'll gain a benefit from having rested near the tent I have set up behind me.
+- `say` x1 Apothecary Keever | Keever is unhappy with this. Perhaps if Keever were to try a larger dose, that may fix this dilemma.
+- `say` x1 Novice Warrior | May the ancestors watch over us.
+- `say` x1 Herak the Pillager | Mulgore belongs to the Galak!
+- `say` x1 Theresa | My Lord. From Father Lankester.
+- `say` x1 Captured Scarlet Zealot | My mind. . .my flesh. . .I'm. . .rotting. . . .!
+- `say` x1 Kaga Wildhoof | Once your campfire is down, you can place all sorts of camp fixtures around it.
+- `say` x1 Perith Stormhoof | Please, let Cairne know I am safe when you are able. You will find him in Thunder Bluff.
+- `sys` x1 system | A Lesson in Divinity completed.
+- `sys` x1 system | A Task Unfinished completed.
+- `sys` x1 system | Arugal's Folly completed.
+- `sys` x1 system | Attack on Camp Narache completed.
+- `sys` x1 system | Attack on Camp Narache failed: Inventory is full.
+- `sys` x1 system | Border Crossings completed.
+- `sys` x1 system | Break Sharptusk! completed.
+- `sys` x1 system | Buci seems a little tipsy from the !cnIQ1:%s.
+- `sys` x1 system | Camping 101: Cooking completed.
+- `sys` x1 system | Chakuyak completed.
+- `sys` x1 system | Chen's Empty Keg completed.
+- `sys` x1 system | Conscript of the Horde completed.
+- `sys` x1 system | Crossroads Conscription completed.
+- `sys` x1 system | Delivery to Silverpine Forest completed.
+- `sys` x1 system | Discovered Bloodhoof Village: 45 experience gained
+- `sys` x1 system | Discovered Far Watch Post: 76 experience gained
+- `sys` x1 system | Discovered Olsen's Farthing: 90 experience gained
+- `sys` x1 system | Discovered Palemane Rock: 45 experience gained
+- `sys` x1 system | Discovered Ratchet: 105 experience gained
+- `sys` x1 system | Discovered Razor Hill: 29 experience gained
+- `sys` x1 system | Discovered Skull Rock: 85 experience gained
+- `sys` x1 system | Discovered The Crossroads: 105 experience gained
+- `sys` x1 system | Discovered The Dead Field: 90 experience gained
+- `sys` x1 system | Discovered The Merchant Coast: 85 experience gained
+- `sys` x1 system | Discovered Thorn Hill: 90 experience gained
+- `sys` x1 system | Discovered Thunder Bluff: 80 experience gained
+- `sys` x1 system | Discovered Valgan's Field: 90 experience gained
+- `sys` x1 system | Discovered Winterhoof Water Well: 55 experience gained
+- `sys` x1 system | Disrupt the Attacks completed.
+- `sys` x1 system | Hidden Enemies completed.
+- `sys` x1 system | Jade Samurai is already on that quest.
+- `sys` x1 system | Jade Samurai's attempt to share quest "Hidden Enemies" failed. You are already on that quest.
+- `sys` x1 system | Jade Samurai's attempt to share quest "Slaying the Beast" failed. You are already on that quest.
+- `sys` x1 system | Jade Samurai's attempt to share quest "Testing an Enemy's Strength" failed. You are already on that quest.
+- `sys` x1 system | Jov Ent has accepted your quest.
+- `sys` x1 system | Longwalker Malah completed.
+- `sys` x1 system | Mega Janne is already on that quest.
+- `sys` x1 system | Michael Garrett completed.
+- `sys` x1 system | Myrddin Conocht declines your group invitation.
+- `sys` x1 system | Mäster Ölbryggaren declines your group invitation.
+- `sys` x1 system | Parts and Pieces completed.
+- `sys` x1 system | Plainstrider Menace completed.
+- `sys` x1 system | Poison Water completed.
+- `sys` x1 system | Prove Your Worth completed.
+- `sys` x1 system | Przemo Tarczownik has accepted your quest.
+- `sys` x1 system | Quest accepted: A Frightened Request
+- `sys` x1 system | Quest accepted: A Lesson in Divinity
+- `sys` x1 system | Quest accepted: A Recipe For Death
+- `sys` x1 system | Quest accepted: A Task Unfinished
+- `sys` x1 system | Quest accepted: Arugal's Folly
+- `sys` x1 system | Quest accepted: Attack on Camp Narache
+- `sys` x1 system | Quest accepted: Border Crossings
+- `sys` x1 system | Quest accepted: Camping 101: Cooking
+- `sys` x1 system | Quest accepted: Camping 101: Herbalism
+- `sys` x1 system | Quest accepted: Camping 101: Mining
+- `sys` x1 system | Quest accepted: Chakuyak
+- `sys` x1 system | Quest accepted: Chen's Empty Keg
+- `sys` x1 system | Quest accepted: Conscript of the Horde
+- `sys` x1 system | Quest accepted: Crossroads Conscription
+- `sys` x1 system | Quest accepted: Dangers of the Windfury
+- `sys` x1 system | Quest accepted: Disrupt the Attacks
+- `sys` x1 system | Quest accepted: Dwarven Digging
+- `sys` x1 system | Quest accepted: Harpy Raiders
+- `sys` x1 system | Quest accepted: Hidden Enemies
+- `sys` x1 system | Quest accepted: Light's Justice
+- `sys` x1 system | Quest accepted: Longwalker Malah
+- `sys` x1 system | Quest accepted: Maps and Runes
+- `sys` x1 system | Quest accepted: Mazzranache
+- `sys` x1 system | Quest accepted: Michael Garrett
+- `sys` x1 system | Quest accepted: Miner's Fortune
+- `sys` x1 system | Quest accepted: Parts and Pieces
+- `sys` x1 system | Quest accepted: Plainstrider Menace
+- `sys` x1 system | Quest accepted: Poison Water
+- `sys` x1 system | Quest accepted: Prove Your Worth
+- `sys` x1 system | Quest accepted: Prowlers of the Barrens
+- `sys` x1 system | Quest accepted: Raptor Thieves
+- `sys` x1 system | Quest accepted: Return to Podrig
+- `sys` x1 system | Quest accepted: Return to Quinn
+- `sys` x1 system | Quest accepted: Return to Quinn (Again)
+- `sys` x1 system | Quest accepted: Ride to the Undercity
+- `sys` x1 system | Quest accepted: Rite of Vision
+- `sys` x1 system | Quest accepted: Rites of the Earthmother
+- `sys` x1 system | Quest accepted: Samophlange
+- `sys` x1 system | Quest accepted: Sample for Helbrim
+- `sys` x1 system | Quest accepted: Searching for the Lost Satchel
+- `sys` x1 system | Quest accepted: Sharing the Land
+- `sys` x1 system | Quest accepted: Slaying the Beast
+- `sys` x1 system | Quest accepted: Southsea Freebooters
+- `sys` x1 system | Quest accepted: Sparring Match
+- `sys` x1 system | Quest accepted: Speak with Renferrel
+- `sys` x1 system | Quest accepted: Stolen Booty
+- `sys` x1 system | Quest accepted: Supplies for the Crossroads
+- `sys` x1 system | Quest accepted: Supplying the Sepulcher
+- `sys` x1 system | Quest accepted: Swoop Hunting
+- `sys` x1 system | Quest accepted: Testing an Enemy's Strength
+- `sys` x1 system | Quest accepted: The Adventurer
+- `sys` x1 system | Quest accepted: The Dead Fields
+- `sys` x1 system | Quest accepted: The Disruption Ends
+- `sys` x1 system | Quest accepted: The Forgotten Pools
+- `sys` x1 system | Quest accepted: The Great Outdoors
+- `sys` x1 system | Quest accepted: The Longwalkers
+- `sys` x1 system | Quest accepted: The Missing Shipment
+- `sys` x1 system | Quest accepted: The Power to Destroy...
+- `sys` x1 system | Quest accepted: The Ravaged Caravan
+- `sys` x1 system | Quest accepted: The Zhevra
+- `sys` x1 system | Quest accepted: Thunderhorn Totem
+- `sys` x1 system | Quest accepted: WANTED: Baron Longshore
+- `sys` x1 system | Quest accepted: Wharfmaster Dizzywig
+- `sys` x1 system | Quest accepted: Wild Eyes
+- `sys` x1 system | Quest accepted: Winterhoof Cleansing
+- `sys` x1  | Quest accepted: Zinge's D

@@ -80,7 +80,7 @@
 "the plaguelands are an excellent place to strike against the scourge!":"سرزمین‌های طاعون‌زده جای عالی‌ای برای ضربه زدن به اسکورج است!",
 "the pleasant smoke of a campfire drifts in the air from somewhere nearby":"دود دل‌نشین آتش کمپ از جایی نزدیک در هوا پخش می‌شود.",
 "the portal will shift slightly, at this point if you cast a binding cantrip you will solidify it in place":"درگاه کمی جابه‌جا می‌شه؛ تو این لحظه اگه یه افسون مهارکننده بزنی، سر جاش ثابتش می‌کنی.",
-"the power of the emerald dream seeps out of nythus, increasing mana regeneration for all players by #%. haste is also increased by #%":"قدرت {{tm:Emerald Dream|رؤیای زمردی}} از نایتوس بیرون می‌تراود و {{tm:mana regeneration|بازیابی مانا}} همهٔ بازیکن‌ها را {0}٪ افزایش می‌دهد. هیست هم {1}٪ بیشتر می‌شود.",
+"the power of the emerald dream seeps out of nythus, increasing mana regeneration for all players by #%. haste is also increased by #%":"قدرت {{tm:Emerald Dream|رؤیای زمردی}} از نایتوس بیرون می‌تراود و {{tm:mana regeneration|بازیابی مانا}} همهٔ بازیکن‌ها را {0}% افزایش می‌دهد. هیست هم {1}% بیشتر می‌شود.",
 "the priest becomes surrounded with anti-magic energy. any successful spell cast against the priest will burn # of the attacker's mana, causing # shadow damage for each point of mana burned. lasts # sec":"{{tm:energy|انرژی}} ضدجادو روحانی را فرامی‌گیرد. هر {{tm:spell|اسپل}} موفقی که علیه روحانی اجرا شود، {0} {{tm:Mana|مانا}} از مهاجم می‌سوزاند و به‌ازای هر واحد {{tm:Mana|مانای}} سوخته، {1} {{tm:Shadow damage|آسیب سایه}} وارد می‌کند. اثر {2} ثانیه باقی می‌ماند.",
 "the remains of a clan should be honored, not trodden upon by demons":"بقایای یک قبیله را باید گرامی داشت، نه اینکه زیر پای اهریمنان لگدمال شود.",
 "the ring of the earth-friendly":"نیازمند جایگاه {{tm:friendly|دوستانه}} نزد حلقهٔ زمین",
@@ -146,7 +146,7 @@
 "throm-ka, shaman. my mood is poor this day, so please, unless you can help me, i would prefer to be alone":"ترام‌کا، شمن. امروز حال‌وحوصله ندارم، پس لطفاً اگر نمی‌توانی کمکم کنی، ترجیح می‌دهم تنها باشم.",
 "through knowledge, may we find salvation":"به یاری دانش، رستگاری را بیابیم.",
 "throws a distraction, attracting the attention of all nearby enemies and reducing their stealth detection as if they were # level lower for # sec. does not break stealth":"حواس‌پرتی‌ای ایجاد می‌کند که توجه همهٔ دشمنان نزدیک را جلب می‌کند و تشخیص {{tm:stealth|مخفی‌کاری‌شان}} را انگار {0} لِوِل پایین‌تر باشند، برای {1} ثانیه کاهش می‌دهد. {{tm:stealth|مخفی‌کاری}} را نمی‌شکند.",
-"time between attacks increased by #%":"فاصلهٔ بین حمله‌ها {0}٪ بیشتر شده است.",
+"time between attacks increased by #%":"فاصلهٔ بین حمله‌ها {0}% بیشتر شده است.",
 "time to die, druid":"وقت مردن است، $C.",
 "to die in battle is glorious! but, with what i teach you, maybe you not die so quickly, hm?":"مردن در نبرد افتخار است! ولی با چیزی که من یادت می‌دم، شاید به این زودی نمیری، هوم؟",
 "to maintain our link to the mainland, we have hippogryphs constantly flying between rut'theran village and darkshore":"برای حفظ پیوندمان با سرزمین اصلی، هیپوگریف‌ها همیشه میان {{zn:Rut'theran Village|روستای روتران}} و {{zn:Darkshore|دارک‌شور}} در پروازند.",
@@ -172,7 +172,7 @@
 "try not to draw too much attention, i'm waiting for the king to grant me audience. not that i mind waiting, i feel pretty safe around all these burly guards":"سعی کن زیاد جلب توجه نکنی، منتظرم شاه اجازهٔ دیدار بدهد. البته از انتظار بدم نمی‌آید، میان این‌همه نگهبان قلچماق احساس امنیت می‌کنم.",
 "try some of this cherry pie, it will put a smile on your face, ten miles wide":"یه تکه از این پای آلبالو بخور، لبخند ده مایلی رو صورتت می‌آره.",
 "trying to find out more about my predicament has been nearly impossible. the smuggler that hired us has vanished and anthion harmon, our mercenary company's leader, is dead":"پیدا کردن اطلاعات بیشتر دربارهٔ وضعیت من تقریباً غیرممکن بوده. قاچاقچی‌ای که ما را اجیر کرد ناپدید شده و آنتیون هارمون، رهبر گروه مزدور ما، مرده است.",
-"turns the shaman into a ghost wolf, increasing speed by #%":"شمن را به یک {{sp:Ghost Wolf|گرگ روح}} تبدیل می‌کند و سرعت را {0}٪ افزایش می‌دهد.",
+"turns the shaman into a ghost wolf, increasing speed by #%":"شمن را به یک {{sp:Ghost Wolf|گرگ روح}} تبدیل می‌کند و سرعت را {0}% افزایش می‌دهد.",
 "turns the shaman into a ghost wolf, increasing speed by #%. only useable outdoors":"{{cls:Shaman}} را به {{sp:Ghost Wolf}} تبدیل می‌کند و سرعت را {0}% افزایش می‌دهد. فقط در فضای باز قابل استفاده است.",
 "two wisps dance around the object, trailing a ribbon of light":"دو شبح نورانی دور این شیء می‌رقصند و نواری از نور پشت سرشان می‌ماند."
 }

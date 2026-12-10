@@ -1,0 +1,1 @@
+{"id": "0899-grep-classcode", "kind": "script", "why": "review of 0893/0894: do NPC talk templates fill $C and $R, or only quest texts (read-only)", "args": {"module": "src_grep", "args": {"grep": ["%$C", "%$R", "UnitClass", "UnitRace", "%$N"], "ctx": 2, "limit": 40}}}

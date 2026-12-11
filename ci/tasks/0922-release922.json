@@ -1,0 +1,8 @@
+{
+ "id": "0922-release922",
+ "kind": "release",
+ "why": "draft beta with the 0918+0919 translation batches from the 14 unfixed site reports",
+ "args": {
+  "notes": "Fixed\n- 129 new Persian rows from 14 unfixed site reports (Dec 2025): 37 names and tooltip lines (Blackthorne NPCs, Rallying Cry of the Dragonslayer, Aviana's Blessing, Astral Recall, vendor discount lines, Mark of the Wild) and 92 NPC dialogue and say lines.\n- Marvon Rivetseeker's Ratchet line now uses the data's spelling.\n- Tooltip percent signs normalized to the data's % style.\nStill English\n- Quest texts that still need quest ids, quest objective lines, some system/alert lines not yet in Lua, and other-addon (ForeverAuras) lines.\n- One player report about the interface changing in combat was set aside and is not in this build."
+ }
+}

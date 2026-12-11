@@ -146,6 +146,11 @@ local ROWS = {
     -- 1.2.2 (report 884, 10 Dec)
     { "You have joined the queue for Arathi Basin.", "وارد صف حوضهٔ آراتی شدی." },
     { "You have joined the queue for %s.", "وارد صف {1} شدی." },
+    -- 1.2.2 (round 2 sys, 11 Dec)
+    { "%s has completed that quest.", "{1} آن مأموریت را تکمیل کرد." },
+    { "%s is busy.", "{1} مشغول است." },
+    { "%s has declined your quest.", "{1} مأموریتت را رد کرد." },
+    { "[SERVER] Shutdown in %s", "سرور {1} دیگر خاموش می~شود." },
     -- 1.2.2 (site reports 9-10 Dec)
     { "Discovered %s: %d experience gained", "{1} کشف شد: {2} تجربه گرفتی" },
     { "Experience gained: %d.", "تجربه گرفتی: {1}." },

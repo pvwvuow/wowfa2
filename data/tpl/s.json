@@ -68,6 +68,7 @@
 "stamina increased by #":"{{tm:Stamina|استقامت}} {0} واحد افزایش یافته است.",
 "stamina reduced by #":"استقامت {0} واحد کم شده است.",
 "stand at attention, soldier! winky! sound off!":"خبردار، سرباز! وینکی! صدایت را بشنوم!",
+"still no sign of the final shipment of explosives":"هنوز هیچ خبری از آخرین محموله‌ی مواد منفجره نیست.",
 "stings the target, causing # nature damage over # sec. only one sting per hunter can be active on any one target":"به هدف نیش می‌زند و طی {1} ثانیه {0} {{tm:Nature damage|آسیب طبیعت}} وارد می‌کند. هر {{cls:Hunter}} فقط می‌تواند یک نیش را روی هر هدف فعال داشته باشد.",
 "stings the target, draining # mana over # sec. only one sting per hunter can be active on any one target":"به هدف نیش می‌زند و طی {1} ثانیه {0} {{tm:mana|مانا}} از او تخلیه می‌کند. هر {{cls:Hunter}} فقط می‌تواند یک نیش را روی هر هدف فعال داشته باشد.",
 "stings the target, reducing the target's chance to hit with attacks by #% for # min. only one sting per hunter can be active on any one target":"به هدف نیش می‌زند و شانس اصابت حمله‌های او را به مدت {1} دقیقه {0}% کم می‌کند. فقط یک نیش از هر {{cls:Hunter}} می‌تواند هم‌زمان روی یک هدف فعال باشد.",

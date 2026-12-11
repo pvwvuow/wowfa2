@@ -1,0 +1,112 @@
+## task 0919-tr-dlg-say (script)
+
+**GREEN**
+
+
+### Names
+
+
+### Templates
+
+- ok: tpl: if it's broke, slagtree can fix it! -> اگر خراب شده، اسلگ‌تری درستش می‌کند!
+- ok: tpl: i know, i know, i'm out here in the middle of nowhere! my home is actually in ratchet, but after crashing my zeppelin here, i thought i might as well start the research i came here to do! -> می‌دانم، می‌دانم، من این‌جا وسط ناکجا آباد هستم! خانه‌ام در واقع در Ratchet است، اما بعد از این‌که زپلینم این‌جا سقوط کرد، فکر کردم بهتر است همان تحقیقی را که برایش آمده بودم شروع کنم!
+- ok: tpl: welcome to revantusk village, stranger. i am primal torntusk, leader of the revantusk trolls -> به روستای روانتاسک خوش آمدی، غریبه. من پریمال تورنتاسک هستم، رهبر ترول‌های روانتاسک.
+- ok: tpl: fishing is just so pleasant, mon. you know? i owe my state of bliss to my mentor, the greatest angler in the whole world - nat pagle. have you heard of him, mon? if you be looking for enlightenment, nat pagle be the one who gonna show you the way -> ماهیگیری واقعاً خیلی لذت‌بخش است، رفیق. می‌دانی؟ این حال خوش را مدیون استادم هستم، بزرگ‌ترین ماهیگیر تمام دنیا، نت پیگل. اسمش را شنیده‌ای، رفیق؟ اگر دنبال روشنایی و معرفت هستی، نت پیگل همان کسی است که راه را به تو نشان می‌دهد.
+- ok: tpl: if it isn't my--i mean, my follower's underwing! what can the 'queen of corvids' do for you, hmm? -> اگر این زیر بال مرید من نیست... منظورم...! «ملکه‌ی کلاغ‌ها» چه کاری می‌تواند برایت بکند، هوم؟
+- ok: tpl: there is something you wish to discuss, shaman... come, sit by me -> چیزی هست که می‌خواهی درباره‌اش صحبت کنی، $C... بیا، کنار من بنشین.
+- ok: tpl: we are but so close to developing the new plague that our dark lady desires with such fervor -> ما به ساخت طاعون جدید که بانوی تاریکی با چنین اشتیاقی خواهان آن است، بسیار نزدیک شده‌ایم.
+- ok: tpl: do not try to force your will upon the leather. rather, let its natural tendencies dictate what form and function it will take. this is not a battle to be won. work with the leather, not against it -> سعی نکن اراده‌ات را به چرم تحمیل کنی. بگذار گرایش طبیعی خودش تعیین کند چه شکل و کاری به خود بگیرد. این نبردی نیست که باید در آن پیروز شد. با چرم کار کن، نه علیه آن.
+- ok: tpl: mystical goods and commodities is my business, stranger -> کالاهای رازآلود و اجناس عجیب کار من است، غریبه.
+- ok: tpl: jobs/lost & found/wanted: -> کارها / گمشده‌ها و پیدا شده‌ها / تحت تعقیب:
+- ok: tpl: lard keep peace here. lard also sell fish. want fish? -> لارد این‌جا صلح را نگه می‌دارد. لارد ماهی هم می‌فروشد. ماهی می‌خواهی؟
+- ok: tpl: all of kalimdor gazes upon the peaks of hyjal. with our guiding hands, we must ensure nature has these pristine snow-packed mountains to drink from for our future, as well -> همه‌ی کالیمدور به قله‌های هایجال خیره شده است. با راهنمایی ما، باید کاری کنیم که طبیعت برای آینده نیز از این کوه‌های بکر و پوشیده از برف بنوشد.
+- ok: tpl: greetings, druid. i can show youhow to weave magic about yourself to change the appearance of your equipment, if you so desire. do you wish to utilize my services? -> سلام، $C. اگر بخواهی می‌توانم به تو نشان دهم چطور جادو را دور خودت ببافی تا ظاهر تجهیزاتت را تغییر دهی. آیا می‌خواهی از خدمات من استفاده کنی؟
+- ok: tpl: greetings, shaman. though time and drink have dulled my outer senses, my inner eyes remain strong -> سلام، $C. هرچند زمان و نوشیدنی حس‌های ظاهری‌ام را کند کرده است، چشم‌های درونی‌ام هنوز قوی هستند.
+- ok: tpl: i've got all the cooking supplies you'll ever need, mon! -> هر وسیله‌ی آشپزی‌ای که بخواهی دارم، رفیق!
+- ok: tpl: interested in my fellows, hmm? who would you like to know more about, dirtwalker? -> به همراهانم علاقه داری، هوم؟ دوست داری درباره‌ی کدام‌یک بیشتر بدانی، زمینی؟
+- ok: tpl: the guards of theramore are the finest group of alliance soldiers based in kalimdor. it is our duty to uphold the laws of the alliance even so far away from our homes -> نگهبانان ترامور بهترین گروه سربازان آلیانس در کالیمدور هستند. وظیفه‌ی ماست که قوانین آلیانس را پاس بداریم، حتی این‌قدر دور از خانه‌هایمان.
+- ok: tpl: this is an exotic sample of flora, unseen in other parts of teldrassil -> این نمونه‌ای نادر از گیاهان است که در هیچ جای دیگر تلدراسیل دیده نمی‌شود.
+- ok: tpl: get the key and unlock these chains! hitah'ya the keeper holds it... back of cave.. -> کلید را بگیر و این زنجیرها را باز کن! هیتاهیا نگهبان آن را دارد... ته غار...
+- ok: tpl: the flow of magic is unpredictable and chaotic, of late. what, i wonder, could be the cause of this? -> جریان جادو این اواخر غیرقابل‌پیش‌بینی و آشفته شده است. نمی‌دانم علت آن چه می‌تواند باشد؟
+- ok: tpl: can't you see i'm fishing here! -> نمی‌بینی دارم این‌جا ماهی می‌گیرم!
+- ok: tpl: honor is all we have left when there's blood already on the battlefield -> وقتی خون روی میدان جنگ ریخته است، شرافت تنها چیزی است که برایمان مانده است.
+- ok: tpl: it is my honor to provide for adventurers, for they are heroes in the making -> افتخار من است که به ماجراجویان خدمت کنم، چرا که آنان قهرمانان آینده هستند.
+- ok: tpl: the creation of teldrassil was a grand achievement, but now the world must shift to regain its balance -> آفرینش تلدراسیل دستاوردی بزرگ بود، اما حالا جهان باید تغییر کند تا تعادلش را باز یابد.
+- ok: tpl: this spirit hovers over its fallen body. its ghostly eyes pierce through you as it gazes beyond.. -> این روح بر فراز پیکر افتاده‌اش شناور است. چشمان شبح‌وارش در حالی که به دوردست خیره شده است، در تو نفوذ می‌کند...
+- ok: tpl: welcome, my sister. if you are here to train, then i would be delighted to train you. we are the preservers of the balance, now and forever, as malfurion lies in the dreaming. never forget this -> خوش آمدی، خواهرم. اگر برای آموزش آمده‌ای، با کمال میل به تو آموزش می‌دهم. ما نگهبانان تعادل هستیم، اکنون و برای همیشه، در حالی که مالفوریون در رؤیا آرمیده است. هرگز این را فراموش نکن.
+- ok: tpl: da spirits be strong wit you, mon. what kin dis troll do for ya? -> ارواح حسابی هوایت را دارند، رفیق. این ترول چه کاری می‌تواند برایت بکند؟
+- ok: tpl: first drink's on me! the coin to pay for it, that is. on my hand. from you -> نوشیدنی اول با من است! منظورم سکه‌ی آن است. از دست من. از جیب تو.
+- ok: tpl: i love a good challenge; don't you? aye, of course ye do. an' that's why you're about to do exactly what i say -> من عاشق یک چالش خوب هستم؛ تو چطور؟ آره، معلوم است که هستی. و به همین دلیل است که قرار است دقیقاً همان کاری را بکنی که می‌گویم.
+- ok: tpl: i, arynia cloudsbreak, have been tasked with protecting the sanctity of the oracle grove -> من، آرینیا کلاودزبرک، مأمور حفاظت از حرمت بیشه‌ی اوراکل شده‌ام.
+- ok: tpl: let me break down a little math for you: "goblin" plus "engineering" equals know how, baby. anyone who tells you otherwise simply doesn't know how to add -> بگذار یک حساب کوچک برایت باز کنم: «گابلین» به‌علاوه‌ی «مهندسی» برابر است با «بلد بودن»، عزیزم. هر کس جز این به تو بگوید، اصلاً بلد نیست جمع بزند.
+- ok: tpl: many of the supplies that tradesmen need can be found in the world. for those that cannot, i provide a limited selection for fair price -> بسیاری از لوازمی که بازرگانان نیاز دارند در جهان پیدا می‌شود. برای آن‌هایی که پیدا نمی‌شود، من مجموعه‌ای محدود به قیمت منصفانه ارائه می‌دهم.
+- ok: tpl: of all the wondrous places within darnassus, which would you have me direct you to? -> از میان همه‌ی مکان‌های شگفت‌انگیز دارناسوس، به کدام‌یک می‌خواهی راهنمایی‌ات کنم؟
+- ok: tpl: oy! you here for a game of knuckles? -> هی! برای بازی مشت آمده‌ای؟
+- ok: tpl: there's nothing i can teach you, other than maybe a better eye for color and detail. talk to simon tanner over there; he knows a lot of advanced techniques for working with leather -> چیزی نیست که بتوانم به تو یاد دهم، جز شاید چشمی بهتر برای رنگ و جزئیات. با سایمون تنر آن‌جا صحبت کن؛ او تکنیک‌های پیشرفته‌ی زیادی برای کار با چرم می‌داند.
+- ok: tpl: with your help, i've gathered the remnants of my will to reflect on our final moments. a massive frost wyrm descended from a dark cloud looming above the battlefield and was poised to block our only escape path up the mountain -> با کمک تو، بقایای اراده‌ام را جمع کرده‌ام تا لحظات پایانی‌مان را مرور کنم. یک ویورم یخی عظیم از ابر تاریکی که بر فراز میدان جنگ سایه افکنده بود فرود آمد و آماده بود تنها راه فرارمان به بالای کوه را ببندد.
+- ok: tpl: you have advanced beyond my skill to teach you. journey now to aerie peak in the hinterlands and speak with the dwarf drakk stonehand. his work is magnificent, far better than my own -> تو از مهارت من برای آموزش فراتر رفته‌ای. حالا به ایری پیک در هینترلندز سفر کن و با دورف، دراک استون‌هند، صحبت کن. کار او فوق‌العاده است، خیلی بهتر از کار من.
+- ok: tpl: brewmeister bilger brews only the best brew! woohoo! -> بریومایستر بیلگر فقط بهترین نوشیدنی را می‌سازد! هورا!
+- ok: tpl: don't listen to the hearts of the world - the answer lies within. you know the truth -> به قلب‌های جهان گوش نده، پاسخ در درون توست. تو حقیقت را می‌دانی.
+- ok: tpl: elune be with you, druid -> الون همراهت باشد، $C.
+- ok: tpl: elune's secrets are many, but they are not to be shared with just anyone -> رازهای الون بسیار است، اما قرار نیست با هر کسی در میان گذاشته شود.
+- ok: tpl: greetings, traveler. if you are looking to procure supplies from the guardians of hyjal, either myself or aisarra should be able to assist. she can provide tradeskill plans to those who have proven themselves worthy, while i offer other goods that do not require a crafter's expertise -> سلام، مسافر. اگر دنبال تهیه‌ی لوازم از نگهبانان هایجال هستی، من یا آیسارا باید بتوانیم کمکت کنیم. او می‌تواند طرح‌های حرفه‌ای را به کسانی بدهد که شایستگی‌شان را ثابت کرده‌اند، و من کالاهای دیگری ارائه می‌دهم که به مهارت صنعتگری نیاز ندارد.
+- ok: tpl: greetings, young hunter -> سلام، $C جوان.
+- ok: tpl: hello there! i've got the finest leathers this side of stormwind. interested? -> سلام! بهترین چرم‌ها را این طرف استورمویند دارم. علاقه داری؟
+- ok: tpl: i do not see the warrior's spirit within you, child. i have no teachings which would benefit a druid such as yourself -> روح جنگجو را در تو نمی‌بینم، فرزندم. هیچ آموزشی ندارم که برای درویدی مثل تو سودمند باشد.
+- ok: tpl: i'm afraid ye would not survive long in alterac valley, druid. come back and see us when you have a few more seasons under your belt -> می‌ترسم در دره‌ی آلتراک زیاد دوام نیاوری، $C. وقتی چند فصل تجربه بیشتر به دست آوردی برگرد و ما را ببین.
+- ok: tpl: if you are here for further training, you have overestimated my abilities. have a word with telonis over there; he can help you -> اگر برای آموزش بیشتر آمده‌ای، توانایی‌های من را بیش از حد برآورد کرده‌ای. با تلونیس آن‌جا صحبت کن؛ او می‌تواند کمکت کند.
+- ok: tpl: oh my, this is quite historical. a monumental find. but these wretched beasts! merrin seems to be handling the situation quite well. now if i could just piece together this complicated puzzle. . .  -> وای، این بسیار تاریخی است. کشفی بزرگ. اما این جانوران نفرت‌انگیز! به نظر می‌رسد مرین اوضاع را خیلی خوب مدیریت می‌کند. حالا اگر بتوانم این معمای پیچیده را کنار هم بچینم...
+- ok: tpl: we at refuge pointe hold one of the few remaining patches of stromgarde territory in the arathi highlands. and we're losing ground... if you have words for me, then i hope they are good tidings -> ما در رفیوج پوینت یکی از معدود تکه‌های باقی‌مانده از سرزمین استروم‌گارد در بلندی‌های آراثی را نگه داشته‌ایم. و داریم زمین را از دست می‌دهیم... اگر حرفی برای من داری، امیدوارم خبرهای خوبی باشد.
+- ok: tpl: well, hello there. you seem like you wouldn't be opposed to making some coin, hm? i can tell from the look in your eyes. i am mogul kebok, overseer of operations in azeroth, and if it is riches you seek, perhaps i can make arrangements -> خب، سلام. به نظر می‌رسد با پول درآوردن مخالف نیستی، هوم؟ از نگاهت معلوم است. من مغول کبوک هستم، ناظر عملیات در آزروث، و اگر دنبال ثروت هستی، شاید بتوانم ترتیبی بدهم.
+- ok: tpl: what what?!? we all have profit to make... and we won't do it by standing idle -> چی چی؟!؟ همه‌مان سودی برای به دست آوردن داریم... و با ایستادن بیکار به دست نمی‌آید.
+- ok: tpl: %s blood sprays into the air! -> خون $N به هوا می‌پاشد!
+- ok: tpl: aaaaahhh! so close to escaping -> آاااه! خیلی نزدیک بود فرار کنم.
+- ok: tpl: %s sniffs at the ground.. -> $N زمین را بو می‌کند...
+- ok: tpl: %s is splashed by the blood and becomes irradiated! -> خون به $N می‌پاشد و او دچار تشعشع می‌شود!
+- ok: tpl: %s will be armed in # sec! -> $N تا {0} ثانیه‌ی دیگر مسلح می‌شود!
+- ok: tpl: no gnome will be left behind -> هیچ نومی جا نمی‌ماند.
+- ok: tpl: *clang!* the loud bang from the wrench against the drum rings across the valley -> *کلنگ!* صدای بلند برخورد آچار با طبل در سراسر دره می‌پیچد.
+- ok: tpl: fire in the hole! -> آتش در سوراخ!
+- ok: tpl: have you heard the one about the ogre, the goblin, and the pirate? -> داستان اوگر، گابلین و دزد دریایی را شنیده‌ای؟
+- ok: tpl: i'm glad the commotions died down some around here. the last thing this place needs is another brawl -> خوشحالم که سر و صداها این دور و برها کمی فروکش کرده است. آخرین چیزی که این‌جا لازم دارد یک دعوای دیگر است.
+- ok: tpl: my talons will shred your puny body, night elf -> چنگال‌هایم بدن نحیف تو را پاره‌پاره می‌کنند، الف شب.
+- ok: tpl: no! you can't take my power! -> نه! نمی‌توانی قدرتم را بگیری!
+- ok: tpl: rin'ji is being attacked! -> به رینجی حمله شده است!
+- ok: tpl: rin'ji is free! -> رینجی آزاد شد!
+- ok: tpl: still no sign of the final shipment of explosives -> هنوز هیچ خبری از آخرین محموله‌ی مواد منفجره نیست.
+- ok: tpl: the troggs...they never stop coming. die trogg! die! -> تراگ‌ها... هیچ‌وقت دست از آمدن برنمی‌دارند. بمیر تراگ! بمیر!
+- ok: tpl: warning! warning! intruder alert! intruder alert! -> هشدار! هشدار! مزاحم وارد شده است! مزاحم وارد شده است!
+- ok: tpl: you find it, you keep it! don't tell no one that rin'ji talked to you! -> پیداش کنی مال خودت است! به هیچ‌کس نگو که رینجی با تو حرف زده است!
+- ok: tpl: %s growls in acknowledgement before straightening and making her way off into the forest -> $N با غرشی موافقت می‌کند، سپس راست می‌ایستد و به دل جنگل می‌رود.
+- ok: tpl: %s is now armed! -> $N حالا مسلح است!
+- ok: tpl: %s nervously crawls from the crate -> $N با نگرانی از جعبه بیرون می‌خزد.
+- ok: tpl: %s places the scroll on the table, and reads.. -> $N طومار را روی میز می‌گذارد و می‌خواند...
+- ok: tpl: %s pokes the skittish rabbit -> $N خرگوش ترسو را با انگشت می‌زند.
+- ok: tpl: ...too quiet -> ...خیلی ساکت است.
+- ok: tpl: # sec to blast! stand back!!! -> {0} ثانیه تا انفجار! عقب بایستید!!!
+- ok: tpl: # sec until detonation!!!!! -> {0} ثانیه تا انفجار!!!!!
+- ok: tpl: a foul trogg if ever i saw one. die! -> اگر تراگ پلیدی دیده باشم، همین است. بمیر!
+- ok: tpl: a grinning face from ear to ear.. -> لبخندی از این گوش تا آن گوش...
+- ok: tpl: a rustling in the thicket is followed by a loud screeching roar -> خش‌خش بوته‌ها با غرشی بلند و گوش‌خراش همراه می‌شود.
+- ok: tpl: another fool falls for the trap! -> احمق دیگری در تله افتاد!
+- ok: tpl: archival process suspended. initializing stabilization protocol -> فرایند بایگانی متوقف شد. پروتکل تثبیت در حال آغاز است.
+- ok: tpl: behold the might of the alliance! the dread lady, onyxia, hangs from the arches of stormwind! let the rallying cry of the dragon slayer lift your spirits! -> قدرت آلیانس را ببینید! بانوی مخوف، اونیکسیا، از طاق‌های استورمویند آویزان است! بگذارید فریاد حماسی اژدهاسلا روحیه‌تان را بالا ببرد!
+- ok: tpl: $n name's bilgewhizzle, and i am the chief engineer of the gadgetzan water company. what can i assist you with? -> اسمم بیلج‌ویزل است و من مهندس ارشد شرکت آب گجتزان هستم. چطور می‌توانم کمکت کنم؟
+- CONFLICT tpl $n humans claimed much of the dustwallow marsh for themselves, but the stonemaul clan, with our help, has been able to push them back has انسان‌ها بخش بزرگی از مرداب داست‌والو رو برای خودشون برداشتن، ولی قبیلهٔ استون‌مال با کمک ما تونسته عقبشون برونه. (given انسان‌ها بخش زیادی از مرداب داست‌ولو را برای خودشان گرفتند، اما قبیله‌ی استون‌مال با کمک ما توانسته است آن‌ها را عقب براند.), not changed
+- ok: tpl: first drink's on me! $n coin to pay for it, that is. on my hand. from you -> نوشیدنی اول با من است! منظورم سکه‌ی آن است. از دست من. از جیب تو.
+- ok: tpl: it is good to see you again, doctor $n. i have been following your progress and i dare say that it is time you learned some of the more advanced bandaging techniques. return to me from time to time, as your skill advances, and i shall teach you all that i know -> خوب است که دوباره می‌بینمت، دکتر $N. پیشرفتت را دنبال کرده‌ام و باید بگویم وقتش رسیده که تکنیک‌های پیشرفته‌تر باندپیچی را یاد بگیری. هر از گاهی که مهارتت پیشرفت کرد پیش من برگرد تا هر چه می‌دانم به تو یاد دهم.
+- CONFLICT tpl listen to the stories of an elder. $n. i have many to speak of.. has به قصه‌های یک ریش‌سفید گوش بده، $N. قصه‌های زیادی برای گفتن دارم... (given به داستان‌های یک پیر گوش بده، $N. حرف‌های زیادی برای گفتن دارم...), not changed
+- ok: tpl: well, if it isn't $n! it's good to see you again; i cannot express my gratitude enough at the help that you've given me and my invention work to date. what can i do for you today? -> خب، مگر تو نیستی، $N! خوب است که دوباره می‌بینمت؛ نمی‌توانم به اندازه‌ی کافی از کمکی که تا امروز به من و کار اختراعم کرده‌ای سپاسگزار باشم. امروز چه کاری می‌توانم برایت بکنم؟
+- ok: tpl: $n earth keeps many secrets, shaman; it is our duty to ensure that those that must remain a secret for the good of all stays as such -> زمین رازهای بسیاری را نگه می‌دارد، $C؛ وظیفه‌ی ماست که مطمئن شویم رازهایی که باید برای خیر همگان پنهان بمانند، پنهان می‌مانند.
+- CONFLICT tpl honor your heroes! on this day, they have dealt a great blow against one of our most hated enemies! $n false warchief, rend blackhand, has fallen! has قهرمانان خود را گرامی بدارید! امروز ضربهٔ بزرگی به یکی از منفورترین دشمنان ما زدند! سردار جنگ دروغین، رند بلک‌هند، سقوط کرد! (given به قهرمانان خود احترام بگذارید! در این روز، آن‌ها ضربه‌ی بزرگی به یکی از منفورترین دشمنان ما زده‌اند! وارچیف دروغین، رند بلک‌هند، سقوط کرد!), not changed
+- ok: tpl: attack, my sisters! $n troll must not escape! -> حمله کنید، خواهرانم! ترول نباید فرار کند!
+- CONFLICT tpl war is upon us, $n. it's time for every member of the horde to answer the call and join the fight against the cowardly alliance has جنگ سر رسیده، $N. وقتش رسیده هر عضو هورد به این ندا پاسخ دهد و به نبرد با اتحاد ترسو بپیوندد. (given جنگ در راه است، $N. وقت آن است که هر عضو هورد به ندا پاسخ دهد و به نبرد با آلیانس ترسو بپیوندد.), not changed
+- CONFLICT tpl this is a dangerous place, $n. be careful around here has این‌جا جای خطرناکی است، $N. این دوروبر مراقب باش. (given این‌جا جای خطرناکی است، $N. این دور و برها مراقب باش.), not changed
+- CONFLICT tpl listen carefully, $n, for i have much knowledge to impart has خوب گوش کن، $N، که دانش زیادی برای گفتن دارم. (given با دقت گوش بده، $N، چون دانش زیادی برای انتقال دارم.), not changed
+- CONFLICT tpl have you seen the befouled water elementals in our lake, $n? it is a sorry sight, but i do not know where they are coming from. your name has been mentioned in conversations past, perhaps you could help me with this problem. the first thing we must learn is who is in control of these elementals has المنتال‌های آبِ آلودهٔ دریاچه‌مان را دیده‌ای، $N؟ منظرهٔ غم‌انگیزی است، ولی نمی‌دانم از کجا می‌آیند. اسمت در گفتگوهای قبلی آمده، شاید بتوانی در این مشکل کمکم کنی. اول باید بفهمیم چه کسی این المنتال‌ها را کنترل می‌کند. (given آیا المنتال‌های آبی آلوده در دریاچه‌مان را دیده‌ای، $N؟ منظره‌ی تأسف‌باری است، اما نمی‌دانم از کجا می‌آیند. نام تو در گفتگوهای گذشته ذکر شده است، شاید بتوانی در این مشکل به من کمک کنی. اولین چیزی که باید بفهمیم این است که چه کسی این المنتال‌ها را کنترل می‌کند.), not changed
+- CONFLICT tpl i have sensed your coming for quite some time, $n. it was written in the pattern of the stars has مدت زیادی است آمدنت را حس کرده‌ام، $N. در نقش ستاره‌ها نوشته شده بود. (given مدت زیادی است که آمدنت را حس کرده‌ام، $N. در نقش ستارگان نوشته شده بود.), not changed
+- ok: tpl: well met, $n. it is good to see that druids like yourself are taking an active part in protecting the groves -> خوشحالم که می‌بینمت، $N. خوب است که می‌بینم درویدهایی مثل تو نقش فعالی در حفاظت از بیشه‌ها دارند.
+- ok: tpl: hello, $n. if you'd like to learn a thing or two about cooking, please visit me at any time -> سلام، $N. اگر دوست داری یکی دو چیز درباره‌ی آشپزی یاد بگیری، هر وقت خواستی به من سر بزن.
+- ok: tpl: thank you again, $n. this rare earth will be very helpful in my experiments -> دوباره ممنونم، $N. این خاک نادر در آزمایش‌هایم خیلی به کار می‌آید.
+- ok: 92 entries added
+- ok: ledger: {'dlg': 65}

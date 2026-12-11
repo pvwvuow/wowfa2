@@ -10,6 +10,7 @@
 "can you not sense the anguish of the earth mother for her lost children, the undead? speak quickly, $n. every second costs me dearly. we must help them find their way back to her!":"رنج مادر زمین را برای فرزندان گمشده‌اش، آن‌دیدها، حس نمی‌کنی؟ زود حرفت را بزن، $N. هر ثانیه برایم گران تمام می‌شود. باید کمکشان کنیم راه بازگشت به آغوش او را پیدا کنند!",
 "can't cast healing or curing spells":"نمی‌توانید {{tm:spell|اسپل‌های}} {{tm:healing|شفابخش}} یا درمانی بزنید.",
 "can't help you. you know more about potions than i do. besides, i have pots to watch. talk to yelmak over there. he knows a lot about potions":"نمی‌توانم کمکت کنم. تو از من بیشتر از معجون سر درمی‌آوری. تازه، باید حواسم به دیگ‌ها باشد. با یلمک آن‌جا حرف بزن. او از معجون خیلی سر درمی‌آورد.",
+"can't you see i'm fishing here!":"نمی‌بینی دارم این‌جا ماهی می‌گیرم!",
 "cannibalize # of your own health over # sec to gain # mana":"{0} واحد از {{tm:Health|سلامتی}} خودت را طی {1} ثانیه مصرف می‌کنی تا {2} {{tm:Mana|مانا}} به دست آوری.",
 "cannot be cast while forbearance is active":"وقتی اثر پرهیز فعال است، نمی‌توان این {{tm:spell|اسپل}} را اجرا کرد.",
 "cannot benefit from power word: shield":"نمی‌تواند از {{sp:Power Word: Shield}} بهره ببرد.",

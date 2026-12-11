@@ -1,4 +1,5 @@
 {
+"da spirits be strong wit you, mon. what kin dis troll do for ya?":"ارواح حسابی هوایت را دارند، رفیق. این ترول چه کاری می‌تواند برایت بکند؟",
 "dabba. these shells tell me much, but i fear many more questions are now raised..":"دابا. این لاک‌ها چیزهای زیادی به من می‌گویند، اما می‌ترسم حالا سؤال‌های خیلی بیشتری پیش آمده باشد...",
 "damage caused by holy shield causes #% additional threat":"{{tm:Damage|آسیب}} {{sp:Holy Shield}} {0}% {{tm:threat|تهدید}} اضافه ایجاد می‌کند.",
 "damage dealt versus beasts increased by #%":"آسیب واردشده به {{tm:Beasts|جانوران}} {0}% بیشتر می‌شود.",
@@ -51,6 +52,7 @@
 "do not force my hand, children! i shall use your hides to line my boots":"مجبورم نکنید، بچه‌ها! پوستتان را آستر چکمه‌هایم می‌کنم.",
 "do not push me, or i will impale you on my horns!":"هلم نده، وگرنه با شاخ‌هایم سوراخت می‌کنم!",
 "do not trouble me, mundane one!":"مزاحمم نشو، ای موجود پیش‌پاافتاده!",
+"do not try to force your will upon the leather. rather, let its natural tendencies dictate what form and function it will take. this is not a battle to be won. work with the leather, not against it":"سعی نکن اراده‌ات را به چرم تحمیل کنی. بگذار گرایش طبیعی خودش تعیین کند چه شکل و کاری به خود بگیرد. این نبردی نیست که باید در آن پیروز شد. با چرم کار کن، نه علیه آن.",
 "do not waste my time. what is it you want?":"وقتم را تلف نکن. چه می‌خواهی؟",
 "do you mock me while i am unable to defend myself, bound to this ball of iron?":"حالا که به این گوی آهنی بسته شده‌ام و نمی‌توانم از خودم دفاع کنم، مسخره‌ام می‌کنی؟",
 "dodge chance increased by #% and movement speed increased by #%. night elf rogues and druids are harder to detect in stealth as if they were # level higher":"شانس {{tm:dodge|جاخالی}} {0}% و سرعت حرکت {1}% افزایش می‌یابد. راهزن‌ها و دروئیدهای نایت‌الف در حالت مخفی‌کاری سخت‌تر دیده می‌شوند، انگار {2} سطح بالاتر باشند.",
@@ -59,6 +61,7 @@
 "don't get too close, $n. i'm liable to fumble and bash your brains open with the face of my hammer":"زیادی نزدیک نشو، $n. ممکنه دستم بلغزه و با سر پتکم مغزت رو داغون کنم.",
 "don't hurt betsy, you meanie!":"به بتسی آسیب نزن، آدم بد!",
 "don't let the humans in the bazaar fool ye lass, with the subway those gnomes built it's easier than ye might think to transport goods from ironforge. if they try to tack on import fees just tell them yer gonna buy yer gear from me":"نگذار آدم‌های بازار گولت بزنند، دختر. با آن قطار زیرزمینی که گنوم‌ها ساخته‌اند، آوردن جنس از {{zn:Ironforge}} از آنچه فکر می‌کنی آسان‌تر است. اگر خواستند عوارض واردات رویش بکشند، فقط بگو وسایلت را از من می‌خری.",
+"don't listen to the hearts of the world - the answer lies within. you know the truth":"به قلب‌های جهان گوش نده، پاسخ در درون توست. تو حقیقت را می‌دانی.",
 "don't waste my time. i have research projects older than you. go talk to doctor martin felben in the apothecarium of the undercity. he's a forsaken who can probably manage to teach you the basics":"وقتم را تلف نکن. پروژه‌های پژوهشی من از تو قدیمی‌ترند. برو با {{npc:Doctor Martin Felben}} در آپوتکاریوم {{zn:Undercity}} حرف بزن. او یک فورسیکن است و احتمالاً از پس یاد دادن اصول کار به تو برمی‌آید.",
 "don't worry, this'll be quick! there's a path down the hill right here. i just need you to keep the path clear":"نگران نباش، زود تمام می‌شود! همین‌جا یک راه به پایین تپه هست. فقط باید راه را برایم باز نگه داری.",
 "down goes frazier! down goes frazier! down goes...huh? that wasn't frazier?":"فریزر زمین خورد! فریزر زمین خورد! زمین خو... هان؟ این که فریزر نبود؟",

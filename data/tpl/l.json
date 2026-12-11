@@ -1,5 +1,6 @@
 {
 "lacerates the enemy target, making them bleed for # damage over # sec plus #% weapon damage per existing application of lacerate on the target. causes a high amount of threat. this effect stacks up to # times on the same target":"هدف دشمن را پاره می‌کند و باعث {{tm:bleed|خونریزی}} می‌شود که طی {1} ثانیه {0} {{tm:damage|آسیب}} وارد می‌کند، به‌علاوهٔ {2}% {{tm:weapon damage|آسیب سلاح}} به‌ازای هر {{sp:Lacerate}} موجود روی هدف. مقدار زیادی {{tm:threat|تهدید}} ایجاد می‌کند. این اثر تا {3} بار روی یک هدف {{tm:stack|استک}} می‌شود.",
+"lard keep peace here. lard also sell fish. want fish?":"لارد این‌جا صلح را نگه می‌دارد. لارد ماهی هم می‌فروشد. ماهی می‌خواهی؟",
 "lasts # hr":"{0} ساعت دوام دارد.",
 "lasts # min":"{0} دقیقه دوام دارد.",
 "lasts # sec":"{0} ثانیه دوام دارد.",
@@ -11,6 +12,7 @@
 "leave at once, stranger! i have no business with you":"همین حالا برو، غریبه! با تو کاری ندارم.",
 "lemme tell ya, kid. it ain't easy bein' a wharfmaster. if you heard all the logistics involved in gettin' something as simple as a crate of apples shipped across the sea, it'd make your head spin":"بذار بهت بگم، جوون. وارف‌مستر بودن کار ساده‌ای نیست. اگه می‌دونستی برای اینکه یه جعبه سیب ساده رو از دریا رد کنی چه همه ترتیبات لجستیکی لازمه، سرت گیج می‌رفت.",
 "less than a hundred of us, and over a thousand orcs. only a handful of us managed to walk away from that one":"کمتر از صد نفر بودیم و بیش از هزار ارک. فقط مشتی از ما توانستیم از آن نبرد جان به در ببریم.",
+"let me break down a little math for you: \"goblin\" plus \"engineering\" equals know how, baby. anyone who tells you otherwise simply doesn't know how to add":"بگذار یک حساب کوچک برایت باز کنم: «گابلین» به‌علاوه‌ی «مهندسی» برابر است با «بلد بودن»، عزیزم. هر کس جز این به تو بگوید، اصلاً بلد نیست جمع بزند.",
 "let not even a drop of their blood remain upon the arena floor, my children. feast on their souls!":"نگذارید حتی یک قطره از خونشان روی کف میدان بماند، فرزندانم. از روحشان ضیافت کنید!",
 "lets you train your pet with various abilities that you have learned how to teach":"اجازه می‌دهد {{tm:pet|حیوان خانگی‌ات}} را با توانایی‌های گوناگونی که آموزش‌دادنشان را یاد گرفته‌ای، آموزش دهی.",
 "light be with you, sir":"نور همراهتون باشه، قربان.",

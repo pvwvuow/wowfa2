@@ -1,1070 +1,5 @@
 {
- "missing": [
-  [
-   94887,
-   47,
-   "Saving Marshal Ryan",
-   "Riverglades",
-   true
-  ],
-  [
-   94892,
-   47,
-   "Dying Wish",
-   "Riverglades",
-   true
-  ],
-  [
-   94893,
-   47,
-   "Delivering Closure",
-   "Riverglades",
-   true
-  ],
-  [
-   97530,
-   47,
-   "Dunemaul Dues",
-   "Tanaris",
-   true
-  ],
-  [
-   94890,
-   46,
-   "Bring Me His Head",
-   "Riverglades",
-   true
-  ],
-  [
-   94891,
-   46,
-   "News to Farholde",
-   "Riverglades",
-   true
-  ],
-  [
-   96770,
-   46,
-   "The Witch Doctor's Head",
-   "Zul'Farrak",
-   true
-  ],
-  [
-   93226,
-   45,
-   "Buying Friendship: Magram",
-   "Desolace",
-   true
-  ],
-  [
-   93644,
-   45,
-   "Tattered Journal",
-   "Ironforge",
-   true
-  ],
-  [
-   94894,
-   45,
-   "The Twilight Threat",
-   "Riverglades",
-   true
-  ],
-  [
-   94982,
-   45,
-   "Eye of Mugg",
-   "Riverglades",
-   true
-  ],
-  [
-   95124,
-   45,
-   "Admiral Lamora",
-   "Riverglades",
-   true
-  ],
-  [
-   96771,
-   45,
-   "Vengeance of the Highborne",
-   "Krol'dok Stronghold",
-   true
-  ],
-  [
-   97536,
-   45,
-   "Gnomish Garbage",
-   "Tanaris",
-   true
-  ],
-  [
-   94886,
-   44,
-   "The Western Front",
-   "Riverglades",
-   true
-  ],
-  [
-   94888,
-   44,
-   "No Soldier Left Behind",
-   "Riverglades",
-   true
-  ],
-  [
-   94889,
-   44,
-   "Carving a Path",
-   "Riverglades",
-   true
-  ],
-  [
-   94907,
-   44,
-   "A Small Favor",
-   "Riverglades",
-   true
-  ],
-  [
-   94927,
-   44,
-   "Dunston Checks Out",
-   "Riverglades",
-   true
-  ],
-  [
-   94984,
-   44,
-   "Tome of Twilight",
-   "Riverglades",
-   true
-  ],
-  [
-   95122,
-   44,
-   "Unchecked Expansion",
-   "Riverglades",
-   true
-  ],
-  [
-   95123,
-   44,
-   "A Blast Ye Scurvy Dogs!",
-   "Riverglades",
-   true
-  ],
-  [
-   95165,
-   44,
-   "See Ya, Scallywags!",
-   "Riverglades",
-   true
-  ],
-  [
-   96126,
-   44,
-   "An Ogre's Captive",
-   "Riverglades",
-   true
-  ],
-  [
-   97386,
-   44,
-   "The Offense of Grom'gol",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   95119,
-   43,
-   "Unfriendly Competition",
-   "Riverglades",
-   true
-  ],
-  [
-   95288,
-   43,
-   "Smuggler's Paradise",
-   "Riverglades",
-   true
-  ],
-  [
-   95385,
-   43,
-   "Torn Mystical Scroll",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   96015,
-   43,
-   "A Miner Problem",
-   "Riverglades",
-   true
-  ],
-  [
-   96125,
-   43,
-   "In Need of Relief",
-   "Riverglades",
-   true
-  ],
-  [
-   94983,
-   42,
-   "Twilight Mementos",
-   "Riverglades",
-   true
-  ],
-  [
-   95120,
-   42,
-   "WANTED: Old Rot-Chum",
-   "Riverglades",
-   true
-  ],
-  [
-   95254,
-   42,
-   "WANTED: Trapclaw",
-   "Riverglades",
-   true
-  ],
-  [
-   95260,
-   42,
-   "Terrors From the Deep",
-   "Riverglades",
-   true
-  ],
-  [
-   95261,
-   42,
-   "It Takes Guts",
-   "Riverglades",
-   true
-  ],
-  [
-   95267,
-   42,
-   "The Monster Surfaces",
-   "Riverglades",
-   true
-  ],
-  [
-   95293,
-   42,
-   "Smuggler's Special",
-   "Riverglades",
-   true
-  ],
-  [
-   95792,
-   42,
-   "Clear 'em Out",
-   "Riverglades",
-   true
-  ],
-  [
-   95912,
-   42,
-   "WANTED: Blademaster Kaijo",
-   "Riverglades",
-   true
-  ],
-  [
-   95934,
-   42,
-   "Proof of Profit",
-   "Riverglades",
-   true
-  ],
-  [
-   95991,
-   42,
-   "WANTED: Ghostmaw",
-   "Riverglades",
-   true
-  ],
-  [
-   96085,
-   42,
-   "Upstream Contamination",
-   "Riverglades",
-   true
-  ],
-  [
-   97821,
-   42,
-   "Mirage Mirror",
-   "Badlands",
-   true
-  ],
-  [
-   98233,
-   42,
-   "Sword in the Slime",
-   "Dustwallow Marsh",
-   true
-  ],
-  [
-   94884,
-   41,
-   "An Unsettling Discovery",
-   "Riverglades",
-   true
-  ],
-  [
-   94980,
-   41,
-   "Krol'dok Moulding",
-   "Riverglades",
-   true
-  ],
-  [
-   94981,
-   41,
-   "Key Ingredients",
-   "Krol'dok Stronghold",
-   true
-  ],
-  [
-   95118,
-   41,
-   "Saltwater Savages",
-   "Riverglades",
-   true
-  ],
-  [
-   95219,
-   41,
-   "From Port to Port",
-   "Riverglades",
-   true
-  ],
-  [
-   95562,
-   41,
-   "Cut Off the Heads",
-   "Riverglades",
-   true
-  ],
-  [
-   95975,
-   41,
-   "Her World",
-   "Riverglades",
-   true
-  ],
-  [
-   95986,
-   41,
-   "King of the Wild Plains",
-   "Riverglades",
-   true
-  ],
-  [
-   96773,
-   41,
-   "The Coldbringer's Eye",
-   "Razorfen Downs",
-   true
-  ],
-  [
-   97196,
-   41,
-   "The Coldbringer's Eye",
-   "Mulgore",
-   true
-  ],
-  [
-   79229,
-   40,
-   "Highway Robbery",
-   "Desolace",
-   true
-  ],
-  [
-   79235,
-   40,
-   "On the Lam",
-   "Desolace",
-   true
-  ],
-  [
-   79236,
-   40,
-   "Cherry for Your Thoughts?",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   79624,
-   40,
-   "Anyone Can Cook",
-   "Arathi Highlands",
-   true
-  ],
-  [
-   79677,
-   40,
-   "A Quick Grocery Run",
-   "Arathi Highlands",
-   true
-  ],
-  [
-   79678,
-   40,
-   "Taste Testing",
-   "Arathi Highlands",
-   true
-  ],
-  [
-   94679,
-   40,
-   "Snargl's Snout",
-   "Riverglades",
-   true
-  ],
-  [
-   94829,
-   40,
-   "What We Lost",
-   "Riverglades",
-   true
-  ],
-  [
-   94858,
-   40,
-   "All That's Left",
-   "Riverglades",
-   true
-  ],
-  [
-   94877,
-   40,
-   "Saving Sunnyglade",
-   "Riverglades",
-   true
-  ],
-  [
-   94879,
-   40,
-   "Scraps of Knowledge",
-   "Riverglades",
-   true
-  ],
-  [
-   94885,
-   40,
-   "Field Marshal's Log",
-   "Riverglades",
-   true
-  ],
-  [
-   94961,
-   40,
-   "Biting the Hand",
-   "Riverglades",
-   true
-  ],
-  [
-   94963,
-   40,
-   "Biting the Hand",
-   "Riverglades",
-   true
-  ],
-  [
-   95121,
-   40,
-   "A Taste of the Sea",
-   "Riverglades",
-   true
-  ],
-  [
-   95327,
-   40,
-   "All's Well That Ends Well",
-   "Riverglades",
-   true
-  ],
-  [
-   95384,
-   40,
-   "Partial Mystical Notes",
-   "Ironforge",
-   true
-  ],
-  [
-   95642,
-   40,
-   "Abominable Magics",
-   "Riverglades",
-   true
-  ],
-  [
-   95643,
-   40,
-   "Indiscriminate Purge",
-   "Riverglades",
-   true
-  ],
-  [
-   95770,
-   40,
-   "Locating the Lost City",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   95775,
-   40,
-   "The Drowned City",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   95786,
-   40,
-   "An Acquaintance in Southshore",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   95787,
-   40,
-   "Take Two With Water",
-   "Hillsbrad Foothills",
-   true
-  ],
-  [
-   95788,
-   40,
-   "Magics of the Drowned City",
-   "Hillsbrad Foothills",
-   true
-  ],
-  [
-   95789,
-   40,
-   "Shady Saltseers",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   95791,
-   40,
-   "The Saltseer Captain",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   95798,
-   40,
-   "The Web of Magic",
-   "Hillsbrad Foothills",
-   true
-  ],
-  [
-   95799,
-   40,
-   "Findings for the Explorer's League",
-   "Hillsbrad Foothills",
-   true
-  ],
-  [
-   96067,
-   40,
-   "Rock 'em and Sock 'em",
-   "Riverglades",
-   true
-  ],
-  [
-   96078,
-   40,
-   "A Tale Spun Around the Fire",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   96081,
-   40,
-   "Wound Dressings",
-   "Riverglades",
-   true
-  ],
-  [
-   96082,
-   40,
-   "Doctor's Orderly",
-   "Riverglades",
-   true
-  ],
-  [
-   96083,
-   40,
-   "Clerical Quarantine",
-   "Riverglades",
-   true
-  ],
-  [
-   96084,
-   40,
-   "Something's in the Water",
-   "Riverglades",
-   true
-  ],
-  [
-   97130,
-   40,
-   "Ancient Gurubashi Secrets",
-   "The Drowned City",
-   true
-  ],
-  [
-   97205,
-   40,
-   "Learning to Ride",
-   "Zephras Isle",
-   true
-  ],
-  [
-   97617,
-   40,
-   "Safety Checks",
-   "Badlands",
-   true
-  ],
-  [
-   97884,
-   40,
-   "Armory of Sunnyglade",
-   "Undercity",
-   true
-  ],
-  [
-   92867,
-   39,
-   "Ground to Keep",
-   "Arathi Highlands",
-   true
-  ],
-  [
-   94857,
-   39,
-   "If a Tree Falls, and No One Hears...",
-   "Riverglades",
-   true
-  ],
-  [
-   94861,
-   39,
-   "Helping Hands",
-   "Riverglades",
-   true
-  ],
-  [
-   94924,
-   39,
-   "Hunting the Hunters",
-   "Riverglades",
-   true
-  ],
-  [
-   94925,
-   39,
-   "A Fur Trade",
-   "Riverglades",
-   true
-  ],
-  [
-   94928,
-   39,
-   "A Few Furs for Friz",
-   "Riverglades",
-   true
-  ],
-  [
-   95064,
-   39,
-   "Preventative Measures",
-   "Riverglades",
-   true
-  ],
-  [
-   95066,
-   39,
-   "The Rog'mar Situation",
-   "Riverglades",
-   true
-  ],
-  [
-   95426,
-   39,
-   "Rog'mar Supplies",
-   "Riverglades",
-   true
-  ],
-  [
-   95984,
-   39,
-   "Song of the Strider",
-   "Riverglades",
-   true
-  ],
-  [
-   94613,
-   38,
-   "My Kingdom for a Horse",
-   "Riverglades",
-   true
-  ],
-  [
-   94614,
-   38,
-   "Freshwater Fiends",
-   "Riverglades",
-   true
-  ],
-  [
-   94615,
-   38,
-   "Foal Play",
-   "Riverglades",
-   true
-  ],
-  [
-   94617,
-   38,
-   "Coyote Huntin'",
-   "Riverglades",
-   true
-  ],
-  [
-   94618,
-   38,
-   "Wheeler's Fleeing Steeds",
-   "Riverglades",
-   true
-  ],
-  [
-   94678,
-   38,
-   "Gnoll Infestation",
-   "Riverglades",
-   true
-  ],
-  [
-   94841,
-   38,
-   "Lost Shipping Crate",
-   "Desolace",
-   true
-  ],
-  [
-   94842,
-   38,
-   "Unsavory Plant Food",
-   "Riverglades",
-   true
-  ],
-  [
-   94843,
-   38,
-   "From Seed to Sprout",
-   "Riverglades",
-   true
-  ],
-  [
-   94881,
-   38,
-   "Curious Trinkets",
-   "Riverglades",
-   true
-  ],
-  [
-   94895,
-   38,
-   "Lost Shipping Crate",
-   "Desolace",
-   true
-  ],
-  [
-   94923,
-   38,
-   "Hats Off",
-   "Riverglades",
-   true
-  ],
-  [
-   94930,
-   38,
-   "Lost Shipping Crate",
-   "Thousand Needles",
-   true
-  ],
-  [
-   94931,
-   38,
-   "Stolen Saws",
-   "Riverglades",
-   true
-  ],
-  [
-   94992,
-   38,
-   "Rescue Roundup",
-   "Riverglades",
-   true
-  ],
-  [
-   95141,
-   38,
-   "Report to Rog'mar",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   95143,
-   38,
-   "Finding Tan'jani",
-   "Arathi Highlands",
-   true
-  ],
-  [
-   95144,
-   38,
-   "Overseas Delivery",
-   "Tanaris",
-   true
-  ],
-  [
-   95184,
-   38,
-   "The Sharpest of Blades",
-   "Riverglades",
-   true
-  ],
-  [
-   95329,
-   38,
-   "Out in the Field",
-   "Riverglades",
-   true
-  ],
-  [
-   95561,
-   38,
-   "Apple of My Eye",
-   "Riverglades",
-   true
-  ],
-  [
-   95603,
-   38,
-   "Bats in the Belfry",
-   "Riverglades",
-   true
-  ],
-  [
-   95613,
-   38,
-   "Keeping the Light On",
-   "Riverglades",
-   true
-  ],
-  [
-   95615,
-   38,
-   "In Memoriam",
-   "Riverglades",
-   true
-  ],
-  [
-   95776,
-   38,
-   "The Only Good Brinescale...",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   95913,
-   38,
-   "Fit for a Princess",
-   "Riverglades",
-   true
-  ],
-  [
-   95943,
-   38,
-   "Foreman's Plight",
-   "Riverglades",
-   true
-  ],
-  [
-   95951,
-   38,
-   "Fetch 'n' Fletch",
-   "Riverglades",
-   true
-  ],
-  [
-   95957,
-   38,
-   "Drink Up!",
-   "Riverglades",
-   true
-  ],
-  [
-   95961,
-   38,
-   "Stepped Out",
-   "Riverglades",
-   true
-  ],
-  [
-   95982,
-   38,
-   "Not My Circus",
-   "Riverglades",
-   true
-  ],
-  [
-   95983,
-   38,
-   "A Feast for Buzzards",
-   "Riverglades",
-   true
-  ],
-  [
-   95988,
-   38,
-   "Goes Down Smooth",
-   "Riverglades",
-   true
-  ],
-  [
-   96009,
-   38,
-   "High Stakes",
-   "Riverglades",
-   true
-  ],
-  [
-   96063,
-   38,
-   "Gaseous Gold",
-   "Riverglades",
-   true
-  ],
-  [
-   97048,
-   38,
-   "Returning to Port",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   97453,
-   38,
-   "Weed Whacked",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   95147,
-   37,
-   "The Lost Scout",
-   "Riverglades",
-   true
-  ],
-  [
-   95148,
-   37,
-   "Southern Watch Gnoll Report",
-   "Riverglades",
-   true
-  ],
-  [
-   95156,
-   37,
-   "Stuff 'Em and Stick 'Em",
-   "Riverglades",
-   true
-  ],
-  [
-   95330,
-   37,
-   "Love Thy Neighbor",
-   "Riverglades",
-   true
-  ],
-  [
-   95773,
-   37,
-   "Enemies in the Water",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   93443,
-   36,
-   "Lost Shipping Crate",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   94999,
-   36,
-   "Eyes for the Watchman",
-   "Riverglades",
-   true
-  ],
-  [
-   95059,
-   36,
-   "Frazzlespark's Crate",
-   "Riverglades",
-   true
-  ],
-  [
-   92754,
-   35,
-   "A New Need for Shadow Protection",
-   "Desolace",
-   true
-  ],
-  [
-   97329,
-   35,
-   "Where's the Key?",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   97331,
-   35,
-   "Zimmix's Great Escape",
-   "Stranglethorn Vale",
-   true
-  ],
-  [
-   78270,
-   null,
-   "Goblin Lockpicks",
-   "",
-   true
-  ],
-  [
-   80001,
-   null,
-   "Rekindle",
-   "",
-   true
-  ]
- ],
+ "missing": [],
  "partial": [
   [
    2741,
@@ -2519,9 +1454,93 @@
    "obj,det"
   ],
   [
+   94887,
+   47,
+   "Saving Marshal Ryan",
+   "obj,det"
+  ],
+  [
+   94892,
+   47,
+   "Dying Wish",
+   "obj,det"
+  ],
+  [
+   94893,
+   47,
+   "Delivering Closure",
+   "obj,det"
+  ],
+  [
+   97530,
+   47,
+   "Dunemaul Dues",
+   "obj,det"
+  ],
+  [
+   94890,
+   46,
+   "Bring Me His Head",
+   "obj,det"
+  ],
+  [
+   94891,
+   46,
+   "News to Farholde",
+   "obj,det"
+  ],
+  [
+   96770,
+   46,
+   "The Witch Doctor's Head",
+   "obj,det"
+  ],
+  [
    7541,
    45,
    "Service to the Horde",
+   "obj,det"
+  ],
+  [
+   93226,
+   45,
+   "Buying Friendship: Magram",
+   "obj,det"
+  ],
+  [
+   93644,
+   45,
+   "Tattered Journal",
+   "obj,det"
+  ],
+  [
+   94894,
+   45,
+   "The Twilight Threat",
+   "obj,det"
+  ],
+  [
+   94982,
+   45,
+   "Eye of Mugg",
+   "obj,det"
+  ],
+  [
+   95124,
+   45,
+   "Admiral Lamora",
+   "obj,det"
+  ],
+  [
+   96771,
+   45,
+   "Vengeance of the Highborne",
+   "obj,det"
+  ],
+  [
+   97536,
+   45,
+   "Gnomish Garbage",
    "obj,det"
   ],
   [
@@ -2555,9 +1574,105 @@
    "obj,det"
   ],
   [
+   94886,
+   44,
+   "The Western Front",
+   "obj,det"
+  ],
+  [
+   94888,
+   44,
+   "No Soldier Left Behind",
+   "obj,det"
+  ],
+  [
+   94889,
+   44,
+   "Carving a Path",
+   "obj,det"
+  ],
+  [
+   94907,
+   44,
+   "A Small Favor",
+   "obj,det"
+  ],
+  [
+   94927,
+   44,
+   "Dunston Checks Out",
+   "obj,det"
+  ],
+  [
+   94984,
+   44,
+   "Tome of Twilight",
+   "obj,det"
+  ],
+  [
+   95122,
+   44,
+   "Unchecked Expansion",
+   "obj,det"
+  ],
+  [
+   95123,
+   44,
+   "A Blast Ye Scurvy Dogs!",
+   "obj,det"
+  ],
+  [
+   95165,
+   44,
+   "See Ya, Scallywags!",
+   "obj,det"
+  ],
+  [
+   96126,
+   44,
+   "An Ogre's Captive",
+   "obj,det"
+  ],
+  [
+   97386,
+   44,
+   "The Offense of Grom'gol",
+   "obj,det"
+  ],
+  [
    79358,
    43,
    "Storm, Earth, and Fire",
+   "obj,det"
+  ],
+  [
+   95119,
+   43,
+   "Unfriendly Competition",
+   "obj,det"
+  ],
+  [
+   95288,
+   43,
+   "Smuggler's Paradise",
+   "obj,det"
+  ],
+  [
+   95385,
+   43,
+   "Torn Mystical Scroll",
+   "obj,det"
+  ],
+  [
+   96015,
+   43,
+   "A Miner Problem",
+   "obj,det"
+  ],
+  [
+   96125,
+   43,
+   "In Need of Relief",
    "obj,det"
   ],
   [
@@ -2573,15 +1688,159 @@
    "obj,det"
   ],
   [
+   94983,
+   42,
+   "Twilight Mementos",
+   "obj,det"
+  ],
+  [
+   95120,
+   42,
+   "WANTED: Old Rot-Chum",
+   "obj,det"
+  ],
+  [
+   95254,
+   42,
+   "WANTED: Trapclaw",
+   "obj,det"
+  ],
+  [
+   95260,
+   42,
+   "Terrors From the Deep",
+   "obj,det"
+  ],
+  [
+   95261,
+   42,
+   "It Takes Guts",
+   "obj,det"
+  ],
+  [
+   95267,
+   42,
+   "The Monster Surfaces",
+   "obj,det"
+  ],
+  [
+   95293,
+   42,
+   "Smuggler's Special",
+   "obj,det"
+  ],
+  [
+   95792,
+   42,
+   "Clear 'em Out",
+   "obj,det"
+  ],
+  [
+   95912,
+   42,
+   "WANTED: Blademaster Kaijo",
+   "obj,det"
+  ],
+  [
+   95934,
+   42,
+   "Proof of Profit",
+   "obj,det"
+  ],
+  [
+   95991,
+   42,
+   "WANTED: Ghostmaw",
+   "obj,det"
+  ],
+  [
+   96085,
+   42,
+   "Upstream Contamination",
+   "obj,det"
+  ],
+  [
    96222,
    42,
    "Khan Hratha",
    "obj,det"
   ],
   [
+   97821,
+   42,
+   "Mirage Mirror",
+   "obj,det"
+  ],
+  [
+   98233,
+   42,
+   "Sword in the Slime",
+   "obj,det"
+  ],
+  [
    1191,
    41,
    "Zamek's Distraction",
+   "obj,det"
+  ],
+  [
+   94884,
+   41,
+   "An Unsettling Discovery",
+   "obj,det"
+  ],
+  [
+   94980,
+   41,
+   "Krol'dok Moulding",
+   "obj,det"
+  ],
+  [
+   94981,
+   41,
+   "Key Ingredients",
+   "obj,det"
+  ],
+  [
+   95118,
+   41,
+   "Saltwater Savages",
+   "obj,det"
+  ],
+  [
+   95219,
+   41,
+   "From Port to Port",
+   "obj,det"
+  ],
+  [
+   95562,
+   41,
+   "Cut Off the Heads",
+   "obj,det"
+  ],
+  [
+   95975,
+   41,
+   "Her World",
+   "obj,det"
+  ],
+  [
+   95986,
+   41,
+   "King of the Wild Plains",
+   "obj,det"
+  ],
+  [
+   96773,
+   41,
+   "The Coldbringer's Eye",
+   "obj,det"
+  ],
+  [
+   97196,
+   41,
+   "The Coldbringer's Eye",
    "obj,det"
   ],
   [
@@ -2615,6 +1874,24 @@
    "obj,det"
   ],
   [
+   79229,
+   40,
+   "Highway Robbery",
+   "obj,det"
+  ],
+  [
+   79235,
+   40,
+   "On the Lam",
+   "obj,det"
+  ],
+  [
+   79236,
+   40,
+   "Cherry for Your Thoughts?",
+   "obj,det"
+  ],
+  [
    79242,
    40,
    "No Honor Among Thieves",
@@ -2624,6 +1901,24 @@
    79366,
    40,
    "Heed My Call",
+   "obj,det"
+  ],
+  [
+   79624,
+   40,
+   "Anyone Can Cook",
+   "obj,det"
+  ],
+  [
+   79677,
+   40,
+   "A Quick Grocery Run",
+   "obj,det"
+  ],
+  [
+   79678,
+   40,
+   "Taste Testing",
    "obj,det"
   ],
   [
@@ -2657,15 +1952,183 @@
    "obj,det"
   ],
   [
+   94679,
+   40,
+   "Snargl's Snout",
+   "obj,det"
+  ],
+  [
+   94829,
+   40,
+   "What We Lost",
+   "obj,det"
+  ],
+  [
+   94858,
+   40,
+   "All That's Left",
+   "obj,det"
+  ],
+  [
+   94877,
+   40,
+   "Saving Sunnyglade",
+   "obj,det"
+  ],
+  [
+   94879,
+   40,
+   "Scraps of Knowledge",
+   "obj,det"
+  ],
+  [
+   94885,
+   40,
+   "Field Marshal's Log",
+   "obj,det"
+  ],
+  [
+   94961,
+   40,
+   "Biting the Hand",
+   "obj,det"
+  ],
+  [
+   94963,
+   40,
+   "Biting the Hand",
+   "obj,det"
+  ],
+  [
+   95121,
+   40,
+   "A Taste of the Sea",
+   "obj,det"
+  ],
+  [
+   95327,
+   40,
+   "All's Well That Ends Well",
+   "obj,det"
+  ],
+  [
+   95384,
+   40,
+   "Partial Mystical Notes",
+   "obj,det"
+  ],
+  [
+   95642,
+   40,
+   "Abominable Magics",
+   "obj,det"
+  ],
+  [
+   95643,
+   40,
+   "Indiscriminate Purge",
+   "obj,det"
+  ],
+  [
    95748,
    40,
    "The Gurubashi Legends of Old",
    "obj,det"
   ],
   [
+   95770,
+   40,
+   "Locating the Lost City",
+   "obj,det"
+  ],
+  [
+   95775,
+   40,
+   "The Drowned City",
+   "obj,det"
+  ],
+  [
+   95786,
+   40,
+   "An Acquaintance in Southshore",
+   "obj,det"
+  ],
+  [
+   95787,
+   40,
+   "Take Two With Water",
+   "obj,det"
+  ],
+  [
+   95788,
+   40,
+   "Magics of the Drowned City",
+   "obj,det"
+  ],
+  [
+   95789,
+   40,
+   "Shady Saltseers",
+   "obj,det"
+  ],
+  [
+   95791,
+   40,
+   "The Saltseer Captain",
+   "obj,det"
+  ],
+  [
+   95798,
+   40,
+   "The Web of Magic",
+   "obj,det"
+  ],
+  [
+   95799,
+   40,
+   "Findings for the Explorer's League",
+   "obj,det"
+  ],
+  [
    96016,
    40,
    "The Tempest's Weapons",
+   "obj,det"
+  ],
+  [
+   96067,
+   40,
+   "Rock 'em and Sock 'em",
+   "obj,det"
+  ],
+  [
+   96078,
+   40,
+   "A Tale Spun Around the Fire",
+   "obj,det"
+  ],
+  [
+   96081,
+   40,
+   "Wound Dressings",
+   "obj,det"
+  ],
+  [
+   96082,
+   40,
+   "Doctor's Orderly",
+   "obj,det"
+  ],
+  [
+   96083,
+   40,
+   "Clerical Quarantine",
+   "obj,det"
+  ],
+  [
+   96084,
+   40,
+   "Something's in the Water",
    "obj,det"
   ],
   [
@@ -2678,6 +2141,90 @@
    96774,
    40,
    "Ancient Gurubashi Idol",
+   "obj,det"
+  ],
+  [
+   97130,
+   40,
+   "Ancient Gurubashi Secrets",
+   "obj,det"
+  ],
+  [
+   97205,
+   40,
+   "Learning to Ride",
+   "obj,det"
+  ],
+  [
+   97617,
+   40,
+   "Safety Checks",
+   "obj,det"
+  ],
+  [
+   97884,
+   40,
+   "Armory of Sunnyglade",
+   "obj,det"
+  ],
+  [
+   92867,
+   39,
+   "Ground to Keep",
+   "obj,det"
+  ],
+  [
+   94857,
+   39,
+   "If a Tree Falls, and No One Hears...",
+   "obj,det"
+  ],
+  [
+   94861,
+   39,
+   "Helping Hands",
+   "obj,det"
+  ],
+  [
+   94924,
+   39,
+   "Hunting the Hunters",
+   "obj,det"
+  ],
+  [
+   94925,
+   39,
+   "A Fur Trade",
+   "obj,det"
+  ],
+  [
+   94928,
+   39,
+   "A Few Furs for Friz",
+   "obj,det"
+  ],
+  [
+   95064,
+   39,
+   "Preventative Measures",
+   "obj,det"
+  ],
+  [
+   95066,
+   39,
+   "The Rog'mar Situation",
+   "obj,det"
+  ],
+  [
+   95426,
+   39,
+   "Rog'mar Supplies",
+   "obj,det"
+  ],
+  [
+   95984,
+   39,
+   "Song of the Strider",
    "obj,det"
   ],
   [
@@ -2699,6 +2246,216 @@
    "obj,det"
   ],
   [
+   94613,
+   38,
+   "My Kingdom for a Horse",
+   "obj,det"
+  ],
+  [
+   94614,
+   38,
+   "Freshwater Fiends",
+   "obj,det"
+  ],
+  [
+   94615,
+   38,
+   "Foal Play",
+   "obj,det"
+  ],
+  [
+   94617,
+   38,
+   "Coyote Huntin'",
+   "obj,det"
+  ],
+  [
+   94618,
+   38,
+   "Wheeler's Fleeing Steeds",
+   "obj,det"
+  ],
+  [
+   94678,
+   38,
+   "Gnoll Infestation",
+   "obj,det"
+  ],
+  [
+   94841,
+   38,
+   "Lost Shipping Crate",
+   "obj,det"
+  ],
+  [
+   94842,
+   38,
+   "Unsavory Plant Food",
+   "obj,det"
+  ],
+  [
+   94843,
+   38,
+   "From Seed to Sprout",
+   "obj,det"
+  ],
+  [
+   94881,
+   38,
+   "Curious Trinkets",
+   "obj,det"
+  ],
+  [
+   94895,
+   38,
+   "Lost Shipping Crate",
+   "obj,det"
+  ],
+  [
+   94923,
+   38,
+   "Hats Off",
+   "obj,det"
+  ],
+  [
+   94930,
+   38,
+   "Lost Shipping Crate",
+   "obj,det"
+  ],
+  [
+   94931,
+   38,
+   "Stolen Saws",
+   "obj,det"
+  ],
+  [
+   94992,
+   38,
+   "Rescue Roundup",
+   "obj,det"
+  ],
+  [
+   95141,
+   38,
+   "Report to Rog'mar",
+   "obj,det"
+  ],
+  [
+   95143,
+   38,
+   "Finding Tan'jani",
+   "obj,det"
+  ],
+  [
+   95144,
+   38,
+   "Overseas Delivery",
+   "obj,det"
+  ],
+  [
+   95184,
+   38,
+   "The Sharpest of Blades",
+   "obj,det"
+  ],
+  [
+   95329,
+   38,
+   "Out in the Field",
+   "obj,det"
+  ],
+  [
+   95561,
+   38,
+   "Apple of My Eye",
+   "obj,det"
+  ],
+  [
+   95603,
+   38,
+   "Bats in the Belfry",
+   "obj,det"
+  ],
+  [
+   95613,
+   38,
+   "Keeping the Light On",
+   "obj,det"
+  ],
+  [
+   95615,
+   38,
+   "In Memoriam",
+   "obj,det"
+  ],
+  [
+   95776,
+   38,
+   "The Only Good Brinescale...",
+   "obj,det"
+  ],
+  [
+   95913,
+   38,
+   "Fit for a Princess",
+   "obj,det"
+  ],
+  [
+   95943,
+   38,
+   "Foreman's Plight",
+   "obj,det"
+  ],
+  [
+   95951,
+   38,
+   "Fetch 'n' Fletch",
+   "obj,det"
+  ],
+  [
+   95957,
+   38,
+   "Drink Up!",
+   "obj,det"
+  ],
+  [
+   95961,
+   38,
+   "Stepped Out",
+   "obj,det"
+  ],
+  [
+   95982,
+   38,
+   "Not My Circus",
+   "obj,det"
+  ],
+  [
+   95983,
+   38,
+   "A Feast for Buzzards",
+   "obj,det"
+  ],
+  [
+   95988,
+   38,
+   "Goes Down Smooth",
+   "obj,det"
+  ],
+  [
+   96009,
+   38,
+   "High Stakes",
+   "obj,det"
+  ],
+  [
+   96063,
+   38,
+   "Gaseous Gold",
+   "obj,det"
+  ],
+  [
    96800,
    38,
    "Past Due",
@@ -2708,6 +2465,18 @@
    97047,
    38,
    "The Cook in the Cage",
+   "obj,det"
+  ],
+  [
+   97048,
+   38,
+   "Returning to Port",
+   "obj,det"
+  ],
+  [
+   97453,
+   38,
+   "Weed Whacked",
    "obj,det"
   ],
   [
@@ -2723,9 +2492,57 @@
    "obj,det"
   ],
   [
+   95147,
+   37,
+   "The Lost Scout",
+   "obj,det"
+  ],
+  [
+   95148,
+   37,
+   "Southern Watch Gnoll Report",
+   "obj,det"
+  ],
+  [
+   95156,
+   37,
+   "Stuff 'Em and Stick 'Em",
+   "obj,det"
+  ],
+  [
+   95330,
+   37,
+   "Love Thy Neighbor",
+   "obj,det"
+  ],
+  [
+   95773,
+   37,
+   "Enemies in the Water",
+   "obj,det"
+  ],
+  [
    92519,
    36,
    "Ward Restocking",
+   "obj,det"
+  ],
+  [
+   93443,
+   36,
+   "Lost Shipping Crate",
+   "obj,det"
+  ],
+  [
+   94999,
+   36,
+   "Eyes for the Watchman",
+   "obj,det"
+  ],
+  [
+   95059,
+   36,
+   "Frazzlespark's Crate",
    "obj,det"
   ],
   [
@@ -2777,6 +2594,12 @@
    "obj,det"
   ],
   [
+   92754,
+   35,
+   "A New Need for Shadow Protection",
+   "obj,det"
+  ],
+  [
    93176,
    35,
    "My Little Friends",
@@ -2786,6 +2609,18 @@
    97328,
    35,
    "Anything of Value",
+   "obj,det"
+  ],
+  [
+   97329,
+   35,
+   "Where's the Key?",
+   "obj,det"
+  ],
+  [
+   97331,
+   35,
+   "Zimmix's Great Escape",
    "obj,det"
   ],
   [
@@ -2861,22 +2696,16 @@
    "obj,det"
   ],
   [
-   79974,
-   32,
-   "Wet Job",
-   "obj,det"
-  ],
-  [
    79975,
    32,
    "Eagle's Fist",
-   "obj,det"
+   "det"
   ],
   [
    79976,
    32,
    "This Must Be The Place",
-   "obj,det"
+   "det"
   ],
   [
    86757,
@@ -3059,12 +2888,6 @@
    "det"
   ],
   [
-   98293,
-   30,
-   "Forced Disarmament",
-   "det"
-  ],
-  [
    98417,
    30,
    "Vengeful Trail",
@@ -3141,12 +2964,6 @@
    28,
    "Furen's Armor",
    "obj,det"
-  ],
-  [
-   96138,
-   28,
-   "Merrick's Bow",
-   "det"
   ],
   [
    98221,
@@ -3290,12 +3107,6 @@
    79192,
    24,
    "Stepping Stones",
-   "obj,det"
-  ],
-  [
-   79980,
-   24,
-   "Scramble",
    "obj,det"
   ],
   [
@@ -3470,19 +3281,19 @@
    98386,
    21,
    "Alther's Mill",
-   "obj,det"
+   "det"
   ],
   [
    98387,
    21,
    "Blackrock Blockade",
-   "obj,det"
+   "det"
   ],
   [
    98459,
    21,
    "A Lack of Virtue",
-   "obj,det"
+   "det"
   ],
   [
    98461,
@@ -3567,12 +3378,6 @@
    20,
    "Holy Diver",
    "obj,det"
-  ],
-  [
-   92706,
-   20,
-   "WANTED: Bruuz",
-   "det"
   ],
   [
    94819,
@@ -3753,12 +3558,6 @@
    14,
    "Call of Fire",
    "obj,det"
-  ],
-  [
-   97253,
-   14,
-   "Parts and Pieces",
-   "det"
   ],
   [
    92741,
@@ -5213,12 +5012,6 @@
    "det"
   ],
   [
-   97263,
-   2,
-   "Your Package Has Arrived",
-   "det"
-  ],
-  [
    16,
    1,
    "Give Gerard a Drink",
@@ -5339,6 +5132,12 @@
    "obj,det"
   ],
   [
+   78270,
+   null,
+   "Goblin Lockpicks",
+   "obj,det"
+  ],
+  [
    78307,
    null,
    "The Horn of Xelthos",
@@ -5402,6 +5201,12 @@
    79951,
    null,
    "Mummies: A Guide to the Unsavory Undead",
+   "obj,det"
+  ],
+  [
+   80001,
+   null,
+   "Rekindle",
    "obj,det"
   ],
   [
@@ -5483,965 +5288,5 @@
    "obj,det"
   ]
  ],
- "npc": [
-  {
-   "name": "\"Plucky\" Johnson",
-   "id": 6626,
-   "level": 60,
-   "zone": "Thousand Needles",
-   "quests": 1
-  },
-  {
-   "name": "Muggol Breezebeard",
-   "id": 257296,
-   "level": 60,
-   "zone": "Arathi Highlands",
-   "quests": 1
-  },
-  {
-   "name": "Abigail Lawson",
-   "id": 278088,
-   "level": 47,
-   "zone": "Stormwind City",
-   "quests": 1
-  },
-  {
-   "name": "Demar Brant",
-   "id": 257558,
-   "level": 47,
-   "zone": "Riverglades",
-   "quests": 15
-  },
-  {
-   "name": "Marshal Ryan",
-   "id": 257250,
-   "level": 47,
-   "zone": "Riverglades",
-   "quests": 2
-  },
-  {
-   "name": "Archmage Lan'dalock",
-   "id": 20735,
-   "level": 46,
-   "zone": "Alterac Mountains",
-   "quests": 4
-  },
-  {
-   "name": "Ashe Amberhall",
-   "id": 257591,
-   "level": 46,
-   "zone": "Riverglades",
-   "quests": 10
-  },
-  {
-   "name": "Sergeant Riftan",
-   "id": 258023,
-   "level": 46,
-   "zone": "Riverglades",
-   "quests": 12
-  },
-  {
-   "name": "Gorhak",
-   "id": 253139,
-   "level": 45,
-   "zone": "Desolace",
-   "quests": 2
-  },
-  {
-   "name": "Mordent Evenshade",
-   "id": 253471,
-   "level": 45,
-   "zone": "Shen'dralas",
-   "quests": 1
-  },
-  {
-   "name": "Ranath Nightstride",
-   "id": 268425,
-   "level": 45,
-   "zone": "Alterac Mountains",
-   "quests": 2
-  },
-  {
-   "name": "Wharfmaster Whizzbuzz",
-   "id": 259961,
-   "level": 45,
-   "zone": "Riverglades",
-   "quests": 13
-  },
-  {
-   "name": "Dunston Willis",
-   "id": 259057,
-   "level": 44,
-   "zone": "Riverglades",
-   "quests": 4
-  },
-  {
-   "name": "Watcher Cornelius",
-   "id": 259352,
-   "level": 44,
-   "zone": "Riverglades",
-   "quests": 18
-  },
-  {
-   "name": "Dudd Fizzlescroll",
-   "id": 260873,
-   "level": 43,
-   "zone": "Stranglethorn Vale",
-   "quests": 2
-  },
-  {
-   "name": "Friz Frazzlespark",
-   "id": 255897,
-   "level": 43,
-   "zone": "Riverglades",
-   "quests": 12
-  },
-  {
-   "name": "Veyric Thunderhame",
-   "id": 259023,
-   "level": 43,
-   "zone": "Arathi Highlands",
-   "quests": 8
-  },
-  {
-   "name": "Argo Brinewhistle",
-   "id": 260231,
-   "level": 42,
-   "zone": "Riverglades",
-   "quests": 5
-  },
-  {
-   "name": "Captain Bentcoin",
-   "id": 260390,
-   "level": 42,
-   "zone": "Riverglades",
-   "quests": 1
-  },
-  {
-   "name": "Ember Bladewhisper",
-   "id": 260080,
-   "level": 42,
-   "zone": "Riverglades",
-   "quests": 5
-  },
-  {
-   "name": "Fimbo Greasemitz",
-   "id": 259962,
-   "level": 42,
-   "zone": "Riverglades",
-   "quests": 3
-  },
-  {
-   "name": "Gelinda Coppergleam",
-   "id": 262399,
-   "level": 42,
-   "zone": "Riverglades",
-   "quests": 4
-  },
-  {
-   "name": "Guard Jameson",
-   "id": 271167,
-   "level": 42,
-   "zone": "Dustwallow Marsh",
-   "quests": 2
-  },
-  {
-   "name": "Orgrul",
-   "id": 253136,
-   "level": 42,
-   "zone": "Shen'dralas",
-   "quests": 7
-  },
-  {
-   "name": "Sister Rowland",
-   "id": 262031,
-   "level": 42,
-   "zone": "Riverglades",
-   "quests": 11
-  },
-  {
-   "name": "Umarak",
-   "id": 253066,
-   "level": 42,
-   "zone": "Desolace",
-   "quests": 2
-  },
-  {
-   "name": "Wheatley",
-   "id": 259859,
-   "level": 42,
-   "zone": "Riverglades",
-   "quests": 1
-  },
-  {
-   "name": "Alphonse Dumas",
-   "id": 259250,
-   "level": 41,
-   "zone": "Riverglades",
-   "quests": 3
-  },
-  {
-   "name": "Apprentice Claire",
-   "id": 256831,
-   "level": 41,
-   "zone": "Riverglades",
-   "quests": 7
-  },
-  {
-   "name": "Gray Dawnbright",
-   "id": 263120,
-   "level": 41,
-   "zone": "Riverglades",
-   "quests": 3
-  },
-  {
-   "name": "Sutara Plainstalker",
-   "id": 264078,
-   "level": 41,
-   "zone": "Mulgore",
-   "quests": 2
-  },
-  {
-   "name": "Tessa Dawnbright",
-   "id": 263089,
-   "level": 41,
-   "zone": "Riverglades",
-   "quests": 6
-  },
-  {
-   "name": "Abra Cadabra",
-   "id": 252019,
-   "level": 40,
-   "zone": "Alterac Mountains",
-   "quests": 1
-  },
-  {
-   "name": "Archmage Timear",
-   "id": 31439,
-   "level": 40,
-   "zone": "Alterac Mountains",
-   "quests": 2
-  },
-  {
-   "name": "Brother Lowley",
-   "id": 263613,
-   "level": 40,
-   "zone": "Riverglades",
-   "quests": 5
-  },
-  {
-   "name": "Cedric Dalton",
-   "id": 259353,
-   "level": 40,
-   "zone": "Riverglades",
-   "quests": 6
-  },
-  {
-   "name": "Dorgaron",
-   "id": 269577,
-   "level": 40,
-   "zone": "Badlands",
-   "quests": 2
-  },
-  {
-   "name": "Farmer Elbrim",
-   "id": 258697,
-   "level": 40,
-   "zone": "Riverglades",
-   "quests": 4
-  },
-  {
-   "name": "Fuzzle",
-   "id": 259158,
-   "level": 40,
-   "zone": "Riverglades",
-   "quests": 3
-  },
-  {
-   "name": "Genn Fairweather",
-   "id": 265756,
-   "level": 40,
-   "zone": "Zephras Isle",
-   "quests": 1
-  },
-  {
-   "name": "Mazu'kon",
-   "id": 264074,
-   "level": 40,
-   "zone": "Mulgore",
-   "quests": 4
-  },
-  {
-   "name": "Skonk",
-   "id": 217300,
-   "level": 40,
-   "zone": "Arathi Highlands",
-   "quests": 5
-  },
-  {
-   "name": "Sleebo Fizzlespout",
-   "id": 263367,
-   "level": 40,
-   "zone": "Riverglades",
-   "quests": 4
-  },
-  {
-   "name": "Tokal",
-   "id": 215643,
-   "level": 40,
-   "zone": "Stranglethorn Vale",
-   "quests": 4
-  },
-  {
-   "name": "Curly",
-   "id": 258935,
-   "level": 39,
-   "zone": "Riverglades",
-   "quests": 1
-  },
-  {
-   "name": "Groundskeeper Lomar",
-   "id": 219,
-   "level": 39,
-   "zone": "Arathi Highlands",
-   "quests": 1
-  },
-  {
-   "name": "Halligan Turner",
-   "id": 256438,
-   "level": 39,
-   "zone": "Riverglades",
-   "quests": 8
-  },
-  {
-   "name": "Hurley",
-   "id": 258963,
-   "level": 39,
-   "zone": "Riverglades",
-   "quests": 2
-  },
-  {
-   "name": "Logan Mar",
-   "id": 219,
-   "level": 39,
-   "zone": "Arathi Highlands",
-   "quests": 1
-  },
-  {
-   "name": "Benjy Wheeler",
-   "id": 258317,
-   "level": 38,
-   "zone": "Riverglades",
-   "quests": 9
-  },
-  {
-   "name": "Bertrand Ironbrow",
-   "id": 260070,
-   "level": 38,
-   "zone": "Riverglades",
-   "quests": 4
-  },
-  {
-   "name": "Captain Aransas",
-   "id": 218229,
-   "level": 38,
-   "zone": "Stranglethorn Vale",
-   "quests": 1
-  },
-  {
-   "name": "Gemmil",
-   "id": 269166,
-   "level": 38,
-   "zone": "Stranglethorn Vale",
-   "quests": 1
-  },
-  {
-   "name": "Innkeeper Zizplink",
-   "id": 255894,
-   "level": 38,
-   "zone": "Riverglades",
-   "quests": 3
-  },
-  {
-   "name": "Jasper Geartoggle",
-   "id": 260540,
-   "level": 38,
-   "zone": "Riverglades",
-   "quests": 2
-  },
-  {
-   "name": "Krom'rosh",
-   "id": 256418,
-   "level": 38,
-   "zone": "Riverglades",
-   "quests": 1
-  },
-  {
-   "name": "Lost Horse",
-   "id": 259254,
-   "level": 38,
-   "zone": "Riverglades",
-   "quests": 2
-  },
-  {
-   "name": "Picked Carcass",
-   "id": 263316,
-   "level": 38,
-   "zone": "Riverglades",
-   "quests": 1
-  },
-  {
-   "name": "Robbie Holmsby",
-   "id": 259049,
-   "level": 38,
-   "zone": "Riverglades",
-   "quests": 2
-  },
-  {
-   "name": "Tan'jani",
-   "id": 263190,
-   "level": 38,
-   "zone": "Riverglades",
-   "quests": 3
-  },
-  {
-   "name": "Wendel Mathers",
-   "id": 218230,
-   "level": 38,
-   "zone": "Stranglethorn Vale",
-   "quests": 3
-  },
-  {
-   "name": "Cassandra Wheeler",
-   "id": 259863,
-   "level": 37,
-   "zone": "Riverglades",
-   "quests": 1
-  },
-  {
-   "name": "Scout Bolain",
-   "id": 260026,
-   "level": 37,
-   "zone": "Riverglades",
-   "quests": 1
-  },
-  {
-   "name": "Anastasia Miller",
-   "id": 266847,
-   "level": 36,
-   "zone": "Arathi Highlands",
-   "quests": 4
-  },
-  {
-   "name": "Eleanor Holmsby",
-   "id": 259050,
-   "level": 36,
-   "zone": "Riverglades",
-   "quests": 1
-  },
-  {
-   "name": "Watcher Fredericks",
-   "id": 259051,
-   "level": 36,
-   "zone": "Riverglades",
-   "quests": 1
-  },
-  {
-   "name": "Amaryllis Webb",
-   "id": 217412,
-   "level": 35,
-   "zone": "Swamp of Sorrows",
-   "quests": 2
-  },
-  {
-   "name": "Mirda",
-   "id": 253097,
-   "level": 35,
-   "zone": "Desolace",
-   "quests": 1
-  },
-  {
-   "name": "Zimmix Sputterspark",
-   "id": 268992,
-   "level": 35,
-   "zone": "Stranglethorn Vale",
-   "quests": 3
-  },
-  {
-   "name": "Father Tuttle",
-   "id": 255597,
-   "level": 34,
-   "zone": "Swamp of Sorrows",
-   "quests": 1
-  },
-  {
-   "name": "Aka'rai",
-   "id": 268705,
-   "level": 33,
-   "zone": "Desolace",
-   "quests": 2
-  },
-  {
-   "name": "Emissary Jacques",
-   "id": 247264,
-   "level": 33,
-   "zone": "Hillsbrad Foothills",
-   "quests": 1
-  },
-  {
-   "name": "Tapoke \"Slim\" Jahn",
-   "id": 4962,
-   "level": 33,
-   "zone": "Wetlands",
-   "quests": 1
-  },
-  {
-   "name": "Muln Earthfury",
-   "id": 259118,
-   "level": 31,
-   "zone": "Mulgore",
-   "quests": 7
-  },
-  {
-   "name": "Captive Fire Elemental",
-   "id": 271481,
-   "level": 30,
-   "zone": "Wetlands",
-   "quests": 1
-  },
-  {
-   "name": "Yorn Grimtotem",
-   "id": 264072,
-   "level": 29,
-   "zone": "Mulgore",
-   "quests": 2
-  },
-  {
-   "name": "Lumina Windsinger",
-   "id": 248755,
-   "level": 26,
-   "zone": "Silverpine Forest",
-   "quests": 10
-  },
-  {
-   "name": "Deathstalker Masoj",
-   "id": 270438,
-   "level": 25,
-   "zone": "Hillsbrad Foothills",
-   "quests": 3
-  },
-  {
-   "name": "Trevan Rol",
-   "id": 248840,
-   "level": 25,
-   "zone": "Silverpine Forest",
-   "quests": 5
-  },
-  {
-   "name": "Ulric Frostveil",
-   "id": 259649,
-   "level": 25,
-   "zone": "Ashenvale",
-   "quests": 2
-  },
-  {
-   "name": "Norric Lochthane",
-   "id": 258043,
-   "level": 23,
-   "zone": "Loch Modan",
-   "quests": 2
-  },
-  {
-   "name": "Danitha Morr",
-   "id": 246378,
-   "level": 22,
-   "zone": "Tirisfal Glades",
-   "quests": 9
-  },
-  {
-   "name": "Deathguard Baldren",
-   "id": 259611,
-   "level": 22,
-   "zone": "Silverpine Forest",
-   "quests": 2
-  },
-  {
-   "name": "Bainham",
-   "id": 267309,
-   "level": 21,
-   "zone": "The Barrens",
-   "quests": 2
-  },
-  {
-   "name": "Tom \"Half-fish\" Wilson",
-   "id": 254078,
-   "level": 21,
-   "zone": "Hillsbrad Foothills",
-   "quests": 1
-  },
-  {
-   "name": "Avatar of Saeyleenan",
-   "id": 272054,
-   "level": 20,
-   "zone": "Moonglade",
-   "quests": 4
-  },
-  {
-   "name": "High Priestess Mims",
-   "id": 258785,
-   "level": 20,
-   "zone": "Ironforge",
-   "quests": 2
-  },
-  {
-   "name": "Roy Lewells",
-   "id": 268568,
-   "level": 18,
-   "zone": "Stormwind City",
-   "quests": 2
-  },
-  {
-   "name": "Mountaineer Ylva",
-   "id": 269153,
-   "level": 17,
-   "zone": "Loch Modan",
-   "quests": 1
-  },
-  {
-   "name": "Alba Fairmoon",
-   "id": 253092,
-   "level": 16,
-   "zone": "Westfall",
-   "quests": 9
-  },
-  {
-   "name": "Manifest Clerk Philmor",
-   "id": 268511,
-   "level": 15,
-   "zone": "Stormwind City",
-   "quests": 1
-  },
-  {
-   "name": "Ozwin Ironsprocket",
-   "id": 253395,
-   "level": 15,
-   "zone": "Westfall",
-   "quests": 5
-  },
-  {
-   "name": "Iaadaria Bitterwind",
-   "id": 253004,
-   "level": 13,
-   "zone": "Zephras Isle",
-   "quests": 1
-  },
-  {
-   "name": "Deathguard Billmuth",
-   "id": 257655,
-   "level": 12,
-   "zone": "Tirisfal Glades",
-   "quests": 4
-  },
-  {
-   "name": "Deathguard Falgan",
-   "id": 257663,
-   "level": 12,
-   "zone": "Tirisfal Glades",
-   "quests": 2
-  },
-  {
-   "name": "Ephram Barbaro",
-   "id": 259190,
-   "level": 12,
-   "zone": "Tirisfal Glades",
-   "quests": 2
-  },
-  {
-   "name": "Gilbert Gray",
-   "id": 267118,
-   "level": 12,
-   "zone": "Stormwind City",
-   "quests": 2
-  },
-  {
-   "name": "Glix Xizzix",
-   "id": 272526,
-   "level": 12,
-   "zone": "Undercity",
-   "quests": 1
-  },
-  {
-   "name": "Hilda the Breaker",
-   "id": 246389,
-   "level": 12,
-   "zone": "Tirisfal Glades",
-   "quests": 2
-  },
-  {
-   "name": "Hyusaa Quickbreeze",
-   "id": 253576,
-   "level": 12,
-   "zone": "Zephras Isle",
-   "quests": 2
-  },
-  {
-   "name": "Tanis Alderwood",
-   "id": 257648,
-   "level": 12,
-   "zone": "Undercity",
-   "quests": 4
-  },
-  {
-   "name": "Boarton Shadetotem",
-   "id": 205729,
-   "level": 11,
-   "zone": "Thunder Bluff",
-   "quests": 6
-  },
-  {
-   "name": "Breton Samuels",
-   "id": 246349,
-   "level": 11,
-   "zone": "Tirisfal Glades",
-   "quests": 4
-  },
-  {
-   "name": "Dead Cultist",
-   "id": 253372,
-   "level": 11,
-   "zone": "Zephras Isle",
-   "quests": 2
-  },
-  {
-   "name": "Fendaal Windstone",
-   "id": 273017,
-   "level": 11,
-   "zone": "Zephras Isle",
-   "quests": 2
-  },
-  {
-   "name": "Jorin Croge",
-   "id": 246393,
-   "level": 11,
-   "zone": "Tirisfal Glades",
-   "quests": 2
-  },
-  {
-   "name": "Merell Ross",
-   "id": 248277,
-   "level": 11,
-   "zone": "Elwynn Forest",
-   "quests": 1
-  },
-  {
-   "name": "Shari Stilwell",
-   "id": 246152,
-   "level": 11,
-   "zone": "Tirisfal Glades",
-   "quests": 3
-  },
-  {
-   "name": "Yorana Windyreed",
-   "id": 252378,
-   "level": 11,
-   "zone": "Zephras Isle",
-   "quests": 6
-  },
-  {
-   "name": "Belann Windwood",
-   "id": 256507,
-   "level": 10,
-   "zone": "Zephras Isle",
-   "quests": 3
-  },
-  {
-   "name": "Dondallion Whisperwind",
-   "id": 253204,
-   "level": 10,
-   "zone": "Zephras Isle",
-   "quests": 1
-  },
-  {
-   "name": "Elayaa Easewind",
-   "id": 254084,
-   "level": 10,
-   "zone": "Zephras Isle",
-   "quests": 1
-  },
-  {
-   "name": "Eylah Sunhorn",
-   "id": 269068,
-   "level": 10,
-   "zone": "Thunder Bluff",
-   "quests": 2
-  },
-  {
-   "name": "Grenhild Darktalon",
-   "id": 49808,
-   "level": 10,
-   "zone": "Loch Modan",
-   "quests": 1
-  },
-  {
-   "name": "Sentinel Lynessa Duskblossom",
-   "id": 275744,
-   "level": 10,
-   "zone": "Teldrassil",
-   "quests": 1
-  },
-  {
-   "name": "Malah Longwind",
-   "id": 275789,
-   "level": 9,
-   "zone": "Mulgore",
-   "quests": 2
-  },
-  {
-   "name": "Nyalah Brightfire",
-   "id": 257006,
-   "level": 9,
-   "zone": "Zephras Isle",
-   "quests": 2
-  },
-  {
-   "name": "Pal'juh",
-   "id": 275811,
-   "level": 8,
-   "zone": "Durotar",
-   "quests": 1
-  },
-  {
-   "name": "Perith Stormhoof",
-   "id": 272203,
-   "level": 8,
-   "zone": "Mulgore",
-   "quests": 1
-  },
-  {
-   "name": "Ahab Wheathoof",
-   "id": 277182,
-   "level": 7,
-   "zone": "Mulgore",
-   "quests": 2
-  },
-  {
-   "name": "Bareth Dawnstone",
-   "id": 275954,
-   "level": 7,
-   "zone": "Tirisfal Glades",
-   "quests": 1
-  },
-  {
-   "name": "Eleanor Shackleton",
-   "id": 265812,
-   "level": 7,
-   "zone": "Tirisfal Glades",
-   "quests": 12
-  },
-  {
-   "name": "Fenn Fairweather",
-   "id": 251992,
-   "level": 6,
-   "zone": "Zephras Isle",
-   "quests": 1
-  },
-  {
-   "name": "Halassa Fernbreeze",
-   "id": 257021,
-   "level": 6,
-   "zone": "Zephras Isle",
-   "quests": 1
-  },
-  {
-   "name": "Kaga Wildhoof",
-   "id": 265810,
-   "level": 6,
-   "zone": "Mulgore",
-   "quests": 8
-  },
-  {
-   "name": "Lyreena Duskblade",
-   "id": 265811,
-   "level": 6,
-   "zone": "Teldrassil",
-   "quests": 9
-  },
-  {
-   "name": "Mendalass Tattermend",
-   "id": 257024,
-   "level": 6,
-   "zone": "Zephras Isle",
-   "quests": 1
-  },
-  {
-   "name": "Messana Crestwind",
-   "id": 257022,
-   "level": 6,
-   "zone": "Zephras Isle",
-   "quests": 1
-  },
-  {
-   "name": "Naleeia Tattermend",
-   "id": 257018,
-   "level": 6,
-   "zone": "Zephras Isle",
-   "quests": 1
-  },
-  {
-   "name": "Nasalanna Windsinger",
-   "id": 257020,
-   "level": 6,
-   "zone": "Zephras Isle",
-   "quests": 1
-  },
-  {
-   "name": "William Pickman",
-   "id": 265944,
-   "level": 6,
-   "zone": "Tirisfal Glades",
-   "quests": 1
-  },
-  {
-   "name": "Teo Hammerstorm",
-   "id": 257446,
-   "level": 4,
-   "zone": "Dun Morogh",
-   "quests": 6
-  },
-  {
-   "name": "Windshaper Boro",
-   "id": 251374,
-   "level": 4,
-   "zone": "Zephras Isle",
-   "quests": 5
-  },
-  {
-   "name": "Blademaster Ren",
-   "id": 251964,
-   "level": 2,
-   "zone": "Zephras Isle",
-   "quests": 1
-  },
-  {
-   "name": "Xyton Silverwind",
-   "id": 251373,
-   "level": 2,
-   "zone": "Zephras Isle",
-   "quests": 1
-  },
-  {
-   "name": "Excitable Slime",
-   "id": 269452,
-   "level": 1,
-   "zone": "Undercity",
-   "quests": 2
-  },
-  {
-   "name": "Grolkar",
-   "id": 253163,
-   "level": 0,
-   "zone": "",
-   "quests": 1
-  }
- ]
+ "npc": []
 }

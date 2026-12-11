@@ -1,6 +1,7 @@
 {
 "fade out, discouraging enemies from attacking you for # sec":"محو می‌شود و به مدت {0} ثانیه دشمنان را از حمله به تو منصرف می‌کند.",
 "fade out, discouraging enemies from attacking you for # sec. more effective than fade (rank #)":"برای {0} ثانیه محو می‌شوی و دشمنان را از حمله به تو منصرف می‌کنی. اثرش از {{sp:Fade}} (رنک {1}) قوی‌تر است.",
+"falling speed will be slowed temporarily":"سرعت سقوط به‌طور موقت کند می‌شود.",
 "fantastic! aren't you the industrious one? well, let's get started, shall we?":"عالیه! چه آدم سخت‌کوشی هستی! خب، شروع کنیم؟",
 "farewell, my friend":"بدرود، دوست من.",
 "fastest gryphons this side of aerie peak. want to take a ride?":"تندترین گریفون‌های این سوی قلهٔ آری! می‌خواهید سواری کنید؟",

@@ -53,6 +53,7 @@
 "no one's ever stolen anything out of here. not in the whole history of... the whole history!":"تا حالا هیچ‌کس از اینجا چیزی ندزدیده. تو کل تاریخِ... کل تاریخ!",
 "no tampering with the mail!":"دست‌بردن در نامه‌ها ممنوع!",
 "no! you can't take my power!":"نه! نمی‌توانی قدرتم را بگیری!",
+"no, ve'han! do not do this! you are betraying your oath as a protector of the mountain!":"نه، Ve'han! این کار را نکن! به سوگندت به‌عنوان محافظ کوه خیانت می‌کنی!",
 "non-periodic critical strikes with fireball, frostfire bolt, fire blast, and scorch reduce the cast time of your next pyroblast cast within # sec by #%, stacking up to # times. fire blast grants an additional stack every time it deals damage":"{{tm:critical strikes|ضربه‌های بحرانی}} غیردوره‌ای با {{sp:Fireball}}، {{sp:Frostfire Bolt}}، {{sp:Fire Blast}} و {{sp:Scorch}}، زمان اجرای {{sp:Pyroblast}} بعدی‌ات را که در {0} ثانیهٔ آینده اجرا شود {1}% کاهش می‌دهند؛ تا {2} {{tm:stack|استک}} می‌شود. {{sp:Fire Blast}} هر بار که {{tm:damage|آسیب}} می‌زند، یک {{tm:stack|استک}} اضافه می‌دهد.",
 "none will stop my ascension!":"هیچ‌کس جلوی صعود من را نخواهد گرفت!",
 "not in classic":"در نسخهٔ کلاسیک وجود ندارد.",
@@ -60,5 +61,6 @@
 "nothin' like a good view of the port so you can call first dibs on shipments":"هیچی بهتر از یه منظرهٔ خوب از بندر نیست که بتونی اول از همه روی محموله‌ها دست بذاری.",
 "notify me when you are ready to listen to the story":"وقتی آمادهٔ شنیدن داستان بودی خبرم کن.",
 "now for that snack..":"حالا نوبت آن میان‌وعده...",
-"now for that snack...":"حالا نوبت آن میان‌وعده..."
+"now for that snack...":"حالا نوبت آن میان‌وعده...",
+"now let us place this rare earth in my planter..":"حالا این خاک کمیاب را در گلدانم بگذاریم..."
 }

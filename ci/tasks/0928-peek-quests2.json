@@ -1,0 +1,96 @@
+{
+ "id": "0928-peek-quests2",
+ "kind": "script",
+ "why": "round 2 worker 3 (quests): find data/quests records for the 68 quest titles by title hash (djb2 over name_key, verified against Sharptalon's Claw 98e81522), check Bloom of the Heavens ids 98208/98209, and list ForeverDB quest ids via quest_cov",
+ "args": {
+  "module": "steps",
+  "args": {
+   "steps": [
+    {
+     "module": "quest_peek",
+     "args": {
+      "words": [
+       "6ae24632",
+       "3842dbe2",
+       "e7766f3d",
+       "ce802ef5",
+       "a001c319",
+       "eb8cebcb",
+       "44cb6155",
+       "ef11b000",
+       "12ab37c7",
+       "23b32c3e",
+       "7e229315",
+       "5d9e8dd1",
+       "b96d1dc6",
+       "c79f47d1",
+       "b3166676",
+       "988ad2a9",
+       "c543108c",
+       "cc502115",
+       "2352395b",
+       "d834f51f",
+       "fe0a70d1",
+       "b9dd6fc5",
+       "1aa0217d",
+       "5b7af666",
+       "994c9ba8",
+       "e24d404d",
+       "210757e7",
+       "03c8b2f4",
+       "ba7444c6",
+       "b2b0cfa8",
+       "4bec1011",
+       "d6c4858b",
+       "4d234af6",
+       "811b15b7",
+       "d03de698",
+       "b9c586fb",
+       "6e9e7d90",
+       "2a9a1236",
+       "100ec804",
+       "3b63fb1c",
+       "137ce499",
+       "03566028",
+       "8c269afd",
+       "122b06ef",
+       "eef787c2",
+       "8f31caf6",
+       "ea3d6c5e",
+       "386547fa",
+       "455a3c47",
+       "a139c55c",
+       "aebf7e6f",
+       "1ab400d8",
+       "70590f19",
+       "8fefd1be",
+       "7eff6159",
+       "8e42d4b4",
+       "028d7be1",
+       "739c6b8b",
+       "7c9c23cd",
+       "77c7af37",
+       "3507da5e",
+       "5e5337a1",
+       "0c2474fa",
+       "36e27748",
+       "53f8bb48",
+       "bb341523",
+       "5a55d07f",
+       "379fcbc1",
+       "98208",
+       "98209"
+      ],
+      "limit": 10
+     }
+    },
+    {
+     "module": "quest_cov",
+     "args": {
+      "top": 40
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "0923-gaps-recheck",
+ "kind": "script",
+ "why": "verify the 0918+0919 batches shrank the still-English list for the 14 unfixed site reports",
+ "args": {
+  "module": "report_gaps",
+  "args": {
+   "ids": [
+    "rrrti4vxvz",
+    "qvwrsdiigq",
+    "uzejdgbt85",
+    "bj9zzz747y",
+    "2qxz9avcs5",
+    "n32rzgcr2m",
+    "k78fikxr5n",
+    "nbwi557ihd",
+    "et9imiydz3",
+    "3tp94i5exf",
+    "96r36vzyzc",
+    "h992xwar8a",
+    "zm79j95sn7",
+    "2ty9mgcvyc"
+   ],
+   "max": 400
+  }
+ }
+}

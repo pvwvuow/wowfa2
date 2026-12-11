@@ -1,0 +1,14 @@
+{"id": "0917-peek-quests", "kind": "script", "why": "find quest ids for the unfixed reports quest texts and locate system/alert lines in Lua", "args": {"module": "steps", "args": {"steps": [
+{"module": "quest_peek", "args": {"words": ["zimmix", "siegecraft", "bloom", "gritty", "remote", "pylons", "oasis", "mending", "craftsman", "pesterhide"], "limit": 6}},
+{"module": "quest_peek", "args": {"words": ["spoils", "alchemical", "baxtan", "carnage", "clever", "yashiro", "darkness", "drum", "dunemaul", "banethil"], "limit": 6}},
+{"module": "quest_peek", "args": {"words": ["sentinels", "pact", "orokai", "outfox", "unfrozen", "venison", "tempest", "twisted", "memory", "tidesages"], "limit": 6}},
+{"module": "quest_peek", "args": {"words": ["crocs", "disarmament", "gnarlpine", "blackout", "moonglade", "ashes", "bait", "anything", "corvid", "sisterhood"], "limit": 6}},
+{"module": "src_grep", "args": {"grep": ["lever another crank"], "ctx": 2, "limit": 20}},
+{"module": "src_grep", "args": {"grep": ["Experience gained", "Quest accepted"], "ctx": 2, "limit": 20}},
+{"module": "src_grep", "args": {"grep": ["Your group has been disbanded", "You leave the group"], "ctx": 2, "limit": 20}},
+{"module": "src_grep", "args": {"grep": ["(Complete)"], "ctx": 2, "limit": 20}},
+{"module": "data_peek", "args": {"words": ["revantusk", "gadgetzan", "booty", "crossroads"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["twisting", "nether", "innkeeper"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["hyjal", "moonglade", "nighthaven", "sergeant"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["ratchet", "theramore", "tanaris", "desolace", "hinterlands"], "limit": 8}}
+]}}}

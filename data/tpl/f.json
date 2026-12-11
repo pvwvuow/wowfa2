@@ -1,6 +1,7 @@
 {
 "fade out, discouraging enemies from attacking you for # sec":"محو می‌شود و به مدت {0} ثانیه دشمنان را از حمله به تو منصرف می‌کند.",
 "fade out, discouraging enemies from attacking you for # sec. more effective than fade (rank #)":"برای {0} ثانیه محو می‌شوی و دشمنان را از حمله به تو منصرف می‌کنی. اثرش از {{sp:Fade}} (رنک {1}) قوی‌تر است.",
+"falgran hastil reporting, sir. i will find where the hoofprints lead and report back to you":"فالگران هاستیل گزارش می‌دهد، قربان. رد سم‌ها را دنبال می‌کنم و نتیجه را به شما گزارش می‌دهم.",
 "falling speed will be slowed temporarily":"سرعت سقوط به‌طور موقت کند می‌شود.",
 "fantastic! aren't you the industrious one? well, let's get started, shall we?":"عالیه! چه آدم سخت‌کوشی هستی! خب، شروع کنیم؟",
 "farewell, my friend":"بدرود، دوست من.",
@@ -24,6 +25,7 @@
 "fills the paladin with the spirit of justice for # sec, giving each melee attack a chance to stun for # sec. only one seal can be active on the paladin at any one time. unleashing this seal's energy will judge an enemy for # sec, preventing them from fleeing. your melee strikes will refresh the spell's duration. only one judgement per paladin can be active at any one time":"{{cls:Paladin}} را به مدت {0} ثانیه از {{tm:spirit|روح}} عدالت سرشار می‌کند و به هر حملهٔ {{tm:melee|نزدیک‌زن}} شانس می‌دهد هدف را برای {1} ثانیه {{tm:stun|فلج}} کند. {{cls:Paladin}} هم‌زمان فقط می‌تواند یک مهر فعال داشته باشد.\nرهاکردن {{tm:energy|انرژی}} این مهر، دشمن را برای {2} ثانیه {{sp:Judgement}} می‌کند و از فرارش جلوگیری می‌کند. {{tm:strike|ضربه‌های}} {{tm:melee|نزدیک‌زن}} تو مدت اثر این {{tm:spell|اسپل}} را تازه می‌کنند. از هر {{cls:Paladin}} هم‌زمان فقط یک اثر {{sp:Judgement}} می‌تواند فعال باشد.",
 "fills you with divine fury for # sec, causing melee attacks to deal an additional # holy damage. while a shield is equipped, each attack also grants an absorb shield equal to #% of the holy damage dealt. only one seal can be active on the paladin at any one time. unleashing this seal's energy inflicts # to # holy damage to an enemy and taunts the target to attack you for # sec":"تو را به مدت {0} ثانیه از {{sp:divine fury}} پر می‌کند؛ در این مدت ضربه‌های نزدیک {1} {{tm:Holy damage|آسیب مقدس}} اضافه وارد می‌کنند. تا وقتی {{tm:Shield|سپر}} در دست داری، هر ضربه یک {{tm:Shield|سپر}} جذب‌کننده هم می‌دهد که برابر {2}% از {{tm:Holy damage|آسیب مقدس}} واردشده است. هر زمان فقط یک مهر روی {{cls:Paladin}} می‌تواند فعال باشد.\n\nرها شدن {{tm:energy|انرژی}} این مهر، {3} تا {4} {{tm:Holy damage|آسیب مقدس}} به دشمن وارد می‌کند و هدف را وادار می‌کند {5} ثانیه به تو حمله کند.",
 "fills you with divine fury for # sec, causing melee attacks to inflict an additional # holy damage. while a shield is equipped, each attack also grants an absorb shield equal to #% of the holy damage dealt. only one seal can be active on the paladin at any one time. unleashing this seal's energy inflicts # to # holy damage to an enemy and taunts the target to attack you for # sec":"تو را به مدت {0} ثانیه از {{sp:divine fury}} پر می‌کند؛ در این مدت ضربه‌های نزدیک {1} {{tm:Holy damage|آسیب مقدس}} اضافه وارد می‌کنند. تا وقتی {{tm:Shield|سپر}} در دست داری، هر ضربه یک {{tm:Shield|سپر}} جذب‌کننده هم می‌دهد که برابر {2}% از {{tm:Holy damage|آسیب مقدس}} واردشده است. هر زمان فقط یک مهر روی {{cls:Paladin}} می‌تواند فعال باشد.\n\nرها شدن {{tm:energy|انرژی}} این مهر، {3} تا {4} {{tm:Holy damage|آسیب مقدس}} به دشمن وارد می‌کند و هدف را وادار می‌کند {5} ثانیه به تو حمله کند.",
+"finally! i'll be glad to get out of this place":"بالاخره! خوشحال می‌شوم از این‌جا بیرون بروم.",
 "finding herbs":"در حال یافتن گیاهان.",
 "finding minerals":"در حال یافتن کانی‌ها.",
 "finishes the remaining cooldown on all your other frost spells":"{{tm:Cooldown|کول‌داون}} باقی‌ماندهٔ همهٔ {{tm:spell|اسپل‌های}} {{tm:Frost|یخ}} دیگر تو را تمام می‌کند.",
@@ -62,6 +64,7 @@
 "forgive me, lordaeron..":"مرا ببخش، لردائرون...",
 "free drinks at the blue recluse!":"نوشیدنی مجانی در بلو رکلوس!",
 "fresh bread for sale!":"نان تازه، بفرمایید!",
+"fresh bread, baked this very morning":"نان تازه، همین امروز صبح پخته شده است.",
 "fresh cherry pie for sale, looks so good it will bring a tear to your eye":"پای آلبالوی تازه برای فروش، اون‌قدر خوش‌ظاهره که اشک به چشمت می‌آره.",
 "freshly baked bread for sale!":"نان تازه‌پخت برای فروش!"
 }

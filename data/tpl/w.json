@@ -1,6 +1,7 @@
 {
 "waaahhh!!!":"وااااای!!!",
 "wait, no... stop... aggghhhhhh!":"صبر کن، نه... بس کن... آآآآآخ!",
+"waiting on you":"منتظر تو هستم.",
 "war is upon us, $n. it's time for every member of the horde to answer the call and join the fight against the cowardly alliance":"جنگ سر رسیده، $N. وقتش رسیده هر عضو هورد به این ندا پاسخ دهد و به نبرد با اتحاد ترسو بپیوندد.",
 "wards the friendly target against fear. the next fear effect used against the target will fail, using up the ward. lasts # min":"از هدف متحد در برابر {{tm:fear|ترس}} محافظت می‌کند. اثر {{tm:fear|ترس}} بعدی که علیه هدف به کار رود، ناکام می‌ماند و حفاظ مصرف می‌شود. به مدت {0} دقیقه باقی می‌ماند.",
 "warlocks, eh. well, you didn't hear it from me, but i've heard rumors that those types gather at a bar called the slaughtered lamb in the mage quarter":"وارلاک‌ها، ها؟ خب، از من نشنیده باشی، ولی شایعه شنیده‌ام آن جور آدم‌ها در میخانه‌ای به اسم برهٔ سلاخی‌شده در محلهٔ جادوگران جمع می‌شوند.",
@@ -30,6 +31,7 @@
 "we work to preserve the balance as cenarius teaches, warrior. his is the light of a beacon that shows the way for us, and we must do everything in our power to preserve that light":"ما برای حفظ تعادل کار می‌کنیم، همان‌طور که سناریوس یاد می‌دهد، $C. نور او چراغی است که راه را به ما نشان می‌دهد و باید هر کاری از دستمان برمی‌آید برای حفظ آن نور بکنیم.",
 "we're doomed!":"ما نابود شدیم!",
 "we're here to make a profit. and having our goods stolen is no way to make a profit":"ما اینجاییم که سود کنیم. دزدیده‌شدن کالاهامون هم راه سود کردن نیست.",
+"we're nearly there. let's move":"تقریباً رسیدیم. حرکت کنیم.",
 "we're under attack!":"به ما حمله شده!",
 "weakens the target enemy, reducing melee attack power by # and reducing the effectiveness of any healing by #%. lasts # min":"دشمن را ضعیف می‌کند و {{tm:melee attack power|قدرت حملهٔ نزدیک‌زن}} او را {0} کاهش می‌دهد؛ همچنین کارایی هرگونه {{tm:healing|شفا}} را {1}% کم می‌کند. به مدت {2} دقیقه باقی می‌ماند.",
 "weary of one of your demonic charges? hoping for one with a more pleasing name? for a price, i can assist you in the obliteration of a current minion so that you may summon an entirely new one..":"از یکی از اهریمن‌های زیر فرمانت خسته شده‌ای؟ دلت یکی با اسم دلنشین‌تر می‌خواهد؟ در ازای بهایی کمکت می‌کنم خدمتکار فعلی‌ات را نابود کنی تا بتوانی یکی کاملاً تازه {{tm:summon|احضار}} کنی...",

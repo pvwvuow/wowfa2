@@ -1,0 +1,18 @@
+{"id": "0916-peek-unfixed", "kind": "script", "why": "peek existing terms for the unfixed site reports (names, zones, spells, factions, standings) before translating", "args": {"module": "steps", "args": {"steps": [
+{"module": "data_peek", "args": {"words": ["blackthorne", "adept", "cultist", "courier", "priest", "outrunner"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["stormwind", "darnassus", "ironforge", "cenarion"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["gnomeregan", "kirin", "discount", "friendly", "honored", "neutral"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["rallying", "dragonslayer", "aviana", "feather"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["mind", "tremor", "corrosive", "prideclaw"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["salty", "sailor", "violet", "citadel", "underbelly", "sewer"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["weak", "feeble", "frostwyrm", "whitemane", "sentinel"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["hard", "pull", "tanning", "dire", "wolf"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["journeyman", "riding", "astral", "recall"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["renalard", "sussy", "qujo", "moon", "strider"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["lever", "crank", "camp", "lodestone"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["lasher", "nightsaber", "ghansurok", "doomguard", "xarkul"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["cantrips", "crows", "magus", "runeweaver", "tavern"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["daniel", "stitchsong", "elaine", "compton", "mivin", "shadowweave", "gaedress"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["mark", "wild", "feral", "charge", "costs", "gold"], "limit": 8}},
+{"module": "data_peek", "args": {"words": ["battery", "mana", "echo", "remnant", "hatescreech", "nightscreech"], "limit": 8}}
+]}}}

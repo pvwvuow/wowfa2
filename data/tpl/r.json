@@ -157,6 +157,7 @@
 "requires defensive stance":"نیازمند {{sp:defensive stance}}",
 "requires fishing pole":"نیازمند چوب {{tm:Fishing|ماهیگیری}}",
 "requires hydashian water element-reverence":"نیازمند شهرت ارجمند نزد عنصر آب هیداشیان.",
+"requires journeyman riding skill":"به مهارت سوارکاری شاگردِکاردان نیاز دارد.",
 "requires melee weapon":"نیازمند سلاح {{tm:melee|نزدیک‌زن}} است.",
 "requires night claw druid-friendly":"نیازمند جایگاه {{tm:friendly|دوستانه}} نزد درویدهای چنگال شب.",
 "requires one-handed axes, one-handed maces, one-handed swords":"نیازمند {{sp:One-handed Axes|تبر یک‌دستی}}، گرز یک‌دستی یا شمشیر یک‌دستی.",

@@ -149,6 +149,14 @@ L.ALERTS = {
     { "You cannot do that while in a party or raid group.", "وقتی در پارتی یا گروه رید هستی نمی‌توانی این کار را بکنی." },
     -- 1.2.2 (report 884, 10 Dec)
     { "You have joined the queue for Arathi Basin.", "وارد صف حوضهٔ آراتی شدی." },
+    -- 1.2.2 (round 2, site reports 9-11 Dec: escort alerts)
+    { "Escort Lynessa Duskblossom out of Ban'ethil (Complete)", "نگهبان لینسا شکوفه‌شفق را از بان‌اتیل بیرون ببر (انجام شد)" },
+    { "Escort OOX-09/HL to the shoreline beyond Overlook Cliff (Complete)", "OOX-09/HL را تا ساحل آن‌سوی صخرهٔ اوورلوک همراهی کن (انجام شد)" },
+    { "Escort OOX-17/TN to Steamwheedle Port (Complete)", "OOX-17/TN را تا بندرگاه استیم‌ویدل همراهی کن (انجام شد)" },
+    { "Escort Rin'ji to safety (Complete)", "رینجی را به جای امن برسان (انجام شد)" },
+    { "Escort Zimmix Sputterspark to safety (Complete)", "زیمیکس اسپاترسپارک را به جای امن برسان (انجام شد)" },
+    { "Lead Mist safely to Sentinel Arynia Cloudsbreak (Complete)", "مه را سالم به نگهبان ارینیا کلاودزبریک برسان (انجام شد)" },
+    { "Offer the sacrifice at the fountain (Complete)", "قربانی را در چشمه تقدیم کن (انجام شد)" },
     -- 1.2.2 (site reports 9-10 Dec)
     { "Cannot use while swimming", "هنگام شنا نمی‌توانی از این استفاده کنی" },
     { "Cannot use on the ground", "روی زمین نمی‌توانی از این استفاده کنی" },

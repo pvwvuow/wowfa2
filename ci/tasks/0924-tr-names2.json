@@ -1,7 +1,7 @@
 {
  "id": "0924-tr-names2",
  "kind": "add_names",
- "why": "round 2 names: resubmit the npc/zone rows from 0918 that never landed (PR 870 processed only part of the file) plus the still-missing npc Battery; the 13 obj item names are already in data/it so no rows needed for them. Retrigger: the first push's workflow run was skipped by the tasks concurrency queue (a later task's run superseded it); no branch or PR was created.",
+ "why": "round 2 names: resubmit the npc/zone rows from 0918 that never landed (PR 870 processed only part of the file) plus the still-missing npc Battery; the 13 obj item names are already in data/it so no rows needed for them. Retrigger 2: two earlier pushes produced no workflow run/branch/PR while sibling tasks 0926-0929 did; queue seems to have drained now.",
  "args": {
   "names": {
    "npc": {

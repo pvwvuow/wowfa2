@@ -1,0 +1,24 @@
+{
+ "id": "0936-cfretry932b",
+ "kind": "script",
+ "why": "retry CurseForge upload 932: clean semicolons from notes, re-publish",
+ "args": {
+  "module": "steps",
+  "args": {
+   "steps": [
+    {
+     "module": "cf_retry",
+     "args": {
+      "tag": "forever-v1.2.2.932-beta",
+      "notes_replace": [
+       [
+        ";",
+        ","
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

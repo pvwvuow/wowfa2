@@ -1,0 +1,16 @@
+{
+ "id": "0934-cflog932",
+ "kind": "script",
+ "why": "check CurseForge upload for 1.2.2.932-beta",
+ "args": {
+  "module": "steps",
+  "args": {
+   "steps": [
+    {
+     "module": "cf_log",
+     "args": {}
+    }
+   ]
+  }
+ }
+}

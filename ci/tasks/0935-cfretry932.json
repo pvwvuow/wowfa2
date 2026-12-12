@@ -1,0 +1,20 @@
+{
+ "id": "0935-cfretry932",
+ "kind": "script",
+ "why": "retry CurseForge upload for 1.2.2.932-beta after HTTP 400",
+ "args": {
+  "module": "steps",
+  "args": {
+   "steps": [
+    {
+     "module": "cf_retry",
+     "args": {}
+    },
+    {
+     "module": "cf_log",
+     "args": {}
+    }
+   ]
+  }
+ }
+}

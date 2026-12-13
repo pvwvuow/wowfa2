@@ -149,6 +149,18 @@ L.ALERTS = {
     { "You cannot do that while in a party or raid group.", "وقتی در پارتی یا گروه رید هستی نمی‌توانی این کار را بکنی." },
     -- 1.2.2 (report 884, 10 Dec)
     { "You have joined the queue for Arathi Basin.", "وارد صف حوضهٔ آراتی شدی." },
+    -- 1.2.2 (13 Dec reports and owner log: alerts)
+    { "Can't attack while frozen.", "وقتی یخ زده~ای نمی~توانی حمله کنی." },
+    { "You have joined the queue for Alterac Valley.", "وارد صف دره آلتراک شدی." },
+    { "You have joined the queue for Warsong Gulch.", "وارد صف دره وارسونگ شدی." },
+    { "Ground mounts are not allowed here", "اینجا مانت زمینی مجاز نیست" },
+    { "Insignia Taken - You can only resurrect at the graveyard", "نشان گرفته شد - فقط در قبرستان می~توانی زنده شوی" },
+    { "Can't do that while sapped", "وقتی سَپ شده~ای نمی~توانی این کار را بکنی" },
+    { "You are no longer queued.", "دیگر در صف نیستی." },
+    { "You are not in control of your actions", "کنترل کارهایت دست خودت نیست" },
+    { "You can't chat when you're dead!", "وقتی مرده~ای نمی~توانی چت کنی!" },
+    { "You can't do that while in the barber shop", "وقتی در آرایشگاه هستی نمی~توانی این کار را بکنی" },
+    { "Get Me Out of Here! failed.", "«من را از اینجا بیرون ببر!» ناموفق بود." },
     -- 1.2.2 (round 2, site reports 9-11 Dec: escort alerts)
     { "Escort Lynessa Duskblossom out of Ban'ethil (Complete)", "نگهبان لینسا شکوفه‌شفق را از بان‌اتیل بیرون ببر (انجام شد)" },
     { "Escort OOX-09/HL to the shoreline beyond Overlook Cliff (Complete)", "OOX-09/HL را تا ساحل آن‌سوی صخرهٔ اوورلوک همراهی کن (انجام شد)" },

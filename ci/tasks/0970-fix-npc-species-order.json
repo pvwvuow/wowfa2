@@ -1,0 +1,2382 @@
+{
+ "id": "0970-fix-npc-species-order",
+ "kind": "fix",
+ "why": "Species identity first, descriptive role after in NPC names, for example irontree stomper. Draft only, not published.",
+ "args": {
+  "ops": [
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ambereye reaver",
+    "value": "چشم کهربایی غارتگر",
+    "expect_old": "غارتگرِ چشم‌کهربایی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ambershard destroyer",
+    "value": "امبرشارد ویرانگر",
+    "expect_old": "ویرانگرِ امبرشارد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ambershard rager",
+    "value": "امبرشارد خشمگین",
+    "expect_old": "خشمگینِ امبرشارد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "anubisath conqueror",
+    "value": "آنوبیسات فاتح",
+    "expect_old": "فاتح آنوبیسات"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "anubisath defender",
+    "value": "آنوبیسات مدافع",
+    "expect_old": "مدافع آنوبیسات"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "anubisath guardian",
+    "value": "آنوبیسات نگهبان",
+    "expect_old": "نگهبان آنوبیسات"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "anubisath sentinel",
+    "value": "آنوبیسات نگهبان",
+    "expect_old": "نگهبان آنوبیسات"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "anubisath swarmguard",
+    "value": "آنوبیسات نگهبان دسته",
+    "expect_old": "نگهبان دستهٔ آنوبیسات"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "anubisath warbringer",
+    "value": "آنوبیسات جنگاور",
+    "expect_old": "جنگاور آنوبیسات"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "anubisath warder",
+    "value": "آنوبیسات نگهبان",
+    "expect_old": "نگهبان آنوبیسات"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "anubisath warrior",
+    "value": "آنوبیسات جنگجو",
+    "expect_old": "جنگجوی آنوبیسات"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "arkkoran clacker",
+    "value": "ارککوران تق‌تق‌زن",
+    "expect_old": "تق‌تق‌زنِ ارککوران"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "arkkoran muckdweller",
+    "value": "ارککوران موجود لجن‌زی",
+    "expect_old": "موجود لجن‌زی ارککوران"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "banshee queen",
+    "value": "بانشی ملکه",
+    "expect_old": "ملکهٔ بانشی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "black bear patriarch",
+    "value": "خرس سیاه سرکرده",
+    "expect_old": "سرکردهٔ خرس‌های سیاه"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "black drakonid spawner",
+    "value": "دراکونید سیاه احضارکننده",
+    "expect_old": "احضارکنندهٔ دراکونید سیاه"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bleakheart shadowstalker",
+    "value": "سیاه‌دل تعقیب‌گر سایه",
+    "expect_old": "تعقیب‌گر سایهٔ سیاه‌دل"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bleakheart trickster",
+    "value": "سیاه‌دل حقه‌باز",
+    "expect_old": "حقه‌باز سیاه‌دل"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "blood elf defender",
+    "value": "الف خونین مدافع",
+    "expect_old": "مدافع الف خونین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "blood elf reclaimer",
+    "value": "الف خونین بازپس‌گیر",
+    "expect_old": "بازپس‌گیر الف خونین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "blood elf surveyor",
+    "value": "الف خونین نقشه‌بردار",
+    "expect_old": "نقشه‌بردار الف خونین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bloodfeather matriarch",
+    "value": "پر خونین سرکرده",
+    "expect_old": "سرکردهٔ پر خونین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bloodfen lashtail",
+    "value": "باتلاق خونین دم‌شلاقی",
+    "expect_old": "دم‌شلاقی باتلاق خونین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bloodpetal flayer",
+    "value": "گلبرگ خونین پوست‌کن",
+    "expect_old": "پوست‌کن گلبرگ خونین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bloodpetal lasher",
+    "value": "گلبرگ خونین شلاق‌زن",
+    "expect_old": "شلاق‌زن گلبرگ خونین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bloodpetal pest",
+    "value": "گلبرگ خونین آفت",
+    "expect_old": "آفت گلبرگ خونین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bloodpetal thresher",
+    "value": "گلبرگ خونین کوبنده",
+    "expect_old": "کوبنده گلبرگ خونین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bloodpetal trapper",
+    "value": "گلبرگ خونین تله‌گذار",
+    "expect_old": "تله‌گذار گلبرگ خونین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bloodtalon taillasher",
+    "value": "چنگال خونین دم‌شلاقی",
+    "expect_old": "دم‌شلاقی چنگال خونین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bluegill oracle",
+    "value": "آبشش آبی پیشگو",
+    "expect_old": "پیشگوی آبشش‌آبی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bronze drakonid spawner",
+    "value": "دراکونید برنزی احضارکننده",
+    "expect_old": "احضارکنندهٔ دراکونید برنزی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "centaur outrunner",
+    "value": "سنتور پیشتاز",
+    "expect_old": "پیشتاز سنتور"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "centipaar worker",
+    "value": "سنتیپار کارگر",
+    "expect_old": "کارگر سنتیپار"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "chimaera matriarch",
+    "value": "شیمراها مادر ارشد",
+    "expect_old": "مادر ارشد شیمراها"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "coast crawl clacker",
+    "value": "خزندهٔ ساحل تق‌تق‌کن",
+    "expect_old": "تق‌تق‌کن خزندهٔ ساحل"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "coast crawl deepseer",
+    "value": "خزندهٔ ساحل پیشگوی اعماق",
+    "expect_old": "پیشگوی اعماق خزندهٔ ساحل"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "coast crawl snapclaw",
+    "value": "خزندهٔ ساحل چنگال‌گیر",
+    "expect_old": "چنگال‌گیر خزندهٔ ساحل"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "colossal anubisath warbringer",
+    "value": "آنوبیسات جنگ‌آور عظیم",
+    "expect_old": "جنگ‌آور عظیم آنوبیسات"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "coralshell lurker",
+    "value": "صدف‌مرجانی کمین‌گر",
+    "expect_old": "کمین‌گر صدف‌مرجانی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "corrupted bloodtalon scythemaw",
+    "value": "چنگال‌خونین فاسد آرواره‌داسی",
+    "expect_old": "آرواره‌داسی چنگال‌خونین فاسد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "coyote packleader",
+    "value": "کایوت رهبر گله",
+    "expect_old": "رهبر گله کایوت"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "daggerspine shorestalker",
+    "value": "خارخنجری تعقیب‌گر ساحلی",
+    "expect_old": "تعقیب‌گر ساحلی خارخنجری"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "darkfang creeper",
+    "value": "نیش‌تاریک خزنده",
+    "expect_old": "خزندهٔ نیش‌تاریک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "darkfang lurker",
+    "value": "نیش‌تاریک کمین‌گر",
+    "expect_old": "کمین‌گر نیش‌تاریک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "darkfang venomspitter",
+    "value": "نیش‌تاریک زهرپاش",
+    "expect_old": "زهرپاش نیش‌تاریک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "darkmist lurker",
+    "value": "مه‌تاریک کمین‌گر",
+    "expect_old": "کمین‌گر مه‌تاریک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "darkmist recluse",
+    "value": "مه تاریک گوشه‌گیر",
+    "expect_old": "گوشه‌گیر مه‌تاریک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "darkmist silkspinner",
+    "value": "مه تاریک تارتن ابریشمی",
+    "expect_old": "تارتن ابریشمی مه‌تاریک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "deadwind ogre mage",
+    "value": "غول جادوگر دیدویند",
+    "expect_old": "جادوگر غول دیدویند"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "deepmoss creeper",
+    "value": "خزهٔ عمیق خزنده",
+    "expect_old": "خزندهٔ خزهٔ عمیق"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "deepmoss matriarch",
+    "value": "خزهٔ عمیق مادر ارشد",
+    "expect_old": "مادر ارشد خزهٔ عمیق"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "deepmoss venomspitter",
+    "value": "خزهٔ عمیق زهرپران",
+    "expect_old": "زهرپران خزهٔ عمیق"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "deepmoss webspinner",
+    "value": "خزه عمیق تارتن",
+    "expect_old": "تارتن خزهٔ عمیق"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "deeprot stomper",
+    "value": "ریشه عمیق لگدمال‌گر",
+    "expect_old": "لگدمال‌گر ریشهٔ عمیق"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "deeprot tangler",
+    "value": "ریشه عمیق درهم‌تننده",
+    "expect_old": "درهم‌تنندهٔ ریشهٔ عمیق"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "deepstrider searcher",
+    "value": "اعماق‌پیما جوینده",
+    "expect_old": "جویندهٔ اعماق‌پیما"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "doomguard commander",
+    "value": "نگهبان عذاب فرمانده",
+    "expect_old": "فرمانده نگهبان عذاب"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "doomguard minion",
+    "value": "نگهبان عذاب زیردست",
+    "expect_old": "زیردست نگهبان عذاب"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "doomwarder captain",
+    "value": "پاسدار عذاب کاپیتان",
+    "expect_old": "کاپیتان پاسدار عذاب"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "doomwarder lord",
+    "value": "پاسدار عذاب فرمانروا",
+    "expect_old": "فرمانروای پاسدار عذاب"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "draenei exile",
+    "value": "درانی تبعیدی",
+    "expect_old": "تبعیدی درانی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "draenei refugee",
+    "value": "درانی پناهنده",
+    "expect_old": "پناهنده درانی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "dragon mother",
+    "value": "اژدها مادر",
+    "expect_old": "مادر اژدها"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "dustwind storm witch",
+    "value": "باد خاکی جادوگر طوفان",
+    "expect_old": "جادوگر طوفان باد خاکی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "eldreth darter",
+    "value": "الدرت جهنده",
+    "expect_old": "جهنده الدرت"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "eldreth sorcerer",
+    "value": "الدرت جادوگر",
+    "expect_old": "جادوگر الدرت"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "emeraldon boughguard",
+    "value": "امرالدون نگهبان شاخه",
+    "expect_old": "نگهبان شاخه امرالدون"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "emeraldon oracle",
+    "value": "امرالدون پیشگو",
+    "expect_old": "پیشگوی امرالدون"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "enslaved doomguard commander",
+    "value": "نگهبان عذاب اسیر فرمانده",
+    "expect_old": "فرماندهٔ نگهبانان عذاب اسیر"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "eroded anubisath warbringer",
+    "value": "آنوبیسات فرسوده جنگجو",
+    "expect_old": "جنگجوی فرسودهٔ آنوبیسات"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "fallenroot hellcaller",
+    "value": "ریشه افتاده جهنم‌خوان",
+    "expect_old": "جهنم‌خوان ریشه‌افتاده"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "fallenroot shadowstalker",
+    "value": "ریشه‌افتاده کمین‌گر سایه",
+    "expect_old": "کمین‌گر سایهٔ ریشه‌افتاده"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felhound minion",
+    "value": "سگ اهریمنی نوچه",
+    "expect_old": "نوچهٔ سگ اهریمنی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felhound tracker",
+    "value": "سگ اهریمنی ردیاب",
+    "expect_old": "ردیاب سگ اهریمنی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felmusk felsworn",
+    "value": "مشک‌اهریمنی سوگندخوردهٔ اهریمن",
+    "expect_old": "سوگندخوردهٔ اهریمن مشک‌اهریمنی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felmusk shadowstalker",
+    "value": "مشک اهریمنی کمین‌گر سایه",
+    "expect_old": "کمین‌گر سایهٔ مشک‌اهریمنی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "firemane devourer",
+    "value": "یال‌آتشین خورنده",
+    "expect_old": "خورندهٔ یال‌آتشین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "firemane flamecaller",
+    "value": "یال‌آتشین فراخوانندهٔ شعله",
+    "expect_old": "فراخوانندهٔ شعلهٔ یال‌آتشین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "firemane scalebane",
+    "value": "یال‌آتشین پولک‌در",
+    "expect_old": "پولک‌در یال‌آتشین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "firemane scout",
+    "value": "یال‌آتشین پیش‌آهنگ",
+    "expect_old": "پیش‌آهنگ یال‌آتشین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "flamewaker guardian",
+    "value": "بیدارکنندهٔ آتش نگهبان",
+    "expect_old": "نگهبان بیدارکنندهٔ آتش"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "flamewaker healer",
+    "value": "بیدارکنندهٔ آتش درمانگر",
+    "expect_old": "درمانگر بیدارکنندهٔ آتش"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "flamewaker priest",
+    "value": "بیدارکنندهٔ آتش کشیش",
+    "expect_old": "کشیش بیدارکنندهٔ آتش"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "flamewaker protector",
+    "value": "بیدارکنندهٔ آتش محافظ",
+    "expect_old": "محافظ بیدارکنندهٔ آتش"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "fleshflay ravener",
+    "value": "گوشت‌در درنده",
+    "expect_old": "درندهٔ گوشت‌در"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "forest moss creeper",
+    "value": "خزهٔ جنگل خزنده",
+    "expect_old": "خزندهٔ خزهٔ جنگل"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "forsaken blacksmith",
+    "value": "متروک‌ها آهنگر",
+    "expect_old": "آهنگر متروک‌ها"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "forsaken bodyguard",
+    "value": "متروک‌ها محافظ",
+    "expect_old": "محافظ متروک‌ها"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "forsaken farmer",
+    "value": "متروک‌ها کشاورز",
+    "expect_old": "کشاورز متروک‌ها"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "forsaken herbalist",
+    "value": "متروک‌ها گیاه‌شناس",
+    "expect_old": "گیاه‌شناس متروک‌ها"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "forsaken seeker",
+    "value": "متروک جوینده",
+    "expect_old": "جویندهٔ متروک‌ها"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "forsaken stablehand",
+    "value": "متروک کارگر اصطبل",
+    "expect_old": "کارگر اصطبل متروک‌ها"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "frayfeather patriarch",
+    "value": "پرپاره بزرگ گله",
+    "expect_old": "بزرگ گلهٔ پرپاره"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "frayfeather skystormer",
+    "value": "پرپاره طوفان‌ساز آسمان",
+    "expect_old": "طوفان‌ساز آسمان پرپاره"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "frayfeather stagwing",
+    "value": "پرپاره بال‌گوزنی",
+    "expect_old": "بال‌گوزنی پرپاره"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "frostmaul preserver",
+    "value": "پتک یخی نگهبان",
+    "expect_old": "نگهبان پتک یخی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "frostsaber companion",
+    "value": "پلنگ برفی همراه",
+    "expect_old": "همراه پلنگ برفی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "frostsaber huntress",
+    "value": "پلنگ برفی شکارچی",
+    "expect_old": "شکارچی پلنگ برفی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "frostsaber pride watcher",
+    "value": "پلنگ برفی دیده‌بان گله",
+    "expect_old": "دیده‌بان گلهٔ پلنگ برفی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "frostsaber stalker",
+    "value": "پلنگ برفی کمین‌گر",
+    "expect_old": "کمین‌گر پلنگ برفی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ghostpaw alpha",
+    "value": "پنجه‌شبحی سردسته",
+    "expect_old": "سردستهٔ پنجه‌شبحی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "glasshide gazer",
+    "value": "پوست‌شیشه‌ای خیره‌نگاه",
+    "expect_old": "خیره‌نگاه پوست‌شیشه‌ای"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "glasshide petrifier",
+    "value": "پوست شیشه‌ای سنگ‌کننده",
+    "expect_old": "سنگ‌کنندهٔ پوست‌شیشه‌ای"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "gnome engineer",
+    "value": "گنوم مهندس",
+    "expect_old": "مهندس گنوم"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "gnome pit boss",
+    "value": "گنوم رئیس گودال تعمیرات",
+    "expect_old": "رئیس گودال تعمیرات گنوم"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "gnome pit crewman",
+    "value": "گنوم عضو گروه تعمیرکاران",
+    "expect_old": "عضو گروه تعمیرکاران گنوم"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "gnome racer",
+    "value": "گنوم مسابقه‌دهنده",
+    "expect_old": "مسابقه‌دهنده گنوم"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "goblin buzzcutter",
+    "value": "گابلین برش‌کار وزوزکننده",
+    "expect_old": "برش‌کار وزوزکنندهٔ گابلین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "goblin craftsman",
+    "value": "گابلین پیشه‌ور",
+    "expect_old": "پیشه‌ور گابلین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "goblin male winter reveler",
+    "value": "گابلین مرد جشن‌کنندهٔ زمستان",
+    "expect_old": "جشن‌کنندهٔ زمستان گابلین مرد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "goblin mercenary",
+    "value": "گابلین مزدور",
+    "expect_old": "مزدور گابلین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "goblin pit boss",
+    "value": "گابلین رئیس گودال تعمیرات",
+    "expect_old": "رئیس گودال تعمیرات گابلین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "goblin pit crewman",
+    "value": "گابلین عضو گروه تعمیرکاران",
+    "expect_old": "عضو گروه تعمیرکاران گابلین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "goblin racer",
+    "value": "گابلین مسابقه‌دهنده",
+    "expect_old": "مسابقه‌دهنده گابلین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "goblin shipbuilder",
+    "value": "گابلین کشتی‌ساز",
+    "expect_old": "کشتی‌ساز گابلین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "goblin woodcarver",
+    "value": "گابلین چوب‌تراش",
+    "expect_old": "چوب‌تراش گابلین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "gorishi stinger",
+    "value": "گوریشی نیش‌زن",
+    "expect_old": "نیش‌زن گوریشی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "gorishi tunneler",
+    "value": "گوریشی تونل‌کن",
+    "expect_old": "تونل‌کن گوریشی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "gravelsnout surveyor",
+    "value": "پوزه‌سنگی نقشه‌بردار",
+    "expect_old": "نقشه‌بردار پوزه‌سنگی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "gravelsnout vermin",
+    "value": "پوزه‌سنگی جانور موذی",
+    "expect_old": "جانور موذی پوزه‌سنگی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "greater anubisath warbringer",
+    "value": "آنوبیسات بزرگ‌تر جنگ‌آور",
+    "expect_old": "جنگ‌آور آنوبیسات بزرگ‌تر"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "greymist coastrunner",
+    "value": "مه خاکستری ساحل‌دونده",
+    "expect_old": "ساحل‌دوندهٔ مه‌خاکستری"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "greymist hunter",
+    "value": "مه خاکستری شکارچی",
+    "expect_old": "شکارچی مه‌خاکستری"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "groddoc chestpounder",
+    "value": "گرودوک سینه‌کوب",
+    "expect_old": "سینه‌کوب گرودوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "groddoc thunderer",
+    "value": "گرودوک رعدزن",
+    "expect_old": "رعدزن گرودوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "guardian felhunter",
+    "value": "شکارچی اهریمنی نگهبان",
+    "expect_old": "نگهبان شکارچی اهریمنی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hatefury betrayer",
+    "value": "خشم کینه‌توز خائن",
+    "expect_old": "خائن خشم کینه‌توز"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hazzali tunneler",
+    "value": "هزالی تونل‌زن",
+    "expect_old": "تونل‌زن هزالی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hecklefang snarler",
+    "value": "هکلفانگ غرش‌کن",
+    "expect_old": "غرش‌کن هکلفانگ"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hecklefang stalker",
+    "value": "هکلفانگ تعقیب‌گر",
+    "expect_old": "تعقیب‌گر هکلفانگ"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hederine manastalker",
+    "value": "هدرین تعقیب‌گر مانا",
+    "expect_old": "تعقیب‌گر مانای هدرین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hederine slayer",
+    "value": "هدرین قاتل",
+    "expect_old": "قاتل هدرین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "highperch consort",
+    "value": "آشیان‌بلند همسر",
+    "expect_old": "همسر آشیان‌بلند"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "highperch patriarch",
+    "value": "آشیان‌بلند نر پیشرو",
+    "expect_old": "نر پیشرو آشیان‌بلند"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "highperch soarer",
+    "value": "آشیان‌بلند اوج‌گیرنده",
+    "expect_old": "اوج‌گیرندهٔ آشیان‌بلند"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hill giant warden",
+    "value": "غولِ تپه‌ها نگهبان",
+    "expect_old": "نگهبانِ غولِ تپه‌ها"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ice thistle matriarch",
+    "value": "خار یخی مادهٔ پیشرو",
+    "expect_old": "مادهٔ پیشرو خار یخی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ice thistle patriarch",
+    "value": "خار یخی نر پیشرو",
+    "expect_old": "نر پیشرو خار یخی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "imp minion",
+    "value": "دیو کوچک نوچه",
+    "expect_old": "نوچهٔ دیو کوچک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "imperial qiraji destroyer",
+    "value": "کیراژی امپراتوری نابودگر",
+    "expect_old": "نابودگر کیراژی امپراتوری"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "initiate druid",
+    "value": "دروئید نوآموز",
+    "expect_old": "نوآموز دروئید"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ironbark protector",
+    "value": "پوست‌آهنی محافظ",
+    "expect_old": "محافظ پوست‌آهنی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ironbeak hunter",
+    "value": "منقار آهنی شکارچی",
+    "expect_old": "شکارچی منقارآهنی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ironbeak screecher",
+    "value": "منقار آهنی جیغ‌زن",
+    "expect_old": "جیغ‌زن منقارآهنی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ironfur patriarch",
+    "value": "پوست‌آهنی نر ارشد",
+    "expect_old": "نر ارشد پوست‌آهنی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "irontree stomper",
+    "value": "درخت آهنی لگدکوب",
+    "expect_old": "لگدکوب درخت‌آهنی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "irontree wanderer",
+    "value": "درخت آهنی سرگردان",
+    "expect_old": "سرگردان درخت‌آهنی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "jademir oracle",
+    "value": "جادمیر پیشگو",
+    "expect_old": "پیشگو جادمیر"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "jademir tree warder",
+    "value": "جادمیر نگهبان درخت",
+    "expect_old": "نگهبان درخت جادمیر"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kaldorei elite",
+    "value": "کالدوری نیروی نخبه",
+    "expect_old": "نیروی نخبه کالدوری"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kaldorei infantry",
+    "value": "کالدوری پیاده‌نظام",
+    "expect_old": "پیاده‌نظام کالدوری"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kaldorei marksman",
+    "value": "کالدوری تیرانداز",
+    "expect_old": "تیرانداز کالدوری"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kobold geomancer",
+    "value": "کوبولد جادوگر زمین",
+    "expect_old": "جادوگر زمین کوبولد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kobold healer",
+    "value": "کوبولد درمانگر",
+    "expect_old": "درمانگر کوبولد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kobold laborer",
+    "value": "کوبولد کارگر",
+    "expect_old": "کارگر کوبولد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kobold miner",
+    "value": "کوبولد معدن‌کار",
+    "expect_old": "معدن‌کار کوبولد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kobold slave",
+    "value": "کوبولد برده",
+    "expect_old": "برده کوبولد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kobold spellcaster",
+    "value": "کوبولد جادوگر",
+    "expect_old": "جادوگر کوبولد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kobold tank",
+    "value": "کوبولد تانک",
+    "expect_old": "تانک کوبولد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kobold tunneler",
+    "value": "کوبولد تونل‌زن",
+    "expect_old": "تونل‌زن کوبولد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kobold vermin",
+    "value": "کوبولد جانور موذی",
+    "expect_old": "جانور موذی کوبولد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kobold worker",
+    "value": "کوبولد کارگر",
+    "expect_old": "کارگر کوبولد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kodo beast",
+    "value": "کودو جانور",
+    "expect_old": "جانور کودو"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kodo matriarch",
+    "value": "کودو مادر گله",
+    "expect_old": "مادر گله کودو"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "leatherback snapjaw",
+    "value": "پشت‌چرمی آرواره‌گیر",
+    "expect_old": "آرواره‌گیر پشت‌چرمی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "lesser anubisath warbringer",
+    "value": "آنوبیسات کوچک‌تر جنگ‌آور",
+    "expect_old": "جنگ‌آور آنوبیسات کوچک‌تر"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "longtooth howler",
+    "value": "دندان‌دراز زوزه‌کش",
+    "expect_old": "زوزه‌کش دندان‌دراز"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "longtooth runner",
+    "value": "دندان‌دراز دونده",
+    "expect_old": "دوندهٔ دندان‌دراز"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "lost one chieftain",
+    "value": "گمشدگان رهبر",
+    "expect_old": "رهبر گمشدگان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "lost one cook",
+    "value": "گمشدگان آشپز",
+    "expect_old": "آشپز گمشدگان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "lost one fisherman",
+    "value": "گمشدگان ماهیگیر",
+    "expect_old": "ماهیگیر گمشدگان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "lost one hunter",
+    "value": "گمشدگان شکارچی",
+    "expect_old": "شکارچی گمشدگان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "lost one muckdweller",
+    "value": "گمشدگان لجن‌نشین",
+    "expect_old": "لجن‌نشین گمشدگان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "lost one mudlurker",
+    "value": "گمشدگان کمین‌نشین لجن",
+    "expect_old": "کمین‌نشین لجن گمشدگان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "lost one rift traveler",
+    "value": "گمشدگان مسافر شکاف",
+    "expect_old": "مسافر شکاف گمشدگان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "lost one riftseeker",
+    "value": "گمشدگان جستجوگر شکاف",
+    "expect_old": "جستجوگر شکاف گمشدگان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "lost one seer",
+    "value": "گمشدگان پیشگو",
+    "expect_old": "پیشگوی گمشدگان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "makrinni razorclaw",
+    "value": "ماکریننی چنگال‌تیز",
+    "expect_old": "چنگال‌تیز ماکریننی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "makrinni scrabbler",
+    "value": "ماکریننی خراشنده",
+    "expect_old": "خراشندهٔ ماکریننی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "makrinni snapclaw",
+    "value": "ماکریننی چنگال‌گیر",
+    "expect_old": "چنگال‌گیر ماکریننی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "makrura clacker",
+    "value": "ماکرورا چنگال‌کوب",
+    "expect_old": "چنگال‌کوب ماکرورا"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "makrura elder",
+    "value": "ماکرورا ریش‌سفید",
+    "expect_old": "ریش‌سفید ماکرورا"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "makrura shellhide",
+    "value": "ماکرورا پوست‌صدفی",
+    "expect_old": "پوست‌صدفی ماکرورا"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "makrura snapclaw",
+    "value": "ماکرورا چنگال‌گیر",
+    "expect_old": "چنگال‌گیر ماکرورا"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "minor anubisath warbringer",
+    "value": "آنوبیسات کوچک جنگ‌آور",
+    "expect_old": "جنگ‌آور کوچک آنوبیسات"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "mirefin oracle",
+    "value": "باله باتلاقی پیشگو",
+    "expect_old": "پیشگوی باله‌باتلاقی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "mistwing ravager",
+    "value": "بال مه‌ای ویرانگر",
+    "expect_old": "ویرانگر بال‌مه‌ای"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "mistwing rogue",
+    "value": "بال مه‌ای یاغی",
+    "expect_old": "یاغی بال‌مه‌ای"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "moonkin oracle",
+    "value": "ماه‌زاد پیشگو",
+    "expect_old": "پیشگوی ماه‌زاد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "moonstalker matriarch",
+    "value": "تعقیب‌گر ماه مادر",
+    "expect_old": "مادر تعقیب‌گرهای ماه"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "mosshoof courser",
+    "value": "سم‌خزه‌ای اسب تندرو",
+    "expect_old": "اسب تندرو سم‌خزه‌ای"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "mosshoof runner",
+    "value": "سم‌خزه‌ای دونده",
+    "expect_old": "دوندهٔ سم‌خزه‌ای"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "mudfin oracle",
+    "value": "باله‌گلی پیشگو",
+    "expect_old": "پیشگوی باله‌گلی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murkshallow softshell",
+    "value": "مرداب‌کم‌عمق صدف‌نرم",
+    "expect_old": "صدف‌نرم مرداب‌کم‌عمق"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc coastrunner",
+    "value": "مورلوک دوندهٔ ساحل",
+    "expect_old": "دوندهٔ ساحل مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc flesheater",
+    "value": "مورلوک گوشت‌خوار",
+    "expect_old": "گوشت‌خوار مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc forager",
+    "value": "مورلوک جست‌وجوگر خوراک",
+    "expect_old": "جست‌وجوگر خوراک مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc hunter",
+    "value": "مورلوک شکارچی",
+    "expect_old": "شکارچی مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc lurker",
+    "value": "مورلوک کمین‌گر",
+    "expect_old": "کمین‌گر مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc minor oracle",
+    "value": "مورلوک پیشگوی کوچک",
+    "expect_old": "پیشگوی کوچک مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc minor tidecaller",
+    "value": "مورلوک موج‌خوان کوچک",
+    "expect_old": "موج‌خوان کوچک مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc netter",
+    "value": "مورلوک تورانداز",
+    "expect_old": "تورانداز مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc nightcrawler",
+    "value": "مورلوک خزندهٔ شب",
+    "expect_old": "خزندهٔ شب مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc oracle",
+    "value": "مورلوک پیشگو",
+    "expect_old": "پیشگوی مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc raider",
+    "value": "مورلوک غارتگر",
+    "expect_old": "غارتگر مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc scout",
+    "value": "مورلوک پیشاهنگ",
+    "expect_old": "پیشاهنگ مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc shorestriker",
+    "value": "مورلوک مهاجم ساحل",
+    "expect_old": "مهاجم ساحل مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc streamrunner",
+    "value": "مورلوک دوندهٔ جویبار",
+    "expect_old": "دوندهٔ جویبار مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc tidecaller",
+    "value": "مورلوک موج‌خوان",
+    "expect_old": "موج‌خوان مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc tidehunter",
+    "value": "مورلوک شکارچی جزر و مد",
+    "expect_old": "شکارچی جزر و مد مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc tideskimmer",
+    "value": "مورلوک موج‌پیما",
+    "expect_old": "موج‌پیمای مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "murloc warrior",
+    "value": "مورلوک جنگجو",
+    "expect_old": "جنگجوی مورلوک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "naga siren",
+    "value": "ناگا سیرن",
+    "expect_old": "سیرن ناگا"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "necro knight guardian",
+    "value": "شوالیهٔ مرگ نگهبان",
+    "expect_old": "نگهبان شوالیهٔ مرگ"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "nerubian overseer",
+    "value": "نروبیان سرپرست",
+    "expect_old": "سرپرست نروبیان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "nerubian webspinner",
+    "value": "نروبیان تارتن",
+    "expect_old": "تارتن نروبیان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "night blade predator",
+    "value": "تیغه‌شبانه درنده",
+    "expect_old": "درندهٔ تیغه‌شبانه"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "night elf courier",
+    "value": "الف شب پیک",
+    "expect_old": "پیک الف شب"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "night web matriarch",
+    "value": "عنکبوت تار شب مادر",
+    "expect_old": "مادر عنکبوت تار شب"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "nightsaber guardian",
+    "value": "دندان‌شبانه نگهبان",
+    "expect_old": "نگهبان دندان‌شبانه"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "nightsaber stalker",
+    "value": "دندان‌شبانه تعقیب‌گر",
+    "expect_old": "تعقیب‌گر دندان‌شبانه"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ogre miner",
+    "value": "غول معدن‌کار",
+    "expect_old": "معدن‌کار غول"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "onyxian warder",
+    "value": "اونیکسیا نگهبان",
+    "expect_old": "نگهبان اونیکسیا"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "pesterhide snarler",
+    "value": "پوست آزاردهنده غرنده",
+    "expect_old": "غرندهٔ پوست‌آزاردهنده"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "qiraji brainwasher",
+    "value": "کیراژی مغزشویی‌کننده",
+    "expect_old": "مغزشویی‌کنندهٔ کیراژی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "qiraji brigadier general",
+    "value": "کیراژی سرتیپ",
+    "expect_old": "سرتیپ کیراژی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "qiraji captain",
+    "value": "کیراژی کاپیتان",
+    "expect_old": "کاپیتان کیراژی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "qiraji drone",
+    "value": "کیراژی کارگر",
+    "expect_old": "کارگر کیراژی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "qiraji gladiator",
+    "value": "کیراژی گلادیاتور",
+    "expect_old": "گلادیاتور کیراژی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "qiraji lasher",
+    "value": "کیراژی شلاق‌زن",
+    "expect_old": "شلاق‌زن کیراژی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "qiraji lieutenant",
+    "value": "کیراژی ستوان",
+    "expect_old": "ستوان کیراژی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "qiraji lieutenant general",
+    "value": "کیراژی سپهبد",
+    "expect_old": "سپهبد کیراژی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "qiraji major",
+    "value": "کیراژی سرگرد",
+    "expect_old": "سرگرد کیراژی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "qiraji mindslayer",
+    "value": "کیراژی قاتل ذهن",
+    "expect_old": "قاتل ذهن کیراژی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "qiraji officer",
+    "value": "کیراژی افسر",
+    "expect_old": "افسر کیراژی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "qiraji slayer",
+    "value": "کیراژی قاتل",
+    "expect_old": "قاتل کیراژی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "qiraji warrior",
+    "value": "کیراژی جنگجو",
+    "expect_old": "جنگجوی کیراژی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "rage talon dragon guard",
+    "value": "اژدهای خشمگین نگهبان",
+    "expect_old": "نگهبان اژدهای خشمگین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ravasaur matriarch",
+    "value": "راواسور مادر ارشد",
+    "expect_old": "مادر ارشد راواسور"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "razorbeak skylord",
+    "value": "منقارتیز فرمانروای آسمان",
+    "expect_old": "فرمانروای آسمان منقارتیز"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "razormaw matriarch",
+    "value": "آرواره‌تیز مادر ارشد",
+    "expect_old": "مادر ارشد آرواره‌تیز"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "razzashi skitterer",
+    "value": "رازاشی خزنده",
+    "expect_old": "خزندهٔ رازاشی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "razzashi venombrood",
+    "value": "رازاشی زادهٔ زهر",
+    "expect_old": "زادهٔ زهر رازاشی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "red drakonid spawner",
+    "value": "دراکونید سرخ سازنده",
+    "expect_old": "سازندهٔ دراکونید سرخ"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ridge stalker patriarch",
+    "value": "تعقیب‌گر ستیغ نر ارشد",
+    "expect_old": "نر ارشد تعقیب‌گر ستیغ"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ridgeshade creeper",
+    "value": "سایه‌ستیغ خزنده",
+    "expect_old": "خزندهٔ سایه‌ستیغ"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ridgeshade lurker",
+    "value": "سایه‌ستیغ کمین‌گر",
+    "expect_old": "کمین‌گر سایه‌ستیغ"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "risen bonewarder",
+    "value": "استخوان برخاسته نگهبان",
+    "expect_old": "نگهبان استخوان برخاسته"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "rockwing screecher",
+    "value": "بال‌سنگی جیغ‌زن",
+    "expect_old": "جیغ‌زن بال‌سنگی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "saltscale oracle",
+    "value": "فلس‌نمکی پیشگو",
+    "expect_old": "پیشگوی فلس‌نمکی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "saltscale tide lord",
+    "value": "فلس‌نمکی لرد جزر و مد",
+    "expect_old": "لرد جزر و مد فلس‌نمکی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "saltspittle oracle",
+    "value": "تف نمکی پیشگو",
+    "expect_old": "پیشگو تف‌نمکی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "saltspittle puddlejumper",
+    "value": "تف نمکی جهندهٔ چاله‌آب",
+    "expect_old": "جهندهٔ چاله‌آب تف‌نمکی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "saltstone crystalhide",
+    "value": "سنگ‌نمک پوست‌بلوری",
+    "expect_old": "پوست‌بلوری سنگ‌نمک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "saltstone gazer",
+    "value": "سنگ‌نمک خیره‌چشم",
+    "expect_old": "خیره‌چشم سنگ‌نمک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sawfin frenzy",
+    "value": "باله‌اره‌ای فرنزی",
+    "expect_old": "فرنزی باله‌اره‌ای"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "serpent messenger",
+    "value": "مار پیام‌رسان",
+    "expect_old": "پیام‌رسان مار"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "shadethicket wood shaper",
+    "value": "بیشهٔ سایه شکل‌دهندهٔ چوب",
+    "expect_old": "شکل‌دهندهٔ چوب بیشهٔ سایه"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "shardtooth mauler",
+    "value": "دندان‌خرده درنده",
+    "expect_old": "درندهٔ دندان‌خرده"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sharptooth frenzy",
+    "value": "دندان‌تیز فرنزی",
+    "expect_old": "فرنزی دندان‌تیز"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "silverback patriarch",
+    "value": "پشت نقره‌ای سرکرده",
+    "expect_old": "سرکردهٔ پشت‌نقره‌ای"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "snowblind ambusher",
+    "value": "برف‌کور کمین‌گر",
+    "expect_old": "کمین‌گر برف‌کور"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "spirit healer",
+    "value": "روح شفادهنده",
+    "expect_old": "شفادهندهٔ روح"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "spirit healer (dnd)",
+    "value": "روح شفادهنده (دی‌ان‌دی)",
+    "expect_old": "شفادهندهٔ روح (دی‌ان‌دی)"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "stonelash flayer",
+    "value": "شلاق سنگی پوست‌کن",
+    "expect_old": "پوست‌کن شلاق‌سنگی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "stonelash pincer",
+    "value": "شلاق سنگی چنگال‌گیر",
+    "expect_old": "چنگال‌گیر شلاق‌سنگی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "stonevault bonesnapper",
+    "value": "طاق سنگی استخوان‌شکن",
+    "expect_old": "استخوان‌شکن طاق‌سنگی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "stonevault brawler",
+    "value": "طاق سنگی مشت‌زن",
+    "expect_old": "مشت‌زن طاق‌سنگی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "strigid hunter",
+    "value": "استریجید شکارچی",
+    "expect_old": "شکارچی استریجید"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "strigid screecher",
+    "value": "استریجید جیغ‌زن",
+    "expect_old": "جیغ‌زن استریجید"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "succubus minion",
+    "value": "سوکوبوس خدمتکار",
+    "expect_old": "خدمتکار سوکوبوس"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sul'lithuz hatchling",
+    "value": "سول‌لیتوز نوزاد",
+    "expect_old": "نوزاد سول‌لیتوز"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sunscale lashtail",
+    "value": "فلس‌خورشیدی دم‌شلاقی",
+    "expect_old": "دم‌شلاقی فلس‌خورشیدی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sunscale screecher",
+    "value": "فلس‌خورشیدی جیغ‌زن",
+    "expect_old": "جیغ‌زن فلس‌خورشیدی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "supreme anubisath warbringer",
+    "value": "آنوبیسات برتر جنگ‌افروز",
+    "expect_old": "جنگ‌افروز برتر آنوبیسات"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "supreme silithid flayer",
+    "value": "سیلیتید پوست‌کن برتر",
+    "expect_old": "پوست‌کن برتر سیلیتید"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "swampwalker elder",
+    "value": "باتلاق‌پیما بزرگ",
+    "expect_old": "بزرگ باتلاق‌پیما"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "tauren primalist",
+    "value": "تورن نخست‌گرا",
+    "expect_old": "نخست‌گرا تورن"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "tauren rifleman",
+    "value": "تورن تفنگدار",
+    "expect_old": "تفنگدار تورن"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "theradrim guardian",
+    "value": "ترادریم نگهبان",
+    "expect_old": "نگهبان ترادریم"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "theradrim shardling",
+    "value": "ترادریم خرده‌سنگ",
+    "expect_old": "خرده‌سنگ ترادریم"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "thistleshrub dew collector",
+    "value": "بوته خاردار شبنم‌جمع‌کن",
+    "expect_old": "شبنم‌جمع‌کن بوته‌خاردار"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "thistleshrub rootshaper",
+    "value": "بوته خاردار ریشه‌ساز",
+    "expect_old": "ریشه‌ساز بوته‌خاردار"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "thunderhead consort",
+    "value": "سر تندری جفت",
+    "expect_old": "جفت سرتندری"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "thunderhead patriarch",
+    "value": "سرتندری سردسته",
+    "expect_old": "سردستهٔ سرتندری"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "thunderhead skystormer",
+    "value": "سرتندری طوفان‌گر آسمان",
+    "expect_old": "طوفان‌گر آسمان سرتندری"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "thunderhead stagwing",
+    "value": "سرتندری بال‌گوزن",
+    "expect_old": "بال‌گوزن سرتندری"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "timberweb recluse",
+    "value": "تار‌چوبی گوشه‌نشین",
+    "expect_old": "گوشه‌نشین تار‌چوبی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "treant protector",
+    "value": "درخت زنده محافظ",
+    "expect_old": "محافظ درخت زنده"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "tunnel rat digger",
+    "value": "موش تونلی حفار",
+    "expect_old": "حفار موش‌تونلی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "tunnel rat surveyor",
+    "value": "موش‌تونلی نقشه‌بردار",
+    "expect_old": "نقشه‌بردار موش‌تونلی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "tunnel rat vermin",
+    "value": "موش‌تونلی جانور موذی",
+    "expect_old": "جانور موذی موش‌تونلی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "undead druid trainer",
+    "value": "مرده‌متحرک مربی دروید",
+    "expect_old": "مربی دروید مرده‌متحرک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "undead dynamiter",
+    "value": "مرده‌متحرک بمب‌گذار",
+    "expect_old": "بمب‌گذار مرده‌متحرک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "undead excavator",
+    "value": "مرده‌متحرک حفار",
+    "expect_old": "حفار مرده‌متحرک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "undead first aid trainer",
+    "value": "مرده‌متحرک مربی کمک‌های اولیه",
+    "expect_old": "مربی کمک‌های اولیهٔ مرده‌متحرک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "undead hunter trainer",
+    "value": "مرده‌متحرک مربی شکارچی",
+    "expect_old": "مربی شکارچی مرده‌متحرک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "unliving caretaker",
+    "value": "مرده‌متحرک سرپرست",
+    "expect_old": "سرپرست مرده‌متحرک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "unliving resident",
+    "value": "مرده‌متحرک ساکن",
+    "expect_old": "ساکن مرده‌متحرک"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "vekniss borer",
+    "value": "وکنس حفار",
+    "expect_old": "حفار وکنس"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "vekniss soldier",
+    "value": "وکنس سرباز",
+    "expect_old": "سرباز وکنس"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "vekniss stinger",
+    "value": "وکنس نیش‌زن",
+    "expect_old": "نیش‌زن وکنس"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "verdantine boughguard",
+    "value": "وردنتاین نگهبان شاخه‌ها",
+    "expect_old": "نگهبان شاخه‌ها وردنتاین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "verdantine oracle",
+    "value": "وردنتاین پیشگو",
+    "expect_old": "پیشگوی وردنتاین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "verdantine tree warder",
+    "value": "درخت وردنتاین نگهبان",
+    "expect_old": "نگهبان درخت وردنتاین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "voidwalker guardian",
+    "value": "خلأپیما نگهبان",
+    "expect_old": "نگهبان خلأپیما"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "voidwalker minion",
+    "value": "خلأپیما زیردست",
+    "expect_old": "زیردست خلأپیما"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "voidwalker servant",
+    "value": "خلأپیما خدمتکار",
+    "expect_old": "خدمتکار خلأپیما"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "warpwood crusher",
+    "value": "چوب پیچان له‌کن",
+    "expect_old": "له‌کن چوب‌پیچان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "warpwood guardian",
+    "value": "چوب پیچان نگهبان",
+    "expect_old": "نگهبان چوب‌پیچان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "warpwood moss flayer",
+    "value": "چوب پیچان خزه‌کن",
+    "expect_old": "خزه‌کن چوب‌پیچان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "warpwood shredder",
+    "value": "چوب‌پیچان خردکن",
+    "expect_old": "خردکن چوب‌پیچان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "warpwood stomper",
+    "value": "چوب پیچان لگدکوب‌کن",
+    "expect_old": "لگدکوب‌کن چوب‌پیچان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "warpwood tangler",
+    "value": "چوب پیچان پیچاننده",
+    "expect_old": "پیچانندهٔ چوب‌پیچان"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "webwood lurker",
+    "value": "چوب‌تاری کمین‌گر",
+    "expect_old": "کمین‌گر چوب‌تاری"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "webwood silkspinner",
+    "value": "چوب‌تاری ابریشم‌تن",
+    "expect_old": "ابریشم‌تن چوب‌تاری"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "whirlwind shredder",
+    "value": "گردباد خردکن",
+    "expect_old": "خردکن گردباد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "whirlwind stormwalker",
+    "value": "گردباد طوفان‌پیما",
+    "expect_old": "طوفان‌پیمای گردباد"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wildplains patriarch",
+    "value": "دشت‌وحشی نر ارشد",
+    "expect_old": "نر ارشد دشت‌وحشی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wildspawn felsworn",
+    "value": "وحشی‌زاده سوگندخوردهٔ اهریمن",
+    "expect_old": "سوگندخوردهٔ اهریمن وحشی‌زاده"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wildspawn hellcaller",
+    "value": "وحشی‌زاده دوزخ‌خوان",
+    "expect_old": "دوزخ‌خوان وحشی‌زاده"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wildspawn shadowstalker",
+    "value": "وحشی‌زاده تعقیب‌گر سایه",
+    "expect_old": "تعقیب‌گر سایه وحشی‌زاده"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wildthorn lurker",
+    "value": "خار وحشی کمین‌گر",
+    "expect_old": "کمین‌گر خاروحشی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wildthorn stalker",
+    "value": "خاروحشی تعقیب‌گر",
+    "expect_old": "تعقیب‌گر خاروحشی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wildthorn venomspitter",
+    "value": "خاروحشی زهرپاش",
+    "expect_old": "زهرپاش خاروحشی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "windfury matriarch",
+    "value": "باد خشمگین مادر ارشد",
+    "expect_old": "مادر ارشد باد خشمگین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "windfury sorceress",
+    "value": "باد خشمگین جادوگر",
+    "expect_old": "جادوگر باد خشمگین"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "witchwing ambusher",
+    "value": "بال‌جادویی کمین‌گر",
+    "expect_old": "کمین‌گر بال‌جادویی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "witchwing windcaller",
+    "value": "بال جادویی بادخوان",
+    "expect_old": "بادخوان بال‌جادویی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "withered quilguard",
+    "value": "گرازخاردار پژمرده نگهبان",
+    "expect_old": "نگهبان گرازخاردار پژمرده"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "withervine bark ripper",
+    "value": "پیچک خشکیده پوست‌کن",
+    "expect_old": "پوست‌کن پیچک‌خشکیده"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "withervine creeper",
+    "value": "پیچک خشکیده خزنده",
+    "expect_old": "خزندهٔ پیچک‌خشکیده"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "withervine mire beast",
+    "value": "پیچک خشکیده جانور مردابی",
+    "expect_old": "جانور مردابی پیچک‌خشکیده"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "withervine rager",
+    "value": "پیچک‌خشکیده خشمگین",
+    "expect_old": "خشمگین پیچک‌خشکیده"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wormwing windwitch",
+    "value": "بال‌کرمی ساحرهٔ باد",
+    "expect_old": "ساحرهٔ باد بال‌کرمی"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wyrmkin dreamwalker",
+    "value": "اژدهازاده خواب‌گرد",
+    "expect_old": "خواب‌گرد اژدهازاده"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wyrmkin firebrand",
+    "value": "اژدهازاده نشان‌آتشین",
+    "expect_old": "نشان‌آتشین اژدهازاده"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "zukk'ash tunneler",
+    "value": "زوک‌اش تونل‌زن",
+    "expect_old": "تونل‌زن زوک‌اش"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "zukk'ash worker",
+    "value": "زوک‌اش کارگر",
+    "expect_old": "کارگر زوک‌اش"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1731 @@
+{
+ "id": "0966-fix-npc-abstract",
+ "kind": "fix",
+ "why": "Abstract emotion and quality plus body part NPC compounds reviewed across all 10746 names. Meaningless noun noun calques like felpaw and angerclaw replaced with natural modern Persian family names, emotion attached to the creature and fel rendered as demonic. Draft only, not published.",
+ "args": {
+  "ops": [
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "altsoba ragetotem",
+    "value": "\u0622\u0644\u062a\u0633\u0648\u0628\u0627 \u062a\u0648\u062a\u0645 \u062e\u0634\u0645\u06af\u06cc\u0646\u06af\u06cc\u0646",
+    "expect_old": "\u0622\u0644\u062a\u0633\u0648\u0628\u0627 \u0631\u06cc\u062c\u200c\u062a\u0648\u062a\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "angerclaw bear",
+    "value": "\u062e\u0631\u0633 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u062e\u0631\u0633 \u067e\u0646\u062c\u0647\u200c\u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "angerclaw grizzly",
+    "value": "\u06af\u0631\u06cc\u0632\u0644\u06cc \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u06af\u0631\u06cc\u0632\u0644\u06cc \u067e\u0646\u062c\u0647\u200c\u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "angerclaw mauler",
+    "value": "\u062f\u0631\u0646\u062f\u0647\u0654 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u062f\u0631\u0646\u062f\u0647\u0654 \u067e\u0646\u062c\u0647\u200c\u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "awakened fel ash slime",
+    "value": "\u0644\u062c\u0646 \u0628\u06cc\u062f\u0627\u0631\u0634\u062f\u0647\u0654 \u062e\u0627\u06a9\u0633\u062a\u0631 \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u0644\u062c\u0646 \u0628\u06cc\u062f\u0627\u0631\u0634\u062f\u0647\u0654 \u062e\u0627\u06a9\u0633\u062a\u0631 \u0641\u0644"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "beldruk doombrow",
+    "value": "\u0628\u0644\u062f\u0631\u0648\u06a9 \u0634\u0648\u0645\u200c\u0646\u06af\u0627\u0647",
+    "expect_old": "\u0628\u0644\u062f\u0631\u0648\u06a9 \u0627\u0628\u0631\u0648\u200c\u0634\u0648\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "blackhand dreadweaver",
+    "value": "\u0647\u0631\u0627\u0633\u200c\u0627\u0641\u06a9\u0646 \u062f\u0633\u062a\u200c\u0633\u06cc\u0627\u0647",
+    "expect_old": "\u062c\u0627\u062f\u0648\u06af\u0631 \u0647\u0631\u0627\u0633 \u062f\u0633\u062a\u200c\u0633\u06cc\u0627\u0647"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bloodfeather fury",
+    "value": "\u0647\u0627\u0631\u067e\u06cc \u062e\u0634\u0645\u06af\u06cc\u0646 \u067e\u0631 \u062e\u0648\u0646\u06cc\u0646",
+    "expect_old": "\u062e\u0634\u0645 \u067e\u0631 \u062e\u0648\u0646\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bloodfury roguefeather",
+    "value": "\u06cc\u0627\u063a\u06cc \u062e\u0634\u0645 \u062e\u0648\u0646\u06cc\u0646",
+    "expect_old": "\u067e\u0631\u0633\u0631\u06a9\u0634 \u062e\u0634\u0645 \u062e\u0648\u0646\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "borook gallfist",
+    "value": "\u0628\u0648\u0631\u0648\u06a9 \u062a\u0644\u062e\u200c\u062e\u0648",
+    "expect_old": "\u0628\u0648\u0631\u0648\u06a9 \u0645\u0634\u062a\u200c\u062a\u0644\u062e"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "brave proudsnout",
+    "value": "\u062f\u0644\u06cc\u0631 \u0633\u0631\u0628\u0644\u0646\u062f",
+    "expect_old": "\u062f\u0644\u06cc\u0631 \u067e\u0648\u0632\u0647\u200c\u0645\u063a\u0631\u0648\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bretta goldfury",
+    "value": "\u0628\u0631\u062a\u0627 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0628\u0631\u062a\u0627 \u062e\u0634\u0645 \u0637\u0644\u0627\u06cc\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bronk steelrage",
+    "value": "\u0628\u0631\u0648\u0646\u06a9 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0628\u0631\u0648\u0646\u06a9 \u062e\u0634\u0645 \u0641\u0648\u0644\u0627\u062f\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "bulkrek ragefist",
+    "value": "\u0628\u0648\u0644\u06a9\u0631\u06a9 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0628\u0648\u0644\u06a9\u0631\u06a9 \u0645\u0634\u062a \u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "burning blade felsworn",
+    "value": "\u0633\u0648\u06af\u0646\u062f\u062e\u0648\u0631\u062f\u0647\u0654 \u0627\u0647\u0631\u06cc\u0645\u0646 \u062a\u06cc\u063a\u0647\u0654 \u0633\u0648\u0632\u0627\u0646",
+    "expect_old": "\u0633\u0648\u06af\u0646\u062f\u062e\u0648\u0631\u062f\u0647\u0654 \u067e\u0644\u06cc\u062f \u062a\u06cc\u063a\u0647\u0654 \u0633\u0648\u0632\u0627\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "burning felguard",
+    "value": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc \u0633\u0648\u0632\u0627\u0646",
+    "expect_old": "\u0646\u06af\u0647\u0628\u0627\u0646 \u067e\u0644\u06cc\u062f \u0633\u0648\u0632\u0627\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "burning felhound",
+    "value": "\u0633\u06af \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc \u0633\u0648\u0632\u0627\u0646",
+    "expect_old": "\u0633\u06af \u067e\u0644\u06cc\u062f \u0633\u0648\u0632\u0627\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "chief hawkwind",
+    "value": "\u0631\u0626\u06cc\u0633 \u0628\u0627\u062f \u062a\u0646\u062f\u0631\u0648",
+    "expect_old": "\u0631\u0626\u06cc\u0633 \u0628\u0627\u062f \u0634\u0627\u0647\u06cc\u0646\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "claira kindfeather",
+    "value": "\u06a9\u0644\u0627\u06cc\u0631\u0627 \u0645\u0647\u0631\u0628\u0627\u0646",
+    "expect_old": "\u06a9\u0644\u0627\u06cc\u0631\u0627 \u067e\u0631 \u0645\u0647\u0631\u0628\u0627\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "commander ashlam valorfist",
+    "value": "\u0641\u0631\u0645\u0627\u0646\u062f\u0647 \u0627\u0634\u0644\u0627\u0645 \u062f\u0644\u0627\u0648\u0631",
+    "expect_old": "\u0641\u0631\u0645\u0627\u0646\u062f\u0647 \u0627\u0634\u0644\u0627\u0645\u060c \u0645\u0634\u062a \u062f\u0644\u0627\u0648\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "cylina darkheart",
+    "value": "\u0633\u06cc\u0644\u06cc\u0646\u0627 \u0633\u06cc\u0627\u0647\u200c\u062f\u0644",
+    "expect_old": "\u0633\u06cc\u0644\u06cc\u0646\u0627 \u062f\u0644 \u062a\u0627\u0631\u06cc\u06a9"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "daryn lightwind",
+    "value": "\u062f\u0627\u0631\u06cc\u0646 \u0628\u0627\u062f \u0633\u0628\u06a9",
+    "expect_old": "\u062f\u0627\u0631\u06cc\u0646 \u0628\u0627\u062f \u0631\u0648\u0634\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "death talon captain",
+    "value": "\u06a9\u0627\u067e\u06cc\u062a\u0627\u0646 \u0686\u0646\u06af\u0627\u0644 \u0645\u0631\u06af\u0628\u0627\u0631",
+    "expect_old": "\u06a9\u0627\u067e\u06cc\u062a\u0627\u0646 \u0686\u0646\u06af\u0627\u0644\u200c\u0645\u0631\u06af"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "death talon dragonspawn",
+    "value": "\u0627\u0698\u062f\u0647\u0627\u0632\u0627\u062f\u0647 \u0686\u0646\u06af\u0627\u0644 \u0645\u0631\u06af\u0628\u0627\u0631",
+    "expect_old": "\u0627\u0698\u062f\u0647\u0627\u0632\u0627\u062f\u0647 \u0686\u0646\u06af\u0627\u0644\u200c\u0645\u0631\u06af"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "death talon flamescale",
+    "value": "\u0641\u0644\u0633\u200c\u0622\u062a\u0634\u06cc\u0646 \u0686\u0646\u06af\u0627\u0644 \u0645\u0631\u06af\u0628\u0627\u0631",
+    "expect_old": "\u0641\u0644\u0633\u200c\u0622\u062a\u0634\u06cc\u0646 \u0686\u0646\u06af\u0627\u0644\u200c\u0645\u0631\u06af"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "death talon hatcher",
+    "value": "\u062a\u062e\u0645\u200c\u06af\u0634\u0627\u06cc \u0686\u0646\u06af\u0627\u0644 \u0645\u0631\u06af\u0628\u0627\u0631",
+    "expect_old": "\u062a\u062e\u0645\u200c\u06af\u0634\u0627\u06cc \u0686\u0646\u06af\u0627\u0644\u200c\u0645\u0631\u06af"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "death talon overseer",
+    "value": "\u0646\u0627\u0638\u0631 \u0686\u0646\u06af\u0627\u0644 \u0645\u0631\u06af\u0628\u0627\u0631",
+    "expect_old": "\u0646\u0627\u0638\u0631 \u0686\u0646\u06af\u0627\u0644\u200c\u0645\u0631\u06af"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "death talon seether",
+    "value": "\u062e\u0634\u0645\u06af\u06cc\u0646 \u0686\u0646\u06af\u0627\u0644 \u0645\u0631\u06af\u0628\u0627\u0631",
+    "expect_old": "\u062e\u0634\u0645\u06af\u06cc\u0646 \u0686\u0646\u06af\u0627\u0644\u200c\u0645\u0631\u06af"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "death talon wyrmguard",
+    "value": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0627\u0698\u062f\u0647\u0627\u06cc \u0686\u0646\u06af\u0627\u0644 \u0645\u0631\u06af\u0628\u0627\u0631",
+    "expect_old": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0627\u0698\u062f\u0647\u0627\u06cc \u0686\u0646\u06af\u0627\u0644\u200c\u0645\u0631\u06af"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "death talon wyrmkin",
+    "value": "\u0627\u0698\u062f\u0647\u0627\u0632\u0627\u062f\u0647 \u0686\u0646\u06af\u0627\u0644 \u0645\u0631\u06af\u0628\u0627\u0631",
+    "expect_old": "\u0627\u0698\u062f\u0647\u0627\u0632\u0627\u062f\u0647 \u0686\u0646\u06af\u0627\u0644\u200c\u0645\u0631\u06af"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "delgo ragetotem",
+    "value": "\u062f\u0644\u06af\u0648 \u062a\u0648\u062a\u0645 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u062f\u0644\u06af\u0648 \u062a\u0648\u062a\u0645 \u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "dolman steelfury",
+    "value": "\u062f\u0648\u0644\u0645\u0646 \u062e\u0634\u0645 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u062f\u0648\u0644\u0645\u0646 \u062e\u0634\u0645 \u0641\u0648\u0644\u0627\u062f\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "dreadmaul brute",
+    "value": "\u0632\u0648\u0631\u0645\u0646\u062f \u0645\u0634\u062a \u0647\u0648\u0644\u0646\u0627\u06a9",
+    "expect_old": "\u0632\u0648\u0631\u0645\u0646\u062f \u0645\u0634\u062a\u200c\u0647\u0631\u0627\u0633"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "dreadmaul mauler",
+    "value": "\u06a9\u0648\u0628\u0646\u062f\u0647\u0654 \u0645\u0634\u062a \u0647\u0648\u0644\u0646\u0627\u06a9",
+    "expect_old": "\u06a9\u0648\u0628\u0646\u062f\u0647\u0654 \u0645\u0634\u062a\u200c\u0647\u0631\u0627\u0633"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "dreadmaul ogre",
+    "value": "\u063a\u0648\u0644 \u0645\u0634\u062a \u0647\u0648\u0644\u0646\u0627\u06a9",
+    "expect_old": "\u063a\u0648\u0644 \u0645\u0634\u062a\u200c\u0647\u0631\u0627\u0633"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "dreadmaul ogre mage",
+    "value": "\u063a\u0648\u0644\u200c\u062c\u0627\u062f\u0648\u06af\u0631 \u0645\u0634\u062a \u0647\u0648\u0644\u0646\u0627\u06a9",
+    "expect_old": "\u063a\u0648\u0644\u200c\u062c\u0627\u062f\u0648\u06af\u0631 \u0645\u0634\u062a\u200c\u0647\u0631\u0627\u0633"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "dreadmaul warlock",
+    "value": "\u062c\u0627\u062f\u0648\u06af\u0631 \u0634\u06cc\u0637\u0627\u0646\u06cc \u0645\u0634\u062a \u0647\u0648\u0644\u0646\u0627\u06a9",
+    "expect_old": "\u062c\u0627\u062f\u0648\u06af\u0631 \u0634\u06cc\u0637\u0627\u0646\u06cc \u0645\u0634\u062a\u200c\u0647\u0631\u0627\u0633"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "edana hatetalon",
+    "value": "\u0627\u06cc\u062f\u0627\u0646\u0627 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632 \u0686\u0646\u06af\u0627\u0644\u200c\u062f\u0627\u0631",
+    "expect_old": "\u0627\u06cc\u062f\u0627\u0646\u0627 \u0686\u0646\u06af \u0646\u0641\u0631\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "elder foulmaw hydra",
+    "value": "\u0647\u06cc\u062f\u0631\u0627\u06cc \u0622\u0631\u0648\u0627\u0631\u0647\u200c\u06af\u0646\u062f\u06cc\u062f\u0647 \u06a9\u0647\u0646\u0633\u0627\u0644",
+    "expect_old": "\u0647\u06cc\u062f\u0631\u0627\u06cc \u062f\u0647\u0627\u0646\u200c\u067e\u0644\u06cc\u062f \u06a9\u0647\u0646\u0633\u0627\u0644"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "elder proudhorn",
+    "value": "\u0631\u06cc\u0634\u200c\u0633\u0641\u06cc\u062f \u0634\u0627\u062e\u200c\u0627\u0641\u0631\u0627\u0634\u062a\u0647",
+    "expect_old": "\u0631\u06cc\u0634\u200c\u0633\u0641\u06cc\u062f \u0634\u0627\u062e\u200c\u0645\u063a\u0631\u0648\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "elder rage scar",
+    "value": "\u0631\u06cc\u0634\u200c\u0633\u0641\u06cc\u062f \u0632\u062e\u0645\u200c\u062e\u0648\u0631\u062f\u0647\u0654 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0631\u06cc\u0634\u200c\u0633\u0641\u06cc\u062f \u0632\u062e\u0645 \u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "elder ragetotem",
+    "value": "\u0631\u06cc\u0634\u200c\u0633\u0641\u06cc\u062f \u062a\u0648\u062a\u0645 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0631\u06cc\u0634\u200c\u0633\u0641\u06cc\u062f \u062a\u0648\u062a\u0645 \u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "elder stormbrow",
+    "value": "\u0631\u06cc\u0634\u200c\u0633\u0641\u06cc\u062f \u0627\u0628\u0631\u0648\u06af\u0631\u0647\u200c\u06a9\u0631\u062f\u0647",
+    "expect_old": "\u0631\u06cc\u0634\u200c\u0633\u0641\u06cc\u062f \u0627\u0628\u0631\u0648\u06cc \u0637\u0648\u0641\u0627\u0646\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "enraged felbat",
+    "value": "\u062e\u0641\u0627\u0634 \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u062e\u0641\u0627\u0634 \u067e\u0644\u06cc\u062f \u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "enraged felguard",
+    "value": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0646\u06af\u0647\u0628\u0627\u0646 \u067e\u0644\u06cc\u062f \u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "enraged feral scar",
+    "value": "\u06cc\u062a\u06cc \u0648\u062d\u0634\u06cc \u0632\u062e\u0645\u200c\u062f\u0627\u0631 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u06cc\u062a\u06cc \u0632\u062e\u0645 \u0648\u062d\u0634\u06cc \u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ertog ragetusk",
+    "value": "\u0627\u0631\u062a\u0648\u06af \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0627\u0631\u062a\u0648\u06af \u0646\u06cc\u0634 \u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "etu ragetotem",
+    "value": "\u0627\u062a\u0648 \u062a\u0648\u062a\u0645 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0627\u062a\u0648 \u062a\u0648\u062a\u0645 \u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "falla sagewind",
+    "value": "\u0641\u0627\u0644\u0627 \u062e\u0631\u062f\u0645\u0646\u062f",
+    "expect_old": "\u0641\u0627\u0644\u0627 \u0628\u0627\u062f \u062e\u0631\u062f\u0645\u0646\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "fel lash",
+    "value": "\u0634\u0644\u0627\u0642 \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u0634\u0644\u0627\u0642 \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "fel steed",
+    "value": "\u0627\u0633\u0628 \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u0627\u0633\u0628 \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felbeast",
+    "value": "\u062c\u0627\u0646\u0648\u0631 \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u062c\u0627\u0646\u0648\u0631 \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felguard",
+    "value": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u0646\u06af\u0647\u0628\u0627\u0646 \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felguard elite",
+    "value": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc \u0646\u062e\u0628\u0647",
+    "expect_old": "\u0646\u06af\u0647\u0628\u0627\u0646 \u067e\u0644\u06cc\u062f \u0646\u062e\u0628\u0647"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felguard sentinel",
+    "value": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u0646\u06af\u0647\u0628\u0627\u0646 \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felguard sentry",
+    "value": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u0646\u06af\u0647\u0628\u0627\u0646 \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felhound",
+    "value": "\u0633\u06af \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u0633\u06af \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felhound minion",
+    "value": "\u0646\u0648\u0686\u0647\u0654 \u0633\u06af \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u0646\u0648\u0686\u0647\u0654 \u0633\u06af \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felhound tracker",
+    "value": "\u0631\u062f\u06cc\u0627\u0628 \u0633\u06af \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u0631\u062f\u06cc\u0627\u0628 \u0633\u06af \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felhunter",
+    "value": "\u0634\u06a9\u0627\u0631\u0686\u06cc \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u0634\u06a9\u0627\u0631\u0686\u06cc \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felhunter trainer",
+    "value": "\u0645\u0631\u0628\u06cc \u0634\u06a9\u0627\u0631\u0686\u06cc \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u0645\u0631\u0628\u06cc \u0634\u06a9\u0627\u0631\u0686\u06cc \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felmusk felsworn",
+    "value": "\u0633\u0648\u06af\u0646\u062f\u062e\u0648\u0631\u062f\u0647\u0654 \u0627\u0647\u0631\u06cc\u0645\u0646 \u0645\u0634\u06a9\u200c\u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u0633\u0648\u06af\u0646\u062f\u062e\u0648\u0631\u062f\u0647\u0654 \u067e\u0644\u06cc\u062f\u06cc \u0645\u0634\u06a9\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felmusk rogue",
+    "value": "\u062f\u0632\u062f \u0645\u0634\u06a9\u200c\u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u062f\u0632\u062f \u0645\u0634\u06a9\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felmusk satyr",
+    "value": "\u0633\u0627\u062a\u06cc\u0631 \u0645\u0634\u06a9\u200c\u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u0633\u0627\u062a\u06cc\u0631 \u0645\u0634\u06a9\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felmusk shadowstalker",
+    "value": "\u06a9\u0645\u06cc\u0646\u200c\u06af\u0631 \u0633\u0627\u06cc\u0647\u0654 \u0645\u0634\u06a9\u200c\u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u06a9\u0645\u06cc\u0646\u200c\u06af\u0631 \u0633\u0627\u06cc\u0647\u0654 \u0645\u0634\u06a9\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felpaw ravager",
+    "value": "\u063a\u0627\u0631\u062a\u06af\u0631 \u067e\u0646\u062c\u0647\u200c\u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u063a\u0627\u0631\u062a\u06af\u0631 \u067e\u0646\u062c\u0647\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felpaw scavenger",
+    "value": "\u0644\u0627\u0634\u0647\u200c\u062e\u0648\u0627\u0631 \u067e\u0646\u062c\u0647\u200c\u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u0644\u0627\u0634\u0647\u200c\u062e\u0648\u0627\u0631 \u067e\u0646\u062c\u0647\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felpaw wolf",
+    "value": "\u06af\u0631\u06af \u067e\u0646\u062c\u0647\u200c\u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u06af\u0631\u06af \u067e\u0646\u062c\u0647\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felslayer",
+    "value": "\u0627\u0647\u0631\u06cc\u0645\u0646\u200c\u06a9\u0634",
+    "expect_old": "\u067e\u0644\u06cc\u062f\u06a9\u0634"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felstalker",
+    "value": "\u06a9\u0645\u06cc\u0646\u200c\u06af\u0631 \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u06a9\u0645\u06cc\u0646\u200c\u06af\u0631 \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "felweaver scornn",
+    "value": "\u0628\u0627\u0641\u0646\u062f\u0647\u0654 \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc \u0627\u0633\u06a9\u0648\u0631\u0646\u0646",
+    "expect_old": "\u0628\u0627\u0641\u0646\u062f\u0647\u0654 \u067e\u0644\u06cc\u062f\u06cc \u0627\u0633\u06a9\u0648\u0631\u0646\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "feral scar yeti",
+    "value": "\u06cc\u062a\u06cc \u0648\u062d\u0634\u06cc \u0632\u062e\u0645\u200c\u062f\u0627\u0631",
+    "expect_old": "\u06cc\u062a\u06cc \u0632\u062e\u0645\u200c\u0648\u062d\u0634\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ferocious rage scar",
+    "value": "\u06cc\u062a\u06cc \u062f\u0631\u0646\u062f\u0647\u0654 \u062e\u0634\u0645\u06af\u06cc\u0646 \u0632\u062e\u0645\u200c\u062f\u0627\u0631",
+    "expect_old": "\u0632\u062e\u0645\u200c\u0648\u062d\u0634\u06cc \u062f\u0631\u0646\u062f\u0647"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "foulbelly",
+    "value": "\u0634\u06a9\u0645\u200c\u06af\u0646\u062f\u06cc\u062f\u0647",
+    "expect_old": "\u0634\u06a9\u0645\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "foulmane",
+    "value": "\u06cc\u0627\u0644\u200c\u06af\u0646\u062f\u06cc\u062f\u0647",
+    "expect_old": "\u06cc\u0627\u0644\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "foulmaw hydra",
+    "value": "\u0647\u06cc\u062f\u0631\u0627\u06cc \u0622\u0631\u0648\u0627\u0631\u0647\u200c\u06af\u0646\u062f\u06cc\u062f\u0647",
+    "expect_old": "\u0647\u06cc\u062f\u0631\u0627\u06cc \u0622\u0631\u0648\u0627\u0631\u0647\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "furious claw",
+    "value": "\u067e\u0646\u062c\u0647\u0654 \u062f\u0631\u0646\u062f\u0647",
+    "expect_old": "\u067e\u0646\u062c\u0647\u0654 \u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "gart mistrunner",
+    "value": "\u06af\u0627\u0631\u062a \u0645\u0647\u200c\u067e\u06cc\u0645\u0627",
+    "expect_old": "\u06af\u0627\u0631\u062a \u062f\u0648\u0646\u062f\u0647\u0654 \u0645\u0647"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "gelvas grimegate",
+    "value": "\u06af\u0644\u0648\u0627\u0633 \u062f\u0631\u0648\u0627\u0632\u0647\u200c\u0686\u0631\u06a9\u06cc\u0646",
+    "expect_old": "\u06af\u0644\u0648\u0627\u0633 \u062f\u0631\u0648\u0627\u0632\u0647\u200c\u0686\u0631\u06a9\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "general angerforge",
+    "value": "\u0698\u0646\u0631\u0627\u0644 \u0622\u0647\u0646\u06af\u0631 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0698\u0646\u0631\u0627\u0644 \u06a9\u0648\u0631\u0647\u0654 \u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "general fangferror",
+    "value": "\u0698\u0646\u0631\u0627\u0644 \u0646\u06cc\u0634 \u0647\u0631\u0627\u0633\u0646\u0627\u06a9",
+    "expect_old": "\u0698\u0646\u0631\u0627\u0644 \u0647\u0631\u0627\u0633\u0650 \u062f\u0646\u062f\u0627\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "gerenzo wrenchwhistle",
+    "value": "\u062c\u0631\u0646\u0632\u0648 \u0633\u0648\u062a \u0622\u0686\u0627\u0631\u06cc",
+    "expect_old": "\u062c\u0631\u0646\u0632\u0648 \u0633\u0648\u062a\u0650 \u0622\u0686\u0627\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "gnarl leafbrother",
+    "value": "\u06af\u0646\u0627\u0631\u0644 \u0628\u0631\u0627\u062f\u0631 \u0628\u0631\u06af\u200c\u0647\u0627",
+    "expect_old": "\u06af\u0646\u0627\u0631\u0644 \u0628\u0631\u0627\u062f\u0631 \u0628\u0631\u06af"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "gnaz blunderflame",
+    "value": "\u06af\u0646\u0627\u0632 \u0634\u0639\u0644\u0647\u200c\u0627\u0641\u0631\u0648\u0632 \u062e\u0637\u0627\u06a9\u0627\u0631",
+    "expect_old": "\u06af\u0646\u0627\u0632 \u0634\u0639\u0644\u0647\u0654 \u0627\u0634\u062a\u0628\u0627\u0647\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "grash thunderbrew",
+    "value": "\u06af\u0631\u0627\u0634 \u062f\u0645\u200c\u0646\u0648\u0634 \u0631\u0639\u062f\u0622\u0633\u0627",
+    "expect_old": "\u06af\u0631\u0627\u0634 \u062f\u0645\u200c\u0646\u0648\u0634 \u062a\u0646\u062f\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "grenil steelfury",
+    "value": "\u06af\u0631\u0646\u06cc\u0644 \u0641\u0648\u0644\u0627\u062f\u06cc\u0646 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u06af\u0631\u0646\u06cc\u0644 \u062e\u0634\u0645 \u0641\u0648\u0644\u0627\u062f\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "grimbooze thunderbrew",
+    "value": "\u06af\u0631\u06cc\u0645\u200c\u0628\u0648\u0632 \u062f\u0645\u200c\u0646\u0648\u0634 \u0631\u0639\u062f\u0622\u0633\u0627",
+    "expect_old": "\u06af\u0631\u06cc\u0645\u200c\u0628\u0648\u0632 \u062f\u0645\u200c\u0646\u0648\u0634 \u062a\u0646\u062f\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "grimclaw",
+    "value": "\u0686\u0646\u06af\u0627\u0644 \u0647\u0648\u0644\u0646\u0627\u06a9",
+    "expect_old": "\u0686\u0646\u06af\u0627\u0644 \u062a\u06cc\u0631\u0647"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "grimmaw",
+    "value": "\u0622\u0631\u0648\u0627\u0631\u0647\u0654 \u0647\u0648\u0644\u0646\u0627\u06a9",
+    "expect_old": "\u0622\u0631\u0648\u0627\u0631\u0647\u0654 \u062a\u06cc\u0631\u0647"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "grimtooth",
+    "value": "\u062f\u0646\u062f\u0627\u0646 \u0647\u0648\u0644\u0646\u0627\u06a9",
+    "expect_old": "\u062f\u0646\u062f\u0627\u0646 \u062a\u06cc\u0631\u0647"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "gruul darkblade",
+    "value": "\u06af\u0631\u0648\u0644 \u062a\u06cc\u063a \u0633\u06cc\u0627\u0647",
+    "expect_old": "\u06af\u0631\u0648\u0644 \u062a\u06cc\u063a \u062a\u0627\u0631\u06cc\u06a9\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "guardian felhunter",
+    "value": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0634\u06a9\u0627\u0631\u0686\u06cc \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0634\u06a9\u0627\u0631\u0686\u06cc \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "gurda ragescar",
+    "value": "\u06af\u0648\u0631\u062f\u0627 \u0632\u062e\u0645\u200c\u062e\u0648\u0631\u062f\u0647\u0654 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u06af\u0648\u0631\u062f\u0627 \u0632\u062e\u0645 \u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "guthrum thunderfist",
+    "value": "\u06af\u0648\u062a\u0631\u0648\u0645 \u0645\u0634\u062a \u0631\u0639\u062f\u0622\u0633\u0627",
+    "expect_old": "\u06af\u0648\u062a\u0631\u0648\u0645 \u0645\u0634\u062a \u062a\u0646\u062f\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "halassa fernbreeze",
+    "value": "\u0647\u0627\u0644\u0627\u0633\u0627 \u0646\u0633\u06cc\u0645 \u0633\u0631\u062e\u0633\u06cc",
+    "expect_old": "\u0647\u0627\u0644\u0627\u0633\u0627 \u0646\u0633\u06cc\u0645\u200c\u0633\u0631\u062e\u0633"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "haldarr felsworn",
+    "value": "\u0647\u0627\u0644\u062f\u0627\u0631 \u0633\u0648\u06af\u0646\u062f\u062e\u0648\u0631\u062f\u0647\u0654 \u0627\u0647\u0631\u06cc\u0645\u0646",
+    "expect_old": "\u0647\u0627\u0644\u062f\u0627\u0631 \u0633\u0648\u06af\u0646\u062f\u062e\u0648\u0631\u062f\u0647\u0654 \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "haljan oakheart",
+    "value": "\u0647\u0627\u0644\u062c\u0627\u0646 \u0627\u0633\u062a\u0648\u0627\u0631\u200c\u062f\u0644",
+    "expect_old": "\u0647\u0627\u0644\u062c\u0627\u0646 \u0628\u0644\u0648\u0637\u200c\u062f\u0644"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hate shrieker",
+    "value": "\u062c\u06cc\u063a\u200c\u06a9\u0634 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632",
+    "expect_old": "\u062c\u06cc\u063a\u200c\u06a9\u0634\u0650 \u0646\u0641\u0631\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hatecrest myrmidon",
+    "value": "\u0645\u06cc\u0631\u0645\u06cc\u062f\u0648\u0646 \u062a\u0627\u062c \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632",
+    "expect_old": "\u0645\u06cc\u0631\u0645\u06cc\u062f\u0648\u0646 \u0642\u0644\u0647\u0654 \u0646\u0641\u0631\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hatecrest screamer",
+    "value": "\u0641\u0631\u06cc\u0627\u062f\u0632\u0646 \u062a\u0627\u062c \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632",
+    "expect_old": "\u0641\u0631\u06cc\u0627\u062f\u0632\u0646 \u0642\u0644\u0647\u0654 \u0646\u0641\u0631\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hatecrest serpent guard",
+    "value": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0645\u0627\u0631\u0650 \u062a\u0627\u062c \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632",
+    "expect_old": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0645\u0627\u0631\u0650 \u0642\u0644\u0647\u0654 \u0646\u0641\u0631\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hatecrest siren",
+    "value": "\u0633\u06cc\u0631\u0646 \u062a\u0627\u062c \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632",
+    "expect_old": "\u0633\u06cc\u0631\u0646 \u0642\u0644\u0647\u0654 \u0646\u0641\u0631\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hatecrest sorceress",
+    "value": "\u0632\u0646 \u062c\u0627\u062f\u0648\u06af\u0631 \u062a\u0627\u062c \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632",
+    "expect_old": "\u0632\u0646 \u062c\u0627\u062f\u0648\u06af\u0631 \u0642\u0644\u0647\u0654 \u0646\u0641\u0631\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hatecrest warrior",
+    "value": "\u062c\u0646\u06af\u062c\u0648\u06cc \u062a\u0627\u062c \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632",
+    "expect_old": "\u062c\u0646\u06af\u062c\u0648\u06cc \u0642\u0644\u0647\u0654 \u0646\u0641\u0631\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hatecrest wave rider",
+    "value": "\u0645\u0648\u062c\u200c\u0633\u0648\u0627\u0631 \u062a\u0627\u062c \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632",
+    "expect_old": "\u0645\u0648\u062c\u200c\u0633\u0648\u0627\u0631 \u0642\u0644\u0647\u0654 \u0646\u0641\u0631\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hatefury betrayer",
+    "value": "\u062e\u0627\u0626\u0646 \u062e\u0634\u0645 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632",
+    "expect_old": "\u062e\u0627\u0626\u0646 \u062e\u0634\u0645\u0650 \u0646\u0641\u0631\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hatefury felsworn",
+    "value": "\u0633\u0648\u06af\u0646\u062f\u062e\u0648\u0631\u062f\u0647\u0654 \u0627\u0647\u0631\u06cc\u0645\u0646 \u062e\u0634\u0645 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632",
+    "expect_old": "\u0633\u0648\u06af\u0646\u062f\u062e\u0648\u0631\u062f\u0647\u0654 \u067e\u0644\u06cc\u062f\u06cc \u062e\u0634\u0645\u0650 \u0646\u0641\u0631\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hatefury hellcaller",
+    "value": "\u0627\u062d\u0636\u0627\u0631\u06af\u0631 \u062c\u0647\u0646\u0645\u0650 \u062e\u0634\u0645 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632",
+    "expect_old": "\u0627\u062d\u0636\u0627\u0631\u06af\u0631 \u062c\u0647\u0646\u0645\u0650 \u062e\u0634\u0645\u0650 \u0646\u0641\u0631\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hatefury rogue",
+    "value": "\u062f\u0632\u062f \u062e\u0634\u0645 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632",
+    "expect_old": "\u062f\u0632\u062f \u062e\u0634\u0645\u0650 \u0646\u0641\u0631\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hatefury shadowstalker",
+    "value": "\u062a\u0639\u0642\u06cc\u0628\u200c\u06af\u0631 \u0633\u0627\u06cc\u0647\u0654 \u062e\u0634\u0645 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632",
+    "expect_old": "\u062a\u0639\u0642\u06cc\u0628\u200c\u06af\u0631 \u0633\u0627\u06cc\u0647\u0654 \u062e\u0634\u0645\u0650 \u0646\u0641\u0631\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hatefury trickster",
+    "value": "\u062d\u0642\u0647\u200c\u0628\u0627\u0632 \u062e\u0634\u0645 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632",
+    "expect_old": "\u062d\u0642\u0647\u200c\u0628\u0627\u0632 \u062e\u0634\u0645\u0650 \u0646\u0641\u0631\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hatescreech",
+    "value": "\u062c\u06cc\u063a \u0646\u0641\u0631\u062a\u200c\u0627\u0646\u06af\u06cc\u0632",
+    "expect_old": "\u062c\u06cc\u063a\u0650 \u0646\u0641\u0631\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "heartrazor",
+    "value": "\u0642\u0644\u0628\u200c\u0628\u0631",
+    "expect_old": "\u0642\u0644\u0628\u200c\u062a\u06cc\u063a\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "henen ragetotem",
+    "value": "\u0647\u0646\u0646 \u062a\u0648\u062a\u0645 \u062e\u0634\u0645\u06af\u06cc\u0646\u06af\u06cc\u0646",
+    "expect_old": "\u0647\u0646\u0646 \u062a\u0648\u062a\u0645\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "herbalist proudfeather",
+    "value": "\u06af\u06cc\u0627\u0647\u200c\u0634\u0646\u0627\u0633 \u067e\u0631\u063a\u0631\u0648\u0631",
+    "expect_old": "\u06af\u06cc\u0627\u0647\u200c\u0634\u0646\u0627\u0633 \u067e\u0631\u0650 \u0645\u063a\u0631\u0648\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "howin kindfeather",
+    "value": "\u0647\u0627\u0648\u06cc\u0646 \u067e\u0631\u0645\u0647\u0631",
+    "expect_old": "\u0647\u0627\u0648\u06cc\u0646 \u067e\u0631\u0650 \u0645\u0647\u0631\u0628\u0627\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hunter ragetotem",
+    "value": "\u0634\u06a9\u0627\u0631\u0686\u06cc \u062a\u0648\u062a\u0645 \u062e\u0634\u0645\u06af\u06cc\u0646\u06af\u06cc\u0646",
+    "expect_old": "\u0634\u06a9\u0627\u0631\u0686\u06cc \u062a\u0648\u062a\u0645\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "hunter sagewind",
+    "value": "\u0634\u06a9\u0627\u0631\u0686\u06cc \u062e\u0631\u062f\u0645\u0646\u062f",
+    "expect_old": "\u0634\u06a9\u0627\u0631\u0686\u06cc \u0628\u0627\u062f\u062f\u0627\u0646\u0627"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "jadefire felsworn",
+    "value": "\u0633\u0648\u06af\u0646\u062f\u062e\u0648\u0631\u062f\u0647\u0654 \u0627\u0647\u0631\u06cc\u0645\u0646 \u0622\u062a\u0634\u0650 \u06cc\u0634\u0645\u06cc",
+    "expect_old": "\u0633\u0648\u06af\u0646\u062f\u062e\u0648\u0631\u062f\u0647\u0654 \u067e\u0644\u06cc\u062f\u06cc \u0622\u062a\u0634\u0650 \u06cc\u0634\u0645\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "janice felstone",
+    "value": "\u062c\u0646\u06cc\u0633 \u0633\u0646\u06af \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u062c\u0646\u06cc\u0633 \u0633\u0646\u06af\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "jezelle's felhunter",
+    "value": "\u0634\u06a9\u0627\u0631\u0686\u06cc \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc \u062c\u0632\u0644",
+    "expect_old": "\u0634\u06a9\u0627\u0631\u0686\u06cc \u067e\u0644\u06cc\u062f \u062c\u0632\u0644"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "jezelle's felsteed",
+    "value": "\u0627\u0633\u0628 \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc \u062c\u0632\u0644",
+    "expect_old": "\u0627\u0633\u0628 \u067e\u0644\u06cc\u062f \u062c\u0632\u0644"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kalldan felmoon",
+    "value": "\u06a9\u0627\u0644\u062f\u0646 \u0645\u0627\u0647 \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u06a9\u0627\u0644\u062f\u0646 \u0645\u0627\u0647 \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kard ragetotem",
+    "value": "\u06a9\u0627\u0631\u062f \u062a\u0648\u062a\u0645 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u06a9\u0627\u0631\u062f \u062a\u0648\u062a\u0645\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ker ragetotem",
+    "value": "\u06a9\u0631 \u062a\u0648\u062a\u0645 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u06a9\u0631 \u062a\u0648\u062a\u0645\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "kihea ragetotem",
+    "value": "\u06a9\u06cc\u0647\u06cc\u0627 \u062a\u0648\u062a\u0645 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u06a9\u06cc\u0647\u06cc\u0627 \u062a\u0648\u062a\u0645\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "lesser felguard",
+    "value": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc \u06a9\u0648\u0686\u06a9\u200c\u062a\u0631",
+    "expect_old": "\u0646\u06af\u0647\u0628\u0627\u0646 \u067e\u0644\u06cc\u062f \u06a9\u0648\u0686\u06a9\u200c\u062a\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "lilliam sparkspindle",
+    "value": "\u0644\u06cc\u0644\u06cc\u0627\u0645 \u062f\u0648\u06a9 \u062c\u0631\u0642\u0647\u200c\u0627\u06cc",
+    "expect_old": "\u0644\u06cc\u0644\u06cc\u0627\u0645 \u062f\u0648\u06a9 \u062c\u0631\u0642\u0647"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "loggerhead snapjaw",
+    "value": "\u0622\u0631\u0648\u0627\u0631\u0647\u200c\u06af\u06cc\u0631 \u0633\u0631\u06af\u0646\u062f\u0647",
+    "expect_old": "\u0622\u0631\u0648\u0627\u0631\u0647\u200c\u06af\u0627\u0632 \u0633\u0631\u06af\u0646\u062f\u0647"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "mangeclaw",
+    "value": "\u0686\u0646\u06af\u0627\u0644 \u06af\u0631\u06af\u06cc\u0646",
+    "expect_old": "\u0686\u0646\u06af\u0627\u0644 \u06af\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "miblon snarltooth",
+    "value": "\u0645\u06cc\u0628\u0644\u0648\u0646 \u063a\u0631\u0651\u0627\u0646",
+    "expect_old": "\u0645\u06cc\u0628\u0644\u0648\u0646 \u062f\u0646\u062f\u0627\u0646\u200c\u063a\u0631\u0651\u0627\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "milli featherwhistle",
+    "value": "\u0645\u06cc\u0644\u06cc \u0633\u0648\u062a \u067e\u0631\u062f\u0627\u0631",
+    "expect_old": "\u0645\u06cc\u0644\u06cc \u0633\u0648\u062a \u067e\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "northspring roguefeather",
+    "value": "\u06cc\u0627\u063a\u06cc \u0686\u0634\u0645\u0647\u0654 \u0634\u0645\u0627\u0644\u06cc",
+    "expect_old": "\u067e\u0631\u200c\u06cc\u0627\u063a\u06cc \u0686\u0634\u0645\u0647\u0654 \u0634\u0645\u0627\u0644\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "oben rageclaw",
+    "value": "\u0627\u0648\u0628\u0646 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0627\u0648\u0628\u0646 \u0686\u0646\u06af\u0627\u0644\u200c\u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "pridewing consort",
+    "value": "\u062c\u0641\u062a \u0645\u063a\u0631\u0648\u0631",
+    "expect_old": "\u062c\u0641\u062a \u0628\u0627\u0644\u200c\u063a\u0631\u0648\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "pridewing patriarch",
+    "value": "\u0646\u0631 \u0627\u0631\u0634\u062f \u0645\u063a\u0631\u0648\u0631",
+    "expect_old": "\u0646\u0631 \u0627\u0631\u0634\u062f \u0628\u0627\u0644\u200c\u063a\u0631\u0648\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "pridewing skyhunter",
+    "value": "\u0634\u06a9\u0627\u0631\u0686\u06cc \u0645\u063a\u0631\u0648\u0631 \u0622\u0633\u0645\u0627\u0646",
+    "expect_old": "\u0634\u06a9\u0627\u0631\u0686\u06cc \u0622\u0633\u0645\u0627\u0646 \u0628\u0627\u0644\u200c\u063a\u0631\u0648\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "pridewing soarer",
+    "value": "\u0627\u0648\u062c\u200c\u06af\u06cc\u0631\u0646\u062f\u0647\u0654 \u0645\u063a\u0631\u0648\u0631",
+    "expect_old": "\u0627\u0648\u062c\u200c\u06af\u06cc\u0631\u0646\u062f\u0647\u0654 \u0628\u0627\u0644\u200c\u063a\u0631\u0648\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "pridewing wyvern",
+    "value": "\u0648\u0627\u06cc\u0648\u0631\u0646 \u0645\u063a\u0631\u0648\u0631",
+    "expect_old": "\u0648\u0627\u06cc\u0648\u0631\u0646 \u0628\u0627\u0644\u200c\u063a\u0631\u0648\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "rage scar yeti",
+    "value": "\u06cc\u062a\u06cc \u0632\u062e\u0645\u200c\u062e\u0648\u0631\u062f\u0647\u0654 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u06cc\u062a\u06cc \u0632\u062e\u0645\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "rage talon captain",
+    "value": "\u06a9\u0627\u067e\u06cc\u062a\u0627\u0646 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u06a9\u0627\u067e\u06cc\u062a\u0627\u0646 \u0686\u0646\u06af\u0627\u0644\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "rage talon dragon guard",
+    "value": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0627\u0698\u062f\u0647\u0627\u06cc \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0627\u0698\u062f\u0647\u0627 \u0686\u0646\u06af\u0627\u0644\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "rage talon dragonspawn",
+    "value": "\u0627\u0698\u062f\u0647\u0627\u0632\u0627\u062f\u0647\u0654 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0627\u0698\u062f\u0647\u0627\u0632\u0627\u062f\u0647 \u0686\u0646\u06af\u0627\u0644\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "rage talon fire tongue",
+    "value": "\u0632\u0628\u0627\u0646\u200c\u0622\u062a\u0634\u06cc\u0646 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0632\u0628\u0627\u0646\u200c\u0622\u062a\u0634\u06cc\u0646 \u0686\u0646\u06af\u0627\u0644\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "rage talon flamescale",
+    "value": "\u0641\u0644\u0633\u200c\u0622\u062a\u0634\u06cc\u0646 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0641\u0644\u0633\u200c\u0622\u062a\u0634\u06cc\u0646 \u0686\u0646\u06af\u0627\u0644\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "rage talon whelp",
+    "value": "\u0628\u0686\u0647\u200c\u0627\u0698\u062f\u0647\u0627\u06cc \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0628\u0686\u0647\u200c\u0627\u0698\u062f\u0647\u0627\u06cc \u0686\u0646\u06af\u0627\u0644\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "rageclaw",
+    "value": "\u0686\u0646\u06af\u0627\u0644\u200c\u062f\u0627\u0631 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0686\u0646\u06af\u0627\u0644\u200c\u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ragepaw",
+    "value": "\u067e\u0646\u062c\u0647\u200c\u062f\u0627\u0631 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u067e\u0646\u062c\u0647\u200c\u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "razormane warfrenzy",
+    "value": "\u062c\u0646\u06af\u062c\u0648\u06cc \u062e\u0634\u0645\u06af\u06cc\u0646 \u06cc\u0627\u0644\u200c\u062a\u06cc\u0632",
+    "expect_old": "\u062c\u0646\u06af\u200c\u062e\u0634\u0645 \u06cc\u0627\u0644\u200c\u062a\u06cc\u0632"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "ruga ragetotem",
+    "value": "\u0631\u0648\u06af\u0627 \u062a\u0648\u062a\u0645 \u062e\u0634\u0645\u06af\u06cc\u0646\u06af\u06cc\u0646",
+    "expect_old": "\u0631\u0648\u06af\u0627 \u062a\u0648\u062a\u0645\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury acolyte",
+    "value": "\u0634\u0627\u06af\u0631\u062f \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u0634\u0627\u06af\u0631\u062f \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury axe thrower",
+    "value": "\u062a\u0628\u0631\u0627\u0646\u062f\u0627\u0632 \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u062a\u0628\u0631\u0627\u0646\u062f\u0627\u0632 \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury blood drinker",
+    "value": "\u062e\u0648\u0646\u200c\u0646\u0648\u0634 \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u062e\u0648\u0646\u200c\u0646\u0648\u0634 \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury cretin",
+    "value": "\u0646\u0627\u062f\u0627\u0646 \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u0646\u0627\u062f\u0627\u0646 \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury drudge",
+    "value": "\u06a9\u0627\u0631\u06af\u0631 \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u06a9\u0627\u0631\u06af\u0631 \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury executioner",
+    "value": "\u062c\u0644\u0627\u062f \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u062c\u0644\u0627\u062f \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury firecaller",
+    "value": "\u0622\u062a\u0634\u200c\u062e\u0648\u0627\u0646 \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u0622\u062a\u0634\u200c\u062e\u0648\u0627\u0646 \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury guardian",
+    "value": "\u0646\u06af\u0647\u0628\u0627\u0646 \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury hideskinner",
+    "value": "\u067e\u0648\u0633\u062a\u200c\u06a9\u0646 \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u067e\u0648\u0633\u062a\u200c\u06a9\u0646 \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury shadowcaster",
+    "value": "\u062c\u0627\u062f\u0648\u06af\u0631 \u0633\u0627\u06cc\u0647 \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u062c\u0627\u062f\u0648\u06af\u0631 \u0633\u0627\u06cc\u0647 \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury shadowhunter",
+    "value": "\u0634\u06a9\u0627\u0631\u0686\u06cc \u0633\u0627\u06cc\u0647 \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u0634\u06a9\u0627\u0631\u0686\u06cc \u0633\u0627\u06cc\u0647 \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury slave",
+    "value": "\u0628\u0631\u062f\u0647\u0654 \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u0628\u0631\u062f\u0647\u0654 \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury soul eater",
+    "value": "\u0631\u0648\u062d\u200c\u062e\u0648\u0627\u0631 \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u0631\u0648\u062d\u200c\u062e\u0648\u0627\u0631 \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury speaker",
+    "value": "\u0633\u062e\u0646\u06af\u0648\u06cc \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u0633\u062e\u0646\u06af\u0648\u06cc \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury witch doctor",
+    "value": "\u062c\u0627\u062f\u0648\u067e\u0632\u0634\u06a9 \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u062c\u0627\u062f\u0648\u067e\u0632\u0634\u06a9 \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury zealot",
+    "value": "\u0645\u062a\u0639\u0635\u0628 \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u0645\u062a\u0639\u0635\u0628 \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sandfury zombie",
+    "value": "\u0632\u0627\u0645\u0628\u06cc \u062e\u0634\u0645 \u0634\u0646\u0632\u0627\u0631",
+    "expect_old": "\u0632\u0627\u0645\u0628\u06cc \u0634\u0646\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sark ragetotem",
+    "value": "\u0633\u0627\u0631\u06a9 \u062a\u0648\u062a\u0645 \u062e\u0634\u0645\u06af\u06cc\u0646\u06af\u06cc\u0646",
+    "expect_old": "\u0633\u0627\u0631\u06a9 \u062a\u0648\u062a\u0645\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "saru steelfury",
+    "value": "\u0633\u0627\u0631\u0648 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0633\u0627\u0631\u0648 \u062e\u0634\u0645\u200c\u0641\u0648\u0644\u0627\u062f\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "scarshield acolyte",
+    "value": "\u0634\u0627\u06af\u0631\u062f \u0633\u067e\u0631 \u0632\u062e\u0645\u06cc",
+    "expect_old": "\u0634\u0627\u06af\u0631\u062f \u0633\u067e\u0631\u0632\u062e\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "scarshield grunt",
+    "value": "\u0633\u0631\u0628\u0627\u0632 \u0633\u067e\u0631 \u0632\u062e\u0645\u06cc",
+    "expect_old": "\u0633\u0631\u0628\u0627\u0632 \u0633\u067e\u0631\u0632\u062e\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "scarshield infiltrator",
+    "value": "\u0646\u0641\u0648\u0630\u06cc \u0633\u067e\u0631 \u0632\u062e\u0645\u06cc",
+    "expect_old": "\u0646\u0641\u0648\u0630\u06cc \u0633\u067e\u0631\u0632\u062e\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "scarshield legionnaire",
+    "value": "\u0644\u0698\u06cc\u0648\u0646\u0631 \u0633\u067e\u0631 \u0632\u062e\u0645\u06cc",
+    "expect_old": "\u0644\u0698\u06cc\u0648\u0646\u0631 \u0633\u067e\u0631\u0632\u062e\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "scarshield portal",
+    "value": "\u062f\u0631\u06af\u0627\u0647 \u0633\u067e\u0631 \u0632\u062e\u0645\u06cc",
+    "expect_old": "\u062f\u0631\u06af\u0627\u0647 \u0633\u067e\u0631\u0632\u062e\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "scarshield quartermaster",
+    "value": "\u0631\u0626\u06cc\u0633 \u062a\u062f\u0627\u0631\u06a9\u0627\u062a \u0633\u067e\u0631 \u0632\u062e\u0645\u06cc",
+    "expect_old": "\u0631\u0626\u06cc\u0633 \u062a\u062f\u0627\u0631\u06a9\u0627\u062a \u0633\u067e\u0631\u0632\u062e\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "scarshield raider",
+    "value": "\u063a\u0627\u0631\u062a\u06af\u0631 \u0633\u067e\u0631 \u0632\u062e\u0645\u06cc",
+    "expect_old": "\u063a\u0627\u0631\u062a\u06af\u0631 \u0633\u067e\u0631\u0632\u062e\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "scarshield sentry",
+    "value": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0633\u067e\u0631 \u0632\u062e\u0645\u06cc",
+    "expect_old": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0633\u067e\u0631\u0632\u062e\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "scarshield spellbinder",
+    "value": "\u0637\u0644\u0633\u0645\u200c\u0628\u0646\u062f \u0633\u067e\u0631 \u0632\u062e\u0645\u06cc",
+    "expect_old": "\u0637\u0644\u0633\u0645\u200c\u0628\u0646\u062f \u0633\u067e\u0631\u0632\u062e\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "scarshield warlock",
+    "value": "\u062c\u0627\u062f\u0648\u06af\u0631 \u0634\u06cc\u0637\u0627\u0646\u06cc \u0633\u067e\u0631 \u0632\u062e\u0645\u06cc",
+    "expect_old": "\u062c\u0627\u062f\u0648\u06af\u0631 \u0634\u06cc\u0637\u0627\u0646\u06cc \u0633\u067e\u0631\u0632\u062e\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "scarshield worg",
+    "value": "\u0648\u0631\u06af \u0633\u067e\u0631 \u0632\u062e\u0645\u06cc",
+    "expect_old": "\u0648\u0631\u06af \u0633\u067e\u0631\u0632\u062e\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "screeching roguefeather",
+    "value": "\u06cc\u0627\u063a\u06cc \u062c\u06cc\u063a\u200c\u0632\u0646",
+    "expect_old": "\u067e\u0631\u200c\u06cc\u0627\u063a\u06cc \u062c\u06cc\u063a\u200c\u0632\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sergeant brashclaw",
+    "value": "\u06af\u0631\u0648\u0647\u0628\u0627\u0646 \u0628\u06cc\u200c\u067e\u0631\u0648\u0627",
+    "expect_old": "\u06af\u0631\u0648\u0647\u0628\u0627\u0646 \u0686\u0646\u06af\u0627\u0644\u200c\u0628\u06cc\u200c\u067e\u0631\u0648\u0627"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sha'ni proudtusk",
+    "value": "\u0634\u0627\u0646\u06cc \u0645\u063a\u0631\u0648\u0631",
+    "expect_old": "\u0634\u0627\u0646\u06cc \u0639\u0627\u062c\u200c\u0645\u063a\u0631\u0648\u0631"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "shadowfang ragetooth",
+    "value": "\u062f\u0646\u062f\u0627\u0646\u200c\u0633\u0627\u06cc\u0647\u200c\u0627\u06cc \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u062f\u0646\u062f\u0627\u0646\u200c\u0633\u0627\u06cc\u0647\u200c\u0627\u06cc \u062f\u0646\u062f\u0627\u0646\u200c\u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "shayis steelfury",
+    "value": "\u0634\u06cc\u06cc\u0633 \u062e\u0634\u0645 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0634\u06cc\u06cc\u0633 \u062e\u0634\u0645 \u0641\u0648\u0644\u0627\u062f\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sister hatelash",
+    "value": "\u062e\u0648\u0627\u0647\u0631 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632",
+    "expect_old": "\u062e\u0648\u0627\u0647\u0631 \u0634\u0644\u0627\u0642\u200c\u0646\u0641\u0631\u062a\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sister rathtalon",
+    "value": "\u062e\u0648\u0627\u0647\u0631 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u062e\u0648\u0627\u0647\u0631 \u0686\u0646\u06af\u0627\u0644\u200c\u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "skolmin goldfury",
+    "value": "\u0633\u06a9\u0648\u0644\u0645\u06cc\u0646 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0633\u06a9\u0648\u0644\u0645\u06cc\u0646 \u062e\u0634\u0645\u200c\u0637\u0644\u0627\u06cc\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "snarlmane",
+    "value": "\u06cc\u0627\u0644\u200c\u062f\u0627\u0631 \u063a\u0631\u0646\u062f\u0647",
+    "expect_old": "\u06cc\u0627\u0644\u200c\u063a\u0631\u0646\u062f\u0647"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "snickerfang hyena",
+    "value": "\u06a9\u0641\u062a\u0627\u0631 \u062e\u0646\u062f\u0627\u0646",
+    "expect_old": "\u06a9\u0641\u062a\u0627\u0631 \u0646\u06cc\u0634\u200c\u062e\u0646\u062f\u0627\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "spitelash attendant",
+    "value": "\u062e\u062f\u0645\u062a\u06a9\u0627\u0631 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632\u0627\u0646",
+    "expect_old": "\u062e\u062f\u0645\u062a\u06a9\u0627\u0631 \u0634\u0644\u0627\u0642\u200c\u06a9\u06cc\u0646\u0647\u200c\u0627\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "spitelash battlemaster",
+    "value": "\u0627\u0633\u062a\u0627\u062f \u0646\u0628\u0631\u062f \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632\u0627\u0646",
+    "expect_old": "\u0627\u0633\u062a\u0627\u062f \u0646\u0628\u0631\u062f \u0634\u0644\u0627\u0642\u200c\u06a9\u06cc\u0646\u0647\u200c\u0627\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "spitelash enchantress",
+    "value": "\u0627\u0641\u0633\u0648\u0646\u06af\u0631 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632\u0627\u0646",
+    "expect_old": "\u0627\u0641\u0633\u0648\u0646\u06af\u0631 \u0634\u0644\u0627\u0642\u200c\u06a9\u06cc\u0646\u0647\u200c\u0627\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "spitelash myrmidon",
+    "value": "\u0633\u0631\u0628\u0627\u0632 \u0646\u062e\u0628\u0647\u0654 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632\u0627\u0646",
+    "expect_old": "\u0633\u0631\u0628\u0627\u0632 \u0646\u062e\u0628\u0647\u0654 \u0634\u0644\u0627\u0642\u200c\u06a9\u06cc\u0646\u0647\u200c\u0627\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "spitelash raider",
+    "value": "\u063a\u0627\u0631\u062a\u06af\u0631 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632\u0627\u0646",
+    "expect_old": "\u063a\u0627\u0631\u062a\u06af\u0631 \u0634\u0644\u0627\u0642\u200c\u06a9\u06cc\u0646\u0647\u200c\u0627\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "spitelash scout",
+    "value": "\u067e\u06cc\u0634\u0627\u0647\u0646\u06af \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632\u0627\u0646",
+    "expect_old": "\u067e\u06cc\u0634\u0627\u0647\u0646\u06af \u0634\u0644\u0627\u0642\u200c\u06a9\u06cc\u0646\u0647\u200c\u0627\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "spitelash screamer",
+    "value": "\u0641\u0631\u06cc\u0627\u062f\u0632\u0646 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632\u0627\u0646",
+    "expect_old": "\u0641\u0631\u06cc\u0627\u062f\u0632\u0646 \u0634\u0644\u0627\u0642\u200c\u06a9\u06cc\u0646\u0647\u200c\u0627\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "spitelash serpent guard",
+    "value": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0645\u0627\u0631 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632\u0627\u0646",
+    "expect_old": "\u0646\u06af\u0647\u0628\u0627\u0646 \u0645\u0627\u0631 \u0634\u0644\u0627\u0642\u200c\u06a9\u06cc\u0646\u0647\u200c\u0627\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "spitelash siren",
+    "value": "\u0633\u06cc\u0631\u0646 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632\u0627\u0646",
+    "expect_old": "\u0633\u06cc\u0631\u0646 \u0634\u0644\u0627\u0642\u200c\u06a9\u06cc\u0646\u0647\u200c\u0627\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "spitelash sorceress",
+    "value": "\u062c\u0627\u062f\u0648\u06af\u0631 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632\u0627\u0646",
+    "expect_old": "\u062c\u0627\u062f\u0648\u06af\u0631 \u0634\u0644\u0627\u0642\u200c\u06a9\u06cc\u0646\u0647\u200c\u0627\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "spitelash warrior",
+    "value": "\u062c\u0646\u06af\u062c\u0648\u06cc \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632\u0627\u0646",
+    "expect_old": "\u062c\u0646\u06af\u062c\u0648\u06cc \u0634\u0644\u0627\u0642\u200c\u06a9\u06cc\u0646\u0647\u200c\u0627\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "spitelash witch",
+    "value": "\u0633\u0627\u062d\u0631\u0647\u0654 \u06a9\u06cc\u0646\u0647\u200c\u062a\u0648\u0632\u0627\u0646",
+    "expect_old": "\u0633\u0627\u062d\u0631\u0647\u0654 \u0634\u0644\u0627\u0642\u200c\u06a9\u06cc\u0646\u0647\u200c\u0627\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "starving snickerfang",
+    "value": "\u06a9\u0641\u062a\u0627\u0631 \u062e\u0646\u062f\u0627\u0646 \u06af\u0631\u0633\u0646\u0647",
+    "expect_old": "\u06a9\u0641\u062a\u0627\u0631 \u0646\u06cc\u0634\u200c\u062e\u0646\u062f\u0627\u0646 \u06af\u0631\u0633\u0646\u0647"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "stone fury",
+    "value": "\u0639\u0646\u0635\u0631 \u0633\u0646\u06af\u06cc \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0639\u0646\u0635\u0631 \u062e\u0634\u0645 \u0633\u0646\u06af\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "sunn ragetotem",
+    "value": "\u0633\u0648\u0646 \u062a\u0648\u062a\u0645 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0633\u0648\u0646 \u062a\u0648\u062a\u0645\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "swiftmane",
+    "value": "\u06cc\u0627\u0644\u200c\u062f\u0627\u0631 \u062a\u0646\u062f\u0631\u0648",
+    "expect_old": "\u06cc\u0627\u0644\u200c\u0633\u0631\u06cc\u0639"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "taiga wisemane",
+    "value": "\u062a\u0627\u06cc\u06af\u0627 \u062e\u0631\u062f\u0645\u0646\u062f",
+    "expect_old": "\u062a\u0627\u06cc\u06af\u0627 \u06cc\u0627\u0644\u200c\u062e\u0631\u062f\u0645\u0646\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "taim ragetotem",
+    "value": "\u062a\u0627\u06cc\u0645 \u062a\u0648\u062a\u0645 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u062a\u0627\u06cc\u0645 \u062a\u0648\u062a\u0645\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "tallonkai swiftroot",
+    "value": "\u062a\u0627\u0644\u0644\u0648\u0646\u06a9\u0627\u06cc \u062a\u0646\u062f\u0631\u0648",
+    "expect_old": "\u062a\u0627\u0644\u0644\u0648\u0646\u06a9\u0627\u06cc \u0631\u06cc\u0634\u0647\u200c\u0633\u0631\u06cc\u0639"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "terrorspark",
+    "value": "\u062c\u0631\u0642\u0647\u0654 \u0648\u062d\u0634\u062a\u200c\u0627\u0646\u06af\u06cc\u0632",
+    "expect_old": "\u062c\u0631\u0642\u0647\u0654 \u0648\u062d\u0634\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "torm ragetotem",
+    "value": "\u062a\u0648\u0631\u0645 \u062a\u0648\u062a\u0645 \u062e\u0634\u0645\u06af\u06cc\u0646\u06af\u06cc\u0646",
+    "expect_old": "\u062a\u0648\u0631\u0645 \u062a\u0648\u062a\u0645\u200c\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "traelion shadewhisper",
+    "value": "\u062a\u0631\u0627\u0644\u06cc\u0648\u0646 \u0646\u062c\u0648\u0627\u06cc \u0633\u0627\u06cc\u0647",
+    "expect_old": "\u062a\u0631\u0627\u0644\u06cc\u0648\u0646 \u0646\u062c\u0648\u0627\u200c\u0633\u0627\u06cc\u0647"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "urok doomhowl",
+    "value": "\u0627\u0648\u0631\u0648\u06a9 \u0632\u0648\u0632\u0647\u0654 \u0634\u0648\u0645",
+    "expect_old": "\u0627\u0648\u0631\u0648\u06a9 \u0632\u0648\u0632\u0647\u200c\u0645\u0631\u06af"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "vile fin lakestalker",
+    "value": "\u062a\u0639\u0642\u06cc\u0628\u200c\u06af\u0631 \u067e\u0644\u06cc\u062f \u062f\u0631\u06cc\u0627\u0686\u0647",
+    "expect_old": "\u062a\u0639\u0642\u06cc\u0628\u200c\u06af\u0631 \u062f\u0631\u06cc\u0627\u0686\u0647 \u0628\u0627\u0644\u0647\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "vile fin minor oracle",
+    "value": "\u067e\u06cc\u0634\u06af\u0648\u06cc \u06a9\u0648\u0686\u06a9 \u067e\u0644\u06cc\u062f",
+    "expect_old": "\u067e\u06cc\u0634\u06af\u0648\u06cc \u06a9\u0648\u0686\u06a9 \u0628\u0627\u0644\u0647\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "vile fin muckdweller",
+    "value": "\u0644\u062c\u0646\u200c\u0646\u0634\u06cc\u0646 \u067e\u0644\u06cc\u062f",
+    "expect_old": "\u0644\u062c\u0646\u200c\u0646\u0634\u06cc\u0646 \u0628\u0627\u0644\u0647\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "vile fin murloc",
+    "value": "\u0645\u0648\u0631\u0644\u0627\u06a9 \u067e\u0644\u06cc\u062f",
+    "expect_old": "\u0645\u0648\u0631\u0644\u0627\u06a9 \u0628\u0627\u0644\u0647\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "vile fin oracle",
+    "value": "\u067e\u06cc\u0634\u06af\u0648\u06cc \u067e\u0644\u06cc\u062f",
+    "expect_old": "\u067e\u06cc\u0634\u06af\u0648\u06cc \u0628\u0627\u0644\u0647\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "vile fin puddlejumper",
+    "value": "\u06af\u0648\u062f\u0627\u0644\u200c\u067e\u0631 \u067e\u0644\u06cc\u062f",
+    "expect_old": "\u06af\u0648\u062f\u0627\u0644\u200c\u067e\u0631 \u0628\u0627\u0644\u0647\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "vile fin shorecreeper",
+    "value": "\u0633\u0627\u062d\u0644\u200c\u062e\u0632 \u067e\u0644\u06cc\u062f",
+    "expect_old": "\u0633\u0627\u062d\u0644\u200c\u062e\u0632 \u0628\u0627\u0644\u0647\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "vile fin shredder",
+    "value": "\u062e\u0631\u062f\u06a9\u0646\u0646\u062f\u0647\u0654 \u067e\u0644\u06cc\u062f",
+    "expect_old": "\u062e\u0631\u062f\u06a9\u0646\u0646\u062f\u0647\u0654 \u0628\u0627\u0644\u0647\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "vile fin tidecaller",
+    "value": "\u0627\u062d\u0636\u0627\u0631\u06af\u0631 \u067e\u0644\u06cc\u062f \u062c\u0632\u0631 \u0648 \u0645\u062f",
+    "expect_old": "\u0627\u062d\u0636\u0627\u0631\u06af\u0631 \u062c\u0632\u0631 \u0648 \u0645\u062f \u0628\u0627\u0644\u0647\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "vile fin tidehunter",
+    "value": "\u0634\u06a9\u0627\u0631\u0686\u06cc \u067e\u0644\u06cc\u062f \u062c\u0632\u0631\u0648\u0645\u062f",
+    "expect_old": "\u0634\u06a9\u0627\u0631\u0686\u06cc \u062c\u0632\u0631\u0648\u0645\u062f \u0628\u0627\u0644\u0647\u200c\u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "vile sting",
+    "value": "\u0646\u06cc\u0634 \u0632\u0647\u0631\u0622\u06af\u06cc\u0646",
+    "expect_old": "\u0646\u06cc\u0634 \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "vorlus vilehoof",
+    "value": "\u0648\u0648\u0631\u0644\u0648\u0633 \u067e\u0644\u06cc\u062f",
+    "expect_old": "\u0648\u0648\u0631\u0644\u0648\u0633 \u0633\u0645 \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "vrok blunderblast",
+    "value": "\u0648\u0631\u0648\u06a9 \u0627\u0646\u0641\u062c\u0627\u0631\u0650 \u0627\u0634\u062a\u0628\u0627\u0647\u06cc",
+    "expect_old": "\u0648\u0631\u0648\u06a9 \u0627\u0646\u0641\u062c\u0627\u0631\u062e\u0637\u0627"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "whisperfur",
+    "value": "\u067e\u0648\u0633\u062a\u200c\u0646\u062c\u0648\u0627\u06cc\u06cc",
+    "expect_old": "\u0646\u062c\u0648\u0627\u067e\u0648\u0633\u062a"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wildspawn felsworn",
+    "value": "\u0633\u0648\u06af\u0646\u062f\u062e\u0648\u0631\u062f\u0647\u0654 \u0627\u0647\u0631\u06cc\u0645\u0646 \u0648\u062d\u0634\u06cc\u200c\u0632\u0627\u062f\u0647",
+    "expect_old": "\u0633\u0648\u06af\u0646\u062f\u062e\u0648\u0631\u062f\u0647\u0654 \u067e\u0644\u06cc\u062f \u0648\u062d\u0634\u06cc\u200c\u0632\u0627\u062f\u0647"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "windfury harpy",
+    "value": "\u0647\u0627\u0631\u067e\u06cc \u0628\u0627\u062f \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0647\u0627\u0631\u067e\u06cc \u0628\u0627\u062f\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "windfury matriarch",
+    "value": "\u0645\u0627\u062f\u0631 \u0627\u0631\u0634\u062f \u0628\u0627\u062f \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0645\u0627\u062f\u0631 \u0627\u0631\u0634\u062f \u0628\u0627\u062f\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "windfury sorceress",
+    "value": "\u062c\u0627\u062f\u0648\u06af\u0631 \u0628\u0627\u062f \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u062c\u0627\u062f\u0648\u06af\u0631 \u0628\u0627\u062f\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "windfury totem",
+    "value": "\u062a\u0648\u062a\u0645 \u0628\u0627\u062f \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u062a\u0648\u062a\u0645 \u0628\u0627\u062f\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "windfury totem ii",
+    "value": "\u062a\u0648\u062a\u0645 \u0628\u0627\u062f \u062e\u0634\u0645\u06af\u06cc\u0646 \u06f2",
+    "expect_old": "\u062a\u0648\u062a\u0645 \u0628\u0627\u062f\u062e\u0634\u0645 \u06f2"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "windfury totem iii",
+    "value": "\u062a\u0648\u062a\u0645 \u0628\u0627\u062f \u062e\u0634\u0645\u06af\u06cc\u0646 \u06f3",
+    "expect_old": "\u062a\u0648\u062a\u0645 \u0628\u0627\u062f\u062e\u0634\u0645 \u06f3"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "windfury wind witch",
+    "value": "\u0633\u0627\u062d\u0631\u0647 \u0628\u0627\u062f \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0633\u0627\u062d\u0631\u0647 \u0628\u0627\u062f\u062e\u0634\u0645"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "witchwing roguefeather",
+    "value": "\u06cc\u0627\u063a\u06cc \u0628\u0627\u0644\u200c\u062c\u0627\u062f\u0648\u06cc\u06cc",
+    "expect_old": "\u067e\u0631\u0650 \u06cc\u0627\u063a\u06cc \u0628\u0627\u0644\u200c\u062c\u0627\u062f\u0648\u06cc\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "witherbark felhunter",
+    "value": "\u0634\u06a9\u0627\u0631\u0686\u06cc \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc \u067e\u0648\u0633\u062a\u200c\u062e\u0634\u06a9",
+    "expect_old": "\u0634\u06a9\u0627\u0631\u0686\u06cc \u067e\u0644\u06cc\u062f \u067e\u0648\u0633\u062a\u200c\u062e\u0634\u06a9"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "world felhunter trainer",
+    "value": "\u0645\u0631\u0628\u06cc \u062c\u0647\u0627\u0646\u06cc \u0634\u06a9\u0627\u0631\u0686\u06cc \u0627\u0647\u0631\u06cc\u0645\u0646\u06cc",
+    "expect_old": "\u0645\u0631\u0628\u06cc \u062c\u0647\u0627\u0646\u06cc \u0634\u06a9\u0627\u0631\u0686\u06cc \u067e\u0644\u06cc\u062f"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wrathtail myrmidon",
+    "value": "\u0645\u06cc\u0631\u0645\u06cc\u062f\u0648\u0646 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0645\u06cc\u0631\u0645\u06cc\u062f\u0648\u0646 \u062f\u0645\u200c\u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wrathtail priestess",
+    "value": "\u06a9\u0627\u0647\u0646\u0647 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u06a9\u0627\u0647\u0646\u0647 \u062f\u0645\u200c\u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wrathtail razortail",
+    "value": "\u062f\u0645\u200c\u062a\u06cc\u063a\u06cc \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u062f\u0645\u200c\u062a\u06cc\u063a\u06cc \u062f\u0645\u200c\u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wrathtail sea witch",
+    "value": "\u0633\u0627\u062d\u0631\u0647\u0654 \u062f\u0631\u06cc\u0627 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0633\u0627\u062d\u0631\u0647\u0654 \u062f\u0631\u06cc\u0627 \u062f\u0645\u200c\u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wrathtail sorceress",
+    "value": "\u0633\u0627\u062d\u0631\u0647 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0633\u0627\u062d\u0631\u0647 \u062f\u0645\u200c\u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "wrathtail wave rider",
+    "value": "\u0645\u0648\u062c\u200c\u0633\u0648\u0627\u0631 \u062e\u0634\u0645\u06af\u06cc\u0646",
+    "expect_old": "\u0645\u0648\u062c\u200c\u0633\u0648\u0627\u0631 \u062f\u0645\u200c\u062e\u0634\u0645\u06af\u06cc\u0646"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "xavian felsworn",
+    "value": "\u0633\u0648\u06af\u0646\u062f\u062e\u0648\u0631\u062f\u0647\u0654 \u0627\u0647\u0631\u06cc\u0645\u0646 \u0632\u0627\u0648\u06cc\u0648\u0633\u06cc",
+    "expect_old": "\u0633\u0648\u06af\u0646\u062f\u062e\u0648\u0631\u062f\u0647\u0654 \u067e\u0644\u06cc\u062f \u0632\u0627\u0648\u06cc\u0648\u0633\u06cc"
+   },
+   {
+    "op": "set",
+    "table": "names.npc",
+    "key": "young pridewing",
+    "value": "\u0645\u063a\u0631\u0648\u0631 \u062c\u0648\u0627\u0646",
+    "expect_old": "\u0628\u0627\u0644\u200c\u0645\u063a\u0631\u0648\u0631 \u062c\u0648\u0627\u0646"
+   }
+  ]
+ }
+}

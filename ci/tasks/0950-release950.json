@@ -1,0 +1,1 @@
+{"id": "0950-release950", "kind": "release", "why": "draft beta with NPC name word order fixes for owner in-game test", "args": {"notes": "Fixed\n- NPC name word order in Persian, species noun first and adjective after, 52 names\nStill English\n- Lines reported before that have no quest id or contain a player name"}}

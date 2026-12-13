@@ -1,0 +1,8 @@
+{
+ "id": "0971-release971",
+ "kind": "release",
+ "why": "Draft with species first NPC name order fixes for owner test. Not published.",
+ "args": {
+  "notes": "Fixed: NPC names now put the species or identity first and the descriptive role after it, for example the iron tree stomper. Draft for testing."
+ }
+}

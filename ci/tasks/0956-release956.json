@@ -1,0 +1,1 @@
+{"id": "0956-release956", "kind": "release", "why": "Draft with corrected Persian NPC name order for owner test. Not published.", "args": {"notes": "Fixed: Persian NPC name order corrected for 2407 names. Role or head noun now comes first, then family place or faction, with adjectives after the noun. This corrects the reversed order shipped in 952."}}

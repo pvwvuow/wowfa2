@@ -1,0 +1,37 @@
+{
+ "id": "0972-publish971",
+ "kind": "script",
+ "why": "owner said release: publish draft 1.2.2.971-beta as full release",
+ "args": {
+  "module": "steps",
+  "args": {
+   "steps": [
+    {
+     "module": "cf_retry",
+     "args": {
+      "tag": "forever-v1.2.2.971-beta",
+      "retag": false,
+      "notes_replace": [
+       [
+        "Fixed: NPC names now put the species or identity first and the descriptive role after it, for example the iron tree stomper. Draft for testing.",
+        "Fixed\n- NPC names now put the species or identity first and the descriptive role after it\n- Natural modern Persian names with correct adjective order\nStill English\n- Quest lines without a quest id and lines from other addons\n"
+       ]
+      ]
+     }
+    },
+    {
+     "module": "publish_release",
+     "args": { "tag": "forever-v1.2.2.971-beta" }
+    },
+    {
+     "module": "release_flag",
+     "args": { "tag": "forever-v1.2.2.971-beta", "prerelease": false }
+    },
+    {
+     "module": "cf_log",
+     "args": {}
+    }
+   ]
+  }
+ }
+}

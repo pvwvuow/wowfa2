@@ -1,0 +1,22 @@
+{
+ "id": "0953-publish952",
+ "kind": "script",
+ "why": "owner said release: publish draft 1.2.2.952-beta",
+ "args": {
+  "module": "steps",
+  "args": {
+   "steps": [
+    {
+     "module": "publish_release",
+     "args": {
+      "tag": "forever-v1.2.2.952-beta"
+     }
+    },
+    {
+     "module": "cf_log",
+     "args": {}
+    }
+   ]
+  }
+ }
+}

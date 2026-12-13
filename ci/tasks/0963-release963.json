@@ -1,0 +1,8 @@
+{
+ "id": "0963-release963",
+ "kind": "release",
+ "why": "Draft with full NPC name meaning and natural modern Persian review for owner test. Not published.",
+ "args": {
+  "notes": "Fixed: all NPC names reviewed one by one for meaning and natural modern Persian. Archaic and literal compounds replaced with words Persian players use today. Draft for testing."
+ }
+}

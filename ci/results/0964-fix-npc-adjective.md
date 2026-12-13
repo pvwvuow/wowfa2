@@ -1,0 +1,930 @@
+## task 0964-fix-npc-adjective (fix)
+
+**GREEN**
+
+
+### Ops
+
+- ok: #1 set names.npc['alvarion windfield']: 'آلواریون باددشت' -> 'آلواریون دشت\u200cبادی'
+- ok: #2 set names.npc['ambassador bloodrage']: 'سفیر خشم\u200cخون' -> 'سفیر خشم\u200cخونی'
+- ok: #3 set names.npc['ambassador flamelash']: 'سفیر شلاق\u200cآتش' -> 'سفیر شلاق\u200cآتشین'
+- ok: #4 set names.npc['andre firebeard']: 'آندره آتش\u200cریش' -> 'آندره ریش\u200cآتشین'
+- ok: #5 set names.npc['androl oakhand']: 'اندرول دست\u200cبلوط' -> 'اندرول دست\u200cبلوطی'
+- ok: #6 set names.npc['angerclaw bear']: 'خرس پنجه\u200cخشم' -> 'خرس پنجه\u200cخشمگین'
+- ok: #7 set names.npc['angerclaw grizzly']: 'گریزلی پنجه\u200cخشم' -> 'گریزلی پنجه\u200cخشمگین'
+- ok: #8 set names.npc['angerclaw mauler']: 'درندهٔ پنجه\u200cخشم' -> 'درندهٔ پنجه\u200cخشمگین'
+- ok: #9 set names.npc['ashe amberhall']: 'اش تالار کهربا' -> 'اش تالارکهربایی'
+- ok: #10 set names.npc['balir frosthammer']: 'بالیر چکش\u200cیخ' -> 'بالیر چکش\u200cیخی'
+- ok: #11 set names.npc['barkskin den watcher']: 'نگهبان لانهٔ پوست\u200cدرخت' -> 'نگهبان لانهٔ پوست\u200cدرختی'
+- ok: #12 set names.npc['barkskin shaman']: 'شمن پوست\u200cدرخت' -> 'شمن پوست\u200cدرختی'
+- ok: #13 set names.npc['barkskin totemic']: 'توتم\u200cدار پوست\u200cدرخت' -> 'توتم\u200cدار پوست\u200cدرختی'
+- ok: #14 set names.npc['barkskin warrior']: 'جنگجوی پوست\u200cدرخت' -> 'جنگجوی پوست\u200cدرختی'
+- ok: #15 set names.npc['belia thundergranite']: 'بلیا تندرگرانیت' -> 'بلیا گرانیت تندری'
+- ok: #16 set names.npc['bertrand ironbrow']: 'برتراند ابروآهنین' -> 'برتراند ابروآهنی'
+- ok: #17 set names.npc['bethor iceshard']: 'بتور تراشه\u200cیخ' -> 'بتور تراشه یخی'
+- ok: #18 set names.npc['bibilfaz featherwhistle']: 'بیبیلفاز سوت\u200cپر' -> 'بیبیلفاز سوت پری'
+- ok: #19 set names.npc['binjy featherwhistle']: 'بینجی سوت\u200cپر' -> 'بینجی سوت پری'
+- ok: #20 set names.npc['blimo gadgetspring']: 'بلیمو ابزارک\u200cفنر' -> 'بلیمو فنر ابزارکی'
+- ok: #21 set names.npc['boarton shadetotem']: 'بورتون توتم\u200cسایه' -> 'بورتون توتم سایه\u200cای'
+- ok: #22 set names.npc['borgus steelhand']: 'بورگوس دست\u200cفولاد' -> 'بورگوس دست\u200cفولادی'
+- ok: #23 set names.npc['boulderfist brute']: 'قلدر مشت\u200cسنگ' -> 'قلدر مشت\u200cسنگی'
+- ok: #24 set names.npc['boulderfist enforcer']: 'سرکوبگر مشت\u200cسنگ' -> 'سرکوبگر مشت\u200cسنگی'
+- ok: #25 set names.npc['boulderfist lord']: 'لرد مشت\u200cسنگ' -> 'لرد مشت\u200cسنگی'
+- ok: #26 set names.npc['boulderfist magus']: 'جادوگر مشت\u200cسنگ' -> 'جادوگر مشت\u200cسنگی'
+- ok: #27 set names.npc['boulderfist mauler']: 'کوبنده مشت\u200cسنگ' -> 'کوبنده مشت\u200cسنگی'
+- ok: #28 set names.npc['boulderfist ogre']: 'غول مشت\u200cسنگ' -> 'غول مشت\u200cسنگی'
+- ok: #29 set names.npc['boulderfist shaman']: 'شمن مشت\u200cسنگ' -> 'شمن مشت\u200cسنگی'
+- ok: #30 set names.npc['brandur ironhammer']: 'برندور چکش\u200cآهنین' -> 'برندور چکش\u200cآهنی'
+- ok: #31 set names.npc['brannol eaglemoon']: 'برنول عقاب\u200cماه' -> 'برنول ماه عقابی'
+- ok: #32 set names.npc['brogus thunderbrew']: 'بروگوس آبجوی تندر' -> 'بروگوس آبجوی تندری'
+- ok: #33 set names.npc['brohann caskbelly']: 'برهان شکم\u200cبشکه' -> 'برهان شکم بشکه\u200cای'
+- ok: #34 set names.npc['brumn winterhoof']: 'برومن سم\u200cزمستان' -> 'برومن سم زمستانی'
+- ok: #35 set names.npc['bruuk barleybeard']: 'برووک ریش\u200cجو' -> 'برووک ریش جویی'
+- ok: #36 set names.npc['bryllia ironbrand']: 'بریلیا نشان\u200cآهن' -> 'بریلیا نشان\u200cآهنی'
+- ok: #37 set names.npc['bunthen plainswind']: 'بونتن باددشت' -> 'بونتن باد دشت'
+- ok: #38 set names.npc['burrowing thundersnout']: 'پوزه\u200cتندر نقب\u200cزن' -> 'پوزه\u200cتندری نقب\u200cزن'
+- ok: #39 set names.npc['caylais moonfeather']: 'کیلایس پر ماه' -> 'کیلایس پر مهتابی'
+- ok: #40 set names.npc['charred stone spirit']: 'روح سنگ سوخته' -> 'روح سنگی سوخته'
+- ok: #41 set names.npc['chief hawkwind']: 'رئیس شاهین\u200cباد' -> 'رئیس باد شاهینی'
+- ok: #42 set names.npc['cobalt broodling']: 'بچه\u200cاژدهای کبالت' -> 'بچه\u200cاژدهای کبالتی'
+- ok: #43 set names.npc['cobalt mageweaver']: 'جادوباف کبالت' -> 'جادوباف کبالتی'
+- ok: #44 set names.npc['cobalt scalebane']: 'پولک\u200cشکن کبالت' -> 'پولک\u200cشکن کبالتی'
+- ok: #45 set names.npc['cobalt whelp']: 'بچه\u200cاژدهای کبالت' -> 'بچه\u200cاژدهای کبالتی'
+- ok: #46 set names.npc['cobalt wyrmkin']: 'اژدهاتبار کبالت' -> 'اژدهاتبار کبالتی'
+- ok: #47 set names.npc['corithras moonrage']: 'کوریتراس ماه\u200cخشم' -> 'کوریتراس خشم مهتابی'
+- ok: #48 set names.npc['corporal noreg stormpike']: 'سرجوخه نورگ نیزهٔ طوفان' -> 'سرجوخه نورگ نیزه\u200cطوفانی'
+- ok: #49 set names.npc['corrupted bloodtalon scythemaw']: 'آرواره\u200cداسی چنگال\u200cخون فاسد' -> 'آرواره\u200cداسی چنگال\u200cخونین فاسد'
+- ok: #50 set names.npc['crystal trigger']: 'محرک بلور' -> 'محرک بلوری'
+- ok: #51 set names.npc['crystal zapper']: 'برق\u200cزن بلور' -> 'برق\u200cزن بلوری'
+- ok: #52 set names.npc['daggerspine marauder']: 'غارتگر خنجرخار' -> 'غارتگر خارخنجری'
+- ok: #53 set names.npc['daggerspine raider']: 'مهاجم خنجرخار' -> 'مهاجم خارخنجری'
+- ok: #54 set names.npc['daggerspine screamer']: 'فریادزن خنجرخار' -> 'فریادزن خارخنجری'
+- ok: #55 set names.npc['daggerspine shorehunter']: 'شکارچی ساحل خنجرخار' -> 'شکارچی ساحل خارخنجری'
+- ok: #56 set names.npc['daggerspine shorestalker']: 'تعقیب\u200cگر ساحلی خنجرخار' -> 'تعقیب\u200cگر ساحلی خارخنجری'
+- ok: #57 set names.npc['daggerspine siren']: 'پری دریایی خنجرخار' -> 'پری دریایی خارخنجری'
+- ok: #58 set names.npc['daggerspine sorceress']: 'جادوگر خنجرخار' -> 'جادوگر خارخنجری'
+- ok: #59 set names.npc['daggerspine wavecaller']: 'فراخوانندهٔ موج خنجرخار' -> 'فراخوانندهٔ موج خارخنجری'
+- ok: #60 set names.npc['deathclasp']: 'چنگ\u200cمرگ' -> 'چنگ\u200cمرگبار'
+- ok: #61 set names.npc['deatheye']: 'چشم\u200cمرگ' -> 'چشم\u200cمرگبار'
+- ok: #62 set names.npc['deathlash scorpid']: 'عقرب شلاق\u200cمرگ' -> 'عقرب شلاق\u200cمرگبار'
+- ok: #63 set names.npc['deathmaw']: 'فک\u200cمرگ' -> 'فک\u200cمرگبار'
+- ok: #64 set names.npc['deathwing']: 'بال\u200cمرگ' -> 'بال\u200cمرگبار'
+- ok: #65 set names.npc['delfrum flintbeard']: 'دلفروم ریش\u200cچخماق' -> 'دلفروم ریش\u200cچخماقی'
+- ok: #66 set names.npc['demnul farmountain']: 'دمنول دورکوه' -> 'دمنول کوه\u200cدور'
+- ok: #67 set names.npc['demon of the orb']: 'اهریمن گوی بلورین' -> 'اهریمن گوی بلوری'
+- ok: #68 set names.npc['deviate stinglash']: 'شلاق\u200cنیش جهش\u200cیافته' -> 'شلاق نیش\u200cدار جهش\u200cیافته'
+- ok: #69 set names.npc['deviate venomwing']: 'بال\u200cزهر جهش\u200cیافته' -> 'بال\u200cزهری جهش\u200cیافته'
+- ok: #70 set names.npc['diamond head']: 'الماس\u200cسر' -> 'سر\u200cالماسی'
+- ok: #71 set names.npc['dolman steelfury']: 'دولمن خشم پولادین' -> 'دولمن خشم فولادی'
+- ok: #72 set names.npc['doran steelwing']: 'دوران بال پولادین' -> 'دوران بال\u200cفولادی'
+- ok: #73 set names.npc['dreadmaw crocolisk']: 'کروکولیسک فک\u200cهراس' -> 'کروکولیسک فک\u200cهراس\u200cانگیز'
+- ok: #74 set names.npc['dughal stormwing']: 'دوگال بال\u200cطوفان' -> 'دوگال بال\u200cطوفانی'
+- ok: #75 set names.npc['duke ragereaver']: 'دوک خشم\u200cتاراج' -> 'دوک تاراجگر خشمگین'
+- ok: #76 set names.npc['duriel moonfire']: 'دوریل آتش\u200cماه' -> 'دوریل آتش\u200cمهتابی'
+- ok: #77 set names.npc['duskwing']: 'بال\u200cشفق' -> 'بال\u200cشفقی'
+- ok: #78 set names.npc['dustwraith']: 'شبح غبار' -> 'شبح غباری'
+- ok: #79 set names.npc['edris barleybeard']: 'ادریس ریش\u200cجو' -> 'ادریس ریش\u200cجوگون'
+- ok: #80 set names.npc['einar stonegrip']: 'اینار چنگ\u200cسنگ' -> 'اینار چنگ\u200cسنگی'
+- ok: #81 set names.npc['elder bloodhoof']: 'ریش\u200cسفید سم\u200cخون' -> 'ریش\u200cسفید سم\u200cخونی'
+- ok: #82 set names.npc['elder bronzebeard']: 'ریش\u200cسفید برنزریش' -> 'ریش\u200cسفید ریش\u200cبرنزی'
+- ok: #83 set names.npc['elder goldwell']: 'ریش\u200cسفید چاه طلا' -> 'ریش\u200cسفید چاه\u200cطلایی'
+- ok: #84 set names.npc['elder lake skulker']: 'کمین\u200cکنندهٔ دریاچهٔ کهنسال' -> 'کمین\u200cکنندهٔ دریاچه کهنسال'
+- ok: #85 set names.npc['elder mistpaw']: 'پنجه\u200cمه کهنسال' -> 'پنجه\u200cمه\u200cآلود کهنسال'
+- ok: #86 set names.npc['elder mystic razorsnout']: 'جادوگر پوزه\u200cتیغ کهنسال' -> 'جادوگر پوزه\u200cتیغی کهنسال'
+- ok: #87 set names.npc['elder nightwind']: 'ریش\u200cسفید باد شب' -> 'ریش\u200cسفید باد شبانه'
+- ok: #88 set names.npc['elder shadowhorn stag']: 'گوزن شاخ\u200cسایه کهنسال' -> 'گوزن شاخ\u200cسایه\u200cای کهنسال'
+- ok: #89 set names.npc['elder shadowmaw panther']: 'پلنگ فک\u200cسایه کهنسال' -> 'پلنگ فک\u200cسایه\u200cای کهنسال'
+- ok: #90 set names.npc['elder silvervein']: 'ریش\u200cسفید رگهٔ نقره' -> 'ریش\u200cسفید رگهٔ نقره\u200cای'
+- ok: #91 set names.npc['elder stormbrow']: 'ریش\u200cسفید ابروی طوفان' -> 'ریش\u200cسفید ابروی طوفانی'
+- ok: #92 set names.npc['elder winterhoof']: 'ریش\u200cسفید سم\u200cزمستان' -> 'ریش\u200cسفید سم\u200cزمستانی'
+- ok: #93 set names.npc['elegael thornpaw']: 'الگائل پنجه\u200cخار' -> 'الگائل پنجه\u200cخاردار'
+- ok: #94 set names.npc['elmpaw']: 'پنجه\u200cنارون' -> 'پنجه\u200cنارونی'
+- ok: #95 set names.npc['enslaved doomguard commander']: 'فرماندهٔ اسیر نگهبانان عذاب' -> 'فرماندهٔ نگهبانان عذاب اسیر'
+- ok: #96 set names.npc['eyahn eagletalon']: 'ایهان عقاب\u200cچنگال' -> 'ایهان چنگال\u200cعقابی'
+- ok: #97 set names.npc['eylah sunhorn']: 'ایلا شاخ\u200cخورشید' -> 'ایلا شاخ\u200cخورشیدی'
+- ok: #98 set names.npc['farbrahm steelfist']: 'فاربراهم مشت\u200cفولاد' -> 'فاربراهم مشت\u200cفولادی'
+- ok: #99 set names.npc['firebrand darkweaver']: 'بافندهٔ تاریکی نشان\u200cآتش' -> 'بافندهٔ تاریکی نشان\u200cآتشین'
+- ok: #100 set names.npc['firebrand dreadweaver']: 'بافندهٔ وحشت نشان\u200cآتش' -> 'بافندهٔ وحشت نشان\u200cآتشین'
+- ok: #101 set names.npc['firebrand grunt']: 'سرباز نشان\u200cآتش' -> 'سرباز نشان\u200cآتشین'
+- ok: #102 set names.npc['firebrand invoker']: 'احضارگر نشان\u200cآتش' -> 'احضارگر نشان\u200cآتشین'
+- ok: #103 set names.npc['firebrand legionnaire']: 'سرباز لژیون نشان\u200cآتش' -> 'سرباز لژیون نشان\u200cآتشین'
+- ok: #104 set names.npc['firebrand pyromancer']: 'جادوگر آتش نشان\u200cآتش' -> 'جادوگر آتش نشان\u200cآتشین'
+- ok: #105 set names.npc['firegut brute']: 'زورمند شکم\u200cآتش' -> 'زورمند شکم\u200cآتشین'
+- ok: #106 set names.npc['firegut captain']: 'کاپیتان شکم\u200cآتش' -> 'کاپیتان شکم\u200cآتشین'
+- ok: #107 set names.npc['firegut ogre']: 'غول شکم\u200cآتش' -> 'غول شکم\u200cآتشین'
+- ok: #108 set names.npc['firegut ogre mage']: 'غول جادوگر شکم\u200cآتش' -> 'غول جادوگر شکم\u200cآتشین'
+- ok: #109 set names.npc['firemane ash tail']: 'یال\u200cآتش خاکستردم' -> 'یال\u200cآتشین دم\u200cخاکستری'
+- ok: #110 set names.npc['firemane devourer']: 'خورندهٔ یال\u200cآتش' -> 'خورندهٔ یال\u200cآتشین'
+- ok: #111 set names.npc['firemane flamecaller']: 'فراخوانندهٔ شعلهٔ یال\u200cآتش' -> 'فراخوانندهٔ شعلهٔ یال\u200cآتشین'
+- ok: #112 set names.npc['firemane scalebane']: 'پولک\u200cدر یال\u200cآتش' -> 'پولک\u200cدر یال\u200cآتشین'
+- ok: #113 set names.npc['firemane scout']: 'پیش\u200cآهنگ یال\u200cآتش' -> 'پیش\u200cآهنگ یال\u200cآتشین'
+- ok: #114 set names.npc['firetail scorpid']: 'عقرب دم\u200cآتش' -> 'عقرب دم\u200cآتشین'
+- ok: #115 set names.npc['flametongue totem']: 'توتم زبان\u200cآتش' -> 'توتم زبان\u200cآتشین'
+- ok: #116 set names.npc['flametongue totem ii']: 'توتم زبان\u200cآتش ۲' -> 'توتم زبان\u200cآتشین ۲'
+- ok: #117 set names.npc['flametongue totem iii']: 'توتم زبان\u200cآتش ۳' -> 'توتم زبان\u200cآتشین ۳'
+- ok: #118 set names.npc['flametongue totem iv']: 'توتم زبان\u200cآتش ۴' -> 'توتم زبان\u200cآتشین ۴'
+- ok: #119 set names.npc['flora silverwind']: 'فلورا نقره\u200cباد' -> 'فلورا باد\u200cنقره\u200cای'
+- ok: #120 set names.npc['freja nightwing']: 'فریا بال\u200cشب' -> 'فریا بال\u200cشبانه'
+- ok: #121 set names.npc['fylerian nightwing']: 'فیلریان بال\u200cشب' -> 'فیلریان بال\u200cشبانه'
+- ok: #122 set names.npc['gatekeeper rageroar']: 'دروازه\u200cبان خشم\u200cغرش' -> 'دروازه\u200cبان غرش خشمگین'
+- ok: #123 set names.npc['gavin gnarltree']: 'گاوین گره\u200cدرخت' -> 'گاوین درخت\u200cگره\u200cای'
+- ok: #124 set names.npc['gelman stonehand']: 'گلمن سنگ\u200cدست' -> 'گلمن دست\u200cسنگی'
+- ok: #125 set names.npc['gelvas grimegate']: 'گلواس چرک\u200cدروازه' -> 'گلواس دروازه\u200cچرکی'
+- ok: #126 set names.npc['gennia runetotem']: 'گنیا رون\u200cتوتم' -> 'گنیا توتم\u200cرونی'
+- ok: #127 set names.npc['geomancer flintdagger']: 'جادوگر زمین خنجر چخماق' -> 'جادوگر زمین خنجر چخماقی'
+- ok: #128 set names.npc['ghostpaw alpha']: 'سردستهٔ پنجه\u200cشبح' -> 'سردستهٔ پنجه\u200cشبحی'
+- ok: #129 set names.npc['ghostpaw howler']: 'پنجه\u200cشبح زوزه\u200cکش' -> 'پنجه\u200cشبحی زوزه\u200cکش'
+- ok: #130 set names.npc['ghostpaw runner']: 'پنجه\u200cشبح دونده' -> 'پنجه\u200cشبحی دونده'
+- ok: #131 set names.npc['giant ember worg']: 'ورگ اخگر غول\u200cپیکر' -> 'ورگ اخگری غول\u200cپیکر'
+- ok: #132 set names.npc['gimble thistlefuzz']: 'جیمبل خارکرکی' -> 'جیمبل کرک\u200cخاری'
+- ok: #133 set names.npc['gimrizz shadowcog']: 'جیمریزز چرخ\u200cدندهٔ سایه' -> 'جیمریزز چرخ\u200cدندهٔ سایه\u200cای'
+- ok: #134 set names.npc['glordrum steelbeard']: 'گلوردروم فولادریش' -> 'گلوردروم ریش\u200cفولادی'
+- ok: #135 set names.npc['glorin steelbrow']: 'گلورین فولادابرو' -> 'گلورین ابروفولادی'
+- ok: #136 set names.npc['gnashjaw']: 'قروچه\u200cآرواره' -> 'آرواره\u200cقروچه\u200cای'
+- ok: #137 set names.npc['goldtooth']: 'طلادندان' -> 'دندان\u200cطلایی'
+- ok: #138 set names.npc['golorn frostbeard']: 'گولورن یخ\u200cریش' -> 'گولورن ریش\u200cیخی'
+- ok: #139 set names.npc['gorbold steelhand']: 'گوربولد فولاددست' -> 'گوربولد دست\u200cفولادی'
+- ok: #140 set names.npc['gorzeeki wildeyes']: 'گورزیکی وحشی\u200cچشم' -> 'گورزیکی چشم\u200cوحشی'
+- ok: #141 set names.npc['granis swiftaxe']: 'گرانیس تندتبر' -> 'گرانیس تبرتند'
+- ok: #142 set names.npc['grarnik goodstitch']: 'گرارنیک خوب\u200cدوخت' -> 'گرارنیک دوخت\u200cخوب'
+- ok: #143 set names.npc['gravelsnout digger']: 'حفار سنگ\u200cپوزه' -> 'حفار پوزه\u200cسنگی'
+- ok: #144 set names.npc['gravelsnout forager']: 'خوراک\u200cجوی سنگ\u200cپوزه' -> 'خوراک\u200cجوی پوزه\u200cسنگی'
+- ok: #145 set names.npc['gravelsnout kobold']: 'کوبولد سنگ\u200cپوزه' -> 'کوبولد پوزه\u200cسنگی'
+- ok: #146 set names.npc['gravelsnout surveyor']: 'نقشه\u200cبردار سنگ\u200cپوزه' -> 'نقشه\u200cبردار پوزه\u200cسنگی'
+- ok: #147 set names.npc['gravelsnout vermin']: 'جانور موذی سنگ\u200cپوزه' -> 'جانور موذی پوزه\u200cسنگی'
+- ok: #148 set names.npc['greater lava spider']: 'عنکبوت گدازه بزرگ\u200cتر' -> 'عنکبوت گدازه\u200cای بزرگ\u200cتر'
+- ok: #149 set names.npc['greatmother hawkwind']: 'مادربزرگ شاهین\u200cباد' -> 'مادربزرگ باد شاهینی'
+- ok: #150 set names.npc['grenil steelfury']: 'گرنیل خشم فولاد' -> 'گرنیل خشم فولادی'
+- ok: #151 set names.npc['greta mosshoof']: 'گرتا سم\u200cخزه' -> 'گرتا سم\u200cخزه\u200cای'
+- ok: #152 set names.npc['grif wildheart']: 'گریف وحشی\u200cدل' -> 'گریف دل\u200cوحشی'
+- ok: #153 set names.npc['grimbur flintaxe']: 'گریمبور تبر چخماق' -> 'گریمبور تبر چخماقی'
+- ok: #154 set names.npc['grimnur stonebrand']: 'گریمنور داغ\u200cسنگ' -> 'گریمنور داغ سنگی'
+- ok: #155 set names.npc['gritjaw basilisk']: 'باسیلیسک سنگریزه\u200cآرواره' -> 'باسیلیسک آرواره\u200cسنگریزه\u200cای'
+- ok: #156 set names.npc['grizzled ironfur bear']: 'خرس آهن\u200cپوست جوگندمی' -> 'خرس پوست\u200cآهنی جوگندمی'
+- ok: #157 set names.npc['groum stonebeard']: 'گراوم سنگ\u200cریش' -> 'گراوم ریش\u200cسنگی'
+- ok: #158 set names.npc['grull hawkwind']: 'گرول شاهین\u200cباد' -> 'گرول باد شاهینی'
+- ok: #159 set names.npc['gurubashi headhunter']: 'سرشکارچی گوروباشی' -> 'شکارچی سر گوروباشی'
+- ok: #160 set names.npc['hadoken swiftstrider']: 'هادوکن تندگام' -> 'هادوکن گام\u200cتند'
+- ok: #161 set names.npc['hagar lightninghoof']: 'هاگار برق\u200cسم' -> 'هاگار سم\u200cبرقی'
+- ok: #162 set names.npc['hahrana ironhide']: 'هاهرانا آهن\u200cپوست' -> 'هاهرانا پوست\u200cآهنی'
+- ok: #163 set names.npc['halija whitestrider']: 'هالیجا سفیدگام' -> 'هالیجا گام\u200cسفید'
+- ok: #164 set names.npc['hammerspine']: 'چکش\u200cپشت' -> 'پشت\u200cچکشی'
+- ok: #165 set names.npc['hand of ravenclaw']: 'دستِ پنجه\u200cکلاغ' -> 'دستِ پنجهٔ کلاغ'
+- ok: #166 set names.npc['harant ironbrace']: 'هارانت آهن\u200cبند' -> 'هارانت بندآهنی'
+- ok: #167 set names.npc['haren swifthoof']: 'هارن تندسم' -> 'هارن سم\u200cتند'
+- ok: #168 set names.npc['harick boulderdrum']: 'هاریک سنگ\u200cطبل' -> 'هاریک طبل\u200cسنگی'
+- ok: #169 set names.npc['harken windtotem']: 'هارکن بادتوتم' -> 'هارکن توتم\u200cبادی'
+- ok: #170 set names.npc['harutt thunderhorn']: 'هاروت رعدشاخ' -> 'هاروت شاخ\u200cتندری'
+- ok: #171 set names.npc['heglan shadeeye']: 'هگلان سایه\u200cچشم' -> 'هگلان چشم\u200cسایه\u200cای'
+- ok: #172 set names.npc['hegnar rumbleshot']: 'هگنار غرش\u200cتیر' -> 'هگنار تیرغرشی'
+- ok: #173 set names.npc['hegnar swiftaxe']: 'هگنار چابک\u200cتبر' -> 'هگنار تبرچابک'
+- ok: #174 set names.npc['heldan galesong']: 'هلدان بادآواز' -> 'هلدان آوازِ باد'
+- ok: #175 set names.npc['helendis riverhorn']: 'هلندیس رودشاخ' -> 'هلندیس شاخ\u200cرودی'
+- ok: #176 set names.npc['henen ragetotem']: 'هنن خشم\u200cتوتم' -> 'هنن توتم\u200cخشم'
+- ok: #177 set names.npc['hesuwa thunderhorn']: 'هسوا رعدشاخ' -> 'هسوا شاخ\u200cتندری'
+- ok: #178 set names.npc['hezrul bloodmark']: 'هزرول خون\u200cنشان' -> 'هزرول نشان\u200cخونی'
+- ok: #179 set names.npc['high justice grimstone']: 'قاضی ارشد تیره\u200cسنگ' -> 'قاضی ارشد سنگ\u200cتیره'
+- ok: #180 set names.npc['highland razormaw']: 'تیغ\u200cفک کوهستانی' -> 'فک\u200cتیغی کوهستانی'
+- ok: #181 set names.npc['highland scytheclaw']: 'داس\u200cچنگال کوهستانی' -> 'چنگال\u200cداسی کوهستانی'
+- ok: #182 set names.npc['highperch consort']: 'همسر بلندآشیان' -> 'همسر آشیان\u200cبلند'
+- ok: #183 set names.npc['highperch patriarch']: 'نر پیشرو بلندآشیان' -> 'نر پیشرو آشیان\u200cبلند'
+- ok: #184 set names.npc['highperch soarer']: 'اوج\u200cگیرندهٔ بلندآشیان' -> 'اوج\u200cگیرندهٔ آشیان\u200cبلند'
+- ok: #185 set names.npc['highperch wyvern']: 'ویورن بلندآشیان' -> 'ویورن آشیان\u200cبلند'
+- ok: #186 set names.npc['hjoldir stoneblade']: 'هجولدیر سنگ\u200cتیغ' -> 'هجولدیر تیغ\u200cسنگی'
+- ok: #187 set names.npc['hogor thunderhoof']: 'هوگور رعدسم' -> 'هوگور سم\u200cتندر'
+- ok: #188 set names.npc['holgar stormaxe']: 'هولگار طوفان\u200cتبر' -> 'هولگار تبرطوفانی'
+- ok: #189 set names.npc['holt thunderhorn']: 'هولت رعدشاخ' -> 'هولت شاخ\u200cتندری'
+- ok: #190 set names.npc['homer stonefield']: 'هومر سنگ\u200cدشت' -> 'هومر دشت\u200cسنگی'
+- ok: #191 set names.npc['hooktooth frenzy']: 'فرنزی دندان\u200cقلاب' -> 'فرنزی دندان\u200cقلابی'
+- ok: #192 set names.npc['hulfnar stonetotem']: 'هولفنار سنگ\u200cتوتم' -> 'هولفنار توتم\u200cسنگی'
+- ok: #193 set names.npc['hulking gritjaw basilisk']: 'باسیلیسک شن\u200cآروارهٔ غول\u200cپیکر' -> 'باسیلیسک آرواره\u200cشنی غول\u200cپیکر'
+- ok: #194 set names.npc['hunter sagewind']: 'شکارچی داناباد' -> 'شکارچی باددانا'
+- ok: #195 set names.npc['huntress skymane']: 'زن شکارچی آسمان\u200cیال' -> 'زن شکارچی یال\u200cآسمانی'
+- ok: #196 set names.npc['huntress swiftriver']: 'زن شکارچی تندرود' -> 'زن شکارچی رودتند'
+- ok: #197 set names.npc['hurley blackbreath']: 'هارلی سیاه\u200cنفس' -> 'هارلی نفس\u200cسیاه'
+- ok: #198 set names.npc['huum wildmane']: 'هوم وحشی\u200cیال' -> 'هوم یال\u200cوحشی'
+- ok: #199 set names.npc['hyusaa quickbreeze']: 'هیوسا تندنسیم' -> 'هیوسا نسیم\u200cتند'
+- ok: #200 set names.npc['iaadaria bitterwind']: 'یاداریا تلخ\u200cباد' -> 'یاداریا بادتلخ'
+- ok: #201 set names.npc['ice totem']: 'توتم یخ' -> 'توتم یخی'
+- ok: #202 set names.npc['iceblood marshal']: 'مارشال یخ\u200cخون' -> 'مارشال خون\u200cیخی'
+- ok: #203 set names.npc['iceblood warmaster']: 'سالار جنگ یخ\u200cخون' -> 'سالار جنگ خون\u200cیخی'
+- ok: #204 set names.npc['icewing marshal']: 'مارشال یخ\u200cبال' -> 'مارشال بال\u200cیخی'
+- ok: #205 set names.npc['icewing warmaster']: 'سالار جنگ یخ\u200cبال' -> 'سالار جنگ بال\u200cیخی'
+- ok: #206 set names.npc['illaya amberwind']: 'ایلایا کهرباباد' -> 'ایلایا بادکهربایی'
+- ok: #207 set names.npc['ingrys stonebrow']: 'اینگریس سنگ\u200cابرو' -> 'اینگریس ابروسنگی'
+- ok: #208 set names.npc['innkeeper boorand plainswind']: 'مهمان\u200cدار بوراند باددشت' -> 'مهمان\u200cدار بوراند بادِ دشت'
+- ok: #209 set names.npc['iron kingsguard']: 'نگهبان آهنین سلطنتی' -> 'نگهبان آهنی سلطنتی'
+- ok: #210 set names.npc['ironback']: 'آهن\u200cپشت' -> 'پشت\u200cآهنی'
+- ok: #211 set names.npc['ironbark protector']: 'محافظ آهن\u200cپوست' -> 'محافظ پوست\u200cآهنی'
+- ok: #212 set names.npc['ironbark the redeemed']: 'آهن\u200cپوست، رستگار' -> 'پوست\u200cآهنی، رستگار'
+- ok: #213 set names.npc['ironbeak hunter']: 'شکارچی آهن\u200cمنقار' -> 'شکارچی منقارآهنی'
+- ok: #214 set names.npc['ironbeak owl']: 'جغد آهن\u200cمنقار' -> 'جغد منقارآهنی'
+- ok: #215 set names.npc['ironbeak screecher']: 'جیغ\u200cزن آهن\u200cمنقار' -> 'جیغ\u200cزن منقارآهنی'
+- ok: #216 set names.npc['ironclaw']: 'آهن\u200cپنجه' -> 'پنجه\u200cآهنی'
+- ok: #217 set names.npc['ironeye the invincible']: 'آهن\u200cچشم، شکست\u200cناپذیر' -> 'چشم\u200cآهنی، شکست\u200cناپذیر'
+- ok: #218 set names.npc['ironfur bear']: 'خرس آهن\u200cپوست' -> 'خرس پوست\u200cآهنی'
+- ok: #219 set names.npc['ironfur patriarch']: 'نر ارشد آهن\u200cپوست' -> 'نر ارشد پوست\u200cآهنی'
+- ok: #220 set names.npc['ironhand guardian']: 'نگهبان آهن\u200cدست' -> 'نگهبان دست\u200cآهنی'
+- ok: #221 set names.npc['ironhide devilsaur']: 'دایناسور شیطانی آهن\u200cپوست' -> 'دایناسور شیطانی پوست\u200cآهنی'
+- ok: #222 set names.npc['ironjaw basilisk']: 'باسیلیسک آهن\u200cفک' -> 'باسیلیسک فک\u200cآهنی'
+- ok: #223 set names.npc['ironpatch']: 'وصلهٔ آهنین' -> 'وصلهٔ آهنی'
+- ok: #224 set names.npc['ironspine']: 'آهن\u200cخار' -> 'خارآهنی'
+- ok: #225 set names.npc['irontree stomper']: 'لگدکوب آهن\u200cدرخت' -> 'لگدکوب درخت\u200cآهنی'
+- ok: #226 set names.npc['irontree wanderer']: 'سرگردان آهن\u200cدرخت' -> 'سرگردان درخت\u200cآهنی'
+- ok: #227 set names.npc['ironus coldsteel']: 'آیرونوس سردفولاد' -> 'آیرونوس فولادسرد'
+- ok: #228 set names.npc['j.d. shadesong']: 'جی.دی. سایه\u200cآواز' -> 'جی.دی. آوازِ سایه'
+- ok: #229 set names.npc['jadespine basilisk']: 'باسیلیسک یشم\u200cتیغ' -> 'باسیلیسک تیغ\u200cیشمی'
+- ok: #230 set names.npc['jahan hawkwing']: 'جهان شاهین\u200cبال' -> 'جهان بال\u200cشاهینی'
+- ok: #231 set names.npc['james battlewing']: 'جیمز نبردبال' -> 'جیمز بالِ نبرد'
+- ok: #232 set names.npc['janela stouthammer']: 'جانلا تنومندچکش' -> 'جانلا چکش\u200cتنومند'
+- ok: #233 set names.npc['janice felstone']: 'جنیس پلیدسنگ' -> 'جنیس سنگ\u200cپلید'
+- ok: #234 set names.npc['jannos ironwill']: 'جانوس ارادهٔ آهنین' -> 'جانوس ارادهٔ آهنی'
+- ok: #235 set names.npc['jannos lighthoof']: 'جانوس سبک\u200cسم' -> 'جانوس سم\u200cسبک'
+- ok: #236 set names.npc['janos hammerknuckle']: 'یانوش چکش\u200cمشت' -> 'یانوش مشت\u200cچکشی'
+- ok: #237 set names.npc['jarod shadowsong']: 'جارود سایه\u200cآواز' -> 'جارود آوازِ سایه'
+- ok: #238 set names.npc['jarvis greenhammer']: 'جارویس سبزچکش' -> 'جارویس چکش\u200cسبز'
+- ok: #239 set names.npc['jenova stoneshield']: 'جنووا سپرسنگ' -> 'جنووا سپر\u200cسنگی'
+- ok: #240 set names.npc['jessir moonbow']: 'جسیر کمان\u200cماه' -> 'جسیر کمان\u200cمهتابی'
+- ok: #241 set names.npc['kaela shadowspear']: 'کایلا نیزه\u200cسایه' -> 'کایلا نیزه\u200cسایه\u200cای'
+- ok: #242 set names.npc['karm ironquill']: 'کارم پر آهنین' -> 'کارم پر آهنی'
+- ok: #243 set names.npc['kartra bloodsnarl']: 'کارترا غرش خون' -> 'کارترا غرش خونی'
+- ok: #244 set names.npc['kary thunderhorn']: 'کاری شاخ رعد' -> 'کاری شاخ\u200cتندری'
+- ok: #245 set names.npc['kayneth stillwind']: 'کینث بادآرام' -> 'کینث باد\u200cآرام'
+- ok: #246 set names.npc['kelgruk bloodaxe']: 'کلگروک تبرخون' -> 'کلگروک تبر\u200cخونی'
+- ok: #247 set names.npc['kelomir ironhand']: 'کلومیر دست آهنین' -> 'کلومیر دست\u200cآهنی'
+- ok: #248 set names.npc['kergul bloodaxe']: 'کرگول تبرخون' -> 'کرگول تبر\u200cخونی'
+- ok: #249 set names.npc['kernon shadowclaw']: 'کرنون پنجه\u200cسایه' -> 'کرنون پنجه\u200cسایه\u200cای'
+- ok: #250 set names.npc['kerr ironsight']: 'کر نگاه آهنین' -> 'کر نگاه آهنی'
+- ok: #251 set names.npc['kon yelloweyes']: 'کون زردچشم' -> 'کون چشم\u200cزرد'
+- ok: #252 set names.npc['korrak the bloodrager']: 'کورراک، خشم\u200cخون' -> 'کورراک، خشم خونی'
+- ok: #253 set names.npc['kreza darkthorn']: 'کرزا خارتاریک' -> 'کرزا خار\u200cتاریک'
+- ok: #254 set names.npc['kulleg stonehorn']: 'کوللگ شاخ\u200cسنگ' -> 'کوللگ شاخ\u200cسنگی'
+- ok: #255 set names.npc['kuna thunderhorn']: 'کونا شاخ رعد' -> 'کونا شاخ\u200cتندری'
+- ok: #256 set names.npc['kurden bloodclaw']: 'کوردن پنجه\u200cخون' -> 'کوردن پنجه\u200cخونی'
+- ok: #257 set names.npc['kurdram stonehammer']: 'کوردرام چکش\u200cسنگ' -> 'کوردرام چکش\u200cسنگی'
+- ok: #258 set names.npc['laene thundershot']: 'لان تیر رعد' -> 'لان تیر رعدی'
+- ok: #259 set names.npc['lago blackwrench']: 'لاگو آچارسیاه' -> 'لاگو آچار\u200cسیاه'
+- ok: #260 set names.npc['latronicus moonspear']: 'لاترونیکوس نیزه\u200cماه' -> 'لاترونیکوس نیزه\u200cمهتابی'
+- ok: #261 set names.npc['lifelike toad']: 'وزغ شبیه زنده' -> 'وزغ زنده\u200cنما'
+- ok: #262 set names.npc['lokhtos darkbargainer']: 'لوختوس معامله\u200cگر تاریکی' -> 'لوختوس معامله\u200cگر تاریک'
+- ok: #263 set names.npc['lord darkscythe']: 'لرد داس تاریکی' -> 'لرد داس\u200cتاریک'
+- ok: #264 set names.npc['lorekeeper raintotem']: 'نگهبان دانش توتم\u200cباران' -> 'نگهبان دانش توتم\u200cبارانی'
+- ok: #265 set names.npc['lunaclaw']: 'چنگال\u200cماه' -> 'چنگال\u200cمهتابی'
+- ok: #266 set names.npc['lunaclaw spirit']: 'روح چنگال\u200cماه' -> 'روح چنگال\u200cمهتابی'
+- ok: #267 set names.npc['lyon mountainheart']: 'لیون دل کوهستان' -> 'لیون دل\u200cکوهستانی'
+- ok: #268 set names.npc['lyreena duskblade']: 'لیرینا تیغ شفق' -> 'لیرینا تیغ\u200cشفقی'
+- ok: #269 set names.npc['malyfous darkhammer']: 'مالیفوس چکش تاریکی' -> 'مالیفوس چکش\u200cتاریک'
+- ok: #270 set names.npc['manaclaw']: 'پنجه مانا' -> 'پنجه\u200cمانایی'
+- ok: #271 set names.npc['mangeclaw']: 'چنگال گری' -> 'چنگال گر'
+- ok: #272 set names.npc['mangorn flinthammer']: 'منگورن چکش چخماق' -> 'منگورن چکش\u200cچخماقی'
+- ok: #273 set names.npc['maquell ebonwood']: 'ماکول چوب آبنوس' -> 'ماکول چوب\u200cآبنوسی'
+- ok: #274 set names.npc['mathredis firestar']: 'ماتردیس ستارهٔ آتش' -> 'ماتردیس ستاره\u200cآتشین'
+- ok: #275 set names.npc['melithar staghelm']: 'ملیتار کلاه\u200cخود شاخ گوزن' -> 'ملیتار کلاه\u200cخود شاخ\u200cگوزنی'
+- ok: #276 set names.npc['miblon snarltooth']: 'میبلون دندان\u200cغرش' -> 'میبلون دندان\u200cغرّان'
+- ok: #277 set names.npc['milstaff stormeye']: 'میلستاف چشم توفان' -> 'میلستاف چشم\u200cتوفانی'
+- ok: #278 set names.npc['minor water guardian']: 'نگهبان آب کوچک' -> 'نگهبان کوچک آب'
+- ok: #279 set names.npc['mistwing ravager']: 'ویرانگر بال\u200cمه' -> 'ویرانگر بال\u200cمه\u200cای'
+- ok: #280 set names.npc['mistwing rogue']: 'یاغی بال\u200cمه' -> 'یاغی بال\u200cمه\u200cای'
+- ok: #281 set names.npc['mithril dragonling']: 'اژدهای کوچک میتریل' -> 'اژدهای کوچک میتریلی'
+- ok: #282 set names.npc['moonclaw owl']: 'جغد پنجه\u200cماه' -> 'جغد پنجه\u200cمهتابی'
+- ok: #283 set names.npc['moonrage armorer']: 'زره\u200cساز خشم\u200cماه' -> 'زره\u200cساز خشم\u200cمهتابی'
+- ok: #284 set names.npc['moonrage bloodhowler']: 'زوزه\u200cکش خونین خشم\u200cماه' -> 'زوزه\u200cکش خونین خشم\u200cمهتابی'
+- ok: #285 set names.npc['moonrage darkrunner']: 'دوندهٔ تاریک خشم\u200cماه' -> 'دوندهٔ تاریک خشم\u200cمهتابی'
+- ok: #286 set names.npc['moonrage darksoul']: 'روح تاریک خشم\u200cماه' -> 'روح تاریک خشم\u200cمهتابی'
+- ok: #287 set names.npc['moonrage elder']: 'ریش\u200cسفید خشم\u200cماه' -> 'ریش\u200cسفید خشم\u200cمهتابی'
+- ok: #288 set names.npc['moonrage glutton']: 'پرخور خشم\u200cماه' -> 'پرخور خشم\u200cمهتابی'
+- ok: #289 set names.npc['moonrage leatherworker']: 'چرم\u200cکار خشم\u200cماه' -> 'چرم\u200cکار خشم\u200cمهتابی'
+- ok: #290 set names.npc['moonrage sentry']: 'نگهبان خشم\u200cماه' -> 'نگهبان خشم\u200cمهتابی'
+- ok: #291 set names.npc['moonrage tailor']: 'خیاط خشم\u200cماه' -> 'خیاط خشم\u200cمهتابی'
+- ok: #292 set names.npc['moonrage watcher']: 'دیده\u200cبان خشم\u200cماه' -> 'دیده\u200cبان خشم\u200cمهتابی'
+- ok: #293 set names.npc['moonrage whitescalp']: 'سرسفید خشم\u200cماه' -> 'سرسفید خشم\u200cمهتابی'
+- ok: #294 set names.npc['moorah stormhoof']: 'موراه سم\u200cطوفان' -> 'موراه سم\u200cطوفانی'
+- ok: #295 set names.npc['mordresh fire eye']: 'موردریش، آتش\u200cچشم' -> 'موردریش، چشم\u200cآتشین'
+- ok: #296 set names.npc['morg gnarltree']: 'مورگ گره\u200cدرخت' -> 'مورگ درخت\u200cگره\u200cدار'
+- ok: #297 set names.npc['morgg stormshot']: 'مورگ طوفان\u200cتیر' -> 'مورگ تیرطوفانی'
+- ok: #298 set names.npc['mosshide alpha']: 'سردستهٔ خزه\u200cپوست' -> 'سردستهٔ پوست\u200cخزه\u200cای'
+- ok: #299 set names.npc['mosshide brute']: 'قلدر خزه\u200cپوست' -> 'قلدر پوست\u200cخزه\u200cای'
+- ok: #300 set names.npc['mosshide fenrunner']: 'دوندهٔ باتلاق خزه\u200cپوست' -> 'دوندهٔ باتلاق پوست\u200cخزه\u200cای'
+- ok: #301 set names.npc['mosshide gnoll']: 'گنول خزه\u200cپوست' -> 'گنول پوست\u200cخزه\u200cای'
+- ok: #302 set names.npc['mosshide mistweaver']: 'مه\u200cباف خزه\u200cپوست' -> 'مه\u200cباف پوست\u200cخزه\u200cای'
+- ok: #303 set names.npc['mosshide mongrel']: 'دورگهٔ خزه\u200cپوست' -> 'دورگهٔ پوست\u200cخزه\u200cای'
+- ok: #304 set names.npc['mosshide mystic']: 'جادوگر خزه\u200cپوست' -> 'جادوگر پوست\u200cخزه\u200cای'
+- ok: #305 set names.npc['mosshide trapper']: 'تله\u200cگذار خزه\u200cپوست' -> 'تله\u200cگذار پوست\u200cخزه\u200cای'
+- ok: #306 set names.npc['mosshoof courser']: 'اسب تندرو سم\u200cخزه' -> 'اسب تندرو سم\u200cخزه\u200cای'
+- ok: #307 set names.npc['mosshoof runner']: 'دوندهٔ سم\u200cخزه' -> 'دوندهٔ سم\u200cخزه\u200cای'
+- ok: #308 set names.npc['mosshoof stag']: 'گوزن سم\u200cخزه' -> 'گوزن سم\u200cخزه\u200cای'
+- ok: #309 set names.npc['motega firemane']: 'موتگا یال\u200cآتش' -> 'موتگا یال\u200cآتشین'
+- ok: #310 set names.npc['mountaineer boombellow']: 'نگهبان کوهستان غرش\u200cبانگ' -> 'نگهبان کوهستان بانگ\u200cغرنده'
+- ok: #311 set names.npc['mountaineer stormpike']: 'نگهبان کوهستان طوفان\u200cنیزه' -> 'نگهبان کوهستان نیزه\u200cطوفانی'
+- ok: #312 set names.npc['mudcrush durtfeet']: 'گل\u200cکوب خاک\u200cپا' -> 'گل\u200cکوب پا\u200cخاکی'
+- ok: #313 set names.npc['mudfin oracle']: 'پیشگوی گل\u200cباله' -> 'پیشگوی باله\u200cگلی'
+- ok: #314 set names.npc['mudfin warrior']: 'جنگجوی گل\u200cباله' -> 'جنگجوی باله\u200cگلی'
+- ok: #315 set names.npc['muggol breezebeard']: 'ماگول ریش\u200cنسیم' -> 'ماگول ریش\u200cنسیمی'
+- ok: #316 set names.npc['mulgris deepriver']: 'مولگریس ژرف\u200cرود' -> 'مولگریس رود\u200cژرف'
+- ok: #317 set names.npc['mull thunderhorn']: 'مول شاخ\u200cتندر' -> 'مول شاخ\u200cتندریی'
+- ok: #318 set names.npc['muln earthfury']: 'مولن خشم\u200cزمین' -> 'مولن خشم\u200cزمینی'
+- ok: #319 set names.npc['mura runetotem']: 'مورا توتم\u200cرون' -> 'مورا توتم\u200cرونی'
+- ok: #320 set names.npc['murderous blisterpaw']: 'پنجه\u200cتاول خونخوار' -> 'پنجه\u200cتاولی خونخوار'
+- ok: #321 set names.npc['murderous bonepaw']: 'پنجه\u200cاستخوان خونخوار' -> 'پنجه\u200cاستخوانی خونخوار'
+- ok: #322 set names.npc['muren stormpike']: 'مورن طوفان\u200cنیزه' -> 'مورن نیزه\u200cطوفانی'
+- ok: #323 set names.npc['murgot deepforge']: 'مورگات ژرف\u200cکوره' -> 'مورگات کوره\u200cژرف'
+- ok: #324 set names.npc['murkshallow softshell']: 'نرم\u200cصدف مرداب\u200cکم\u200cعمق' -> 'صدف\u200cنرم مرداب\u200cکم\u200cعمق'
+- ok: #325 set names.npc['nardstrum copperpinch']: 'ناردستروم مس\u200cنیشگون' -> 'ناردستروم نیشگون\u200cمسی'
+- ok: #326 set names.npc['nargal deatheye']: 'نارگال چشم\u200cمرگ' -> 'نارگال چشم\u200cمرگبار'
+- ok: #327 set names.npc['narj deepslice']: 'نارج ژرف\u200cبرش' -> 'نارج برش\u200cژرف'
+- ok: #328 set names.npc['nazeer bloodpike']: 'نظیر نیزه\u200cخون' -> 'نظیر نیزه\u200cخونی'
+- ok: #329 set names.npc['neeka bloodscar']: 'نیکا زخم\u200cخون' -> 'نیکا زخم\u200cخونی'
+- ok: #330 set names.npc['neeru fireblade']: 'نیرو تیغهٔ آتش' -> 'نیرو تیغهٔ آتشین'
+- ok: #331 set names.npc['nida winterhoof']: 'نیدا سم\u200cزمستان' -> 'نیدا سم\u200cزمستانی'
+- ok: #332 set names.npc['night blade panther']: 'پلنگ تیغه\u200cشب' -> 'پلنگ تیغه\u200cشبانه'
+- ok: #333 set names.npc['night blade predator']: 'درندهٔ تیغه\u200cشب' -> 'درندهٔ تیغه\u200cشبانه'
+- ok: #334 set names.npc['nightbane dark runner']: 'دوندهٔ تاریک شب\u200cآفت' -> 'دوندهٔ تاریک آفت\u200cشبانه'
+- ok: #335 set names.npc['nightbane shadow weaver']: 'سایه\u200cباف شب\u200cآفت' -> 'سایه\u200cباف آفت\u200cشبانه'
+- ok: #336 set names.npc['nightbane tainted one']: 'آلودهٔ شب\u200cآفت' -> 'آلودهٔ آفت\u200cشبانه'
+- ok: #337 set names.npc['nightbane vile fang']: 'نیش شرور شب\u200cآفت' -> 'نیش شرور آفت\u200cشبانه'
+- ok: #338 set names.npc['nightbane worgen']: 'وورگن شب\u200cآفت' -> 'وورگن آفت\u200cشبانه'
+- ok: #339 set names.npc['nightsaber']: 'شب\u200cدندان' -> 'دندان\u200cشبانه'
+- ok: #340 set names.npc['nightsaber guardian']: 'نگهبان شب\u200cدندان' -> 'نگهبان دندان\u200cشبانه'
+- ok: #341 set names.npc['nightsaber stalker']: 'تعقیب\u200cگر شب\u200cدندان' -> 'تعقیب\u200cگر دندان\u200cشبانه'
+- ok: #342 set names.npc['nightscreech']: 'جیغ\u200cشب' -> 'جیغ\u200cشبانه'
+- ok: #343 set names.npc['nissa firestone']: 'نیسا آتش\u200cسنگ' -> 'نیسا سنگ\u200cآتشین'
+- ok: #344 set names.npc['northspring roguefeather']: 'پریاغی چشمهٔ شمالی' -> 'پر\u200cیاغی چشمهٔ شمالی'
+- ok: #345 set names.npc['nyx bloodrage']: 'نیکس خشم\u200cخون' -> 'نیکس خشم\u200cخونی'
+- ok: #346 set names.npc['oakpaw']: 'پنجه\u200cبلوط' -> 'پنجه\u200cبلوطی'
+- ok: #347 set names.npc['oben rageclaw']: 'اوبن چنگال\u200cخشم' -> 'اوبن چنگال\u200cخشمگین'
+- ok: #348 set names.npc['obsidian destroyer']: 'نابودگر ابسیدین' -> 'نابودگر ابسیدینی'
+- ok: #349 set names.npc['obsidian eradicator']: 'نابودکنندهٔ ابسیدین' -> 'نابودکنندهٔ ابسیدینی'
+- ok: #350 set names.npc['obsidian golem']: 'گولم ابسیدین' -> 'گولم ابسیدینی'
+- ok: #351 set names.npc['obsidian sentinel']: 'نگهبان ابسیدین' -> 'نگهبان ابسیدینی'
+- ok: #352 set names.npc['officer ironbeard']: 'افسر ریش\u200cآهنین' -> 'افسر ریش\u200cآهنی'
+- ok: #353 set names.npc['officer lunalight']: 'افسر نورماه' -> 'افسر نور\u200cمهتابی'
+- ok: #354 set names.npc['officer thunderstrider']: 'افسر تندرگام' -> 'افسر تندرپیما'
+- ok: #355 set names.npc['okothos ironrager']: 'اوکوتوس خشم\u200cآهن' -> 'اوکوتوس خشم\u200cآهنی'
+- ok: #356 set names.npc['olthran craghelm']: 'اولتران کلاه\u200cخود صخره' -> 'اولتران کلاه\u200cخود صخره\u200cای'
+- ok: #357 set names.npc['omusa thunderhorn']: 'اوموسا شاخ\u200cتندر' -> 'اوموسا شاخ\u200cتندریی'
+- ok: #358 set names.npc['orc female winter reveler']: 'جشن\u200cگیرندهٔ زمستانی زن اورک' -> 'زن اورک جشن\u200cگیرندهٔ زمستانی'
+- ok: #359 set names.npc['orc male winter reveler']: 'جشن\u200cگیرندهٔ زمستانی مرد اورک' -> 'مرد اورک جشن\u200cگیرندهٔ زمستانی'
+- ok: #360 set names.npc['orenthil whisperwind']: 'اورنتیل بادنجوا' -> 'اورنتیل بادِ نجواگر'
+- ok: #361 set names.npc['ormer ironbraid']: 'اورمر بافته\u200cآهن' -> 'اورمر بافتهٔ آهنی'
+- ok: #362 set names.npc['osi mistpaw']: 'اوسی پنجه\u200cمه' -> 'اوسی پنجه\u200cمه\u200cآلود'
+- ok: #363 set names.npc['ossirian crystal trigger']: 'محرک بلور اوسیریان' -> 'محرک بلوری اوسیریان'
+- ok: #364 set names.npc['overlord ramtusk']: 'فرمانده ارشد رام\u200cعاج' -> 'فرمانده ارشد عاج\u200cقوچی'
+- ok: #365 set names.npc['perith stormhoof']: 'پریث سم\u200cتوفان' -> 'پریث سم\u200cتوفانی'
+- ok: #366 set names.npc['pesterhide hyena']: 'کفتار پوست\u200cآزار' -> 'کفتار پوست\u200cآزاردهنده'
+- ok: #367 set names.npc['pesterhide snarler']: 'غرندهٔ پوست\u200cآزار' -> 'غرندهٔ پوست\u200cآزاردهنده'
+- ok: #368 set names.npc['plaguemaw the rotting']: 'طاعون\u200cآرواره، پوسیده' -> 'آرواره\u200cطاعونی، پوسیده'
+- ok: #369 set names.npc['plaguewing slug']: 'حلزون بی\u200cصدف طاعون\u200cبال' -> 'حلزون بی\u200cصدف بال\u200cطاعونی'
+- ok: #370 set names.npc['plaguewing vulture']: 'کرکس طاعون\u200cبال' -> 'کرکس بال\u200cطاعونی'
+- ok: #371 set names.npc['poison cloud']: 'ابر سم' -> 'ابر سمی'
+- ok: #372 set names.npc['poranna snowbraid']: 'پوراننا بافته\u200cبرفی' -> 'پوراننا بافتهٔ برفی'
+- ok: #373 set names.npc['prairie wolf alpha']: 'گرگ آلفای دشتی' -> 'گرگ دشتی آلفا'
+- ok: #374 set names.npc['purifying spirit of thunder horn']: 'روح پاک\u200cکنندهٔ شاخ\u200cآذرخش' -> 'روح پاک\u200cکنندهٔ شاخ\u200cآذرخشی'
+- ok: #375 set names.npc['raan wildwind']: 'ران بادوحشی' -> 'ران بادِ وحشی'
+- ok: #376 set names.npc['rabid blisterpaw']: 'پنجه\u200cآبله هار' -> 'پنجه\u200cآبله\u200cای هار'
+- ok: #377 set names.npc['rabid bonepaw']: 'استخوان\u200cپنجه هار' -> 'پنجه\u200cاستخوانی هار'
+- ok: #378 set names.npc['rabid ghostpaw']: 'شبح\u200cپنجه هار' -> 'پنجه\u200cشبحی هار'
+- ok: #379 set names.npc['rabid shadowhide gnoll']: 'گنول سایه\u200cپوست هار' -> 'گنول پوست\u200cسایه\u200cای هار'
+- ok: #380 set names.npc['rabid shardtooth']: 'دندان\u200cتراشه هار' -> 'دندان\u200cتراشه\u200cای هار'
+- ok: #381 set names.npc['rabid shrike bat']: 'خفاش سنگ\u200cچشم هار' -> 'خفاش چشم\u200cسنگی هار'
+- ok: #382 set names.npc['raena flinthammer']: 'راینا چخماق\u200cچکش' -> 'راینا چکش\u200cچخماقی'
+- ok: #383 set names.npc['rage talon fire tongue']: 'زبان\u200cآتش چنگال\u200cخشم' -> 'زبان\u200cآتشین چنگال\u200cخشم'
+- ok: #384 set names.npc['rage talon flamescale']: 'فلس\u200cآتش چنگال\u200cخشم' -> 'فلس\u200cآتشین چنگال\u200cخشم'
+- ok: #385 set names.npc['rageclaw']: 'چنگال\u200cخشم' -> 'چنگال\u200cخشمگین'
+- ok: #386 set names.npc['ragepaw']: 'پنجه\u200cخشم' -> 'پنجه\u200cخشمگین'
+- ok: #387 set names.npc['raging rot hide']: 'پوسیده\u200cپوست خشمگین' -> 'پوست\u200cپوسیدهٔ خشمگین'
+- ok: #388 set names.npc['ran bloodtooth']: 'ران دندان\u200cخون' -> 'ران دندان\u200cخونی'
+- ok: #389 set names.npc['ranath nightstride']: 'رانات گام\u200cشب' -> 'رانات گام\u200cشبانه'
+- ok: #390 set names.npc['ras frostwhisper']: 'راس یخ\u200cنجوا' -> 'راس نجوای یخی'
+- ok: #391 set names.npc['rathiril sunlance']: 'راثیریل نیزه\u200cخورشید' -> 'راثیریل نیزه\u200cخورشیدی'
+- ok: #392 set names.npc['razorclaw the butcher']: 'تیغ\u200cچنگال، قصاب' -> 'چنگال\u200cتیز، قصاب'
+- ok: #393 set names.npc['razorlash']: 'شلاق\u200cتیغ' -> 'شلاق\u200cتیغ\u200cدار'
+- ok: #394 set names.npc['redstone crystalhide']: 'بلورپوست سنگ\u200cسرخ' -> 'پوست\u200cبلوری سنگ\u200cسرخ'
+- ok: #395 set names.npc['riaani nightwind']: 'ریانی بادشب' -> 'ریانی بادِ شب'
+- ok: #396 set names.npc['rivern frostwind']: 'ریورن بادِ یخبندان' -> 'ریورن باد\u200cیخی'
+- ok: #397 set names.npc['rockhide boar']: 'گراز سنگ\u200cپوست' -> 'گراز پوست\u200cسنگی'
+- ok: #398 set names.npc['rockwing gargoyle']: 'گارگویل سنگ\u200cبال' -> 'گارگویل بال\u200cسنگی'
+- ok: #399 set names.npc['rockwing screecher']: 'جیغ\u200cزن سنگ\u200cبال' -> 'جیغ\u200cزن بال\u200cسنگی'
+- ok: #400 set names.npc['rokar bladeshadow']: 'روکار سایه\u200cتیغ' -> 'روکار سایه\u200cتیغی'
+- ok: #401 set names.npc['rombulus frostmoon']: 'رومبولوس ماهِ یخبندان' -> 'رومبولوس ماه\u200cیخی'
+- ok: #402 set names.npc['roth bluntblade']: 'روت کندتیغ' -> 'روت تیغ\u200cکُند'
+- ok: #403 set names.npc['sage palerunner']: 'فرزانه رنگ\u200cپریده\u200cدونده' -> 'فرزانه دوندهٔ رنگ\u200cپریده'
+- ok: #404 set names.npc['sahvan bloodshadow']: 'ساهوان سایه\u200cخون' -> 'ساهوان سایه\u200cخونی'
+- ok: #405 set names.npc['saltstone crystalhide']: 'بلورپوست سنگ\u200cنمک' -> 'پوست\u200cبلوری سنگ\u200cنمک'
+- ok: #406 set names.npc['sandarr dunereaver']: 'ساندارر غارتگر شن\u200cتپه' -> 'ساندارر غارتگر تپهٔ شنی'
+- ok: #407 set names.npc['sania silverstream']: 'سانیا نقره\u200cجوی' -> 'سانیا جوی\u200cنقره\u200cای'
+- ok: #408 set names.npc['sanuye runetotem']: 'سانوی توتم\u200cرون' -> 'سانوی توتم\u200cرونی'
+- ok: #409 set names.npc['saru steelfury']: 'سارو فولادخشم' -> 'سارو خشم\u200cفولادی'
+- ok: #410 set names.npc['sawfin frenzy']: 'فرنزی اره\u200cباله' -> 'فرنزی باله\u200cاره\u200cای'
+- ok: #411 set names.npc['scale belly']: 'شکم\u200cپولک' -> 'شکم\u200cپولکی'
+- ok: #412 set names.npc['scalebeard']: 'ریش\u200cپولک' -> 'ریش\u200cپولکی'
+- ok: #413 set names.npc['scillia daggerquil']: 'سسیللیا تیغ\u200cپر' -> 'سسیللیا پرتیغی'
+- ok: #414 set names.npc['scout bloodfist']: 'دیده\u200cبان مشت\u200cخون' -> 'دیده\u200cبان مشت\u200cخونی'
+- ok: #415 set names.npc['seersa copperpinch']: 'سیرسا مس\u200cنیشگون' -> 'سیرسا نیشگون\u200cمسی'
+- ok: #416 set names.npc['senani thunderheart']: 'سنانی رعددل' -> 'سنانی دل\u200cرعدی'
+- ok: #417 set names.npc['sentinel melyria frostshadow']: 'نگهبان میلیریا سایهٔ یخ' -> 'نگهبان میلیریا سایهٔ یخی'
+- ok: #418 set names.npc['serena bloodfeather']: 'سرنا پرخون' -> 'سرنا پرخونی'
+- ok: #419 set names.npc['sergeant durgen stormpike']: 'گروهبان دورگن طوفان\u200cنیزه' -> 'گروهبان دورگن نیزه\u200cطوفانی'
+- ok: #420 set names.npc['sergeant thunderhorn']: 'گروهبان شاخ\u200cتندر' -> 'گروهبان شاخ\u200cتندری'
+- ok: #421 set names.npc['serra mountainhome']: 'سررا کوه\u200cخانه' -> 'سررا خانهٔ کوهستانی'
+- ok: #422 set names.npc['shadow panther']: 'پلنگ سایه' -> 'پلنگ سایه\u200cای'
+- ok: #423 set names.npc['shadowclaw']: 'چنگال\u200cسایه' -> 'چنگال\u200cسایه\u200cای'
+- ok: #424 set names.npc['shadowfang bloodhowler']: 'دندان\u200cسایه زوزه\u200cکش خونین' -> 'دندان\u200cسایه\u200cای زوزه\u200cکش خونین'
+- ok: #425 set names.npc['shadowfang darksoul']: 'روح تاریک دندان\u200cسایه' -> 'روح تاریک دندان\u200cسایه\u200cای'
+- ok: #426 set names.npc['shadowfang glutton']: 'دندان\u200cسایه شکم\u200cباره' -> 'دندان\u200cسایه\u200cای شکم\u200cباره'
+- ok: #427 set names.npc['shadowfang moonwalker']: 'دندان\u200cسایه ماه\u200cپیما' -> 'دندان\u200cسایه\u200cای ماه\u200cپیما'
+- ok: #428 set names.npc['shadowfang ragetooth']: 'دندان\u200cسایه دندان\u200cخشم' -> 'دندان\u200cسایه\u200cای دندان\u200cخشمگین'
+- ok: #429 set names.npc['shadowfang tainted one']: 'دندان\u200cسایهٔ آلوده' -> 'دندان\u200cسایه\u200cای آلوده'
+- ok: #430 set names.npc['shadowfang whitescalp']: 'دندان\u200cسایه سرسفید' -> 'دندان\u200cسایه\u200cای سرسفید'
+- ok: #431 set names.npc['shadowfang wolfguard']: 'نگهبان گرگ دندان\u200cسایه' -> 'نگهبان گرگ دندان\u200cسایه\u200cای'
+- ok: #432 set names.npc['shadowhawk']: 'شاهین سایه' -> 'شاهین سایه\u200cای'
+- ok: #433 set names.npc['shadowhide assassin']: 'آدم\u200cکش پوست\u200cسایه' -> 'آدم\u200cکش پوست\u200cسایه\u200cای'
+- ok: #434 set names.npc['shadowhide brute']: 'تنومند پوست\u200cسایه' -> 'تنومند پوست\u200cسایه\u200cای'
+- ok: #435 set names.npc['shadowhide darkweaver']: 'بافنده تاریکی پوست\u200cسایه' -> 'بافنده تاریکی پوست\u200cسایه\u200cای'
+- ok: #436 set names.npc['shadowhide gnoll']: 'گنول پوست\u200cسایه' -> 'گنول پوست\u200cسایه\u200cای'
+- ok: #437 set names.npc['shadowhide slayer']: 'قاتل پوست\u200cسایه' -> 'قاتل پوست\u200cسایه\u200cای'
+- ok: #438 set names.npc['shadowhide warrior']: 'جنگجوی پوست\u200cسایه' -> 'جنگجوی پوست\u200cسایه\u200cای'
+- ok: #439 set names.npc['shadowhorn stag']: 'گوزن نر شاخ\u200cسایه' -> 'گوزن نر شاخ\u200cسایه\u200cای'
+- ok: #440 set names.npc['shadowhound']: 'سگ شکاری سایه' -> 'سگ شکاری سایه\u200cای'
+- ok: #441 set names.npc['shadowmaw panther']: 'پلنگ آرواره\u200cسایه' -> 'پلنگ آرواره\u200cسایه\u200cای'
+- ok: #442 set names.npc['shadowshard rumbler']: 'خرده\u200cسایه غرش\u200cگر' -> 'خرده\u200cسایه\u200cای غرش\u200cگر'
+- ok: #443 set names.npc['shadowshard smasher']: 'خرده\u200cسایه کوبنده' -> 'خرده\u200cسایه\u200cای کوبنده'
+- ok: #444 set names.npc['shadowshard thunderer']: 'خرده\u200cسایه رعدزن' -> 'خرده\u200cسایه\u200cای رعدزن'
+- ok: #445 set names.npc['shadowsilk poacher']: 'شکارچی غیرقانونیِ ابریشم\u200cسایه' -> 'شکارچی غیرقانونیِ ابریشم\u200cسایه\u200cای'
+- ok: #446 set names.npc['shayis steelfury']: 'شییس خشم فولاد' -> 'شییس خشم فولادی'
+- ok: #447 set names.npc['shindrell swiftfire']: 'شیندرلل تندآتش' -> 'شیندرلل آتش\u200cتند'
+- ok: #448 set names.npc['shrike bat']: 'خفاش سنگ\u200cچشم' -> 'خفاش چشم\u200cسنگی'
+- ok: #449 set names.npc['shrye ragefist']: 'شری مشت خشم' -> 'شری مشت خشمگین'
+- ok: #450 set names.npc['sister hatelash']: 'خواهر شلاق\u200cنفرت' -> 'خواهر شلاق\u200cنفرتی'
+- ok: #451 set names.npc['sister rathtalon']: 'خواهر چنگال\u200cخشم' -> 'خواهر چنگال\u200cخشمگین'
+- ok: #452 set names.npc['skolmin goldfury']: 'سکولمین خشم\u200cزر' -> 'سکولمین خشم\u200cطلایی'
+- ok: #453 set names.npc['skymane gorilla']: 'گوریل یال\u200cآسمان' -> 'گوریل یال\u200cآسمانی'
+- ok: #454 set names.npc['slavering ember worg']: 'ورگ اخگر هار' -> 'ورگ اخگری هار'
+- ok: #455 set names.npc['slitherblade razortail']: 'تیغ\u200cدم تیغه\u200cلغزان' -> 'دم\u200cتیغی تیغه\u200cلغزان'
+- ok: #456 set names.npc['smolderthorn axe thrower']: 'تبرانداز خاراخگر' -> 'تبرانداز خار اخگری'
+- ok: #457 set names.npc['smolderthorn berserker']: 'جنگجوی خشمگین خاراخگر' -> 'جنگجوی خشمگین خار اخگری'
+- ok: #458 set names.npc['smolderthorn headhunter']: 'شکارچی سر خاراخگر' -> 'شکارچی سر خار اخگری'
+- ok: #459 set names.npc['smolderthorn mystic']: 'جادوگر خاراخگر' -> 'جادوگر خار اخگری'
+- ok: #460 set names.npc['smolderthorn seer']: 'پیشگوی خاراخگر' -> 'پیشگوی خار اخگری'
+- ok: #461 set names.npc['smolderthorn shadow hunter']: 'شکارچی سایه خاراخگر' -> 'شکارچی سایه خار اخگری'
+- ok: #462 set names.npc['smolderthorn shadow priest']: 'کاهن سایه خاراخگر' -> 'کاهن سایه خار اخگری'
+- ok: #463 set names.npc['smolderthorn witch doctor']: 'جادوپزشک خاراخگر' -> 'جادوپزشک خار اخگری'
+- ok: #464 set names.npc['smolderweb hatchling']: 'نوزاد تاراخگر' -> 'نوزاد تار اخگری'
+- ok: #465 set names.npc['smudge thunderwood']: 'سمودج رعدچوب' -> 'سمودج چوب\u200cرعدی'
+- ok: #466 set names.npc['snarlmane']: 'یال\u200cغرش' -> 'یال\u200cغرنده'
+- ok: #467 set names.npc['snarlsnout']: 'پوزه\u200cغرش' -> 'پوزه\u200cغرنده'
+- ok: #468 set names.npc['solakar flamewreath']: 'سولاکار آتش\u200cتاج' -> 'سولاکار تاج\u200cآتشین'
+- ok: #469 set names.npc['spackle thornberry']: 'سپاکل توت\u200cخار' -> 'سپاکل توت\u200cخاردار'
+- ok: #470 set names.npc['spellmaw']: 'جادوآرواره' -> 'آروارهٔ جادویی'
+- ok: #471 set names.npc['spitelash attendant']: 'خدمتکار شلاق\u200cکینه' -> 'خدمتکار شلاق\u200cکینه\u200cای'
+- ok: #472 set names.npc['spitelash battlemaster']: 'استاد نبرد شلاق\u200cکینه' -> 'استاد نبرد شلاق\u200cکینه\u200cای'
+- ok: #473 set names.npc['spitelash enchantress']: 'افسونگر شلاق\u200cکینه' -> 'افسونگر شلاق\u200cکینه\u200cای'
+- ok: #474 set names.npc['spitelash myrmidon']: 'سرباز نخبهٔ شلاق\u200cکینه' -> 'سرباز نخبهٔ شلاق\u200cکینه\u200cای'
+- ok: #475 set names.npc['spitelash raider']: 'غارتگر شلاق\u200cکینه' -> 'غارتگر شلاق\u200cکینه\u200cای'
+- ok: #476 set names.npc['spitelash scout']: 'پیشاهنگ شلاق\u200cکینه' -> 'پیشاهنگ شلاق\u200cکینه\u200cای'
+- ok: #477 set names.npc['spitelash screamer']: 'فریادزن شلاق\u200cکینه' -> 'فریادزن شلاق\u200cکینه\u200cای'
+- ok: #478 set names.npc['spitelash serpent guard']: 'نگهبان مار شلاق\u200cکینه' -> 'نگهبان مار شلاق\u200cکینه\u200cای'
+- ok: #479 set names.npc['spitelash siren']: 'سیرن شلاق\u200cکینه' -> 'سیرن شلاق\u200cکینه\u200cای'
+- ok: #480 set names.npc['spitelash sorceress']: 'جادوگر شلاق\u200cکینه' -> 'جادوگر شلاق\u200cکینه\u200cای'
+- ok: #481 set names.npc['spitelash warrior']: 'جنگجوی شلاق\u200cکینه' -> 'جنگجوی شلاق\u200cکینه\u200cای'
+- ok: #482 set names.npc['spitelash witch']: 'ساحرهٔ شلاق\u200cکینه' -> 'ساحرهٔ شلاق\u200cکینه\u200cای'
+- ok: #483 set names.npc['splinter fist enslaver']: 'برده\u200cگیر مشت\u200cتراشه' -> 'برده\u200cگیر مشت\u200cتراشه\u200cای'
+- ok: #484 set names.npc['splinter fist fire weaver']: 'بافندهٔ آتش مشت\u200cتراشه' -> 'بافندهٔ آتش مشت\u200cتراشه\u200cای'
+- ok: #485 set names.npc['splinter fist firemonger']: 'آتش\u200cافروز مشت\u200cتراشه' -> 'آتش\u200cافروز مشت\u200cتراشه\u200cای'
+- ok: #486 set names.npc['splinter fist ogre']: 'غول مشت\u200cتراشه' -> 'غول مشت\u200cتراشه\u200cای'
+- ok: #487 set names.npc['splinter fist taskmaster']: 'سرپرست برده\u200cهای مشت\u200cتراشه' -> 'سرپرست برده\u200cهای مشت\u200cتراشه\u200cای'
+- ok: #488 set names.npc['splinter fist warrior']: 'جنگجوی مشت\u200cتراشه' -> 'جنگجوی مشت\u200cتراشه\u200cای'
+- ok: #489 set names.npc['springspindle fizzlegear']: 'دوک\u200cفنر چرخ\u200cدنده\u200cجوشان' -> 'دوک\u200cفنری چرخ\u200cدنده\u200cجوشان'
+- ok: #490 set names.npc['sprite jumpsprocket']: 'پری چرخ\u200cدنده\u200cپرش' -> 'پری چرخ\u200cدنده\u200cپرشی'
+- ok: #491 set names.npc['stamp thunderhorn']: 'استمپ شاخ\u200cتندر' -> 'استمپ شاخ\u200cتندریی'
+- ok: #492 set names.npc['steeljaw snapper']: 'لاک\u200cپشت فولادفک' -> 'لاک\u200cپشت فک\u200cفولادی'
+- ok: #493 set names.npc['sten stoutarm']: 'ستن بازوقوی' -> 'ستن بازو\u200cقوی'
+- ok: #494 set names.npc['stonearm']: 'بازوسنگی' -> 'بازو\u200cسنگی'
+- ok: #495 set names.npc['stonelash flayer']: 'پوست\u200cکن شلاق\u200cسنگ' -> 'پوست\u200cکن شلاق\u200cسنگی'
+- ok: #496 set names.npc['stonelash pincer']: 'چنگال\u200cگیر شلاق\u200cسنگ' -> 'چنگال\u200cگیر شلاق\u200cسنگی'
+- ok: #497 set names.npc['stonelash scorpid']: 'اسکورپید شلاق\u200cسنگ' -> 'اسکورپید شلاق\u200cسنگی'
+- ok: #498 set names.npc['stonesplinter bonesnapper']: 'استخوان\u200cشکن سنگ\u200cتراشه' -> 'استخوان\u200cشکن تراشه\u200cسنگی'
+- ok: #499 set names.npc['stonesplinter digger']: 'حفار سنگ\u200cتراشه' -> 'حفار تراشه\u200cسنگی'
+- ok: #500 set names.npc['stonesplinter geomancer']: 'جادوگر زمین سنگ\u200cتراشه' -> 'جادوگر زمین تراشه\u200cسنگی'
+- ok: #501 set names.npc['stonesplinter scout']: 'مأمور شناسایی سنگ\u200cتراشه' -> 'مأمور شناسایی تراشه\u200cسنگی'
+- ok: #502 set names.npc['stonesplinter seer']: 'پیشگوی سنگ\u200cتراشه' -> 'پیشگوی تراشه\u200cسنگی'
+- ok: #503 set names.npc['stonesplinter shaman']: 'شمن سنگ\u200cتراشه' -> 'شمن تراشه\u200cسنگی'
+- ok: #504 set names.npc['stonesplinter skullthumper']: 'جمجمه\u200cکوب سنگ\u200cتراشه' -> 'جمجمه\u200cکوب تراشه\u200cسنگی'
+- ok: #505 set names.npc['stonesplinter trogg']: 'تروگ سنگ\u200cتراشه' -> 'تروگ تراشه\u200cسنگی'
+- ok: #506 set names.npc['stonevault ambusher']: 'کمین\u200cگر سنگ\u200cطاق' -> 'کمین\u200cگر طاق\u200cسنگی'
+- ok: #507 set names.npc['stonevault basher']: 'کوبنده سنگ\u200cطاق' -> 'کوبنده طاق\u200cسنگی'
+- ok: #508 set names.npc['stonevault bonesnapper']: 'استخوان\u200cشکن سنگ\u200cطاق' -> 'استخوان\u200cشکن طاق\u200cسنگی'
+- ok: #509 set names.npc['stonevault brawler']: 'مشت\u200cزن سنگ\u200cطاق' -> 'مشت\u200cزن طاق\u200cسنگی'
+- ok: #510 set names.npc['stonevault cave hunter']: 'شکارچی غار سنگ\u200cطاق' -> 'شکارچی غار طاق\u200cسنگی'
+- ok: #511 set names.npc['stonevault cave lurker']: 'پنهان\u200cشدهٔ غار سنگ\u200cطاق' -> 'پنهان\u200cشدهٔ غار طاق\u200cسنگی'
+- ok: #512 set names.npc['stonevault flameweaver']: 'بافندهٔ آتش سنگ\u200cطاق' -> 'بافندهٔ آتش طاق\u200cسنگی'
+- ok: #513 set names.npc['stonevault geomancer']: 'جادوگر زمین سنگ\u200cطاق' -> 'جادوگر زمین طاق\u200cسنگی'
+- ok: #514 set names.npc['stonevault mauler']: 'درندهٔ سنگ\u200cطاق' -> 'درندهٔ طاق\u200cسنگی'
+- ok: #515 set names.npc['stonevault oracle']: 'پیشگوی سنگ\u200cطاق' -> 'پیشگوی طاق\u200cسنگی'
+- ok: #516 set names.npc['stonevault rockchewer']: 'سنگ\u200cخوار سنگ\u200cطاق' -> 'سنگ\u200cخوار طاق\u200cسنگی'
+- ok: #517 set names.npc['stonevault scout']: 'مأمور شناسایی سنگ\u200cطاق' -> 'مأمور شناسایی طاق\u200cسنگی'
+- ok: #518 set names.npc['stonevault seer']: 'پیشگوی سنگ\u200cطاق' -> 'پیشگوی طاق\u200cسنگی'
+- ok: #519 set names.npc['stonevault shaman']: 'شمن سنگ\u200cطاق' -> 'شمن طاق\u200cسنگی'
+- ok: #520 set names.npc['stonevault skullthumper']: 'جمجمه\u200cکوب سنگ\u200cطاق' -> 'جمجمه\u200cکوب طاق\u200cسنگی'
+- ok: #521 set names.npc['stonevault trogg']: 'تروگ سنگ\u200cطاق' -> 'تروگ طاق\u200cسنگی'
+- ok: #522 set names.npc['stonevault warden']: 'نگهبان سنگ\u200cطاق' -> 'نگهبان طاق\u200cسنگی'
+- ok: #523 set names.npc['storm shadowhoof']: 'طوفان سم\u200cسایه' -> 'طوفان سم\u200cسایه\u200cای'
+- ok: #524 set names.npc['stormpike battle standard']: 'پرچم نبرد طوفان\u200cنیزه' -> 'پرچم نبرد نیزه\u200cطوفانی'
+- ok: #525 set names.npc['stormpike battleguard']: 'نگهبان نبرد طوفان\u200cنیزه' -> 'نگهبان نبرد نیزه\u200cطوفانی'
+- ok: #526 set names.npc['stormpike bowman']: 'کماندار طوفان\u200cنیزه' -> 'کماندار نیزه\u200cطوفانی'
+- ok: #527 set names.npc['stormpike commando']: 'کماندو طوفان\u200cنیزه' -> 'کماندو نیزه\u200cطوفانی'
+- ok: #528 set names.npc['stormpike defender']: 'مدافع طوفان\u200cنیزه' -> 'مدافع نیزه\u200cطوفانی'
+- ok: #529 set names.npc['stormpike emissary']: 'نمایندهٔ طوفان\u200cنیزه' -> 'نمایندهٔ نیزه\u200cطوفانی'
+- ok: #530 set names.npc['stormpike explosives expert']: 'متخصص مواد منفجره طوفان\u200cنیزه' -> 'متخصص مواد منفجره نیزه\u200cطوفانی'
+- ok: #531 set names.npc['stormpike guardsman']: 'نگهبان طوفان\u200cنیزه' -> 'نگهبان نیزه\u200cطوفانی'
+- ok: #532 set names.npc['stormpike herald']: 'پیام\u200cآور طوفان\u200cنیزه' -> 'پیام\u200cآور نیزه\u200cطوفانی'
+- ok: #533 set names.npc['stormpike mine layer']: 'مین\u200cگذار طوفان\u200cنیزه' -> 'مین\u200cگذار نیزه\u200cطوفانی'
+- ok: #534 set names.npc['stormpike mountaineer']: 'نگهبان کوهستانی طوفان\u200cنیزه' -> 'نگهبان کوهستانی نیزه\u200cطوفانی'
+- ok: #535 set names.npc['stormpike owl']: 'جغد طوفان\u200cنیزه' -> 'جغد نیزه\u200cطوفانی'
+- ok: #536 set names.npc['stormpike quartermaster']: 'مسئول تدارکات طوفان\u200cنیزه' -> 'مسئول تدارکات نیزه\u200cطوفانی'
+- ok: #537 set names.npc['stormpike ram rider']: 'قوچ\u200cسوار طوفان\u200cنیزه' -> 'قوچ\u200cسوار نیزه\u200cطوفانی'
+- ok: #538 set names.npc['stormpike ram rider commander']: 'فرماندهٔ قوچ\u200cسواران طوفان\u200cنیزه' -> 'فرماندهٔ قوچ\u200cسواران نیزه\u200cطوفانی'
+- ok: #539 set names.npc['stormpike ranger']: 'نگهبان مرزی طوفان\u200cنیزه' -> 'نگهبان مرزی نیزه\u200cطوفانی'
+- ok: #540 set names.npc['stormpike reclaimer']: 'بازپس\u200cگیر طوفان\u200cنیزه' -> 'بازپس\u200cگیر نیزه\u200cطوفانی'
+- ok: #541 set names.npc['stormpike riding ram']: 'قوچِ سواری طوفان\u200cنیزه' -> 'قوچِ سواری نیزه\u200cطوفانی'
+- ok: #542 set names.npc['stormpike shredder unit']: 'واحد ماشین خردکن طوفان\u200cنیزه' -> 'واحد ماشین خردکن نیزه\u200cطوفانی'
+- ok: #543 set names.npc['stormpike stable master']: 'مسئول اصطبل طوفان\u200cنیزه' -> 'مسئول اصطبل نیزه\u200cطوفانی'
+- ok: #544 set names.npc['stormscale myrmidon']: 'سرباز دریایی فلس\u200cطوفان' -> 'سرباز دریایی فلس\u200cطوفانی'
+- ok: #545 set names.npc['stormscale siren']: 'سیرن فلس\u200cطوفان' -> 'سیرن فلس\u200cطوفانی'
+- ok: #546 set names.npc['stormscale sorceress']: 'جادوگر فلس\u200cطوفان' -> 'جادوگر فلس\u200cطوفانی'
+- ok: #547 set names.npc['stormscale toxicologist']: 'سم\u200cشناس فلس\u200cطوفان' -> 'سم\u200cشناس فلس\u200cطوفانی'
+- ok: #548 set names.npc['stormscale warrior']: 'جنگجوی فلس\u200cطوفان' -> 'جنگجوی فلس\u200cطوفانی'
+- ok: #549 set names.npc['stormscale wave rider']: 'موج\u200cسوار فلس\u200cطوفان' -> 'موج\u200cسوار فلس\u200cطوفانی'
+- ok: #550 set names.npc['tah winterhoof']: 'تاه سم\u200cزمستان' -> 'تاه سم\u200cزمستانی'
+- ok: #551 set names.npc['tallow sparksocket']: 'تالو جرقه\u200cپریز' -> 'تالو پریز\u200cجرقه\u200cای'
+- ok: #552 set names.npc['tamra stormpike']: 'تامرا طوفان\u200cنیزه' -> 'تامرا نیزه\u200cطوفانی'
+- ok: #553 set names.npc['tatternack steelforge']: 'تاتترناک کورهٔ فولاد' -> 'تاتترناک کورهٔ فولادی'
+- ok: #554 set names.npc['tenaron stormgrip']: 'تنارون چنگ\u200cطوفان' -> 'تنارون چنگ\u200cطوفانی'
+- ok: #555 set names.npc['teo hammerstorm']: 'تیو چکش\u200cطوفان' -> 'تیو چکش\u200cطوفانی'
+- ok: #556 set names.npc['thalgus thunderfist']: 'تالگوس مشت\u200cتندر' -> 'تالگوس مشت\u200cتندری'
+- ok: #557 set names.npc['thistleshrub dew collector']: 'شبنم\u200cجمع\u200cکن بوته\u200cخار' -> 'شبنم\u200cجمع\u200cکن بوته\u200cخاردار'
+- ok: #558 set names.npc['thistleshrub rootshaper']: 'ریشه\u200cساز بوته\u200cخار' -> 'ریشه\u200cساز بوته\u200cخاردار'
+- ok: #559 set names.npc['thontek rumblehoof']: 'تونتک سم\u200cغرش' -> 'تونتک سم\u200cغرنده'
+- ok: #560 set names.npc['thonys pillarstone']: 'تونیس ستون\u200cسنگی' -> 'تونیس سنگ\u200cستونی'
+- ok: #561 set names.npc['thunderhead']: 'تندرسر' -> 'سرتندری'
+- ok: #562 set names.npc['thunderhead consort']: 'جفت تندرسر' -> 'جفت سرتندری'
+- ok: #563 set names.npc['thunderhead hippogryph']: 'هیپوگریف تندرسر' -> 'هیپوگریف سرتندری'
+- ok: #564 set names.npc['thunderhead patriarch']: 'سردستهٔ تندرسر' -> 'سردستهٔ سرتندری'
+- ok: #565 set names.npc['thunderhead skystormer']: 'طوفان\u200cگر آسمان تندرسر' -> 'طوفان\u200cگر آسمان سرتندری'
+- ok: #566 set names.npc['thunderhead stagwing']: 'بال\u200cگوزن تندرسر' -> 'بال\u200cگوزن سرتندری'
+- ok: #567 set names.npc['thunderheart']: 'تندردل' -> 'دل\u200cتندری'
+- ok: #568 set names.npc['thurgrum deepforge']: 'تورگروم ژرف\u200cکوره' -> 'تورگروم کوره\u200cژرف'
+- ok: #569 set names.npc['tilli thistlefuzz']: 'تیلی خارکرک' -> 'تیلی کرک\u200cخاری'
+- ok: #570 set names.npc['timbermaw ancestor']: 'جدّ آرواره\u200cچوب' -> 'جدّ آرواره\u200cچوبی'
+- ok: #571 set names.npc['timbermaw den watcher']: 'دیده\u200cبان لانه آرواره\u200cچوب' -> 'دیده\u200cبان لانه آرواره\u200cچوبی'
+- ok: #572 set names.npc['timbermaw mystic']: 'جادوگر آرواره\u200cچوب' -> 'جادوگر آرواره\u200cچوبی'
+- ok: #573 set names.npc['timbermaw pathfinder']: 'راه\u200cیاب آرواره\u200cچوب' -> 'راه\u200cیاب آرواره\u200cچوبی'
+- ok: #574 set names.npc['timbermaw shaman']: 'شمن آرواره\u200cچوب' -> 'شمن آرواره\u200cچوبی'
+- ok: #575 set names.npc['timbermaw totemic']: 'توتم\u200cساز آرواره\u200cچوب' -> 'توتم\u200cساز آرواره\u200cچوبی'
+- ok: #576 set names.npc['timbermaw ursa']: 'خرس آرواره\u200cچوب' -> 'خرس آرواره\u200cچوبی'
+- ok: #577 set names.npc['timbermaw warder']: 'نگهبان آرواره\u200cچوب' -> 'نگهبان آرواره\u200cچوبی'
+- ok: #578 set names.npc['timbermaw warrior']: 'جنگجوی آرواره\u200cچوب' -> 'جنگجوی آرواره\u200cچوبی'
+- ok: #579 set names.npc['timbermaw woodbender']: 'شکل\u200cدهندهٔ چوب آرواره\u200cچوب' -> 'شکل\u200cدهندهٔ چوب آرواره\u200cچوبی'
+- ok: #580 set names.npc['timberweb recluse']: 'گوشه\u200cنشین تارچوب' -> 'گوشه\u200cنشین تار\u200cچوبی'
+- ok: #581 set names.npc['tog rustsprocket']: 'توگ زنگ\u200cچرخ\u200cدنده' -> 'توگ چرخ\u200cدنده\u200cزنگ\u200cزده'
+- ok: #582 set names.npc['tognus flintfire']: 'توگنوس چخماق\u200cآتش' -> 'توگنوس آتش\u200cچخماقی'
+- ok: #583 set names.npc['toldren deepiron']: 'تولدرن ژرف\u200cآهن' -> 'تولدرن آهن\u200cژرف'
+- ok: #584 set names.npc['tommy joe stonefield']: 'توممی جو سنگ\u200cدشت' -> 'توممی جو دشت\u200cسنگی'
+- ok: #585 set names.npc['tonga runetotem']: 'تونگا رون\u200cتوتم' -> 'تونگا توتم\u200cرونی'
+- ok: #586 set names.npc['tormek stoneriver']: 'تورمک سنگ\u200cرود' -> 'تورمک رود\u200cسنگی'
+- ok: #587 set names.npc['tormus deepforge']: 'تورموس ژرف\u200cکوره' -> 'تورموس کوره\u200cژرف'
+- ok: #588 set names.npc['torq ironblast']: 'تورک انفجار آهنین' -> 'تورک انفجار آهنی'
+- ok: #589 set names.npc['torvin warsong']: 'توروین جنگ\u200cسرود' -> 'توروین سرود\u200cجنگ'
+- ok: #590 set names.npc['traelion shadewhisper']: 'ترالیون سایه\u200cنجوا' -> 'ترالیون نجوا\u200cسایه'
+- ok: #591 set names.npc['trenton lighthammer']: 'ترنتون نورچکش' -> 'ترنتون چکش\u200cنوری'
+- ok: #592 set names.npc['trigg ironhand']: 'تریگ آهن\u200cدست' -> 'تریگ دست\u200cآهنی'
+- ok: #593 set names.npc['tristane shadowstone']: 'تریستان سنگ\u200cسایه' -> 'تریستان سنگ\u200cسایه\u200cای'
+- ok: #594 set names.npc['troyas moonbreeze']: 'ترویاس ماه\u200cنسیم' -> 'ترویاس نسیم\u200cماه'
+- ok: #595 set names.npc['turak runetotem']: 'توراک رون\u200cتوتم' -> 'توراک توتم\u200cرونی'
+- ok: #596 set names.npc['twilight shadowmancer']: 'سایه\u200cجادوگر گرگ\u200cومیش' -> 'جادوگر سایه گرگ\u200cومیش'
+- ok: #597 set names.npc['tyaeha darkoath']: 'تیاها تاریک\u200cسوگند' -> 'تیاها سوگند\u200cتاریک'
+- ok: #598 set names.npc['tynnus venomsprout']: 'تیننوس زهرجوانه' -> 'تیننوس جوانه\u200cزهری'
+- ok: #599 set names.npc['tyrande whisperwind']: 'تیراندا بادنجوا' -> 'تیراندا بادِ نجواگر'
+- ok: #600 set names.npc['ulbrek firehand']: 'اولبرک آتش\u200cدست' -> 'اولبرک دست\u200cآتشین'
+- ok: #601 set names.npc['ulfir ironbeard']: 'الفیر ریش\u200cآهنین' -> 'الفیر ریش\u200cآهنی'
+- ok: #602 set names.npc['ulric frostveil']: 'اولریک پردهٔ یخ' -> 'اولریک پردهٔ یخی'
+- ok: #603 set names.npc['ultham ironhorn']: 'اولتام شاخ\u200cآهنین' -> 'اولتام شاخ\u200cآهنی'
+- ok: #604 set names.npc['urek thunderhorn']: 'اورک شاخ\u200cتندر' -> 'اورک شاخ\u200cتندری'
+- ok: #605 set names.npc['urok doomhowl']: 'اوروک مرگ\u200cزوزه' -> 'اوروک زوزه\u200cمرگ'
+- ok: #606 set names.npc['uthan stillwater']: 'اوتان آرام\u200cآب' -> 'اوتان آب\u200cآرام'
+- ok: #607 set names.npc['valadar starsong']: 'والادار ستاره\u200cسرود' -> 'والادار سرود\u200cستاره'
+- ok: #608 set names.npc['valgar highforge']: 'والگار بلندکوره' -> 'والگار کوره\u200cبلند'
+- ok: #609 set names.npc['valreaa valewind']: 'والریا دره\u200cباد' -> 'والریا باد\u200cدره'
+- ok: #610 set names.npc['valstag ironjaw']: 'والستگ فک آهنین' -> 'والستگ فک آهنی'
+- ok: #611 set names.npc['vanndar stormpike']: 'واندار طوفان\u200cنیزه' -> 'واندار نیزه\u200cطوفانی'
+- ok: #612 set names.npc['vayn moongaze']: 'وین ماه\u200cنگاه' -> 'وین نگاه\u200cماه'
+- ok: #613 set names.npc['velinde starsong']: 'ولیند ستاره\u200cسرود' -> 'ولیند سرود\u200cستاره'
+- ok: #614 set names.npc['venomhide ravasaur']: 'راواسور زهرپوست' -> 'راواسور پوست\u200cزهری'
+- ok: #615 set names.npc['venomlash scorpid']: 'عقرب زهرتازیانه' -> 'عقرب تازیانه\u200cزهری'
+- ok: #616 set names.npc['venomtail scorpid']: 'عقرب دم\u200cزهر' -> 'عقرب دم\u200cزهری'
+- ok: #617 set names.npc['venomtip scorpid']: 'عقرب زهرنیش' -> 'عقرب نیش\u200cزهری'
+- ok: #618 set names.npc['veteran irondeep explorer']: 'کاوشگر کهنه\u200cکار ژرف\u200cآهن' -> 'کاوشگر کهنه\u200cکار آهن\u200cژرف'
+- ok: #619 set names.npc['veteran irondeep guard']: 'نگهبان کهنه\u200cکار ژرف\u200cآهن' -> 'نگهبان کهنه\u200cکار آهن\u200cژرف'
+- ok: #620 set names.npc['veteran irondeep raider']: 'غارتگر کهنه\u200cکار ژرف\u200cآهن' -> 'غارتگر کهنه\u200cکار آهن\u200cژرف'
+- ok: #621 set names.npc['veteran irondeep surveyor']: 'نقشه\u200cبردار کهنه\u200cکار ژرف\u200cآهن' -> 'نقشه\u200cبردار کهنه\u200cکار آهن\u200cژرف'
+- ok: #622 set names.npc['warpwood crusher']: 'چوب\u200cپیچان له\u200cکن' -> 'له\u200cکن چوب\u200cپیچان'
+- ok: #623 set names.npc['warpwood moss flayer']: 'چوب\u200cپیچان خزه\u200cکن' -> 'خزه\u200cکن چوب\u200cپیچان'
+- ok: #624 set names.npc['warpwood shredder']: 'چوب\u200cپیچان خردکن' -> 'خردکن چوب\u200cپیچان'
+- ok: #625 set names.npc['warpwood stomper']: 'چوب\u200cپیچان لگدکوب\u200cکن' -> 'لگدکوب\u200cکن چوب\u200cپیچان'
+- ok: #626 set names.npc['warpwood tangler']: 'چوب\u200cپیچان پیچاننده' -> 'پیچانندهٔ چوب\u200cپیچان'
+- ok: #627 set names.npc['watchman doomgrip']: 'نگهبان چنگال\u200cمرگ' -> 'نگهبان چنگال\u200cمرگبار'
+- ok: #628 set names.npc['webwood lurker']: 'تارچوب کمین\u200cگر' -> 'کمین\u200cگر چوب\u200cتاری'
+- ok: #629 set names.npc['webwood silkspinner']: 'تارچوب ابریشم\u200cتن' -> 'ابریشم\u200cتن چوب\u200cتاری'
+- ok: #630 set names.npc['webwood spider']: 'عنکبوت تارچوب' -> 'عنکبوت چوب\u200cتاری'
+- ok: #631 set names.npc['webwood venomfang']: 'تارچوب زهرنیش' -> 'نیش\u200cزهرآلود چوب\u200cتاری'
+- ok: #632 set names.npc['whirlwind ripper']: 'گردباد پاره\u200cکن' -> 'پاره\u200cکن گردباد'
+- ok: #633 set names.npc['whirlwind shredder']: 'گردباد خردکن' -> 'خردکن گردباد'
+- ok: #634 set names.npc['whirlwind stormwalker']: 'گردباد طوفان\u200cپیما' -> 'طوفان\u200cپیمای گردباد'
+- ok: #635 set names.npc['whulwert copperpinch']: 'هولورت مس\u200cنیشگون' -> 'هولورت نیشگون\u200cمسی'
+- ok: #636 set names.npc['wildpaw alpha']: 'پنجه\u200cوحشی آلفا' -> 'آلفای پنجه\u200cوحشی'
+- ok: #637 set names.npc['windwall totem']: 'توتم دیوار باد' -> 'توتم دیوار بادی'
+- ok: #638 set names.npc['windwall totem ii']: 'توتم دیوار باد ۲' -> 'توتم دیوار بادی ۲'
+- ok: #639 set names.npc['windwall totem iii']: 'توتم دیوار باد ۳' -> 'توتم دیوار بادی ۳'
+- ok: #640 set names.npc['witchmother arysa']: 'جادومادر آریسا' -> 'مادر جادوگر آریسا'
+- ok: #641 set names.npc['witchwing ambusher']: 'کمین\u200cگر بال\u200cجادو' -> 'کمین\u200cگر بال\u200cجادویی'
+- ok: #642 set names.npc['witchwing harpy']: 'هارپی بال\u200cجادو' -> 'هارپی بال\u200cجادویی'
+- ok: #643 set names.npc['witchwing roguefeather']: 'بال\u200cجادو یاغی\u200cپر' -> 'پرِ یاغی بال\u200cجادویی'
+- ok: #644 set names.npc['witchwing slayer']: 'قاتل بال\u200cجادو' -> 'قاتل بال\u200cجادویی'
+- ok: #645 set names.npc['witchwing windcaller']: 'بادخوان بال\u200cجادو' -> 'بادخوان بال\u200cجادویی'
+- ok: #646 set names.npc['witherbark venomblood']: 'خون\u200cزهر پوست\u200cخشک' -> 'خون\u200cزهرآلود پوست\u200cخشک'
+- ok: #647 set names.npc['withered spearhide']: 'نیزه\u200cپوست پژمرده' -> 'پوست\u200cنیزه\u200cای پژمرده'
+- ok: #648 set names.npc['withervine bark ripper']: 'پیچک\u200cخشکیده پوست\u200cکن' -> 'پوست\u200cکن پیچک\u200cخشکیده'
+- ok: #649 set names.npc['withervine creeper']: 'پیچک\u200cخشکیده خزنده' -> 'خزندهٔ پیچک\u200cخشکیده'
+- ok: #650 set names.npc['withervine rager']: 'پیچک\u200cخشکیده خشمگین' -> 'خشمگین پیچک\u200cخشکیده'
+- ok: #651 set names.npc['woodpaw alpha']: 'پنجه\u200cچوب آلفا' -> 'آلفای پنجه\u200cچوبی'
+- ok: #652 set names.npc['woodpaw brute']: 'قلچماق پنجه\u200cچوب' -> 'قلچماق پنجه\u200cچوبی'
+- ok: #653 set names.npc['woodpaw mongrel']: 'دورگهٔ پنجه\u200cچوب' -> 'دورگهٔ پنجه\u200cچوبی'
+- ok: #654 set names.npc['woodpaw mystic']: 'جادوگر پنجه\u200cچوب' -> 'جادوگر پنجه\u200cچوبی'
+- ok: #655 set names.npc['woodpaw reaver']: 'غارتگر پنجه\u200cچوب' -> 'غارتگر پنجه\u200cچوبی'
+- ok: #656 set names.npc['woodpaw trapper']: 'تله\u200cگذار پنجه\u200cچوب' -> 'تله\u200cگذار پنجه\u200cچوبی'
+- ok: #657 set names.npc['wormwing ambusher']: 'کمین\u200cگر کرم\u200cبال' -> 'کمین\u200cگر بال\u200cکرمی'
+- ok: #658 set names.npc['wormwing harpy']: 'هارپی کرم\u200cبال' -> 'هارپی بال\u200cکرمی'
+- ok: #659 set names.npc['wormwing windwitch']: 'ساحره باد کرم\u200cبال' -> 'ساحرهٔ باد بال\u200cکرمی'
+- ok: #660 set names.npc['wrathtail myrmidon']: 'میرمیدون دم\u200cخشم' -> 'میرمیدون دم\u200cخشمگین'
+- ok: #661 set names.npc['wrathtail priestess']: 'کاهنه دم\u200cخشم' -> 'کاهنه دم\u200cخشمگین'
+- ok: #662 set names.npc['wrathtail razortail']: 'تیغ\u200cدم دم\u200cخشم' -> 'دم\u200cتیغی دم\u200cخشمگین'
+- ok: #663 set names.npc['wrathtail sea witch']: 'ساحره دریا دم\u200cخشم' -> 'ساحرهٔ دریا دم\u200cخشمگین'
+- ok: #664 set names.npc['wrathtail sorceress']: 'ساحره دم\u200cخشم' -> 'ساحره دم\u200cخشمگین'
+- ok: #665 set names.npc['wrathtail wave rider']: 'موج\u200cسوار دم\u200cخشم' -> 'موج\u200cسوار دم\u200cخشمگین'
+- ok: #666 set names.npc['wyrmkin firebrand']: 'نشان\u200cآتش اژدهازاده' -> 'نشان\u200cآتشین اژدهازاده'
+- ok: #667 set names.npc['xyton silverwind']: 'زایتون نقره\u200cباد' -> 'زایتون بادنقره\u200cای'
+- ok: #668 set names.npc['young pridewing']: 'بال\u200cغرور جوان' -> 'بال\u200cمغرور جوان'
+- ok: #669 set names.npc['zevrim thornhoof']: 'زوریم سم\u200cخار' -> 'زوریم سم\u200cخاردار'
+- ok: #670 set names.npc['zor lonetree']: 'زور تک\u200cدرخت' -> 'زور درخت\u200cتنها'
+
+### Counts
+
+| table | rows |
+|---|---|
+| names.boss | 31 |
+| names.class | 19 |
+| names.it | 20562 |
+| names.itn | 2572 |
+| names.npc | 10746 |
+| names.obj | 141 |
+| names.set | 67 |
+| names.spell | 1479 |
+| names.tree | 30 |
+| names.zone | 1612 |
+| quests | 5604 |
+| quests_with_title | 5604 |
+| tpl | 3144 |
+| ui | 25 |
+
+### Gates
+
+- ok: 0 errors
+
+### Ratchet (known debt, may only shrink)
+
+| gate | now | allowed |
+|---|---|---|
+| latin_in_fa | 492 | 492 |
+| marker_unresolved | 12 | not set |
+| name_pairs_boss | 1 | not set |
+| name_pairs_npc | 148 | not set |
+| name_pairs_spell | 43 | 43 |
+| name_pairs_zone | 30 | 30 |
+| slot_unused | 17 | 17 |
+| unit_word | 3 | 5 |
+<details><summary>latin_in_fa (492)</summary>
+
+- q:842:desc: از پاسگاه دورنگاه کارگال، جادهٔ غربی را دنبال کنید.
+در سه‌راه T شکل، به چپ بپیچی
+- q:1068:desc: خردکن‌های XT:۴ و XT:۹ را بکشید و سپس به سیرت استون‌بریک در مرز   و   برگردید.
+- q:1658:t: نفوذ به جشن ویکرمن (PvP)
+- q:2205:t: جست‌وجوی SI:۷
+- q:2300:t: SI:7
+- q:2381:desc: را به ورنیکس پست در رتچت برگردانید. یادتان نرود که E.C.A.C. و ابزارهای دزدی را ا
+- q:2458:desc: به برج شرکت ونچر، در شمال   سفر کنید و با مأمور مخفیِ دست شکسته، سرکارگر فیزول، 
+- q:2608:desc: با دستور /Lay down دراز بکشید تا   معاینه‌تان کند. اگر علت را پیدا نکند، چطور در
+- q:5672:det: روز بزرگی فرا رسیده،  . به سنی رسیده‌ای که در آن <priests or priestesses> ما آمو
+- q:6185:desc: را برای سرنخ‌هایی دربارهٔ «بلایت‌کالر» و مأموران گمشدهٔ SI:۷ بگرد. اگر نشان SI:۷
+- q:96658:obj: با <quest ender> در <town> صحبت کن تا   را بیاموزی.
+*  را از <quest ender> در <t
+- q:96658:o1: با <quest ender> در <town> صحبت کن تا   را بیاموزی.
+- q:96658:o2: *  را از <quest ender> در <town> بیاموز
+- n:itn:combat task briefing iii: توجیه‌نامهٔ نبرد III
+- n:itn:combat task briefing iv: توجیه‌نامهٔ نبرد IV
+- n:itn:combat task briefing vi: توجیه‌نامهٔ نبرد VI
+- n:itn:combat task briefing viii: توجیه‌نامهٔ نبرد VIII
+- n:itn:combat task briefing xi: توجیه‌نامهٔ نبرد XI
+- n:itn:logistics task briefing x: توجیه‌نامهٔ مأموریتِ تدارکات X
+- n:itn:tactical task briefing ix: توجیه‌نامهٔ تاکتیکی IX
+- n:itn:tactical task briefing v: توجیه‌نامهٔ تاکتیکی V
+- n:itn:tactical task briefing vii: توجیه‌نامهٔ تاکتیکی VII
+- n:it:barely legible journal entry, page i: یادداشتِ دفترچهٔ ناخوانا، برگ I
+- n:it:barely legible journal entry, page ii: یادداشتِ دفترچهٔ ناخوانا، برگ II
+- n:it:barely legible journal entry, page iii: یادداشتِ دفترچهٔ ناخوانا، برگ III
+- n:it:barely legible journal entry, page iv: یادداشتِ دفترچهٔ ناخوانا، برگ IV
+- n:it:barely legible journal entry, page ix: یادداشتِ دفترچهٔ ناخوانا، برگ IX
+- n:it:barely legible journal entry, page v: یادداشتِ دفترچهٔ ناخوانا، برگ V
+- n:it:barely legible journal entry, page vi: یادداشتِ دفترچهٔ ناخوانا، برگ VI
+- n:it:barely legible journal entry, page vii: یادداشتِ دفترچهٔ ناخوانا، برگ VII
+- n:it:barely legible journal entry, page viii: یادداشتِ دفترچهٔ ناخوانا، برگ VIII
+- n:it:barely legible journal entry, page x: یادداشتِ دفترچهٔ ناخوانا، برگ X
+- n:it:book of deathstones: rune of teleportation i: کتابِ سنگ‌های مرگ: رونِ تله‌پورت I
+- n:it:book of deathstones: rune of teleportation ii: کتابِ سنگ‌های مرگ: رونِ تله‌پورت II
+- n:it:book of entangling roots ii: کتابِ ریشه‌های گیرنده II
+- n:it:book of entangling roots iii: کتابِ ریشه‌های گیرنده III
+- n:it:book of entangling roots iv: کتابِ ریشه‌های گیرنده IV
+- n:it:book of entangling roots v: کتابِ ریشه‌های گیرنده V
+- n:it:book of entangling roots vi: کتابِ ریشه‌های گیرنده VI
+- n:it:book of faerie fire ii: کتاب آتشِ پری II
+
+</details>
+<details><summary>marker_unresolved (12)</summary>
+
+- q:1421:desc: {{npc:Abandoned}}
+- q:4985:det: {{npc:Abandoned}}
+- q:7844:obj: {{npc:Plunder}}
+- q:86574:obj: {{it:Stonetalon Supplies}}
+- q:95189:com: {{npc:Oran}}
+- q:95204:com: {{npc:Oran}}
+- q:97279:obj: {{npc:Abandoned}}
+- q:97279:det: {{npc:Abandoned}}
+- q:98386:obj: {{it:Tarantula Egg}}
+- q:98387:obj: {{it:Stolen Weapons}}
+- tpl:another student. wonderful. this is why lydon belongs to the: {{npc:Lydon}}
+- tpl:close, but no cigar! i'm afraid you'll have to talk to my si: {{npc:Jemma}}
+
+</details>
+<details><summary>name_pairs_boss (1)</summary>
+
+- boss: ماروویثِ بی‌مرگ، عنصرِ نخستین <- deathless marrow with primeval elemental, deathless marrowwith primeval elemental
+
+</details>
+<details><summary>name_pairs_npc (148)</summary>
+
+- npc: «خاله» برنیس استون‌فیلد <- "auntie" bernice stonefield, \"auntie\" bernice stonefield
+- npc: «جسور» جانسون <- "plucky" johnson, \"plucky\" johnson
+- npc: «پسر خوش‌تیپ» دانکن <- "pretty boy" duncan, \"pretty boy\" duncan
+- npc: «گرگ دریا» مک‌کینلی <- "sea wolf" mackinley, \"sea wolf\" mackinley
+- npc: «لرزان» فیلیپ <- "shaky" phillipe, \"shaky\" phillipe
+- npc: «جیغ‌زن» ثورن‌منتل <- "squealer" thornmantle, \"squealer\" thornmantle
+- npc: «بدبو» ایگناتز <- "stinky" ignatz, \"stinky\" ignatz
+- npc: «چشم مرداب» یارل <- "swamp eye" jarl, \"swamp eye\" jarl
+- npc: الینا <- alina, elynna
+- npc: نگهبان آنوبیسات <- anubisath guardian, anubisath sentinel, anubisath warder
+- npc: نگهبان انویل‌ریج <- anvilrage guardsman, anvilrage warden
+- npc: اسب جنگی نقره‌ای <- argent charger, argent warhorse
+- npc: اسب مرگ نقره‌ای <- argent deathcharger, argent deathsteed
+- npc: نگهبان نقره‌ای <- argent guard, argent sentry
+- npc: حفار بائل‌دون <- bael'dun digger, bael'dun excavator
+- npc: سوسک <- beetle, roach
+- npc: لجن سیاه <- black ooze, black slime
+- npc: درخت کهن سوخته <- blackened ancient, charred ancient
+- npc: باسیلیسک سوخته <- blackened basilisk, scorched basilisk
+- npc: احضارگر تبر خونین <- bloodaxe evoker, bloodaxe summoner
+- npc: جادوگر استخوان <- bone caster, bone mage, bone witch
+- npc: استخوان‌جو <- bone chewer, gnawbone
+- npc: سازهٔ استخوانی <- bone construct, bony construct
+- npc: براک <- brack, brakk
+- npc: احضارگر تیغهٔ سوزان <- burning blade invoker, burning blade summoner
+- npc: ویرانگر سوزان <- burning destroyer, burning ravager
+- npc: لاشه‌خوار <- carrion devourer, corpsefeeder
+- npc: سوسک لاشه <- carrion scarab, corpse scarab
+- npc: غارتگر اعماق غار <- caverndeep looter, caverndeep reaver
+- npc: نگهبان قهرمان <- champion guardian, champion guardsman, champion sentinel
+- npc: چاکی «ده‌انگشتی» <- chucky "ten thumbs", chucky \"ten thumbs\"
+- npc: بچه‌اژدهای کبالتی <- cobalt broodling, cobalt whelp
+- npc: احضارگر سرخ <- crimson conjuror, scarlet evoker, scarlet invoker
+- npc: مدافع سرخ <- crimson defender, scarlet defender
+- npc: نگهبان سرخ <- crimson guardsman, scarlet guardsman, scarlet sentinel, scarlet sentry, scarlet warder
+- npc: نوآموز سرخ <- crimson initiate, scarlet neophyte
+- npc: بازپرس سرخ <- crimson inquisitor, scarlet inquisitor
+- npc: راهب سرخ <- crimson monk, scarlet friar, scarlet monk
+- npc: کاهن سرخ <- crimson priest, scarlet priest
+- npc: مار سرخ <- crimson snake, scarlet snake
+
+</details>
+<details><summary>name_pairs_spell (43)</summary>
+
+- spell: شلیک هدفمند <- aim shot, targeted shot
+- spell: انفجار اسرار <- arcane blast, arcane explosion
+- spell: درخشش اسرار <- arcane brilliance, arcane light
+- spell: نفرین رنج <- bane of agony, curse of agony
+- spell: نفرین نابودی <- bane of doom, curse of doom
+- spell: فریاد نبرد <- battle roar, battle shout
+- spell: شفای پیوندی <- binding heal, holy binding
+- spell: خونریزی <- bleed, bleeding, hemorrhage
+- spell: فهم اسکرول <- comprehend scroll, comprehension
+- spell: بلعیدن سایه <- consume shadows, devour shadow
+- spell: بی‌رحمی <- cruelty, ruthlessness
+- spell: داوری صلیبی <- crusader judgement, crusader judgment
+- spell: سپر الهی <- divine aegis, divine shield
+- spell: انفجار آتش <- fire blast, flame blast
+- spell: فوران آتش <- fire nova, pyroclasm
+- spell: شوک آتش <- fire shock, flame shock
+- spell: گلولهٔ آتشین <- firebolt, pyroblast
+- spell: رگبار <- flurry, volley
+- spell: تلهٔ انجماد <- freeze trap, freezing trap
+- spell: موهبت طبیعت <- gift of nature, gift of the wild
+- spell: شفای بزرگ <- greater heal, greater healing
+- spell: دعای شفا <- healing prayer, prayer of healing
+- spell: خواب زمستانی <- hibernate, hibernation
+- spell: خاکسترکردن <- incinerate, incineration
+- spell: داوری <- judgement, judgment
+- spell: تازیانهٔ درد <- lash of pain, whip of pain
+- spell: موج شفای کوچک <- lesser healing wave, minor healing wave
+- spell: تیر آذرخش <- lightning arrow, lightning bolt
+- spell: سلاح گرداب <- maelstrom weapon, vortex weapon
+- spell: توتم چشمهٔ مانا <- mana fountain totem, mana spring totem
+- spell: شلیک چندگانه <- multi-shot, multiple shot, multiple shots
+- spell: دعای پایداری <- prayer of fortitude, prayer of tenacity
+- spell: شفای سریع <- quick heal, swift heal
+- spell: احیا <- resurrect, resurrection
+- spell: درد سوزان <- scorching pain, searing pain
+- spell: مهر صلیبی <- seal of crusaders, seal of the crusader
+- spell: مهر خشم <- seal of fury, seal of wrath
+- spell: تیر سایه <- shadow arrow, shadow bolt
+- spell: قفل اسپل <- spell block, spell blockade, spell lock
+- spell: ضربهٔ توفان <- storm strike, stormstrike
+
+</details>
+<details><summary>name_pairs_zone (30)</summary>
+
+- zone: آن‌قیراج <- ahn qiraj, ahn'qiraj
+- zone: معبد آن‌قیراج <- ahn'qiraj temple, temple of ahn'qiraj
+- zone: ارتفاعات آراتی <- arathi heights, arathi highlands
+- zone: تالار قهرمانان <- champions' hall, hall of champions
+- zone: پاسگاه صلیبیون <- crusader outpost, crusader's outpost
+- zone: جزایر نیزهٔ تاریک <- dark spear islands, darkspear islands
+- zone: دایر مول: شرق <- dire maul east, dire maul: east
+- zone: دایر مول: شمال <- dire maul north, dire maul: north
+- zone: دایر مول: غرب <- dire maul west, dire maul: west
+- zone: شهر غرق‌شده <- drowned city, sunken city
+- zone: طاعون‌زار شرقی <- east plaguelands, eastern plaguelands
+- zone: جنگل فل‌وود <- felwood forest, forest of felwood
+- zone: قلهٔ هایجال <- hyjal peak, hyjal summit
+- zone: کاراژان <- karazan, karazhan
+- zone: اتاق کل‌توزاد <- kel'thuzad chamber, kel'thuzad's chamber
+- zone: سنگرگاه کرول‌دوک <- krol'dok stronghold, kroldok stronghold
+- zone: درهٔ نورث‌شایر <- northshire valley, northshire valley - camelot
+- zone: لانهٔ اونیکسیا <- onyxia s lair, onyxia's lair
+- zone: مرداب ریزر <- razor marsh, razor swamp
+- zone: صومعهٔ سرخ: زرادخانه <- scarlet monastery armory, scarlet monastery: armory
+- zone: صومعهٔ سرخ: کلیسای جامع <- scarlet monastery cathedral, scarlet monastery: cathedral
+- zone: صومعهٔ سرخ: گورستان <- scarlet monastery graveyard, scarlet monastery: graveyard
+- zone: صومعهٔ سرخ: کتابخانه <- scarlet monastery library, scarlet monastery: library
+- zone: جنگل سیلورپاین <- silver pine forest, silverpine forest
+- zone: دیوار آسمان <- skywall, wall of the sky
+- zone: قلعهٔ تیراگارد <- tiragard castle, tiragarde keep
+- zone: درهٔ وارسانگ <- warsong canyon, warsong gulch
+- zone: طاعون‌زار غربی <- west plaguelands, western plaguelands
+- zone: زول‌فراک <- zul farrak, zul'farrak
+- zone: زول‌گوروب <- zul gurub, zul'gurub
+
+</details>
+<details><summary>slot_unused (17)</summary>
+
+- tpl:(#) set: each time you gain a discipline effect, decrease it: number #3 never shown
+- tpl:(#) set: healing chain spells cast time reduced by #.# sec: number #3 never shown
+- tpl:(#) set: increases your critical strike chance by #.#%: number #3 never shown
+- tpl:(#) set: reduces the cast time of your flaming storm spell b: number #3 never shown
+- tpl:(#) set: reduces the cast time of your healing spells by #.#: number #3 never shown
+- tpl:(#) set: reduces the cast time of your holy light spell by #: number #3 never shown
+- tpl:(#) set: reduces the cast time of your mind control spell by: number #3 never shown
+- tpl:(#) set: reduces the cast time of your quick heal spells by : number #3 never shown
+- tpl:(#) set: reduces the cooldown of storm strike by #.# sec: number #3 never shown
+- tpl:(#) set: reduces the cooldown of your swift heal spells by #: number #3 never shown
+- tpl:(#) set: shortens the cast time of your banish spell by #.# : number #3 never shown
+- tpl:(#) set: shortens the cooldown of your berserk ability by #.: number #3 never shown
+- tpl:(#) set: shortens the cooldown of your judgment spell by #.#: number #3 never shown
+- tpl:(#) set: shortens the cooldown of your power of transformati: number #3 never shown
+- tpl:(#) set: your hibernation spell can now be cast in cheetah f: number #4 never shown
+- tpl:(#) set: your resurrect spell can now be cast in bear form a: number #3 never shown
+- tpl:damage per second increased by #.#: number #2 never shown
+
+</details>
+<details><summary>unit_word (3)</summary>
+
+- tpl:"taught you to permanently enchant a pair of gloves, giving : {0} not followed by دقیقه
+- tpl:(#) set: damage spells have a chance to cause you to maintai: {2} not followed by ثانیه
+- tpl:rank #: # yards instead of # yards, # instead of #, # min in: {6} not followed by دقیقه
+
+</details>

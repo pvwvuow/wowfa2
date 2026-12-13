@@ -1,0 +1,8 @@
+{
+ "id": "0968-release968",
+ "kind": "release",
+ "why": "Draft with natural Persian fixes for abstract NPC name compounds for owner test. Not published.",
+ "args": {
+  "notes": "Fixed: NPC names with abstract emotion and body part compounds now read as natural Persian. Felpaw and angerclaw style calques replaced with meaningful family names. Draft for testing."
+ }
+}

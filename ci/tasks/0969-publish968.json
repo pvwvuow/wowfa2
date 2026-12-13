@@ -1,0 +1,35 @@
+{
+ "id": "0969-publish968",
+ "kind": "script",
+ "why": "owner said release: publish draft 1.2.2.968-beta",
+ "args": {
+  "module": "steps",
+  "args": {
+   "steps": [
+    {
+     "module": "cf_retry",
+     "args": {
+      "tag": "forever-v1.2.2.968-beta",
+      "retag": false,
+      "notes_replace": [
+       [
+        "Fixed: NPC names with abstract emotion and body part compounds now read as natural Persian. Felpaw and angerclaw style calques replaced with meaningful family names. Draft for testing.\n",
+        "Fixed\n- All NPC names re-reviewed for natural modern Persian, correct adjective order and meaningful family names\n- Report and log lines translated, including dialogues, alerts, names and tooltips\nStill English\n- Quest lines without a quest id and lines from other addons\n"
+       ]
+      ]
+     }
+    },
+    {
+     "module": "publish_release",
+     "args": {
+      "tag": "forever-v1.2.2.968-beta"
+     }
+    },
+    {
+     "module": "cf_log",
+     "args": {}
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "id": "0960-release960",
+ "kind": "release",
+ "why": "Draft with species head NPC order fix on top of 958 for owner test. Not published.",
+ "args": {
+  "notes": "Fixed: species head NPC names now use species first in Persian, for example angerclaw grizzly. Includes the corrected Persian NPC name order from 958. Draft for testing."
+ }
+}

@@ -1,0 +1,1 @@
+{"id": "0952-release952", "kind": "release", "why": "draft beta with NPC family-first name re-audit for owner in-game test", "args": {"notes": "Fixed\n- NPC names re-audited one by one, family or tribe name first and role after, descriptive adjective last, 2455 names\nStill English\n- Lines reported before that have no quest id or contain a player name"}}

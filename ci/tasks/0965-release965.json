@@ -1,0 +1,8 @@
+{
+ "id": "0965-release965",
+ "kind": "release",
+ "why": "Draft with Persian adjective order fixes for NPC names for owner test. Not published.",
+ "args": {
+  "notes": "Fixed: NPC name adjective order corrected to natural Persian. Material and body part epithets now read noun first then adjective, and bookish adjective forms modernized. Draft for testing."
+ }
+}

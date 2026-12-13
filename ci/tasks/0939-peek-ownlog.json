@@ -1,0 +1,1 @@
+{"id": "0939-peek-ownlog", "kind": "script", "why": "peek existing spellings before translating owner log names and quest lines", "args": {"module": "data_peek", "args": {"words": ["arbal", "krazore", "windsor", "prestor", "onyxia", "bolvar", "craftsman", "thorium", "songflower", "rallying", "earnest", "battlewing", "darkspear"], "limit": 8}}}

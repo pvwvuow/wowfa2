@@ -161,6 +161,17 @@ L.ALERTS = {
     { "You can't chat when you're dead!", "وقتی مرده~ای نمی~توانی چت کنی!" },
     { "You can't do that while in the barber shop", "وقتی در آرایشگاه هستی نمی~توانی این کار را بکنی" },
     { "Get Me Out of Here! failed.", "«من را از اینجا بیرون ببر!» ناموفق بود." },
+    -- 1.2.2 (14 Dec reports: alerts)
+    { "The door is locked.", "در قفل است." },
+    { "Copied URL to clipboard", "نشانی در حافظه کپی شد" },
+    { "You are no longer Away.", "دیگر دور از کیبورد نیستی." },
+    { "You are now Away: AFK", "حالا دور از کیبوردی: AFK" },
+    { "Your group has been disbanded.", "گروهت منحل شد." },
+    { "You don't meet the requirements for that quest.", "شرایط لازم برای آن مأموریت را نداری." },
+    { "Protect Kaya failed.", "محافظت از کایا ناموفق بود." },
+    { "15 Patients Saved! (Complete)", "۱۵ بیمار نجات یافتند! (کامل شد)" },
+    { "Protect Belnistrasz while he performs the ritual to shut down the idol (Complete)", "هنگام اجرای آیین خاموش کردن بت از بلنیستراز محافظت کن (کامل شد)" },
+    { "Wrath of the Blue Flight completed.", "«خشم پرواز آبی» کامل شد." },
     -- 1.2.2 (round 2, site reports 9-11 Dec: escort alerts)
     { "Escort Lynessa Duskblossom out of Ban'ethil (Complete)", "نگهبان لینسا شکوفه‌شفق را از بان‌اتیل بیرون ببر (انجام شد)" },
     { "Escort OOX-09/HL to the shoreline beyond Overlook Cliff (Complete)", "OOX-09/HL را تا ساحل آن‌سوی صخرهٔ اوورلوک همراهی کن (انجام شد)" },

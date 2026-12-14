@@ -1,0 +1,1 @@
+{"id":"0989-publish988","kind":"script","why":"Owner approved release of draft 1.2.2.988-beta","args":{"module":"steps","args":{"steps":[{"module":"publish_release","args":{"tag":"forever-v1.2.2.988-beta"}},{"module":"cf_log","args":{}}]}}}

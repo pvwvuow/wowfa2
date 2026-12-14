@@ -2,8 +2,10 @@
 "baby wants her dolly!":"بچه عروسکش رو می‌خواد!",
 "backstab the target, causing #% weapon damage plus # to the target. must be behind the target. requires a dagger in the main hand. awards # combo point":"از پشت به هدف ضربه می‌زنی و {0}% {{tm:weapon damage|آسیب سلاح}} به‌علاوهٔ {1} به او وارد می‌کنی. باید پشت هدف باشی. به {{tm:dagger|خنجر}} در دست اصلی نیاز دارد. {2} {{tm:combo point|امتیاز ترکیبی}} می‌دهد.",
 "backstab the target, causing #% weapon damage plus # to the target. must be behind the target. requires a dagger in the main hand. awards # combo points":"از پشت به هدف ضربه می‌زنی و {0}% {{tm:weapon damage|آسیب سلاح}} به‌علاوهٔ {1} به او وارد می‌کنی. باید پشت هدف باشی و در دست اصلی {{tm:dagger|خنجر}} داشته باشی. {2} {{tm:combo points|امتیاز ترکیبی}} می‌دهد.",
+"bah! fine. come ta me, den. dere's gonna be blood":"به! باشه. پس بیا جلو. خون به پا می‌شه.",
 "bane of havoc is limited to # target, and only one bane per warlock can be active on any one target":"{{sp:bane of havoc}} فقط می‌تواند روی {0} هدف باشد و هر احضارکننده فقط می‌تواند یک {{tm:Curse|نفرین}} را هم‌زمان روی هر هدف فعال نگه دارد.",
 "banishes the enemy target, preventing all action but making it invulnerable for up to # sec. only one target can be banished at a time. only works on demons and elementals":"هدف دشمن را {{sp:Banish|تبعید}} می‌کند و همهٔ کنش‌هایش را متوقف می‌سازد، اما تا {0} ثانیه آن را آسیب‌ناپذیر می‌کند. در هر لحظه فقط یک هدف را می‌توان {{sp:Banish|تبعید}} کرد. فقط روی {{tm:Demons|اهریمن‌ها}} و {{tm:Elementals|موجودات بنیادی}} اثر می‌کند.",
+"barely hit the target that time. hmmm,... maybe i need to adjust back to the right":"آن بار به‌زحمت به هدف خورد. همم... شاید باید دوباره به راست تنظیمش کنم.",
 "barkskin survive because we honor the mountain, and heed what it says. are you calm enough inside to listen?":"پوست‌درخت‌ها زنده ماندند، چون به کوه احترام می‌گذاریم و به حرفش گوش می‌دهیم. آن‌قدر درونت آرام هست که گوش بدهی؟",
 "base price: #":"قیمت پایه: {0}",
 "base price: # #":"قیمت پایه: {0} {1}",
@@ -18,6 +20,7 @@
 "be gone, infidel! may the power of the abyss smite you down!":"گم شو، کافر! باشد که قدرت ورطه تو را به خاک بیندازد!",
 "be on your guard!":"مراقب باش!",
 "be sure to catch all the amazing sights and wonders of the darkmoon faire when it comes to town!":"وقتی نمایشگاه دارک‌مون به شهر آمد، حتماً همهٔ دیدنی‌ها و شگفتی‌هایش را ببین!",
+"bear witness to the undeniable power of your warchief! be lifted by the rallying cry of your dragon slayers!":"شاهد قدرت انکارناپذیر جنگ‌سالارتان باشید! با فریاد گردهم‌آور اژدهاکشان‌تان برافراشته شوید!",
 "before the scourge came, i had a great business. i bought and sold everything. everything! and my prices were insane! just ask anyone. anyone who's not dead":"پیش از آمدن اسکورج، کسب‌وکار پررونقی داشتم. همه‌چیز می‌خریدم و می‌فروختم. همه‌چیز! قیمت‌هایم هم دیوانه‌وار بود! از هر کسی بپرس. هر کسی که نمرده.",
 "begins a ritual that creates a summoning portal. the summoning portal can be used by # party or raid members to summon a targeted party or raid member. the ritual portal requires the caster and # additional party or raid members to complete. in order to participate, all players must be out of combat and right-click the portal and not move until the ritual is complete":"آیینی را آغاز می‌کند که درگاه {{tm:summon|احضار}} می‌سازد. {0} عضو {{tm:party|گروه}} یا {{tm:raid|رید}} می‌توانند از درگاه برای {{tm:summon|احضار}} عضو انتخاب‌شدهٔ {{tm:party|گروه}} یا {{tm:raid|رید}} استفاده کنند. برای تکمیل آیین درگاه، به اجراکننده و {1} عضو دیگر {{tm:party|گروه}} یا {{tm:raid|رید}} نیاز است. برای شرکت، همهٔ بازیکنان باید {{tm:out of combat|بیرون از نبرد}} باشند، روی درگاه کلیک راست کنند و تا پایان آیین حرکت نکنند.",
 "begins a ritual that sacrifices a random participant to summon a doomguard. the doomguard must be immediately subjugated or it will attack the ritual participants. requires the caster and # additional party members to complete the ritual. in order to participate, all players must right-click the portal and not move until the ritual is complete":"آیینی را آغاز می‌کند که یکی از شرکت‌کنندگان را به‌طور تصادفی قربانی می‌کند تا {{npc:doomguard|نگهبان نابودی}} {{tm:summon|احضار}} شود. {{npc:doomguard|نگهبان نابودی}} باید فوراً رام شود وگرنه به شرکت‌کنندگان آیین حمله می‌کند. برای تکمیل آیین، به اجراکننده و {0} عضو دیگر {{tm:party|گروه}} نیاز است. برای شرکت در آیین، همهٔ بازیکنان باید روی درگاه کلیک راست کنند و تا پایان آیین حرکت نکنند.",
@@ -48,6 +51,7 @@
 "blood and booooones! chol'aruk hungers!":"خون و استخوووووان! چول‌آروک گرسنه است!",
 "blood and souls for hakkar! hahahah!":"خون و روح برای هکار! هاهاهاها!",
 "bol... bolvar... the medallion... use..":"بول... بولوار... مدالیون... استفاده کن...",
+"brain encaved... mortar... bas... hed... leaking... dyin... g..":"مغزم... خمپاره... کوفته... نشت می‌کنه... دارم می‌میرم...",
 "brains..":"مغزها...",
 "brambles crush their victim, killing them instantly":"خارها قربانی‌شان را له می‌کنند و فوراً می‌کشند.",
 "breathes putrid rot and decay, inflicting # nature damage to all players within # yds. increased nature damage taken by #%":"بوی گندیدگی و پوسیدگی را می‌دمد و به همهٔ {{tm:players|بازیکن‌ها}}ی در شعاع {1} یارد {0} {{tm:Nature damage|آسیب طبیعت}} وارد می‌کند.\n{{tm:Nature damage|آسیب طبیعت}} دریافتی {2}% افزایش می‌یابد.",
@@ -62,5 +66,6 @@
 "but isn't that what caused the initial problems with adept syleria's magical formulae?":"ولی مگر همین باعث مشکلات اولیهٔ فرمول‌های جادویی ادپت سیلریا نشد؟",
 "by the grace of elune, i am pleased to offer you the finest steed found anywhere in teldrassil, and perhaps the world - the nightsaber. for years, the sentinel army has relied on the value of these companions. take your time friend and examine each one to your satisfaction. i am sure you will not be disappointed":"به لطف الیون، خوشحالم که بهترین مرکب سراسر {{zn:Teldrassil|تلدراسیل}} و شاید جهان را به تو عرضه می‌کنم: شمشیردندان شبانه. سال‌هاست که ارتش نگهبانان به ارزش این همراهان تکیه کرده است. دوست من، با خیال راحت هرکدام را بررسی کن تا راضی شوی. مطمئنم ناامید نمی‌شوی.",
 "by the light! this cursed spy was a good one! i'm glad he's dead":"به نور سوگند! این جاسوس نفرین‌شده واقعاً کاربلد بود! خوشحالم که مرده است.",
+"by the light! this is not good. there's something you don't understand, $n":"به نور قسم! این خوب نیست. چیزی هست که نمی‌دانی، $n.",
 "by your command":"به فرمان تو."
 }

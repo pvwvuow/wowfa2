@@ -1,0 +1,19 @@
+{
+ "id": "1048-community-fix",
+ "kind": "edit",
+ "why": "Fix compute() in credits.py: changes() now yields (time, group) tuples, compute must unpack them and record credited events for the community ledger.",
+ "args": {
+  "ops": [
+   {
+    "file": "tools/wfa/credits.py",
+    "old": "        for t in ch[k]:\n            hit = next((r for r in rs if r[\"at\"] <= t), None)",
+    "new": "        for t, g in ch[k]:\n            hit = next((r for r in rs if r[\"at\"] <= t), None)"
+   },
+   {
+    "file": "tools/wfa/credits.py",
+    "old": "                row[\"n\"] += 1\n                row[\"d\"] = max(row[\"d\"], t[:10])\n                break\n    return sorted(agg.values(), key=lambda x: (x[\"at\"], x[\"r\"]))",
+    "new": "                row[\"n\"] += 1\n                row[\"d\"] = max(row[\"d\"], t[:10])\n                events.append((t, g))\n                break\n    return sorted(agg.values(), key=lambda x: (x[\"at\"], x[\"r\"])), events"
+   }
+  ]
+ }
+}

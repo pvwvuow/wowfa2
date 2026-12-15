@@ -1,0 +1,1 @@
+{"id": "1047-credits-community", "kind": "script", "why": "Rebuild report credits and append credited fixes to docs/community.json so the site report page total updates past 1062 with the 1042 fixes.", "args": {"module": "credits_build", "args": {}}}

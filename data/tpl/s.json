@@ -38,6 +38,7 @@
 "shred the target, causing #% damage plus # to the target. must be behind the target. awards # combo points":"هدف را می‌دری و {0}% {{tm:damage|آسیب}} به‌علاوهٔ {1} به او وارد می‌کنی. باید پشت هدف باشی. {2} {{tm:combo points|امتیاز ترکیبی}} می‌گیری.",
 "sic 'em, slug!":"بگیرشون، اسلاگ!",
 "silences the target, preventing them from casting spells for # sec and interrupting their spellcasts for # sec":"هدف را دچار {{tm:silence|سکوت}} می‌کند و او را به مدت {0} ثانیه از اجرای {{tm:spells|اسپل‌ها}} بازمی‌دارد و اجرای اسپل‌هایش را به مدت {1} ثانیه {{tm:interrupt|قطع}} می‌کند.",
+"silverwing is ours!":"سیلور وینگ مال ماست!",
 "simultaneously places up to # totems specified in the totem bar":"حداکثر {0} {{tm:the Totem|توتم}} مشخص‌شده در {{tm:Totem Bar|نوار توتم‌ها}} را هم‌زمان قرار می‌دهد.",
 "simultaneously places up to # totems specified in the totem bar. can call different totems than call of the elements":"حداکثر {0} {{tm:the Totem|توتم}} مشخص‌شده در {{tm:Totem Bar|نوار توتم‌ها}} را هم‌زمان قرار می‌دهد. می‌تواند توتم‌هایی متفاوت از {{sp:Call of the Elements}} فراخوان کند.",
 "simultaneously places up to # totems specified in the totem bar. can call different totems than call of the elements or call of the ancestors":"حداکثر {0} {{tm:the Totem|توتم}} مشخص‌شده در {{tm:Totem Bar|نوار توتم‌ها}} را هم‌زمان قرار می‌دهد. می‌تواند توتم‌هایی متفاوت از {{sp:Call of the Elements}} یا {{sp:Call of the Ancestors}} فراخوان کند.",

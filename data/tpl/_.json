@@ -469,6 +469,7 @@
 "(#) set: your shadow arrow has a chance to restore # to # health":"({0}) ست: تیر {{tm:Shadow|سایه}} شما شانس دارد {1} تا {2} {{tm:health|سلامتی}} بازیابی کند.",
 "(#) set: your spells have a #% chance to restore # to # health":"({0}) ست: {{tm:spell|اسپل‌هایت}} {1}% شانس دارند {2} تا {3} {{tm:health|سلامتی}} بازیابی کنند.",
 "(sniff, sniff) you smell that? don't you just love the smell of grease?":"(بو می‌کشد) بویش را حس می‌کنی؟ عاشق بوی گریس نیستی؟",
+"*bzzt* initiating combat test":"*بززت* تست نبرد را شروع می‌کنم.",
 "*clang!* the loud bang from the wrench against the drum rings across the valley":"*کلنگ!* صدای بلند برخورد آچار با طبل در سراسر دره می‌پیچد.",
 "...too quiet":"...خیلی ساکت است.",
 "<right click to toggle lock appearance>":"<راست‌کلیک برای قفل یا باز کردن ظاهر>",

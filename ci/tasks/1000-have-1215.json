@@ -1,0 +1,1 @@
+{"id":"1000-have-1215","kind":"script","why":"check main health and existing lines","args":{"module":"have","args":{"items":[["npc","Eastsea Musketeer"],["tpl","Your pet will attack any nearby enemies."]]}}}

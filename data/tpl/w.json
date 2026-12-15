@@ -120,6 +120,7 @@
 "when your rejuvenation or regrowth spell expires due to its duration, the target is instantly healed for an amount equal to #% of your spirit. if either spell expires due to being dispelled, the target is healed for #% of your spirit instead":"وقتی {{tm:spell|اسپل}} {{sp:Rejuvenation}} یا {{sp:Regrowth}} تو با تمام‌شدن مدتش پایان یابد، هدف فوراً به‌اندازهٔ {0}% از {{tm:Spirit|روح}} تو {{tm:heal|شفا}} می‌گیرد. اگر هر یک از این {{tm:spells|اسپل‌ها}} با دفع‌شدن از بین برود، هدف به‌جای آن به‌اندازهٔ {1}% از {{tm:Spirit|روح}} تو {{tm:heal|شفا}} می‌گیرد.",
 "when your traps are triggered, all affected targets are entrapped, preventing them from moving for # sec":"وقتی تله‌های تو فعال می‌شوند، همهٔ اهداف تحت‌تأثیر {{tm:Entrapped|گرفتار}} می‌شوند و به مدت {0} ثانیه نمی‌توانند حرکت کنند.",
 "where are you going? well if you're looking to get there quickly, then look no further!":"کجا می‌روی؟ خب اگر می‌خواهی زود برسی، دیگر دنبال کس دیگری نگرد!",
+"where can i send you today hunter?":"امروز کجا می‌توانم بفرستمت شکارچی؟",
 "where can i send you today shaman?":"امروز کجا بفرستمت، شمن؟",
 "where can i send you today warrior?":"امروز کجا بفرستمت، جنگجو؟",
 "where in the outlands are those shipments? for days they keep me waiting!":"آن محموله‌ها در سرزمین‌های بیرونی کجایند؟ روزهاست منتظرم گذاشته‌اند!",

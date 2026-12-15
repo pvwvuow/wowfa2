@@ -24,6 +24,11 @@ import urllib.request
 from .core import ROOT, name_key, num_key
 
 PATH = os.path.join(ROOT, "docs", "credits.json")
+COMMUNITY = os.path.join(ROOT, "docs", "community.json")
+# data file -> community ledger group (site report page bars)
+GROUP_OF = (("data/names/npc/", "npc"), ("data/names/spell/", "spell"),
+            ("data/names/tree/", "spell"), ("data/quests/", "quest"),
+            ("data/ui/", "ui"), ("data/tpl/", "dlg"))
 START = "2026-11-25T00:00:00Z"
 TOPIC = "wowfarsi-rep-q7m3x9k2v8"
 BIG_COMMIT = 2500          # a commit that touches more rows is a rewrite (re-sort, migration), not a fix
@@ -133,13 +138,13 @@ def _inbox(rep):
 
 
 def changes(rep, ref="HEAD"):
-    """{data key: [commit times, oldest first]} for every row added or changed since START"""
+    """{data key: [(commit time, community group), oldest first]} for rows changed since START"""
     p = subprocess.run(["git", "log", "--reverse", "--since=" + START, "--format=@@C %H %cI", "-p",
                         "--unified=0", "--no-color", "--no-renames", ref, "--", "data"],
                        cwd=ROOT, text=True, capture_output=True, check=True)
     dec = json.JSONDecoder()
     out, t, skipped = {}, None, 0
-    plus, minus = {}, {}
+    plus, minus, group = {}, {}, "other"
 
     def row(line):
         """'"key":value,' -> (key, value); the comma moves when a neighbour is added, so only
@@ -154,22 +159,29 @@ def changes(rep, ref="HEAD"):
 
     def flush():
         nonlocal skipped
-        cur = [k for k, v in plus.items() if k not in minus or minus[k] != v]
+        cur = [(k, g) for k, (v, g) in plus.items() if k not in minus or minus[k] != v]
         if t and cur:
             if len(cur) > BIG_COMMIT:
                 skipped += 1
             else:
-                for k in cur:
-                    out.setdefault(k, []).append(t)
+                for k, g in cur:
+                    out.setdefault(k, []).append((t, g))
     for line in p.stdout.splitlines():
         if line.startswith("@@C "):
             flush()
             plus, minus, t = {}, {}, _utc(line.split()[2])
             continue
+        if line.startswith("diff --git "):
+            path = line.split(" b/", 1)[-1].strip()
+            group = next((g for pre, g in GROUP_OF if path.startswith(pre)), "other")
+            continue
         if line.startswith('+"') or line.startswith('-"'):
             k, v = row(line[1:])
             if k is not None:
-                (plus if line[0] == "+" else minus)[k] = v
+                if line[0] == "+":
+                    plus[k] = (v, group)
+                else:
+                    minus[k] = v
     flush()
     rep.add("- data rows changed since %s: %d (%d big rewrite commits left out)" % (START[:10], len(out), skipped))
     return out
@@ -182,7 +194,7 @@ def compute(reports, ch):
             by_key.setdefault(k, []).append(r)
     for lst in by_key.values():
         lst.sort(key=lambda r: (r["at"], r["r"]))
-    agg = {}
+    agg, events = {}, []
     for k in sorted(ch):
         rs = by_key.get(k)
         if not rs:
@@ -201,6 +213,35 @@ def compute(reports, ch):
     return sorted(agg.values(), key=lambda x: (x["at"], x["r"]))
 
 
+def community(rep, events):
+    """Append credited fixes newer than the ledger watermark to docs/community.json (the site
+    report page "what your reports did" bars), one row per day. Rows written by hand before the
+    watermark stay as they are; from the watermark on this is automatic on every release, so the
+    site total can never go stale again. Returns True when the file changed."""
+    try:
+        doc = json.load(open(COMMUNITY, encoding="utf-8"))
+    except Exception:  # noqa: BLE001 - start a fresh ledger rather than fail the release
+        doc = {"v": 1, "since": events[0][0][:10] if events else "", "rows": []}
+    rows = doc.setdefault("rows", [])
+    mark = doc.get("auto_through") or ((max(r["d"] for r in rows) + "T23:59:59Z") if rows else "")
+    fresh = [(t, g) for t, g in events if t > mark]
+    if not fresh:
+        rep.add("- docs/community.json unchanged (auto through %s)" % (mark or "never"))
+        return False
+    by_day = {}
+    for t, g in fresh:
+        by_day.setdefault(t[:10], {})
+        by_day[t[:10]][g] = by_day[t[:10]].get(g, 0) + 1
+    for d in sorted(by_day):
+        rows.append({"d": d, "src": "report (auto)", "c": by_day[d]})
+    doc["auto_through"] = max(t for t, _ in fresh)
+    with open(COMMUNITY, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+    rep.ok("docs/community.json +%d credited fixes in %d day row(s), total %d" % (
+        len(fresh), len(by_day), sum(sum(r["c"].values()) for r in rows)))
+    return True
+
+
 def build(rep, ref="HEAD"):
     """rebuild docs/credits.json; returns the changed paths. Never fails the task: on a problem it
     says so and keeps the old file."""
@@ -212,7 +253,7 @@ def build(rep, ref="HEAD"):
         return []
     for rid, r in _inbox(rep).items():
         reports.setdefault(rid, r)
-    rows = compute(reports, changes(rep, ref))
+    rows, events = compute(reports, changes(rep, ref))
     doc = {"v": 2, "about": ABOUT, "rows": rows}
     text = json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
     old = open(PATH, encoding="utf-8").read() if os.path.exists(PATH) else ""
@@ -222,11 +263,15 @@ def build(rep, ref="HEAD"):
         len(rows), len(acc), sum(x["n"] for x in acc), len(anon), sum(x["n"] for x in anon)))
     rep.table([(x["r"], "anonymous" if x.get("a") else "account", x["at"], x["n"], x["d"]) for x in rows[-40:]],
               ["report", "who", "arrived", "rows", "last fix"])
+    changed = []
     if text == old:
         rep.add("- docs/credits.json unchanged")
-        return []
-    os.makedirs(os.path.dirname(PATH), exist_ok=True)
-    with open(PATH, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text)
-    rep.ok("docs/credits.json rebuilt")
-    return ["docs/credits.json"]
+    else:
+        os.makedirs(os.path.dirname(PATH), exist_ok=True)
+        with open(PATH, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        rep.ok("docs/credits.json rebuilt")
+        changed.append("docs/credits.json")
+    if community(rep, events):
+        changed.append("docs/community.json")
+    return changed

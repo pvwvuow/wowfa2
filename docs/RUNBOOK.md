@@ -59,7 +59,8 @@ Read-only jobs (module names for kind `script`; they write nothing):
 - `data_peek` args `{"words": ["lower case"], "limit": 8}`: rows of the name/template tables containing a word.
 - `src_grep` args `{"grep": ["text"], "ctx": 2, "limit": 60}`: grep the addon Lua. Use it to find where a line lives.
 - `inbox_read`, `harvest_read`, `name_dump`, `tpl_find`, `quest_peek`: see the docstring at the top of each file.
-Writing jobs: `add_names` (section 4), `credits_build` (rebuilds `docs/credits.json`, also done by every release).
+Writing jobs: `add_names` (section 4), `credits_build` (rebuilds `docs/credits.json` and appends
+  to `docs/community.json`, also done by every release).
 
 ## 4. How to translate and where a line lives
 First decide where the English line lives, then choose the task:
@@ -75,9 +76,10 @@ First decide where the English line lives, then choose the task:
   lives in Lua, not data. Alerts: `addon/WoWFA/Locale_Alerts.lua` (`{ "English", "Persian" }` rows) via
   task `edit` with exact `old`/`new`/`count`. System messages: grep with `src_grep` first
   (`Locale_*.lua`, `Modules/*.lua`). A wrong `count` fails the task and nothing is written.
-- **Credit for the reporter**: pass `args.ledger {"npc": 4, "buff": 3, ...}` (groups: npc quest buff
-  spell ui sys dlg other) plus `date` and `src` when a fix came from a player's report. The report
-  credits (`docs/credits.json`) are separate and automatic: never edit them by hand.
+- **Credit for the reporter**: automatic. Every release (and `credits_build`) rebuilds
+  `docs/credits.json` (leaderboard) and appends the credited fixes to `docs/community.json`
+  (the site report page total and bars), categorized by data file. Never edit either by hand
+  and do not pass `args.ledger` any more: a hand row would double-count.
 
 Persian rules (the owner is strict; he reads every draft in game):
 - Natural idiom, not word-for-word. Meaning first. "time is money" is "وقت طلاست", not a calque.

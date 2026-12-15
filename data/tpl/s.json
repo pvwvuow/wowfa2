@@ -2,6 +2,7 @@
 "same numbers, reworded":"اعداد یکسان‌اند، اما عبارت‌بندی تغییر کرده است.",
 "scares a beast, causing it to run in fear for up to # sec. damage caused may interrupt the effect. only one beast can be feared at a time":"جانوری را می‌ترساند و وادارش می‌کند تا حداکثر {0} ثانیه با {{tm:fear|ترس}} فرار کند. آسیب‌زدن ممکن است اثر را {{tm:interrupt|قطع}} کند. در هر زمان فقط می‌توان یک {{npc:beast}} را ترساند.",
 "scorch the enemy for # to # fire damage":"دشمن را می‌سوزاند و {0} تا {1} {{tm:Fire damage|آسیب آتش}} وارد می‌کند.",
+"season's savings to you and yours!":"صرفه‌جویی فصل نصیب تو و عزیزانت!",
 "see if anything speaks to you. they say the wand chooses the mage!":"ببین چیزی دلت را می‌برد؟ می‌گویند چوبدستی جادوگرش را انتخاب می‌کند!",
 "seek out shandrina in silverwind refuge. she can sell you the \"expert cookbook\"":"شندرینا را در پناهگاه سیلورویند پیدا کن. می‌تواند «کتاب آشپزی حرفه‌ای» را به تو بفروشد.",
 "seems like a hundred times a day i walk all the way to the well to get more water. no respect for their elders i tell ya":"انگار روزی صد بار تا چاه می‌روم آب بیاورم. به بزرگ‌ترهایشان احترام نمی‌گذارند، به تو می‌گویم.",

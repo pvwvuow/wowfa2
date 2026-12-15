@@ -199,7 +199,7 @@ def compute(reports, ch):
         rs = by_key.get(k)
         if not rs:
             continue
-        for t in ch[k]:
+        for t, g in ch[k]:
             hit = next((r for r in rs if r["at"] <= t), None)
             if hit:
                 row = agg.get(hit["r"])
@@ -209,8 +209,9 @@ def compute(reports, ch):
                         row["a"] = 1
                 row["n"] += 1
                 row["d"] = max(row["d"], t[:10])
+                events.append((t, g))
                 break
-    return sorted(agg.values(), key=lambda x: (x["at"], x["r"]))
+    return sorted(agg.values(), key=lambda x: (x["at"], x["r"])), events
 
 
 def community(rep, events):

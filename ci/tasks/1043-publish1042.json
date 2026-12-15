@@ -1,0 +1,1 @@
+{"id":"1043-publish1042","kind":"script","why":"owner said release 1.2.2.1042-beta","args":{"module":"steps","args":{"steps":[{"module":"publish_release","args":{"tag":"forever-v1.2.2.1042-beta"}},{"module":"cf_log","args":{}}]}}}

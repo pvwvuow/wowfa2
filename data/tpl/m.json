@@ -4,6 +4,7 @@
 "maims the enemy, causing # damage and slowing the enemy's movement by #% for # sec":"دشمن را علیل می‌کند، {0} {{tm:damage|آسیب}} وارد می‌کند و به مدت {2} ثانیه {1}% {{tm:slow|کندی}} حرکت ایجاد می‌کند.",
 "main hand attacks deal an additional # to # fire damage":"حمله‌های دست اصلی {0} تا {1} آسیب آتش اضافه وارد می‌کنند.",
 "main hand attacks have a #% chance to grant # extra attack with # increased attack power":"حمله‌های دست اصلی {0}% شانس دارند {1} حملهٔ اضافی با {2} واحد {{tm:Attack Power|قدرت حمله}} بیشتر بدهند.",
+"majesty, run while you still can. she is not what you think her to be..":"اعلی‌حضرت، تا هنوز می‌توانی فرار کن. او آن کسی نیست که فکر می‌کنی هست...",
 "make way!":"راه باز کنید!",
 "mana and health regeneration rate increased by #%":"سرعت بازیابی مانا و سلامتی {0}% بیشتر شده است.",
 "mana regeneration increased by #%. haste increased by #%":"{{tm:mana regeneration|بازیابی مانا}} {0}% و هیست {1}% افزایش می‌یابد.",

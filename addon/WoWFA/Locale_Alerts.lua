@@ -220,6 +220,7 @@ L.ALERTS = {
     { "No equipment slot is available for that item.", "هیچ جای خالی تجهیزات برای این آیتم نیست." },
     { "Can't do that while incapacitated", "وقتی از کار افتاده‌ای نمی‌توانی این کار را بکنی" },
     { "Can't attack while incapacitated.", "وقتی از کار افتاده‌ای نمی‌توانی حمله کنی." },
+    { "Can't use while incapacitated.", "وقتی از کار افتاده‌ای نمی‌توانی از این استفاده کنی." },
     { "Can't do that while banished", "وقتی تبعید شده‌ای نمی‌توانی این کار را بکنی" },
     { "Can't attack while polymorphed.", "وقتی مسخ شده‌ای نمی‌توانی حمله کنی." },
     { "You can't do that while rooted.", "وقتی درجا میخکوب شده‌ای نمی‌توانی این کار را بکنی." },

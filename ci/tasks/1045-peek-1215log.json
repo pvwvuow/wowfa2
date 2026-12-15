@@ -1,0 +1,1 @@
+{"id": "1045-peek-1215log", "kind": "script", "why": "peek existing spellings before translating pasted log lines", "args": {"module": "data_peek", "args": {"words": ["onyxia", "windsor", "bolvar", "enchanting", "incapacitated", "stormwind", "kitten", "essence", "prestor", "timmy"], "limit": 8}}}

@@ -1,0 +1,1 @@
+{"id":"0992-peek-1215","kind":"script","why":"peek existing terms before translating 15 Dec report gaps","args":{"module":"data_peek","args":{"words":["twilight","sentry","cinderscale","coyote","brute","musketeer","discount","aggressive","leatherworking","oratory","runeweaver","farholde","crossroads","barrens","earth mother","warchief"],"limit":8}}}

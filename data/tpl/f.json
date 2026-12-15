@@ -65,6 +65,7 @@
 "forces the target to speak in demonic, increasing the casting time of all spells by #%. only one curse per warlock can be active on any one target. lasts # sec":"هدف را وادار می‌کند به زبان اهریمنی حرف بزند و زمان اجرای همهٔ {{tm:spell|اسپل‌هایش}} را {0}% افزایش می‌دهد. هر {{cls:Warlock}} فقط می‌تواند یک {{tm:Curse|نفرین}} را هم‌زمان روی هر هدف فعال نگه دارد. به مدت {1} ثانیه ادامه دارد.",
 "forgive me, lordaeron..":"مرا ببخش، لردائرون...",
 "free drinks at the blue recluse!":"نوشیدنی مجانی در بلو رکلوس!",
+"freedom! let's put some distance between us and them. stay close":"آزادی! بیا از آن‌ها فاصله بگیریم. نزدیک بمان.",
 "fresh bread for sale!":"نان تازه، بفرمایید!",
 "fresh bread, baked this very morning":"نان تازه، همین امروز صبح پخته شده است.",
 "fresh cherry pie for sale, looks so good it will bring a tear to your eye":"پای آلبالوی تازه برای فروش، اون‌قدر خوش‌ظاهره که اشک به چشمت می‌آره.",

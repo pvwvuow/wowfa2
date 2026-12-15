@@ -104,6 +104,7 @@
 "allows a cook to make delicious recipes up to a maximum potential skill of #":"به آشپز اجازه می‌دهد غذاهای خوشمزه بپزد، تا حداکثر مهارتِ بالقوهٔ {0}.",
 "allows a cook to make mouth watering recipes up to a maximum potential skill of #":"به آشپز اجازه می‌دهد دستور‌های خوش‌مزه را تا حداکثر مهارت بالقوهٔ {0} بپزد.",
 "allows a leatherworker to make high quality leather armors, up to a maximum potential skill of #":"به چرمکار اجازه می‌دهد زره‌های چرمی باکیفیت بالا بسازد، تا حداکثر مهارت بالقوهٔ {0}.",
+"allows a leatherworker to make leather armor, up to a maximum potential skill of #. requires leather scraps and hides gathered with the skinning skill":"به چرمدوز اجازه می‌دهد زره چرمی بسازد، تا مهارت بالقوه حداکثر {0}. به تکه‌های چرم و پوست‌هایی که با مهارت پوست‌کنی جمع می‌شوند نیاز دارد.",
 "allows a physician to make and use bandages up to a potential skill of #. the cloth used to make those bandages are found on humanoids in the world":"به پزشک اجازه می‌دهد باند را تا مهارت بالقوهٔ {0} بسازد و استفاده کند. پارچهٔ لازم برای این باند‌ها از انسان‌نماهای جهان به دست می‌آید.",
 "allows a tailor to make fashionable cloth shirts and armors up to a maximum potential skill of #":"به خیاط اجازه می‌دهد پیراهن‌ها و زره‌های پارچه‌ای شیک بسازد، تا سقف مهارت {0}.",
 "allows a tailor to make shirts and armors that are the height of style up to a maximum potential skill of #":"به خیاط اجازه می‌دهد پیراهن‌ها و زره‌هایی در اوج مد بسازد، تا سقف مهارت {0}.",

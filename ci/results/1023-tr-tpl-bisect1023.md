@@ -1,0 +1,15 @@
+## task 1023-tr-tpl-bisect1023 (script)
+
+**GREEN**
+
+
+### Names
+
+
+### Templates
+
+- ok: tpl: raaaaaaaaaaaaaaaaaaaaaaaaaaaaaar!!! me smash dunston willis! -> رررررررررررررررررررررررررررررررر!!! من دانستون ویلیس را له می‌کنم!
+- ok: tpl: thank you, friend. i owe you my life -> ممنون رفیق. جانم را به تو مدیونم.
+- ok: tpl: uhf! thought i was a goner for sure -> اوف! فکر کردم حتما کارم تمام است.
+- ok: tpl: day #, with the toppling of sunnyglade to the orcish horde, i had my doubts we would ever see it reclaimed as our own. however, something seems to be driving them off. something even the foul orcs fear -> روز ۱۲، با سقوط سانی‌گلید به دست هورد اورک‌ها، شک داشتم هرگز پس گرفتنش را ببینیم. با این حال چیزی دارد آن‌ها را می‌راند. چیزی که حتی اورک‌های پلید هم از آن می‌ترسند.
+- ok: 4 entries added

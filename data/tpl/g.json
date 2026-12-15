@@ -91,6 +91,7 @@
 "glad to be out of that wretched trench. not much nicer up here though!":"خوشحالم که از آن سنگر نکبت‌بار بیرون آمدم. هرچند این بالا هم چندان بهتر نیست!",
 "glide downward through the air for # sec while controlling your direction of travel":"به مدت {0} ثانیه در هوا رو به پایین سُر می‌خوری و جهت حرکتت را خودت کنترل می‌کنی.",
 "go on and have a seat near the fire and we can get started":"برو کنار آتش بنشین تا شروع کنیم.",
+"go report that the outpost is taken. we will remain here":"برو گزارش بده که پایگاه گرفته شده. ما اینجا می‌مانیم.",
 "goaz not detected. warning. warning":"گواز شناسایی نشد. هشدار. هشدار.",
 "good day, druid":"روز بخیر، $C.",
 "good job you two. now go have a seat":"آفرین شما دو تا. حالا بروید بنشینید.",
@@ -110,6 +111,7 @@
 "greatly increased chance to detect traps":"شانس {{sp:detect traps}} را به‌شدت افزایش می‌دهد.",
 "greeting mage - welcome to the front lines in our conquest of ashenvale! if you are looking for something to do, then you've come to the right place. i'm always looking for able-bodied individuals to help bring glory to the horde!":"درود، جادوگر. به خط مقدم فتح {{zn:Ashenvale}} خوش آمدی! اگر دنبال کاری هستی، جای درستی آمده‌ای. همیشه دنبال آدم‌های توانایی هستم که به افتخار هورد کمک کنند!",
 "greetings":"درود.",
+"greetings druid -- if you're looking for leather goods and leatherworking supplies, you've come to the right semi-retired paladin":"درود دروید، اگر دنبال کالای چرمی و لوازم چرمدوزی هستی، پیش پالادین نیمه‌بازنشسته درستی آمده‌ای.",
 "greetings hunter -- if you're looking for leather goods and leatherworking supplies, you've come to the right semi-retired paladin":"سلام {{cls:Hunter|شکارچی}}، اگه دنبال کالای چرمی و لوازم چرم‌دوزی هستی، درست اومدی پیش این {{cls:Paladin|پالادین}} نیمه‌بازنشسته!",
 "greetings young one, and welcome to thunder bluff. you'll find safe refuge from the burdens of the world here. all denizens of the horde are welcome here. the spirits of the present and past come alive here in this sacred place, my friend. honor them, and in doing so honor yourself":"درود، جوان، و به {{zn:Thunder Bluff}} خوش آمدی. این‌جا پناهی امن از بارهای دنیا پیدا می‌کنی. همهٔ ساکنان هورد این‌جا خوش‌آمدند. روح‌های حال و گذشته در این مکان مقدس زنده می‌شوند، دوست من. به آن‌ها احترام بگذار و با این کار به خودت احترام گذاشته‌ای.",
 "greetings, $n, and welcome to camp narache. news of your arrival spread quickly among the tribe":"درود، $N، و به {{zn:Camp Narache}} خوش آمدی. خبر رسیدنت سریع میان قبیله پیچید.",
@@ -118,6 +120,7 @@
 "greetings, and welcome. i am not very good at smiling, but trust me; i am happy to serve you":"درود و خوش آمدی. در لبخند زدن خیلی خوب نیستم، ولی باور کن؛ از خدمت به تو خوشحالم.",
 "greetings, druid! i have but one goal: the cataloging and recording of all knowledge related to the history of duskwood and darkshire. perhaps you could help me in my endeavor?":"درود، $C! فقط یک هدف دارم: فهرست کردن و ثبت همهٔ دانش مربوط به تاریخ {{zn:Duskwood}} و {{zn:Darkshire}}. شاید بتوانی در این کار کمکم کنی؟",
 "greetings, druid! welcome to the cathedral of light!":"درود، $C! به کلیسای نور خوش آمدی!",
+"greetings, druid. as advisor to demar, i would be happy to answer any questions you have about farholde keep":"درود، دروید. به عنوان مشاور دمار، خوشحال می‌شوم به هر سوالی درباره دژ فارهولد داری پاسخ بدهم.",
 "greetings, druid. i can show you how to weave magic about yourself to change the appearance of your equipment, if you so desire. do you wish to utilize my services?":"درود، دروید. اگر بخواهی، می‌توانم یادت بدهم چطور جادو را دور خودت ببافی تا ظاهر تجهیزاتت عوض شود. می‌خواهی از خدماتم استفاده کنی؟",
 "greetings, druid. i can show youhow to weave magic about yourself to change the appearance of your equipment, if you so desire. do you wish to utilize my services?":"سلام، $C. اگر بخواهی می‌توانم به تو نشان دهم چطور جادو را دور خودت ببافی تا ظاهر تجهیزاتت را تغییر دهی. آیا می‌خواهی از خدمات من استفاده کنی؟",
 "greetings, druid. i'm in a bit of a pinch right now, running very low on hides":"درود، $C. الان کمی گرفتارم، پوست‌هایم دارد تمام می‌شود.",
@@ -137,6 +140,8 @@
 "greetings, traveler. the road to mount hyjal is long and dangerous. you may rest in the shelter of this cave, if you wish. i am a friend to all who come in peace":"درود، رهگذر. راه کوه هایجال دراز و پرخطر است. اگر بخواهی، می‌توانی در پناه این غار استراحت کنی. من دوست همهٔ کسانی هستم که با صلح می‌آیند.",
 "greetings, young hunter":"سلام، $C جوان.",
 "greetings. our bats are well trained and fed. you'll not find faster":"درود. خفاش‌های ما خوب آموزش دیده و سیر‌اند. سریع‌تر از این پیدا نمی‌کنی.",
+"grish- your request for some time off has been accepted. i am sending a reserve tauren warrior to watch your post while you take time off to spend with your family. report back in one week! -maggran earthbinder":"گریش، درخواست مرخصی‌ات پذیرفته شد. یک جنگجوی تائورن ذخیره می‌فرستم تا وقتی با خانواده‌ات هستی مراقب پستت باشد. یک هفته دیگر گزارش بده! -ماگران ارث‌بایندر",
 "group browser":"جست‌وجوی گروه",
-"grrrr... fresh meat!":"گررر... گوشت تازه!"
+"grrrr... fresh meat!":"گررر... گوشت تازه!",
+"guess that means i'm in charge now":"پس یعنی حالا من مسئولم."
 }

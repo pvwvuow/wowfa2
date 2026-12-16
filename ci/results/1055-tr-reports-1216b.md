@@ -1,0 +1,106 @@
+## task 1055-tr-reports-1216b (script)
+
+**GREEN**
+
+
+### Names
+
+- ok: npc: woodwyrd -> وودویرد
+- ok: npc: rowdy rose -> رز پرسر و صدا
+- ok: npc: shen'dralas protector -> محافظ شن‌درالاس
+- ok: npc: blightbark -> پوست آفت‌زده
+- ok: npc: blind screecher -> جیغ‌زن کور
+- ok: npc: terrible tulip -> لاله وحشتناک
+- ok: npc: malevolent marigold -> همیشه‌بهار بدخواه
+- ok: npc: mithera -> میترا
+- ok: npc: shen'dralar citizen -> شهروند شن‌درالار
+- ok: npc: ulyciana -> اولیسیانا
+- ok: npc: aerie gryphon hatchling -> جوجه گریفون آشیانه
+- ok: npc: kog'thug the brave -> کاگ‌تاگ شجاع
+- ok: npc: magister kirandis -> مجستر کیراندیس
+- ok: npc: moonkin avatar -> تجسم مونکین
+- ok: npc: outcast scout -> دیده‌بان طردشده
+- ok: npc: shard guard -> نگهبان خرده
+- ok: npc: thaddeus brillyard -> تادئوس بریلیارد
+- ok: spell: noxious catalyst -> کاتالیزور سمی
+- ok: spell: duty of the warden -> وظیفه نگهبان
+- ok: spell: warden of life -> نگهبان زندگی
+- ok: spell: echoing roar -> غرش پژواکی
+- ok: spell: conqueror of corpsefeeder -> فاتح جسدخوار
+- ok: zone: elk's horn inn -> مهمانخانه شاخ گوزن
+
+### Templates
+
+- ok: tpl: nature resistance reduced by # -> مقاومت طبیعت {0} تا کم شده.
+- ok: tpl: receives increased healing from the caster's holy light by up to #, flash of light by up to #, and holy shock by up to # -> درمان دریافتی از نور مقدس کستر تا {0}، از درخشش نور تا {1} و از شوک مقدس تا {2} بیشتر می‌شود.
+- ok: tpl: heals # damage every # sec -> هر {1} ثانیه {0} تا آسیب را درمان می‌کند.
+- ok: tpl: cast out what rots away the body, and that which corrupts the spirit -> آنچه بدن را می‌پوساند و آنچه روح را فاسد می‌کند، بیرون بران.
+- ok: tpl: you have cast out what rots away the body -> آنچه بدن را می‌پوساند، بیرون راندی.
+- ok: tpl: the calm comes before the storm -> آرامش پیش از طوفان می‌آید.
+- ok: tpl: greetings, druid. what may this humble servant of the feathermoon stronghold do for you today? -> درود، دروید. این خدمتگزار فروتن دژ فیدرمون امروز چه کاری برایت می‌تواند بکند؟
+- ok: tpl: what do you want? i'd be a whole lot happier up in the skies than grounded and yapping with a skyborne right now. guess we can't all get what we want -> چه می‌خواهی؟ خیلی خوشحال‌تر بودم اگر الان توی آسمان بودم تا اینکه روی زمین با یک آسمانی وراجی کنم. انگار همه به خواسته‌شان نمی‌رسند.
+- ok: tpl: at last, i am free of the corruption that once bound me to this place.. -> سرانجام از فسادی که زمانی مرا به این مکان بسته بود، آزاد شدم...
+- ok: tpl: hello, $n. i train and care for young hippogryphs here; feel free to have a look around -> سلام، $n. من اینجا هیپوگریف‌های جوان را آموزش می‌دهم و از آن‌ها مراقبت می‌کنم؛ راحت باش و نگاهی بینداز.
+- ok: tpl: my blades don't glisten, glitter, or gleam, and they'll sing no epic songs about my creations when i'm gone. one thing you can be sure of though is that my weapons will cut down all the knights in stormwind before losing their honed edge -> تیغه‌هایم برق نمی‌زنند و وقتی نباشم کسی برای ساخته‌هایم آواز حماسی نمی‌خواند. اما یک چیز قطعی است: سلاح‌هایم پیش از آنکه تیزی‌شان را از دست بدهند، همه شوالیه‌های استورم‌ویند را از پا درمی‌آورند.
+- ok: tpl: the name's bilgewhizzle, and i am the chief engineer of the gadgetzan water company. what can i assist you with? -> اسمم بیلج‌ویزل است و مهندس ارشد شرکت آب گجتزان هستم. چه کمکی از دستم برمی‌آید؟
+- ok: tpl: %s begins to wander off -> $N شروع می‌کند به دور شدن.
+- ok: tpl: i greet you, skyborne -> به تو درود می‌فرستم، آسمانی.
+- ok: tpl: i swear... if quint tries to plant one more fishing grub on me, i'm going to hack down his tree with my not-so-rusty sword -> قسم می‌خورم... اگر کوینت یک بار دیگر کرم ماهیگیری روی من بگذارد، با شمشیر نه‌چندان زنگ‌زده‌ام درختش را قطع می‌کنم.
+- ok: tpl: a visitor to shen'dralas? to what do we owe the pleasure? -> مهمانی برای شن‌درالاس؟ این افتخار را مدیون چه هستیم؟
+- ok: tpl: in order to serve the dark lady and varimathras we need to advance the front on the human infestation -> برای خدمت به بانوی تاریکی و وریمتراس باید جبهه را علیه هجوم انسان‌ها جلو ببریم.
+- ok: tpl: speak quietly and with great care, the wrong word in these parts could get your throat cut. now, what is it you need from me? -> آهسته و با احتیاط زیاد حرف بزن؛ یک کلمه اشتباه در این حوالی می‌تواند گلویت را به تیغ بدهد. حالا از من چه می‌خواهی؟
+- ok: tpl: thank you for what you have done, $n. keep the scepter safe; may it aid you in your toil against the evils that have invaded this place.. -> برای کاری که کردی ممنونم، $n. از عصا خوب نگهداری کن؛ باشد که در نبردت با پلیدی‌هایی که به این مکان هجوم آورده‌اند یاری‌ات کند...
+- ok: tpl: the elements speak to us, paladin. they share knowledge that we must learn, and they share secrets that must be kept -> عناصر با ما سخن می‌گویند، پالادین. دانشی را با ما در میان می‌گذارند که باید بیاموزیم و رازهایی را که باید نگه داریم.
+- ok: tpl: this place... it's cursed. i barely managed to escape, and i cannot bear to go down through the tunnels again. my brother, and sisters though... they were not as fortunate. trapped inside, they are feverish with the corrupted haze that flows from the evil garden growing there. please, you must help -> این مکان... نفرین شده است. به سختی توانستم فرار کنم و نمی‌توانم دوباره به تونل‌ها برگردم. اما برادر و خواهرهایم... آن‌ها به اندازه من خوش‌شانس نبودند. داخل گرفتار شده‌اند و از مه فاسدی که از باغ پلید آنجا می‌آید تب کرده‌اند. خواهش می‌کنم، باید کمک کنی.
+- ok: tpl: well hello again, $n! i don't know how much longer i'm going to keep on trying to set up a shop out in the middle of nowhere. still, since you've helped me out in the past, i'll show you some stuff you may find interesting! -> باز هم سلام، $n! نمی‌دانم تا کی می‌خواهم وسط ناکجا مغازه بزنم. با این حال، چون قبلاً کمکم کردی، چند چیز نشانت می‌دهم که شاید برایت جالب باشد!
+- ok: tpl: you need to be exalted with the night elves of darnassus before i will teach you a riding skill, druid -> باید نزد الف‌های شب دارناسوس به مقام والا برسی تا مهارت سوارکاری یادت بدهم، دروید.
+- ok: tpl: %s begins to channel his energy, focusing on the stone -> $N شروع می‌کند به هدایت انرژی‌اش و روی سنگ تمرکز می‌کند.
+- ok: tpl: my scepter will once again become whole! -> عصای من دوباره کامل می‌شود!
+- ok: tpl: oh, i wandered off again. i'm sorry -> اوه، باز هم دور شدم. ببخشید.
+- ok: tpl: read this tome i have placed before you, and speak the words aloud -> این کتاب را که پیش رویت گذاشته‌ام بخوان و کلمات را با صدای بلند بگو.
+- ok: tpl: together, the two parts shall become one, once again -> دو بخش با هم، بار دیگر یکی می‌شوند.
+- ok: tpl: for our people to survive, we must study the ways of nature and learn its secrets -> برای بقای مردم ما، باید راه‌های طبیعت را مطالعه کنیم و رازهایش را بیاموزیم.
+- ok: tpl: greeting paladin - welcome to the front lines in our conquest of ashenvale! if you are looking for something to do, then you've come to the right place. i'm always looking for able-bodied individuals to help bring glory to the horde! -> درود پالادین، به خط مقدم فتح اشن‌ویل خوش آمدی! اگر دنبال کاری می‌گردی، جای درستی آمده‌ای. همیشه دنبال افراد توانمندی هستم که به هورد افتخار بیاورند!
+- ok: tpl: may cenarius guide you, druid. i am here in this corrupt land with my sisters on a mission of great importance to the cenarian circle. but only those who are powerful enough i ask speak to me about such matters--to send a lesser being would be folly -> باشد که سناریوس راهنمایت باشد، دروید. من با خواهرهایم در این سرزمین فاسد برای مأموریتی بسیار مهم برای حلقه سناریان هستم. اما فقط از کسانی که به اندازه کافی قدرتمندند می‌خواهم درباره این مسائل با من حرف بزنند؛ فرستادن موجودی ضعیف‌تر حماقت است.
+- ok: tpl: we have our duties, paladin. duties to the horde -> ما وظایف خودمان را داریم، پالادین. وظیفه در برابر هورد.
+- ok: tpl: welcome to si:# headquarters, $n -> به ستاد اس‌آی:{0} خوش آمدی، $n.
+- ok: tpl: you're better at this gig than i am! you want someone with even more experience than i've got. that'd be ainethil, a night elf lady who lives in the craftsmen's terrace of darnassus -> تو در این کار از من بهتری! کسی را می‌خواهی که از من هم باتجربه‌تر باشد. آن شخص آینتیل است، بانوی الف شبی که در تراس صنعتگران دارناسوس زندگی می‌کند.
+- ok: tpl: are you sure this is the right way? maybe we should go this way instead.. -> مطمئنی این راه درست است؟ شاید باید از این طرف برویم...
+- ok: tpl: oh, there you are! -> اوه، اینجایی!
+- ok: tpl: the bell again, such a sweet sound -> باز هم زنگ، چه صدای دلنشینی.
+- ok: tpl: this is quite an adventure! -> این واقعاً یک ماجراجویی است!
+- ok: tpl: be sure to tell greatfather winter what secret surprise you'd like to get this winter veil! -> حتماً به پدر بزرگ زمستان بگو این پرده زمستان چه سورپرایز مخفیانه‌ای دوست داری بگیری!
+- ok: tpl: between the colors, a path. blink across in light. from the water, you emerge -> میان رنگ‌ها، راهی است. در نور چشمک بزن و بگذر. از آب بیرون می‌آیی.
+- ok: tpl: between the orange and the purple passageways near the doors to maraudon, you will find a third path. the scepter you hold in your hands is the key -> میان گذرگاه‌های نارنجی و بنفش نزدیک درهای مارادون، راه سومی پیدا می‌کنی. عصایی که در دست داری کلید است.
+- ok: tpl: i have a pretty good idea what ol' greatfather winter's gonna be doing when this shift is over. i got a bottle of winter veil cheer right here in my bag, and i intend to get to the bottom of it -> خوب می‌دانم پدر بزرگ زمستان پیر بعد از این شیفت چه کار می‌کند. یک بطری شادی پرده زمستان همین جا در کیفم دارم و قصد دارم تا تهش را بخورم.
+- ok: tpl: if i had some chestnuts, you'd better believe i'd have them roasting over an open fire. mmmm! -> اگر کمی شاه‌بلوط داشتم، باور کن روی آتش باز برشته‌شان می‌کردم. ممم!
+- ok: tpl: alas druid, you are not considered to be exalted to darnassus and the night elves of teldrassil. only when you prove yourself to us through deeds - not just mere words - will i then make available my selection of mounts for your perusal -> افسوس دروید، تو نزد دارناسوس و الف‌های شب تلدراسیل به مقام والا نرسیده‌ای. فقط وقتی با عمل، نه فقط با حرف، خودت را به ما ثابت کنی، مرکب‌هایم را برای دیدنت در دسترس می‌گذارم.
+- ok: tpl: %s creates his toxin.. -> $N سمش را درست می‌کند...
+- ok: tpl: %s summons a messenger.. -> $N پیکی را احضار می‌کند...
+- ok: tpl: ah, it is good to be free of my bonds! have you freed tog'thar yet? the humans split us up after our capture -> آه، آزاد شدن از بندها خوب است! تاگ‌تار را آزاد کرده‌ای؟ انسان‌ها بعد از اسیر کردنمان ما را از هم جدا کردند.
+- ok: tpl: are you sure that you are ready? if we do not have a group of your allies to aid us, we will surely fail -> مطمئنی آماده‌ای؟ اگر گروهی از متحدانت برای کمک به ما نباشند، حتماً شکست می‌خوریم.
+- ok: tpl: croak! -> قورقور!
+- ok: tpl: don't forget to get my bell out of the chest here. and remember, if do happen to wander off, just ring it and i'll find you again -> یادت نرود زنگم را از صندوق اینجا برداری. و یادت باشد، اگر دور شدم، فقط زنگ را بزن تا دوباره پیدایت کنم.
+- ok: tpl: for so long i have drifted in my cursed form. you have freed me... your hard work shall be repaid -> مدت زیادی در شکل نفرین‌شده‌ام سرگردان بودم. تو آزادم کردی... زحمتت جبران می‌شود.
+- ok: tpl: go on ahead without me! i will make my own way to tarren mill -> بدون من جلو برو! خودم راهم را به آسیاب تارن پیدا می‌کنم.
+- ok: tpl: go, my servant. send word of stonetalon to apothecary zamah -> برو، خدمتگزار من. خبر استون‌تالون را به داروساز زاما برسان.
+- ok: tpl: harmony in all things; that is the druidic way. the forces of nature bring forth creation anddestruction alike -> هماهنگی در همه چیز؛ راه دروید همین است. نیروهای طبیعت هم آفرینش می‌آورند و هم نابودی.
+- ok: tpl: have you freed drull yet? i don't know where he's being held -> درول را آزاد کرده‌ای؟ نمی‌دانم کجا نگهش داشته‌اند.
+- ok: tpl: hey, that's not ruzzgot! -> هی، آن رازگات نیست!
+- ok: tpl: hmmm, i wonder what's over this way? -> همم، آن طرف چه خبر است؟
+- ok: tpl: i can get back to the stronghold on my own, i think. now that you bought me some time, i should be able to stealth out of here. who ever you are... thank you. may elune bless you always! -> فکر کنم خودم می‌توانم به دژ برگردم. حالا که برایم وقت خریدی، باید بتوانم مخفیانه از اینجا بیرون بروم. هر که هستی... ممنونم. باشد که الون همیشه تو را برکت دهد!
+- ok: tpl: i can't help it, really. this is just such a beautiful place -> واقعاً دست خودم نیست. اینجا خیلی زیباست.
+- ok: tpl: i see now that you are worthy, druid. perhaps the earth will be safe in your care.. -> حالا می‌بینم که شایسته‌ای، دروید. شاید زمین در مراقبت تو امن باشد...
+- ok: tpl: i'm so glad yer back, shay. please, don't ever run off like that again! what would i tell yer parents if i lost ya? -> خیلی خوشحالم که برگشتی، شی. لطفاً دیگر این‌طور فرار نکن! اگر گمت می‌کردم به پدر و مادرت چه می‌گفتم؟
+- ok: tpl: look within yourself, and reflect on your journey. may you find the wisdom to know when to nurture, and when to destroy -> به درون خودت نگاه کن و درباره سفرت فکر کن. باشد که خرد دانستن زمان پرورش و زمان نابودی را پیدا کنی.
+- ok: tpl: my daddy says that in the ocean, there are fish so big they could swallow a whole ship -> بابام می‌گوید در اقیانوس ماهی‌هایی هست که آن‌قدر بزرگند که می‌توانند یک کشتی کامل را ببلعند.
+- ok: tpl: oh, what a beautiful flower over there.. -> اوه، آنجا چه گل زیبایی است...
+- ok: tpl: please do as i instruct you, $n -> لطفاً همان‌طور که می‌گویم عمل کن، $n.
+- ok: tpl: prepare to meet your-- -> آماده باش تا با-- روبه‌رو شوی
+- ok: tpl: shhh! you're scaring the fish away -> هیس! داری ماهی‌ها را می‌ترسانی.
+- ok: tpl: there we are, $n. the toxin is ready -> خب، $n. سم آماده است.
+- ok: tpl: these trees are quite glorious, aren't they? -> این درخت‌ها واقعاً باشکوهند، نه؟
+- ok: tpl: these wilds have teemed with life for centuries, but they have also known great strife. now, more than ever, the land is in need of a protector -> این بیابان‌ها قرن‌ها پر از زندگی بوده‌اند، اما رنج بزرگی هم دیده‌اند. حالا بیش از همیشه، این سرزمین به محافظ نیاز دارد.
+- ok: tpl: this duty falls on you and your kind, druid. never forget your kinship with all living things -> این وظیفه بر دوش تو و هم‌نوعانت است، دروید. هرگز خویشاوندی‌ات با همه موجودات زنده را فراموش نکن.
+- ok: tpl: threat analyzed! activating combat plan beta! cluck! -> تهدید تحلیل شد! فعال کردن نقشه نبرد بتا! قدقد!
+- ok: 95 entries added

@@ -1,6 +1,8 @@
 {
 "lacerates the enemy target, making them bleed for # damage over # sec plus #% weapon damage per existing application of lacerate on the target. causes a high amount of threat. this effect stacks up to # times on the same target":"هدف دشمن را پاره می‌کند و باعث {{tm:bleed|خونریزی}} می‌شود که طی {1} ثانیه {0} {{tm:damage|آسیب}} وارد می‌کند، به‌علاوهٔ {2}% {{tm:weapon damage|آسیب سلاح}} به‌ازای هر {{sp:Lacerate}} موجود روی هدف. مقدار زیادی {{tm:threat|تهدید}} ایجاد می‌کند. این اثر تا {3} بار روی یک هدف {{tm:stack|استک}} می‌شود.",
 "lard keep peace here. lard also sell fish. want fish?":"لارد این‌جا صلح را نگه می‌دارد. لارد ماهی هم می‌فروشد. ماهی می‌خواهی؟",
+"lastly, to the east lies the verdant labyrinth where stormwraith makes his lair. the great hippogryph patron is the storm incarnate, and his strength rivals all but the most ancient and powerful of the wild gods. if the wild king can bring him to heel, he would wield a truly terrifying power indeed":"سرانجام، در شرق هزارتوی سرسبز قرار دارد که استورم‌ریث لانه‌اش را آنجا ساخته است. هیپوگریف بزرگ حامی، خود طوفان است و قدرتش با همه خدایان وحشی جز باستانی‌ترین و قدرتمندترینشان برابری می‌کند. اگر پادشاه وحشی بتواند او را رام کند، واقعاً قدرت وحشتناکی به دست می‌آورد.",
+"lastly, to the east lies the verdant labyrinth where stormwraith makes his lair. the great hippogryph patron is the storm incarnate, and his strength rivals all but the most ancient and powerful of the wild gods. if the wild king can bring him to heel, he would wield truly terrifying power indeed":"سرانجام، در شرق هزارتوی سرسبز قرار دارد که استورم‌ریث لانه‌اش را آنجا ساخته است. هیپوگریف بزرگ حامی، خود طوفان است و قدرتش با همه خدایان وحشی جز باستانی‌ترین و قدرتمندترینشان برابری می‌کند. اگر پادشاه وحشی بتواند او را رام کند، واقعاً قدرت وحشتناکی به دست می‌آورد.",
 "lasts # hr":"{0} ساعت دوام دارد.",
 "lasts # min":"{0} دقیقه دوام دارد.",
 "lasts # sec":"{0} ثانیه دوام دارد.",
@@ -14,6 +16,7 @@
 "less than a hundred of us, and over a thousand orcs. only a handful of us managed to walk away from that one":"کمتر از صد نفر بودیم و بیش از هزار ارک. فقط مشتی از ما توانستیم از آن نبرد جان به در ببریم.",
 "let me break down a little math for you: \"goblin\" plus \"engineering\" equals know how, baby. anyone who tells you otherwise simply doesn't know how to add":"بگذار یک حساب کوچک برایت باز کنم: «گابلین» به‌علاوه‌ی «مهندسی» برابر است با «بلد بودن»، عزیزم. هر کس جز این به تو بگوید، اصلاً بلد نیست جمع بزند.",
 "let not even a drop of their blood remain upon the arena floor, my children. feast on their souls!":"نگذارید حتی یک قطره از خونشان روی کف میدان بماند، فرزندانم. از روحشان ضیافت کنید!",
+"let this torment end!!":"بگذار این عذاب تمام شود!!",
 "let us rest for just a moment":"فقط یک لحظه استراحت کنیم.",
 "let's go before they find out i'm free!":"بیا برویم قبل از اینکه بفهمند آزاد شده‌ام!",
 "let's go, before the crocs get him":"بریم، قبل از اینکه کروک‌ها بگیرندش.",

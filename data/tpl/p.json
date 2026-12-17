@@ -1,5 +1,6 @@
 {
 "panicked, the skunk whirls an intoxicating stench with its tail as it runs away":"راسو وحشت‌زده با دمش بویی گیج‌کننده به هوا می‌پراکند و فرار می‌کند.",
+"people of the horde, citizens of orgrimmar, come, gather round and celebrate a hero of the horde. on this day, they, under the auspices of our glorious warchief, laid a mortal blow against the black dragonflight. the brood mother, onyxia, has been slain!":"مردم هورد، شهروندان اوگریمار، بیایید دور هم جمع شوید و قهرمانی از هورد را جشن بگیرید. امروز او زیر سایه وارچیف باشکوه ما ضربه‌ای مرگبار به خاندان اژدهای سیاه زد. مادر گله، اونیکسیا، کشته شده است!",
 "perform spell research, resulting in a bundle of scrolls. requires a suitable library":"پژوهش {{tm:spell|اسپل}} انجام بده تا دسته‌ای از اسکرول‌ها به‌دست آید. به کتابخانهٔ مناسب نیاز دارد.",
 "performs a feint, causing no damage but lowering your threat by a large amount, making the enemy less likely to attack you":"حرکتی فریبنده انجام می‌دهد که آسیبی وارد نمی‌کند، اما {{tm:threat|تهدید}} شما را به‌شدت کاهش می‌دهد و احتمال حملهٔ دشمن به شما را کم می‌کند.",
 "performs a feint, causing no damage but lowering your threat by a medium amount, making the enemy less likely to attack you":"ترفندی می‌زند که آسیبی وارد نمی‌کند، اما {{tm:threat|تهدید}} را به‌مقدار متوسط کم می‌کند و احتمال حملهٔ دشمن به تو را کمتر می‌کند.",
@@ -52,7 +53,9 @@
 "prepare yourself!":"خودت را آماده کن!",
 "prepare yourselves. silverwing is just around the bend":"خودتان را آماده کنید. سیلور وینگ همین دور پیچ است.",
 "prevent this appearance from being replaced by a situation":"جلوگیری از جایگزین شدن این ظاهر توسط یک وضعیت",
+"prismatic conflux aligned":"هم‌گرایی منشوری هم‌راستا شد.",
 "protect master!":"از ارباب محافظت کن!",
+"protect me brave souls as i delve into the emerald dream to rescue naralex and put an end to this corruption!":"از من محافظت کنید ای روح‌های شجاع، وقتی به رؤیای زمردی می‌روم تا نارالکس را نجات دهم و به این فساد پایان دهم!",
 "protects the caster, increasing armor by # and increases health regeneration by # health per # sec. for # min":"از اجراکننده محافظت می‌کند، {{tm:armor|زره}} را {0} افزایش می‌دهد و بازسازی {{tm:health|سلامتی}} را به {1} {{tm:health|سلامتی}} در هر {2} ثانیه می‌رساند. به مدت {3} دقیقه ادامه دارد.",
 "protects the caster, increasing armor by #, shadow resistance by # and increases health regeneration by # health per # sec. for # min":"از اجراکننده محافظت می‌کند، {{tm:armor|زره}} را {0} و {{tm:Shadow resistance|مقاومت در برابر سایه}} را {1} افزایش می‌دهد و بازسازی {{tm:health|سلامتی}} را به {2} {{tm:health|سلامتی}} در هر {3} ثانیه می‌رساند. به مدت {4} دقیقه ادامه دارد.",
 "protects the paladin from all damage and spells for # sec, but reduces all damage you deal by #%. applies forbearance for # min. cannot be cast while forbearance is active":"{{cls:Paladin}} را به مدت {0} ثانیه از تمام {{tm:damage|آسیب‌ها}} و {{tm:spells|اسپل‌ها}} محافظت می‌کند، اما آسیبی را که وارد می‌کنی {1}% کاهش می‌دهد. اثر {{sp:Forbearance|پرهیز}} را به مدت {2} دقیقه اعمال می‌کند. وقتی اثر {{sp:Forbearance|پرهیز}} فعال است، نمی‌توان این {{tm:spell|اسپل}} را اجرا کرد.",

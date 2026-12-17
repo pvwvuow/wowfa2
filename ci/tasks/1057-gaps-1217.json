@@ -1,0 +1,16 @@
+{
+  "id": "1057-gaps-1217",
+  "kind": "script",
+  "why": "daily check 17 Dec: which lines of the 3 new site reports are still English on main before translating",
+  "args": {
+    "module": "report_gaps",
+    "args": {
+      "ids": [
+        "p7kpgz4zy7",
+        "ddt45upfm2",
+        "vw8btnukms"
+      ],
+      "max": 400
+    }
+  }
+}

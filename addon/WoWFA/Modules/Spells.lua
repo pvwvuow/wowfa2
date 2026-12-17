@@ -624,8 +624,8 @@ local function spell_tip(modId, tt, data)
         end
     end
     T.Done(tt)
-    if showName or showDesc then
-        tt:Show()
+    if (showName or showDesc) and not (InCombatLockdown and InCombatLockdown()) then
+        tt:Show() -- relayout only, never from addon code in combat (taint, 17 Dec MultiBar block)
         -- one frame after the layout: a string the client re-wrapped after all is wrapped
         -- again, narrower (T.TipRecheck), then the tooltip lays itself out once more
         if T.Mode() == 3 and F.After then

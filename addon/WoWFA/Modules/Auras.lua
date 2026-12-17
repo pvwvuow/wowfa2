@@ -65,7 +65,9 @@ local function extra_lines(tt)
     end
     if changed then
         T.Done(tt)
-        tt:Show()
+        if not (InCombatLockdown and InCombatLockdown()) then
+            tt:Show() -- relayout only, never from addon code in combat (taint, 17 Dec MultiBar block)
+        end
     end
 end
 

@@ -211,6 +211,8 @@ local CANARY = {
     { "ActionButton1", "action" }, { "ActionButton7", "action" }, { "MultiBarBottomLeftButton1", "action" },
     { "MultiBarBottomRightButton7", "action" }, { "MultiBarRightButton1", "action" },
     { "MultiBarLeftButton10", "action" }, { "PetActionButton1", "action" }, { "PetActionButton1", "autoCastEnabled" },
+    { "TopBarActionButton4", "feedback_action" }, { "MultiBarBottomRightButton7", "feedback_action" },
+    { "MultiBarBottomLeft", "snappedToFrame" }, { "MultiBarBottomRight", "snappedToFrame" },
 }
 local canaryFound, canarySeen, canaryAt = 0, {}, 0
 local function canary(tag)

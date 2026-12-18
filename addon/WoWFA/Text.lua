@@ -839,79 +839,7 @@ local function restore(tt)
     tt.wfaKey = nil
     tt.wfaOurs = nil -- Brain 59: the post-layout re-wrap records (T.TipRecheck)
     tt.wfaAdded = nil -- rc9: the lines TipLine added
-    tt.wfaFitPend = nil
-    tt.wfaFitPass = nil
-    tt.wfaFitKey = nil
-    tt.wfaFitting = nil
-    tt.wfaFitHeightOnly = nil
 end
-
--- 18 Dec (the owner: item tooltip Persian lines as diamonds, Goretusk Liver
--- under Vendor/Auction lines; the same on other addons' tooltip lines).
--- Lines we write get Vazirmatn in TipSet/TipLine/extra_add, but a line can
--- still end up Persian in the game font: another addon adds or rewrites it
--- after us (Questie quest lines under an item, vendor/auction addons, a
--- guide addon), or a later Show/SetFontObject resets the font object.
--- Central guard: every tooltip string that CONTAINS Persian/Arabic text and
--- is not already Vazirmatn gets Vazirmatn, whoever wrote it. Text only:
--- no Show, no resize, secret text (combat) is skipped unread.
-local function fa_font_guard(tt)
-    local name = tt.GetName and tt:GetName()
-    local function fix(fs, side)
-        if not fs or not fs.GetText then
-            return
-        end
-        local ok, txt = pcall(fs.GetText, fs)
-        if not ok or not F.Usable(txt) or type(txt) ~= "string"
-            or not string.find(txt, "[\216-\219\239]") then
-            return
-        end
-        local okf, font, size, flags = pcall(fs.GetFont, fs)
-        if okf and font == F.FONT then
-            return
-        end
-        tt.wfaFonts = tt.wfaFonts or {}
-        local seen = tt.wfaSeen
-        if not seen then
-            seen = {}
-            tt.wfaSeen = seen
-        end
-        if not seen[fs] then
-            seen[fs] = true
-            local ofont, osize, oflags = F.GameFontTriple(fs)
-            table.insert(tt.wfaFonts, {
-                fs = fs, font = ofont, size = osize, flags = oflags,
-                fobj = (fs.GetFontObject and fs:GetFontObject()) or nil,
-                justify = fs:GetJustifyH(),
-                spacing = fs.GetSpacing and fs:GetSpacing() or nil,
-            })
-        end
-        local sz = (F.Usable(size) and type(size) == "number" and size > 4) and size or T.Size()
-        pcall(fs.SetFont, fs, F.FONT, sz, (type(flags) == "string" and flags) or F.Flags())
-        if fs.SetSpacing then
-            pcall(fs.SetSpacing, fs, T.Spacing(sz))
-        end
-        if side == "Left" then
-            pcall(fs.SetJustifyH, fs, "RIGHT")
-        end
-    end
-    if type(name) == "string" then
-        local okn, n = pcall(tt.NumLines, tt)
-        if okn and F.Usable(n) and type(n) == "number" then
-            for i = 1, math.min(n, 40) do
-                fix(_G[name .. "TextLeft" .. i], "Left")
-                fix(_G[name .. "TextRight" .. i], "Right")
-            end
-        end
-    end
-    local x = tt.wfaX
-    if x then
-        for i = 1, (x.n or 0) do
-            fix(x.lines[i], "Left")
-        end
-    end
-end
-T.TipFontGuard = fa_font_guard
 
 local function hook_tooltip(tt)
     if tt.wfaHooked or not tt.HookScript then
@@ -920,60 +848,6 @@ local function hook_tooltip(tt)
     tt.wfaHooked = true
     pcall(tt.HookScript, tt, "OnTooltipCleared", restore)
     pcall(tt.HookScript, tt, "OnHide", restore)
-    -- item tooltips never reach T.Done (items stay English), and other
-    -- addons add their Persian lines after Show: guard now and twice more
-    -- shortly after, so late lines are caught too
-    -- 18 Dec sixth test (the owner, Ice Shards talent: a huge empty rectangle
-    -- under the text, and not only there): tooltips that never reach T.Done
-    -- (item tooltips, another addon's Persian lines) were never fitted at
-    -- all, so they kept the English frame size around shorter Persian text.
-    -- Any shown tooltip that contains Persian text is fitted now. A tooltip
-    -- with a money frame keeps its width (the money row is laid out by the
-    -- game) and only its height is tightened.
-    local function maybe_fit(self)
-        if not T.TipFitSoon or (InCombatLockdown and InCombatLockdown()) then
-            return
-        end
-        local nm = self.GetName and self:GetName()
-        if type(nm) ~= "string" then
-            return
-        end
-        local mf = _G[nm .. "MoneyFrame"]
-        self.wfaFitHeightOnly = (mf and mf.IsShown and mf:IsShown()) or nil
-        local okn, nn = pcall(self.NumLines, self)
-        if not okn or not F.Usable(nn) or type(nn) ~= "number" then
-            return
-        end
-        for i = 1, math.min(nn, 40) do
-            for _, side in ipairs({ "Left", "Right" }) do
-                local fs = _G[nm .. "Text" .. side .. i]
-                local txt = fs and fs.GetText and fs:GetText()
-                if F.Usable(txt) and type(txt) == "string"
-                    and string.find(txt, "[\216-\219\239]") then
-                    T.TipFitSoon(self)
-                    return
-                end
-            end
-        end
-    end
-    pcall(tt.HookScript, tt, "OnShow", function(self)
-        pcall(fa_font_guard, self)
-        pcall(maybe_fit, self)
-        if F.After then
-            F.After(0.05, function()
-                if self.IsShown and self:IsShown() then
-                    pcall(fa_font_guard, self)
-                    pcall(maybe_fit, self)
-                end
-            end)
-            F.After(0.25, function()
-                if self.IsShown and self:IsShown() then
-                    pcall(fa_font_guard, self)
-                    pcall(maybe_fit, self)
-                end
-            end)
-        end
-    end)
     pcall(tt.HookScript, tt, "OnSizeChanged", function(self)
         if self.wfaX and (self.wfaX.n or 0) > 0 and T.TipExtraLayout then
             T.TipExtraLayout(self)
@@ -1000,103 +874,8 @@ local function fit_num(v)
     return (F.Usable(v) and type(v) == "number") and v or nil
 end
 
--- 18 Dec (the owner: Persian text runs out of the tooltip frame in many places,
--- Might of Stormwind aura: lines wider than the box, the duration line below it).
--- Three holes in the old fit: it returned at once for a protected owner (buff and
--- action buttons, exactly the aura/spell tooltips), it compared GetStringWidth
--- with the font string width (the client can answer the capped box width, or a
--- secret), and it only grew the frame, never re-wrapped our lines to the frame
--- the game actually laid out. Now the widest line is measured on the measurer
--- with the string's own font, our recorded lines are re-wrapped to the real
--- interior width, and only then is the frame grown for what still does not fit
--- (a single long word, an English line) and for the extra height. Resizing only:
--- no Show, never in combat (the 1075 taint lesson).
---
--- 18 Dec, second test (the owner: it glitches when the mouse is on an action bar
--- spell, and the aura duration line still sits below the frame): the fit ran on
--- a 0.03 s timer, but the game rebuilds an action bar tooltip every 0.2 s at the
--- English size, so every rebuild drew the last Persian line below the frame for
--- two frames and then jumped when the timer grew it. And the height came only
--- from the lowest line's GetBottom, which can still be the pre-rewrap anchor
--- position on the pass that re-wraps, so an aura tooltip that never rebuilds
--- kept its duration line outside once the recheck passes ran out. Now:
---   * T.Done fits SYNCHRONOUSLY, in the same hook execution that rewrote the
---     text and before the tooltip is drawn, so a rebuild is never seen at the
---     English size. One timer verification pass remains for layout that only
---     settles a frame later, and it only ever grows.
---   * The settled size is cached per tooltip content (all line texts + font
---     size + mode) and restored synchronously on the next rebuild or hover, so
---     the size is stable and idempotent: fitting the same content again makes
---     no change. The cache only grows per content, never shrinks, which is
---     the hysteresis that stops grow/shrink oscillation.
---   * The height is the stack of every row (title, header rows, description,
---     and the aura dispel/duration rows, NPC rows, plain-tip rows and added
---     TipLine rows alike): each row's text height, the 2 px row gap and the
---     10+10 padding. That does not depend on anchor positions, so a following
---     line (the duration) is inside even before the game moves its anchor.
---     The lowest-line overflow check stays as a safety net under it.
---   * Re-wrap only on measured overflow, a re-entry guard, and the pass count
---     resets when the content changes. No Show, never in combat.
-local fitCache, fitCacheN = {}, 0
-
-local function fit_widest(fs, txt)
-    local ff, fsz, fl = fs:GetFont()
-    if not (F.Usable(ff) and type(ff) == "string" and F.Usable(fsz) and type(fsz) == "number") then
-        ff, fsz, fl = F.FONT, T.Size(), ""
-    end
-    measure:SetFont(ff, fsz, (F.Usable(fl) and type(fl) == "string") and fl or "")
-    local widest = 0
-    for ln in string.gmatch(txt, "[^\n]+") do
-        measure:SetText(ln)
-        local lw = fit_num(measure:GetStringWidth())
-        if lw and lw > widest then
-            widest = lw
-        end
-    end
-    return widest
-end
-
--- the text height of one font string, measured on the measurer at the
--- interior width the frame will actually have. 18 Dec sixth test: the old
--- measure was the font string's own GetStringHeight, which answers for the
--- box the game laid out around the ENGLISH text (taller, wrapped at the
--- English width), so the stack kept the English height and the frame kept
--- a huge empty rectangle under shorter Persian text (Ice Shards talent,
--- and every tooltip kind the same way). The measurer at the final width
--- wraps English lines exactly as they will draw and counts pre-wrapped
--- Persian lines as they are. A floor from the line count keeps spacing
--- the client leaves out.
-local function fit_text_h(fs, txt, interior)
-    local ff, fsz, fl = fs:GetFont()
-    if not (F.Usable(ff) and type(ff) == "string" and F.Usable(fsz) and type(fsz) == "number" and fsz > 0) then
-        ff, fsz, fl = F.FONT, T.Size(), ""
-    end
-    local lines = 1
-    for _ in string.gmatch(txt, "\n") do
-        lines = lines + 1
-    end
-    local spacing = fit_num(fs.GetSpacing and fs:GetSpacing()) or 0
-    local floorH = lines * fsz * 0.85 + (lines - 1) * spacing
-    measure:SetFont(ff, fsz, (F.Usable(fl) and type(fl) == "string") and fl or "")
-    measure:SetSpacing(spacing)
-    measure:SetWidth(math.max(interior or 1000, 40))
-    measure:SetWordWrap(true)
-    measure:SetText(txt)
-    local sh = fit_num(measure:GetStringHeight())
-    measure:SetWordWrap(false)
-    measure:SetWidth(0)
-    measure:SetSpacing(0)
-    if sh and sh > floorH then
-        return sh
-    end
-    return floorH
-end
-
 local function fit_now(tt)
     tt.wfaFitPend = nil
-    if tt.wfaFitting then
-        return false -- our own resize must never re-enter the fit
-    end
     local name = tt.GetName and tt:GetName()
     if type(name) ~= "string" or not (tt.IsShown and tt:IsShown()) then
         return false
@@ -1104,93 +883,22 @@ local function fit_now(tt)
     if InCombatLockdown and InCombatLockdown() then
         return false
     end
-    local tl, tb, tw, th = fit_num(tt:GetLeft()), fit_num(tt:GetBottom()), fit_num(tt:GetWidth()), fit_num(tt:GetHeight())
-    if not (tl and tb and tw and th) or tw < 60 then
+    local owner = tt.GetOwner and tt:GetOwner()
+    if owner and owner.IsProtected and owner:IsProtected() then
         return false
     end
-    tt.wfaFitting = true
-    local changed = false
-    -- the content key: every line text as rewritten, so a rebuild of the same
-    -- tooltip hits the same settled size and a different spell never does
+    local tl, tb, tw, th = fit_num(tt:GetLeft()), fit_num(tt:GetBottom()), fit_num(tt:GetWidth()), fit_num(tt:GetHeight())
+    if not (tl and tb and tw and th) then
+        return false
+    end
     local n = fit_num(tt:NumLines()) or 0
-    local parts = { tostring(T.Size()), tostring(T.Mode()) }
-    for i = 1, n do
-        for _, side in ipairs({ "Left", "Right" }) do
-            local fs = _G[name .. "Text" .. side .. i]
-            local txt = fs and fs.GetText and fs:GetText()
-            parts[#parts + 1] = (F.Usable(txt) and type(txt) == "string") and txt or ""
-        end
-    end
-    local key = table.concat(parts, "\1")
-    if tt.wfaFitKey ~= key then
-        tt.wfaFitKey = key
-        tt.wfaFitPass = 0
-    end
-    -- restore the settled size for this content before anything is drawn:
-    -- the game just rebuilt the tooltip at the English size
-    local cached = fitCache[key]
-    if cached then
-        -- exact restore for stability on rebuilds. The recompute below
-        -- measures the text itself and tightens the cache, so a settled
-        -- size can shrink as well as grow: the old grow-only width (1085)
-        -- is gone because the line boxes are resized with the frame now,
-        -- which is what clipped right-justified Persian in 1083.
-        if math.abs(cached.w - tw) > 1 then
-            tt:SetWidth(cached.w)
-            tw = cached.w
-            changed = true
-        end
-        if math.abs(cached.h - th) > 1 then
-            tt:SetHeight(cached.h)
-            th = cached.h
-            changed = true
-        end
-    end
-    -- the interior the text may use: 10 px padding each side. 18 Dec third
-    -- test: growing a narrow box by up to 140 px and then only ever growing
-    -- left the Might of Stormwind frame stretched with huge empty space.
-    -- The wrap width is now fixed (the TipSet width), independent of the
-    -- frame the game gave us, and the frame is set EXACTLY to the widest
-    -- measured line plus padding below, shrinking as well as growing.
-    local wrapW = T.Size() * 22 * 0.94
-    -- re-wrap the lines we rewrote only when a line really is wider than the
-    -- interior (measured): re-wrapping on the recorded wrap width alone made
-    -- every rebuild change the text again
-    local ours = tt.wfaOurs
-    local rewrapped = false
-    if ours and T.Mode() == 3 then
-        local wrap = wrapW
-        for fs, o in pairs(ours) do
-            local okt, cur = pcall(fs.GetText, fs)
-            if okt and F.Usable(cur) and cur == o.set then
-                local widest = fit_widest(fs, cur)
-                if widest > wrap + 1 then
-                    local lines = T.Lines(o.text, wrap, T.Size(), nil, fs)
-                    o.set, o.n, o.wrap = table.concat(lines, "\n"), #lines, wrap
-                    fs:SetText(o.set)
-                    rewrapped = true
-                    T.WrapMemoPut(o.text, wrap)
-                    changed = true
-                end
-            end
-        end
-    end
-    -- re-read the rect after our own resizes, then measure every row: the
-    -- stack height counts the duration and every other following line even
-    -- when its anchor has not moved yet
-    tl = fit_num(tt:GetLeft()) or tl
-    tb = fit_num(tt:GetBottom()) or tb
-    tw = fit_num(tt:GetWidth()) or tw
-    th = fit_num(tt:GetHeight()) or th
     local lowest, needW = nil, 0
-    local rowsData, lastContent = {}, 0
     for i = 1, n do
-        local row = { sides = {} }
         for _, side in ipairs({ "Left", "Right" }) do
             local fs = _G[name .. "Text" .. side .. i]
             if fs and fs.IsShown and fs:IsShown() then
                 local txt = fs:GetText()
-                if F.Usable(txt) and type(txt) == "string" and string.find(txt, "%S") then
+                if F.Usable(txt) and type(txt) == "string" and txt ~= "" then
                     local b, sh = fit_num(fs:GetBottom()), fit_num(fs:GetStringHeight())
                     if b and sh then
                         local fh = fit_num(fs:GetHeight()) or sh
@@ -1199,187 +907,50 @@ local function fit_now(tt)
                             lowest = textBottom
                         end
                     end
-                    -- 18 Dec seventh test (Frost Nova: "25 sec cooldown"
-                    -- ran out of the frame and Rank was clipped): the
-                    -- measurer can under-read an English right-column line
-                    -- (its font is the game font, not ours), so the width
-                    -- need also takes the client's own string width.
-                    local widest = fit_widest(fs, txt)
-                    local cw = fit_num(fs.GetStringWidth and fs:GetStringWidth())
-                    if cw and cw > widest then
-                        widest = cw
-                    end
-                    row.sides[#row.sides + 1] = {
-                        fs = fs, side = side, txt = txt,
-                        widest = widest,
-                    }
-                end
-            end
-        end
-        rowsData[i] = row
-        if #row.sides > 0 then
-            lastContent = i
-        end
-    end
-    -- width the text needs: a line that wraps (it has spaces and is wider
-    -- than the wrap width) needs the wrap width, not its unwrapped width;
-    -- a row with a right side needs both sides plus the gap, always, so an
-    -- English cooldown or range line and the Rank title never overflow.
-    -- 18 Dec seventh test (Polymorph: the frame shrank so narrow that the
-    -- Persian description fell to one word per line): a tooltip with a
-    -- long Persian description keeps at least the wrap width the text was
-    -- wrapped at. Shrinking below the wrap width is what made the client
-    -- re-wrap shaped lines word by word. Short tooltips still shrink
-    -- tight, so the empty rectangle from the sixth test stays gone.
-    local hasWrapDesc = false
-    for i = 1, lastContent do
-        local row, rowW = rowsData[i], 0
-        if #row.sides > 1 then
-            for _, s in ipairs(row.sides) do
-                rowW = rowW + math.min(s.widest, wrapW)
-            end
-            rowW = rowW + 24
-        elseif #row.sides == 1 then
-            local s = row.sides[1]
-            rowW = s.widest
-            if rowW > wrapW and string.find(s.txt, "%s") then
-                rowW = wrapW
-            end
-            if string.find(s.txt, "[\216-\219\239]")
-                and (string.find(s.txt, "\n") or #s.txt > 90 or s.widest > wrapW * 0.6) then
-                hasWrapDesc = true
-            end
-        end
-        if rowW > needW then
-            needW = rowW
-        end
-    end
-    if hasWrapDesc and needW < wrapW then
-        needW = wrapW
-    end
-    local finalW, finalH = tw, th
-    if needW > 0 and not tt.wfaFitHeightOnly then
-        -- widest needed line with the 6 percent measurer safety factor
-        -- plus padding, shrinking as well as growing, never clipping and
-        -- never below the readable wrap width for a long description
-        local minW = hasWrapDesc and math.ceil(wrapW * 1.06 + 28) or 160
-        finalW = math.ceil(math.min(math.max(needW * 1.06 + 28, minW), 480))
-    end
-    local interiorF = math.max(finalW - 20, 60)
-    local stack, rows = 0, 0
-    local blankH = T.Size() * 0.85 + 2
-    for i = 1, lastContent do
-        local row, rowH = rowsData[i], 0
-        if #row.sides == 0 then
-            rowH = blankH -- a blank row between content keeps its gap
-        else
-            for _, s in ipairs(row.sides) do
-                s.h = fit_text_h(s.fs, s.txt, interiorF)
-                if s.h > rowH then
-                    rowH = s.h
-                end
-            end
-        end
-        row.h = rowH
-        rows = rows + 1
-        stack = stack + rowH
-    end
-    local neededH = nil
-    if rows > 0 then
-        neededH = math.ceil(stack + 2 * (rows - 1) + 20)
-        finalH = neededH
-    end
-    -- lowest-line safety net, only when the stack does not already say the
-    -- frame is taller than the text (a stale anchor under a tall frame is
-    -- not overflow), capped, with the old hysteresis against creep
-    local overflow = (lowest and lowest < tb + 6) and (tb + 10 - lowest) or 0
-    if overflow > 0 and (not neededH or neededH >= th - 2)
-        and not (cached and cached.overflow and overflow <= cached.overflow + 2 and th >= cached.h - 1) then
-        local overflowH = th + math.ceil(math.min(overflow, 36))
-        if overflowH > finalH then
-            finalH = overflowH
-        end
-    end
-    -- resize the line boxes themselves to the measured text: following
-    -- rows anchor under the box above, so a box left at the English size
-    -- keeps English gaps inside the frame and pushes the last lines down
-    -- (the empty rectangle). Trailing blank/reserved rows collapse.
-    for i = 1, n do
-        local row = rowsData[i]
-        if i <= lastContent and row and #row.sides > 0 then
-            for _, s in ipairs(row.sides) do
-                pcall(s.fs.SetHeight, s.fs, s.h or row.h)
-                if s.side == "Left" and #row.sides == 1 then
-                    pcall(s.fs.SetWidth, s.fs, interiorF)
-                elseif s.side == "Left" then
-                    local rw = 0
-                    for _, o in ipairs(row.sides) do
-                        if o.side == "Right" then
-                            rw = math.ceil(o.widest * 1.06 + 8)
+                    local sw, fw = fit_num(fs:GetStringWidth()), fit_num(fs:GetWidth())
+                    -- 1.2.4 (the owner 30 Nov: a black strip 400 px wide right of the text): for a text with line
+                    -- breaks the client can answer the width of ALL its lines in one row, so the frame grew by the
+                    -- whole paragraph. The widest single line is measured instead, and one growth step is capped.
+                    if sw and fw and sw > fw + 1 and string.find(txt, "\n", 1, true) then
+                        local ff, fsz, fl = fs:GetFont()
+                        if not (F.Usable(ff) and type(ff) == "string" and F.Usable(fsz) and type(fsz) == "number") then
+                            ff, fsz, fl = F.FONT, T.Size(), ""
+                        end
+                        measure:SetFont(ff, fsz, (F.Usable(fl) and type(fl) == "string") and fl or "")
+                        local widest = 0
+                        for ln in string.gmatch(txt, "[^\n]+") do
+                            measure:SetText(ln)
+                            local lw = fit_num(measure:GetStringWidth())
+                            if lw and lw > widest then
+                                widest = lw
+                            end
+                        end
+                        if widest > 0 then
+                            sw = widest
                         end
                     end
-                    pcall(s.fs.SetWidth, s.fs, math.max(interiorF - rw - 24, 40))
-                elseif s.widest and s.widest > 0 then
-                    pcall(s.fs.SetWidth, s.fs, math.ceil(s.widest * 1.06 + 8))
-                end
-            end
-        elseif i <= lastContent and row then
-            local fs = _G[name .. "TextLeft" .. i]
-            if fs then
-                pcall(fs.SetHeight, fs, blankH)
-            end
-        elseif i > lastContent then
-            for _, side in ipairs({ "Left", "Right" }) do
-                local fs = _G[name .. "Text" .. side .. i]
-                if fs then
-                    pcall(fs.SetHeight, fs, 1)
+                    if sw and fw and sw > fw + 1 and sw - fw > needW then
+                        needW = math.min(sw - fw, 160)
+                    end
                 end
             end
         end
     end
-    if math.abs(finalW - tw) > 1 then
-        tt:SetWidth(finalW)
+    local changed = false
+    if lowest and lowest < tb + 4 then
+        tt:SetHeight(th + math.ceil(tb + 9 - lowest))
         changed = true
-    else
-        finalW = tw
     end
-    if math.abs(finalH - th) > 1 then
-        tt:SetHeight(finalH)
+    if needW > 0 then
+        tt:SetWidth(tw + math.ceil(needW) + 2)
         changed = true
-    else
-        finalH = th
-    end
-    -- remember the settled tight size for this content, exactly
-    if cached then
-        cached.w = finalW
-        cached.h = finalH
-        if needW > (cached.needW or 0) then
-            cached.needW = needW
-        end
-        if overflow > (cached.overflow or 0) then
-            cached.overflow = overflow
-        end
-    else
-        if fitCacheN >= 128 then
-            fitCache, fitCacheN = {}, 0
-        end
-        fitCache[key] = { w = finalW, h = finalH, needW = needW, overflow = overflow }
-        fitCacheN = fitCacheN + 1
-    end
-    tt.wfaFitting = nil
-    -- one verification pass after the game lays the tooltip out again (aura
-    -- refresh, anchor moves): it can only grow, and what it grows is cached,
-    -- so the next rebuild applies it synchronously and nothing jumps
-    tt.wfaFitPass = (tt.wfaFitPass or 0) + 1
-    if changed and tt.wfaFitPass < 3 then
-        T.TipFitSoon(tt, true)
     end
     return changed
 end
 T.TipFit = fit_now
 
-function T.TipFitSoon(tt, force)
-    if (tt.wfaFitPend and not force) or not F.After then
+function T.TipFitSoon(tt)
+    if tt.wfaFitPend or not F.After then
         return
     end
     tt.wfaFitPend = true
@@ -1387,22 +958,15 @@ function T.TipFitSoon(tt, force)
         local ok = pcall(fit_now, tt)
         if not ok then
             tt.wfaFitPend = nil
-            tt.wfaFitting = nil
         end
     end)
 end
 
 function T.Done(tt)
-    pcall(fa_font_guard, tt)
     tt.wfaLines = tt:NumLines()
-    -- fit now, in the hook that rewrote the text and before the tooltip is
-    -- drawn: a timer fit left every 0.2 s action bar rebuild drawn at the
-    -- English size for two frames, which is the glitch the owner filmed.
-    -- The timer pass stays as one verification for layout that settles late
-    -- (and for a tooltip that was not shown yet when Done ran).
-    pcall(fit_now, tt)
     T.TipFitSoon(tt)
 end
+
 local function style(tt, side)
     hook_tooltip(tt)
     local name = tt:GetName()
@@ -1445,7 +1009,6 @@ end
 T.TipCanAdd = can_add
 
 local function extra_layout(tt)
-    pcall(fa_font_guard, tt)
     local x = tt.wfaX
     if not x then
         return
@@ -1456,9 +1019,7 @@ local function extra_layout(tt)
     end
     local w = tonumber(tt.GetWidth and tt:GetWidth()) or 0
     for i = 1, x.n do
-        local fs = x.lines[i]
-        local txt = fs:GetText()
-        local sw = (F.Usable(txt) and type(txt) == "string") and fit_widest(fs, txt) or 0
+        local sw = tonumber(x.lines[i]:GetStringWidth()) or 0
         if sw + 20 > w then
             w = sw + 20
         end
@@ -1508,8 +1069,6 @@ local function extra_add(tt, text, color, size)
     fs:SetFont(F.FONT, size, F.Flags())
     fs:SetSpacing(T.Spacing(size))
     fs:SetJustifyH("RIGHT")
-    fs:SetWordWrap(true)
-    fs:SetNonSpaceWrap(false)
     fs:SetTextColor(color[1], color[2], color[3])
     fs:SetText(text)
     fs:Show()
@@ -1524,10 +1083,6 @@ function T.TipLine(tt, text, color, wrapWidth)
     -- lane-b12: tooltips keep size*22 as the width, but with the same 94%
     -- safety margin so the shaped lines never come out wider than the line
     local wrap = (wrapWidth or (size * 22)) * 0.94
-    local ttw = fit_num(tt.GetWidth and tt:GetWidth())
-    if tt.IsShown and tt:IsShown() and ttw and ttw >= 120 then
-        wrap = math.min(wrap, ttw - 24)
-    end
     -- rc9: the same long line is never added twice to one tooltip content (the
     -- owner saw talent descriptions twice in Persian); reset when the tooltip clears
     local seen = tt.wfaAdded
@@ -1595,23 +1150,6 @@ function T.ChatText(text, frame, prefixLen)
     return (pre > 0 and "\n" or "") .. table.concat(lines, "\n")
 end
 
--- 18 Dec fifth test (the owner, Arcane Intellect in combat): out of combat
--- T.Done fits the frame to the Persian text, in combat the fit must not run
--- (taint), so the frame stays at the English size and a line wrapped for the
--- fitted frame runs past the right edge. In combat, and on the secret-text
--- replay while casting, the text is wrapped to the frame the game actually
--- laid out instead: the interior width with the same 6 percent safety
--- margin the measurer needs. Text only, no resize, no Show.
-local function tip_frame_wrap(tt, size)
-    local tw = fit_num(tt and tt.GetWidth and tt:GetWidth())
-    if tw and tw >= 120 then
-        return math.max((tw - 20) * 0.94, 60)
-    end
-    -- frame width unreadable (secret in combat): a conservative wrap well
-    -- under the fitted width still lands inside an English-sized frame
-    return (size or T.Size()) * 19 * 0.94
-end
-
 -- inbox/27 (0.6.0): IN-PLACE tooltip replacement - rewrite an EXISTING tooltip
 -- font string with Persian text instead of adding lines under it. The touched
 -- font string keeps its live colour (never re-coloured) and its original
@@ -1653,19 +1191,7 @@ function T.TipSet(tt, fs, text, width, side, fam)
     if T.Mode() == 3 then
         wrap = T.WrapMemoGet(text, wrap) -- Brain 63: start from the wrap that fitted last time
     end
-    -- in combat the frame cannot be fitted to the text (fit_now returns at
-    -- once, the taint lesson), so wrap to the English-sized frame the game
-    -- laid out or the Persian line runs past its right edge (18 Dec)
-    local combatWrap = nil
-    if InCombatLockdown and InCombatLockdown() then
-        combatWrap = tip_frame_wrap(tt, size)
-        if combatWrap and combatWrap < wrap then
-            wrap = combatWrap
-        else
-            combatWrap = nil
-        end
-    end
-    local lines = T.Lines(text, wrap, size, nil, fs)
+    local lines = T.Lines(text, wrap, size)
     fs:SetText(table.concat(lines, "\n"))
     -- lane-b16 two-signal guard (same loop as T.Set): the client must never
     -- re-wrap our pre-wrapped lines (that scrambles the manual RTL order)
@@ -1676,12 +1202,10 @@ function T.TipSet(tt, fs, text, width, side, fam)
         while tries < 4 and rewrapped(fs, #lines) do
             wrap = wrap * 0.94
             tries = tries + 1
-            lines = T.Lines(text, wrap, size, nil, fs)
+            lines = T.Lines(text, wrap, size)
             fs:SetText(table.concat(lines, "\n"))
         end
-        if tries > 0 and not combatWrap then
-            -- a combat-narrow wrap must not poison the memo: out of combat
-            -- the frame grows to the text again and the wide wrap is right
+        if tries > 0 then
             T.WrapMemoPut(text, wrap)
         end
     end
@@ -1698,78 +1222,6 @@ function T.TipSet(tt, fs, text, width, side, fam)
         tt.wfaOurs = ours
     end
     ours[fs] = { text = text, wrap = wrap, n = #lines, set = table.concat(lines, "\n") }
-end
-
--- set an ALREADY shaped Persian text (the combat cache in Spells.lua):
--- records the original like TipSet so restore() puts the string back.
--- 18 Dec fifth test: replaying the shaped text verbatim kept the wrap of
--- the fitted out-of-combat frame, so in combat (English-sized frame, no
--- resize allowed) the line ran past the right edge. When the cache also
--- holds the logical text it is re-wrapped here to the current frame
--- interior and shaped again, exactly like TipSet, so no resize is needed.
--- A shaped-only line is never re-broken (that would scramble the visual
--- order): its font is scaled down just enough to fit the frame instead.
-function T.TipSetShaped(tt, fs, text, side, logical)
-    hook_tooltip(tt)
-    tt.wfaFonts = tt.wfaFonts or {}
-    local seen = tt.wfaSeen
-    if not seen then
-        seen = {}
-        tt.wfaSeen = seen
-    end
-    if not seen[fs] then
-        seen[fs] = true
-        local font, size, flags = F.GameFontTriple(fs)
-        table.insert(tt.wfaFonts, {
-            fs = fs, font = font, size = size, flags = flags,
-            fobj = (fs.GetFontObject and fs:GetFontObject()) or nil,
-            justify = fs:GetJustifyH(),
-            spacing = fs.GetSpacing and fs:GetSpacing() or nil,
-        })
-    end
-    local size = T.Size()
-    fs:SetFont(F.FONT, size, F.Flags())
-    fs:SetSpacing(T.Spacing(size))
-    fs:SetWordWrap(true)
-    fs:SetNonSpaceWrap(false)
-    if type(logical) == "string" and logical ~= "" and T.Mode() == 3 then
-        local wrap = tip_frame_wrap(tt, size)
-        local lines = T.Lines(logical, wrap, size, nil, fs)
-        local set = table.concat(lines, "\n")
-        fs:SetText(set)
-        -- the same client re-wrap guard as TipSet, secret-safe; no wrap
-        -- memo write, a combat-narrow wrap must not narrow later hovers
-        local tries = 0
-        while tries < 4 and rewrapped(fs, #lines) do
-            wrap = wrap * 0.94
-            tries = tries + 1
-            lines = T.Lines(logical, wrap, size, nil, fs)
-            set = table.concat(lines, "\n")
-            fs:SetText(set)
-        end
-        local ours = tt.wfaOurs
-        if not ours then
-            ours = setmetatable({}, { __mode = "k" })
-            tt.wfaOurs = ours
-        end
-        ours[fs] = { text = logical, wrap = wrap, n = #lines, set = set }
-    else
-        local wrap = tip_frame_wrap(tt, size)
-        if wrap then
-            local widest = fit_widest(fs, text)
-            if widest > wrap + 1 then
-                local ns = math.max(8, math.floor(size * wrap / widest * 2) / 2)
-                if ns < size then
-                    fs:SetFont(F.FONT, ns, F.Flags())
-                    fs:SetSpacing(T.Spacing(ns))
-                end
-            end
-        end
-        fs:SetText(text)
-    end
-    if side == "Left" then
-        fs:SetJustifyH("RIGHT")
-    end
 end
 
 -- Brain 59: one frame after the tooltip laid itself out, every string we
@@ -1789,20 +1241,13 @@ function T.TipRecheck(tt)
             repeat
                 o.wrap = o.wrap * 0.94
                 tries = tries + 1
-                local lines = T.Lines(o.text, o.wrap, size, nil, fs)
+                local lines = T.Lines(o.text, o.wrap, size)
                 o.set, o.n = table.concat(lines, "\n"), #lines
                 fs:SetText(o.set)
             until tries >= 4 or not rewrapped(fs, o.n)
             T.WrapMemoPut(o.text, o.wrap) -- Brain 63: the next refresh starts here
             fixed = true
         end
-    end
-    if fixed then
-        -- a narrower re-wrap can make the text taller: fit in the same pass
-        -- (and cache the size) instead of leaving the last line below the
-        -- frame until the next rebuild
-        pcall(fit_now, tt)
-        T.TipFitSoon(tt)
     end
     return fixed
 end

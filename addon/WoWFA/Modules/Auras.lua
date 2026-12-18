@@ -65,10 +65,7 @@ local function extra_lines(tt)
     end
     if changed then
         T.Done(tt)
-        -- 18 Dec: blocked UseAction OUT of combat, tainted MultiBarRightButton3/4/5
-        -- UpdateTooltip/action/feedback_action, last hook auras. The game already showed
-        -- this tooltip; a relayout Show from addon code runs game tooltip code under our
-        -- taint in or out of combat, and assignments made then stay tainted. Never Show.
+        tt:Show()
     end
 end
 

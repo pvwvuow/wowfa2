@@ -173,10 +173,7 @@ local function tip(tt)
     end
     pcall(T.TipSet, tt, fs, shown, nil, "Left", "npc")
     T.Done(tt)
-    -- 17 Dec in combat, 18 Dec out of combat too: the game already showed this tooltip,
-    -- a relayout Show from addon code runs game tooltip code under our taint and
-    -- assignments made then stay tainted (MultiBarRightButton UpdateTooltip/action).
-    -- Never Show.
+    tt:Show()
 end
 
 -- the target frame name (a single line: Persian only)

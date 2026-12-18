@@ -138,7 +138,7 @@ ev:SetScript("OnEvent", function(_, event, addon, fn)
             end
         end
         local okw, who = true, ""
-        if n == 1 then -- first block of each kind names the tainted fields, not only the first two blocks
+        if total <= 2 then
             okw, who = pcall(taint_scan, key)
         end
         who = okw and type(who) == "string" and who or ""

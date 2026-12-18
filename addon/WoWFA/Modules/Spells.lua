@@ -104,18 +104,12 @@ end
 local function left_lines(tt, data)
     local out = {}
     if data and type(data.lines) == "table" then
-        local any = false
         for _, ln in ipairs(data.lines) do
-            local t = F.Usable(ln.leftText) and ln.leftText or ""
-            if t ~= "" then
-                any = true
-            end
-            out[#out + 1] = t
+            out[#out + 1] = F.Usable(ln.leftText) and ln.leftText or ""
         end
-        if any then
+        if #out > 0 then
             return out
         end
-        out = {} -- every data line secret (combat/casting): try the strings
     end
     local name = tt:GetName()
     if not name then
@@ -447,88 +441,6 @@ function F.TextComposed(text)
     return fa ~= nil or not (n == 1 and #miss == 1 and miss[1] == trim(plain(text)))
 end
 
--- 18 Dec (the owner: in combat, while a spell is casting, most descriptions
--- turn English): in combat the client hands tooltip text over as secret
--- values, so the English cannot be read and matched. What was rewritten
--- while readable is cached per tooltip data id and replayed as text only
--- (no Show, no resize in combat) when the text is secret. The cache keeps
--- the logical text beside the shaped text so the replay re-wraps it to
--- the English-sized combat frame instead of running past its right edge
--- (18 Dec, Arcane Intellect). A spell never
--- hovered while readable has no cache and stays English that first time.
-local tipCache, tipCacheN = {}, 0
-local function tip_cache_key(tt, data)
-    local d = data
-    if not (type(d) == "table" and F.Usable(d.id)) then
-        local get = tt and (tt.GetPrimaryTooltipData or tt.GetTooltipData)
-        if get then
-            local ok, dd = pcall(get, tt)
-            if ok and type(dd) == "table" then
-                d = dd
-            end
-        end
-    end
-    if type(d) == "table" and F.Usable(d.id) and (type(d.id) == "number" or type(d.id) == "string") then
-        local ty = F.Usable(d.type) and tostring(d.type) or "?"
-        return ty .. ":" .. tostring(d.id)
-    end
-    return nil
-end
-local function tip_cache_store(tt, data)
-    local key = tip_cache_key(tt, data)
-    local name = tt and tt.GetName and tt:GetName()
-    if not key or not name then
-        return
-    end
-    local rows, anyFa = {}, false
-    for i = 1, (tt.NumLines and tt:NumLines() or 0) do
-        local row = {}
-        for _, side in ipairs({ "Left", "Right" }) do
-            local fs = _G[name .. "Text" .. side .. i]
-            local t = fs and fs.GetText and fs:GetText()
-            if F.Usable(t) and type(t) == "string" and t ~= "" and has_fa(t) then
-                local o = tt.wfaOurs and tt.wfaOurs[fs]
-                row[side] = {
-                    shaped = t,
-                    logical = (o and o.set == t and o.text) or nil,
-                }
-                anyFa = true
-            end
-        end
-        rows[i] = row
-    end
-    if not anyFa then
-        return
-    end
-    if not tipCache[key] then
-        if tipCacheN >= 256 then
-            tipCache, tipCacheN = {}, 0
-        end
-        tipCacheN = tipCacheN + 1
-    end
-    tipCache[key] = rows
-end
-local function tip_cache_apply(tt, data)
-    local key = tip_cache_key(tt, data)
-    local rows = key and tipCache[key]
-    local name = tt and tt.GetName and tt:GetName()
-    if not rows or not name then
-        return false
-    end
-    local done = false
-    for i, row in ipairs(rows) do
-        for _, side in ipairs({ "Left", "Right" }) do
-            if row[side] then
-                local fs = _G[name .. "Text" .. side .. i]
-                if fs and pcall(T.TipSetShaped, tt, fs, row[side].shaped, side, row[side].logical) then
-                    done = true
-                end
-            end
-        end
-    end
-    return done
-end
-
 local function spell_tip(modId, tt, data)
     if tt and tt.wfaScan then
         return -- the /wowfa dump scanner tooltip: we export English, never translate it
@@ -542,9 +454,6 @@ local function spell_tip(modId, tt, data)
     local lines = left_lines(tt, data)
     local name = lines[1]
     if type(name) ~= "string" or name == "" then
-        if tip_cache_apply(tt, data) then
-            return -- secret text in combat: replay the cached Persian
-        end
         if InCombatLockdown and InCombatLockdown() and F.CombatSkip then
             F.CombatSkip("tooltip-secret") -- 1.2.2: the report shows if the text of a tooltip is unreadable in a fight
         end
@@ -653,9 +562,6 @@ local function spell_tip(modId, tt, data)
             end
         end
     end
-    if faName == nil and #found == 0 and tip_cache_apply(tt, data) then
-        return -- name readable, descriptions secret: cached Persian instead
-    end
     F:Track(modId, faName ~= nil or #found > 0)
     -- lane-b16: the sp family switch off = the English name stays on the
     -- spell/talent tooltip. A hit still counts (the data matches the game).
@@ -718,18 +624,18 @@ local function spell_tip(modId, tt, data)
         end
     end
     T.Done(tt)
-    tip_cache_store(tt, data)
-    -- 18 Dec: never a relayout Show from addon code, in or out of combat (blocked
-    -- UseAction out of combat, tainted MultiBarRightButton UpdateTooltip/action/
-    -- feedback_action, last hook auras through this same function). The game already
-    -- showed the tooltip; Show runs game tooltip code under our taint and assignments
-    -- made then stay tainted. T.Done's fit timer only resizes our text box.
-    if (showName or showDesc) and T.Mode() == 3 and F.After then
+    if showName or showDesc then
+        tt:Show()
         -- one frame after the layout: a string the client re-wrapped after all is wrapped
-        -- again, narrower (T.TipRecheck); no Show after it either
-        F.After(0, function()
-            pcall(T.TipRecheck, tt)
-        end)
+        -- again, narrower (T.TipRecheck), then the tooltip lays itself out once more
+        if T.Mode() == 3 and F.After then
+            F.After(0, function()
+                local ok, changed = pcall(T.TipRecheck, tt)
+                if ok and changed then
+                    pcall(tt.Show, tt)
+                end
+            end)
+        end
     end
 end
 
@@ -904,7 +810,8 @@ local function plain_tip(tt)
         if faTree and not is_item_or_unit(tt) then
             if T.Once(tt, "t" .. T.NameKey(first)) and F.Room.On("namesSpell") then
                 T.TipLine(tt, faTree, C.gold)
-                T.Done(tt) -- no relayout Show from addon code (taint, 18 Dec)
+                T.Done(tt)
+                tt:Show()
             end
             return
         end

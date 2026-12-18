@@ -29,6 +29,8 @@
 "finally! i'll be glad to get out of this place":"بالاخره! خوشحال می‌شوم از این‌جا بیرون بروم.",
 "finding herbs":"در حال یافتن گیاهان.",
 "finding minerals":"در حال یافتن کانی‌ها.",
+"finding warmth / ah, perfect. these will do--any that are too wet to use right now i will leave to dry. / now, if you're willing, i have more tasks i could use help with":"یافتن گرما / آه، عالی است. این‌ها به کار می‌آیند--هرکدام که الان برای استفاده خیلی خیس باشند را می‌گذارم خشک شوند. / حالا، اگر مایل باشی، کارهای بیشتری دارم که در آن‌ها به کمک نیاز دارم.",
+"finding warmth / light guide you on your tasks":"یافتن گرما / نور در کارهایت راهنمایت باشد.",
 "finishes the remaining cooldown on all your other frost spells":"{{tm:Cooldown|کول‌داون}} باقی‌ماندهٔ همهٔ {{tm:spell|اسپل‌های}} {{tm:Frost|یخ}} دیگر تو را تمام می‌کند.",
 "finishes the remaining cooldown on your judgement ability and reduces the mana cost of your next judgement by #%":"{{tm:cooldown|کول‌داون}} باقی‌ماندهٔ توانایی {{sp:Judgement}} تو را به پایان می‌رساند و هزینهٔ {{tm:the Mana|مانای}} {{sp:Judgement}} بعدی‌ات را {0}% کاهش می‌دهد.",
 "finishing move that causes damage over time, increased by your attack power. lasts longer per combo point: # point : # damage over # secs # points: # damage over # secs # points: # damage over # secs # points: # damage over # secs # points: # damage over # secs":"{{tm:Finishing move|حرکت پایانی}} که به‌مرور {{tm:damage|آسیب}} وارد می‌کند؛ {{tm:damage|آسیب}} با {{tm:Attack Power|قدرت حمله}} افزایش می‌یابد. مدت اثر بر اساس امتیازهای ترکیبی بیشتر می‌شود:\n{0} امتیاز: {1} {{tm:damage|آسیب}} طی {2} ثانیه\n{3} امتیاز: {4} {{tm:damage|آسیب}} طی {5} ثانیه\n{6} امتیاز: {7} {{tm:damage|آسیب}} طی {8} ثانیه\n{9} امتیاز: {10} {{tm:damage|آسیب}} طی {11} ثانیه\n{12} امتیاز: {13} {{tm:damage|آسیب}} طی {14} ثانیه",
@@ -51,6 +53,8 @@
 "fishing is just so pleasant, mon. you know? i owe my state of bliss to my mentor, the greatest angler in the whole world - nat pagle. have you heard of him, mon? if you be looking for enlightenment, nat pagle be the one who gonna show you the way":"ماهیگیری واقعاً خیلی لذت‌بخش است، رفیق. می‌دانی؟ این حال خوش را مدیون استادم هستم، بزرگ‌ترین ماهیگیر تمام دنیا، نت پیگل. اسمش را شنیده‌ای، رفیق؟ اگر دنبال روشنایی و معرفت هستی، نت پیگل همان کسی است که راه را به تو نشان می‌دهد.",
 "five and five years, and she still searches for her, though she was no beauty, and there were many ladies that would take her place":"ده سال گذشته و هنوز دنبالش می‌گردد، با اینکه زیبا نبود و بانوان بسیاری حاضر بودند جایش را بگیرند.",
 "flee while you still have a chance, mortals. you will pray for a swift death should i enter the arena":"تا فرصت دارید فرار کنید، ای فانی‌ها. اگر وارد میدان شوم، آرزوی یک مرگ سریع خواهید کرد.",
+"flintfire's shipment / now that's more like it! with these shipments we'll get the forge back up and runnin' in no time!":"محموله فلینتفایر / حالا این شد! با این محموله‌ها کوره را در چشم‌به‌هم‌زدنی دوباره راه می‌اندازیم!",
+"flintfire's shipment / wendigos are nasty beasties. it's just good all the miners made it out of the grizzled den in one piece!":"محموله فلینتفایر / وندیگوها جانوران بدی هستند. خوب است که همه معدنچی‌ها از لانهٔ گریزلد یک‌پارچه بیرون آمدند!",
 "follow me and i'll open the courtyard door for you":"دنبالم بیا تا در حیاط را برایت باز کنم.",
 "fools":"نادان‌ها.",
 "foolsss... kill the one in the dress!":"احمق‌ها... آن که لباس پوشیده را بکشید!",
@@ -73,5 +77,6 @@
 "fresh bread, baked this very morning":"نان تازه، همین امروز صبح پخته شده است.",
 "fresh cherry pie for sale, looks so good it will bring a tear to your eye":"پای آلبالوی تازه برای فروش، اون‌قدر خوش‌ظاهره که اشک به چشمت می‌آره.",
 "fresh from our farm to your plate - it's smokywood pastures wholesome goodness!":"تازه از مزرعه ما تا بشقاب تو - این خوبی سالم چراگاه‌های اسموکی‌وود است!",
-"freshly baked bread for sale!":"نان تازه‌پخت برای فروش!"
+"freshly baked bread for sale!":"نان تازه‌پخت برای فروش!",
+"frosthowl / it'll be a hot day in dun morogh before i tell paxton i lost his entire stockpile to a wendigo":"فرستهاول / محال است به پکستون بگویم تمام ذخیره‌اش را به یک وندیگو باخته‌ام؛ آن روز در دان مورو روز داغی خواهد بود."
 }

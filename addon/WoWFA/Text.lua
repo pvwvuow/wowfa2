@@ -992,39 +992,38 @@ local function fit_now(tt)
     -- the game just rebuilt the tooltip at the English size
     local cached = fitCache[key]
     if cached then
-        if cached.w > tw + 1 then
+        -- exact, not grow-only: a frame the game (or an older fit) left too
+        -- wide/tall is pulled back to the settled tight size synchronously
+        if math.abs(cached.w - tw) > 1 then
             tt:SetWidth(cached.w)
             tw = cached.w
             changed = true
         end
-        if cached.h > th + 1 then
+        if math.abs(cached.h - th) > 1 then
             tt:SetHeight(cached.h)
             th = cached.h
             changed = true
         end
     end
-    -- the interior the text may use: 10 px padding each side
+    -- the interior the text may use: 10 px padding each side. 18 Dec third
+    -- test: growing a narrow box by up to 140 px and then only ever growing
+    -- left the Might of Stormwind frame stretched with huge empty space.
+    -- The wrap width is now fixed (the TipSet width), independent of the
+    -- frame the game gave us, and the frame is set EXACTLY to the widest
+    -- measured line plus padding below, shrinking as well as growing.
     local interior = tw - 20
-    -- a very narrow English box would make a tall Persian column: grow it a
-    -- little towards our normal wrap width first, capped, then wrap to it
-    local desired = math.min(T.Size() * 22, interior + 140, 340)
-    if desired > interior + 4 then
-        tt:SetWidth(desired + 20)
-        tw = desired + 20
-        interior = desired
-        changed = true
-    end
+    local wrapW = math.min(T.Size() * 22 * 0.94, math.max(interior - 4, 60))
     -- re-wrap the lines we rewrote only when a line really is wider than the
     -- interior (measured): re-wrapping on the recorded wrap width alone made
     -- every rebuild change the text again
     local ours = tt.wfaOurs
     if ours and T.Mode() == 3 then
-        local wrap = math.max(interior - 4, 60)
+        local wrap = wrapW
         for fs, o in pairs(ours) do
             local okt, cur = pcall(fs.GetText, fs)
             if okt and F.Usable(cur) and cur == o.set then
                 local widest = fit_widest(fs, cur)
-                if widest > interior + 1 or (widest == 0 and o.wrap > wrap + 8) then
+                if widest > wrap + 1 or o.wrap > wrap + 8 then
                     local lines = T.Lines(o.text, wrap, T.Size(), nil, fs)
                     o.set, o.n, o.wrap = table.concat(lines, "\n"), #lines, wrap
                     fs:SetText(o.set)
@@ -1042,9 +1041,9 @@ local function fit_now(tt)
     tw = fit_num(tt:GetWidth()) or tw
     th = fit_num(tt:GetHeight()) or th
     local lowest, needW = nil, 0
-    local stack, rows = 0, 0
+    local stack, rows, widestAll = 0, 0, 0
     for i = 1, n do
-        local rowH = 0
+        local rowH, rowW, sides = 0, 0, 0
         for _, side in ipairs({ "Left", "Right" }) do
             local fs = _G[name .. "Text" .. side .. i]
             if fs and fs.IsShown and fs:IsShown() then
@@ -1062,17 +1061,15 @@ local function fit_now(tt)
                             lowest = textBottom
                         end
                     end
+                    -- tight width from the text itself, never from font
+                    -- string edges: a right-justified Persian string sits in
+                    -- a narrow box inside a wide frame, and the old edge
+                    -- math read that as overflow and grew the frame again
+                    -- on every rebuild (the stretched frame in the test)
                     local widest = fit_widest(fs, txt)
-                    local fl = fit_num(fs:GetLeft())
-                    local fr = fit_num(fs:GetRight())
-                    if widest > 0 and fl and fr then
-                        -- right-justified Persian overflows on the left of its
-                        -- box, left-justified on the right: measure both edges
-                        local over = math.max((fl - tl) + widest + 10 - tw,
-                            widest - (fr - tl) + 10)
-                        if over > needW then
-                            needW = math.min(over, 220)
-                        end
+                    if widest > 0 then
+                        rowW = rowW + widest
+                        sides = sides + 1
                     end
                 end
             end
@@ -1081,48 +1078,52 @@ local function fit_now(tt)
             rows = rows + 1
             stack = stack + rowH
         end
-    end
-    local finalW, finalH = tw, th
-    -- stale-anchor guard: if this content already grew for this much width
-    -- or height overflow and the settled size is already applied, the same
-    -- measured overflow is the anchor not having moved yet, not new text.
-    -- Growing again on every rebuild would creep and flicker.
-    if needW > 2 and not (cached and cached.needW and needW <= cached.needW + 2 and tw >= cached.w - 1) then
-        finalW = tw + math.ceil(needW)
-    end
-    if rows > 0 then
-        local neededH = stack + 2 * (rows - 1) + 20
-        if neededH > finalH + 2 then
-            finalH = math.ceil(neededH)
+        if sides > 1 then
+            rowW = rowW + 24 -- left and right strings share the row
+        end
+        if rowW > widestAll then
+            widestAll = rowW
         end
     end
+    local finalW, finalH = tw, th
+    -- exact tight size: widest measured line + 20 padding, stack height +
+    -- 16 padding. Deterministic per content, so applying it again changes
+    -- nothing (no flicker) and an over-grown frame shrinks back.
+    if widestAll > 0 then
+        finalW = math.ceil(math.min(math.max(widestAll + 20, 140), 460))
+    end
+    local neededH = nil
+    if rows > 0 then
+        neededH = math.ceil(stack + 2 * (rows - 1) + 16)
+        finalH = neededH
+    end
+    -- lowest-line safety net, only when the stack does not already say the
+    -- frame is taller than the text (a stale anchor under a tall frame is
+    -- not overflow), capped, with the old hysteresis against creep
     local overflow = (lowest and lowest < tb + 6) and (tb + 10 - lowest) or 0
-    if overflow > 0 and not (cached and cached.overflow and overflow <= cached.overflow + 2 and th >= cached.h - 1) then
-        local overflowH = th + math.ceil(overflow)
+    if overflow > 0 and (not neededH or neededH >= th - 2)
+        and not (cached and cached.overflow and overflow <= cached.overflow + 2 and th >= cached.h - 1) then
+        local overflowH = th + math.ceil(math.min(overflow, 36))
         if overflowH > finalH then
             finalH = overflowH
         end
     end
-    if finalW > tw + 1 then
+    if math.abs(finalW - tw) > 1 then
         tt:SetWidth(finalW)
         changed = true
     else
         finalW = tw
     end
-    if finalH > th + 1 then
+    if math.abs(finalH - th) > 1 then
         tt:SetHeight(finalH)
         changed = true
     else
         finalH = th
     end
-    -- remember the settled size for this content, only ever growing it
+    -- remember the settled tight size for this content, exactly
     if cached then
-        if finalW > cached.w then
-            cached.w = finalW
-        end
-        if finalH > cached.h then
-            cached.h = finalH
-        end
+        cached.w = finalW
+        cached.h = finalH
         if needW > (cached.needW or 0) then
             cached.needW = needW
         end
@@ -1435,6 +1436,37 @@ function T.TipSet(tt, fs, text, width, side, fam)
         tt.wfaOurs = ours
     end
     ours[fs] = { text = text, wrap = wrap, n = #lines, set = table.concat(lines, "\n") }
+end
+
+-- set an ALREADY shaped Persian text (the combat cache in Spells.lua):
+-- records the original like TipSet so restore() puts the string back
+function T.TipSetShaped(tt, fs, text, side)
+    hook_tooltip(tt)
+    tt.wfaFonts = tt.wfaFonts or {}
+    local seen = tt.wfaSeen
+    if not seen then
+        seen = {}
+        tt.wfaSeen = seen
+    end
+    if not seen[fs] then
+        seen[fs] = true
+        local font, size, flags = F.GameFontTriple(fs)
+        table.insert(tt.wfaFonts, {
+            fs = fs, font = font, size = size, flags = flags,
+            fobj = (fs.GetFontObject and fs:GetFontObject()) or nil,
+            justify = fs:GetJustifyH(),
+            spacing = fs.GetSpacing and fs:GetSpacing() or nil,
+        })
+    end
+    local size = T.Size()
+    fs:SetFont(F.FONT, size, F.Flags())
+    fs:SetSpacing(T.Spacing(size))
+    fs:SetWordWrap(true)
+    fs:SetNonSpaceWrap(false)
+    fs:SetText(text)
+    if side == "Left" then
+        fs:SetJustifyH("RIGHT")
+    end
 end
 
 -- Brain 59: one frame after the tooltip laid itself out, every string we

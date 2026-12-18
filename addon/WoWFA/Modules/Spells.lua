@@ -451,7 +451,10 @@ end
 -- turn English): in combat the client hands tooltip text over as secret
 -- values, so the English cannot be read and matched. What was rewritten
 -- while readable is cached per tooltip data id and replayed as text only
--- (no Show, no resize in combat) when the text is secret. A spell never
+-- (no Show, no resize in combat) when the text is secret. The cache keeps
+-- the logical text beside the shaped text so the replay re-wraps it to
+-- the English-sized combat frame instead of running past its right edge
+-- (18 Dec, Arcane Intellect). A spell never
 -- hovered while readable has no cache and stays English that first time.
 local tipCache, tipCacheN = {}, 0
 local function tip_cache_key(tt, data)
@@ -484,7 +487,11 @@ local function tip_cache_store(tt, data)
             local fs = _G[name .. "Text" .. side .. i]
             local t = fs and fs.GetText and fs:GetText()
             if F.Usable(t) and type(t) == "string" and t ~= "" and has_fa(t) then
-                row[side] = t
+                local o = tt.wfaOurs and tt.wfaOurs[fs]
+                row[side] = {
+                    shaped = t,
+                    logical = (o and o.set == t and o.text) or nil,
+                }
                 anyFa = true
             end
         end
@@ -513,7 +520,7 @@ local function tip_cache_apply(tt, data)
         for _, side in ipairs({ "Left", "Right" }) do
             if row[side] then
                 local fs = _G[name .. "Text" .. side .. i]
-                if fs and pcall(T.TipSetShaped, tt, fs, row[side], side) then
+                if fs and pcall(T.TipSetShaped, tt, fs, row[side].shaped, side, row[side].logical) then
                     done = true
                 end
             end

@@ -1,0 +1,8 @@
+{
+ "id": "1077-release1077",
+ "kind": "release",
+ "why": "draft for owner in-game test of task 1076 tooltip overflow fit, never publish",
+ "args": {
+  "notes": "Fixed\n- Persian tooltip text no longer runs out of the frame: lines are measured with their own font, re-wrapped to the real tooltip interior, and the frame grows for extra height. Aura, spell, NPC and plain tooltips share the fix, with no relayout Show.\nStill English\n- Anything not translated yet stays English and is reported as before."
+ }
+}

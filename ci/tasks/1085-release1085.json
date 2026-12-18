@@ -1,0 +1,1 @@
+{"id": "1085-release1085", "kind": "release", "why": "Draft for owner test: tooltip width no longer clips Persian lines", "args": {"notes": "Fixed: tooltip text no longer clipped at the frame edge. The frame width now always fits the widest Persian line with padding and never shrinks below the settled size, while the height stays tight and the duration line stays inside."}}

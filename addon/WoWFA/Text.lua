@@ -1077,9 +1077,11 @@ local function fit_now(tt)
     -- the game just rebuilt the tooltip at the English size
     local cached = fitCache[key]
     if cached then
-        -- exact, not grow-only: a frame the game (or an older fit) left too
-        -- wide/tall is pulled back to the settled tight size synchronously
-        if math.abs(cached.w - tw) > 1 then
+        -- width is grow-only (18 Dec fourth test, 1083: exact tight width
+        -- clipped right-justified Persian at the frame edge, Polymorph and
+        -- Welcoming Campfire lines cut off). Never shrink width below the
+        -- settled size, err wider. Height stays exact and tight.
+        if cached.w > tw + 1 then
             tt:SetWidth(cached.w)
             tw = cached.w
             changed = true
@@ -1102,6 +1104,7 @@ local function fit_now(tt)
     -- interior (measured): re-wrapping on the recorded wrap width alone made
     -- every rebuild change the text again
     local ours = tt.wfaOurs
+    local rewrapped = false
     if ours and T.Mode() == 3 then
         local wrap = wrapW
         for fs, o in pairs(ours) do
@@ -1112,6 +1115,7 @@ local function fit_now(tt)
                     local lines = T.Lines(o.text, wrap, T.Size(), nil, fs)
                     o.set, o.n, o.wrap = table.concat(lines, "\n"), #lines, wrap
                     fs:SetText(o.set)
+                    rewrapped = true
                     T.WrapMemoPut(o.text, wrap)
                     changed = true
                 end
@@ -1126,7 +1130,7 @@ local function fit_now(tt)
     tw = fit_num(tt:GetWidth()) or tw
     th = fit_num(tt:GetHeight()) or th
     local lowest, needW = nil, 0
-    local stack, rows, widestAll = 0, 0, 0
+    local stack, rows, widestAll, boxRight = 0, 0, 0, 0
     for i = 1, n do
         local rowH, rowW, sides = 0, 0, 0
         for _, side in ipairs({ "Left", "Right" }) do
@@ -1156,6 +1160,13 @@ local function fit_now(tt)
                         rowW = rowW + widest
                         sides = sides + 1
                     end
+                    -- right-justified Persian ends at its font string box
+                    -- right edge: the frame must reach past that edge plus
+                    -- padding or the line is clipped at the right (1083)
+                    local fr = fit_num(fs:GetRight())
+                    if fr and fr - tl + 12 > boxRight then
+                        boxRight = fr - tl + 12
+                    end
                 end
             end
         end
@@ -1171,15 +1182,22 @@ local function fit_now(tt)
         end
     end
     local finalW, finalH = tw, th
-    -- exact tight size: widest measured line + 20 padding, stack height +
-    -- 16 padding. Deterministic per content, so applying it again changes
-    -- nothing (no flicker) and an over-grown frame shrinks back.
+    -- width never clips: widest measured line with a 6 percent safety
+    -- factor (the measurer can under-read shaped Persian) plus 28 padding,
+    -- at least the wrap width we just wrapped to plus padding, at least
+    -- past every font string box right edge, and never below the cached
+    -- settled width. Err wider, never narrower (1083 clipped lines).
     if widestAll > 0 then
-        finalW = math.ceil(math.min(math.max(widestAll + 20, 140), 460))
+        local floorW = math.max(widestAll * 1.06 + 28, boxRight,
+            (cached and cached.w) or 0, 160)
+        if rewrapped then
+            floorW = math.max(floorW, wrapW + 28)
+        end
+        finalW = math.ceil(math.min(floorW, 480))
     end
     local neededH = nil
     if rows > 0 then
-        neededH = math.ceil(stack + 2 * (rows - 1) + 16)
+        neededH = math.ceil(stack + 2 * (rows - 1) + 20)
         finalH = neededH
     end
     -- lowest-line safety net, only when the stack does not already say the

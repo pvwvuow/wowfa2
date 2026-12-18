@@ -845,6 +845,73 @@ local function restore(tt)
     tt.wfaFitting = nil
 end
 
+-- 18 Dec (the owner: item tooltip Persian lines as diamonds, Goretusk Liver
+-- under Vendor/Auction lines; the same on other addons' tooltip lines).
+-- Lines we write get Vazirmatn in TipSet/TipLine/extra_add, but a line can
+-- still end up Persian in the game font: another addon adds or rewrites it
+-- after us (Questie quest lines under an item, vendor/auction addons, a
+-- guide addon), or a later Show/SetFontObject resets the font object.
+-- Central guard: every tooltip string that CONTAINS Persian/Arabic text and
+-- is not already Vazirmatn gets Vazirmatn, whoever wrote it. Text only:
+-- no Show, no resize, secret text (combat) is skipped unread.
+local function fa_font_guard(tt)
+    local name = tt.GetName and tt:GetName()
+    local function fix(fs, side)
+        if not fs or not fs.GetText then
+            return
+        end
+        local ok, txt = pcall(fs.GetText, fs)
+        if not ok or not F.Usable(txt) or type(txt) ~= "string"
+            or not string.find(txt, "[\216-\219\239]") then
+            return
+        end
+        local okf, font, size, flags = pcall(fs.GetFont, fs)
+        if okf and font == F.FONT then
+            return
+        end
+        tt.wfaFonts = tt.wfaFonts or {}
+        local seen = tt.wfaSeen
+        if not seen then
+            seen = {}
+            tt.wfaSeen = seen
+        end
+        if not seen[fs] then
+            seen[fs] = true
+            local ofont, osize, oflags = F.GameFontTriple(fs)
+            table.insert(tt.wfaFonts, {
+                fs = fs, font = ofont, size = osize, flags = oflags,
+                fobj = (fs.GetFontObject and fs:GetFontObject()) or nil,
+                justify = fs:GetJustifyH(),
+                spacing = fs.GetSpacing and fs:GetSpacing() or nil,
+            })
+        end
+        local sz = (F.Usable(size) and type(size) == "number" and size > 4) and size or T.Size()
+        pcall(fs.SetFont, fs, F.FONT, sz, (type(flags) == "string" and flags) or F.Flags())
+        if fs.SetSpacing then
+            pcall(fs.SetSpacing, fs, T.Spacing(sz))
+        end
+        if side == "Left" then
+            pcall(fs.SetJustifyH, fs, "RIGHT")
+        end
+    end
+    if type(name) == "string" then
+        local okn, n = pcall(tt.NumLines, tt)
+        if okn and F.Usable(n) and type(n) == "number" then
+            for i = 1, math.min(n, 40) do
+                fix(_G[name .. "TextLeft" .. i], "Left")
+                fix(_G[name .. "TextRight" .. i], "Right")
+            end
+        end
+    end
+    local x = tt.wfaX
+    if x then
+        for i = 1, (x.n or 0) do
+            fix(x.lines[i], "Left")
+        end
+    end
+end
+T.TipFontGuard = fa_font_guard
+
 local function hook_tooltip(tt)
     if tt.wfaHooked or not tt.HookScript then
         return
@@ -852,6 +919,24 @@ local function hook_tooltip(tt)
     tt.wfaHooked = true
     pcall(tt.HookScript, tt, "OnTooltipCleared", restore)
     pcall(tt.HookScript, tt, "OnHide", restore)
+    -- item tooltips never reach T.Done (items stay English), and other
+    -- addons add their Persian lines after Show: guard now and twice more
+    -- shortly after, so late lines are caught too
+    pcall(tt.HookScript, tt, "OnShow", function(self)
+        pcall(fa_font_guard, self)
+        if F.After then
+            F.After(0.05, function()
+                if self.IsShown and self:IsShown() then
+                    pcall(fa_font_guard, self)
+                end
+            end)
+            F.After(0.25, function()
+                if self.IsShown and self:IsShown() then
+                    pcall(fa_font_guard, self)
+                end
+            end)
+        end
+    end)
     pcall(tt.HookScript, tt, "OnSizeChanged", function(self)
         if self.wfaX and (self.wfaX.n or 0) > 0 and T.TipExtraLayout then
             T.TipExtraLayout(self)
@@ -1164,6 +1249,7 @@ function T.TipFitSoon(tt, force)
 end
 
 function T.Done(tt)
+    pcall(fa_font_guard, tt)
     tt.wfaLines = tt:NumLines()
     -- fit now, in the hook that rewrote the text and before the tooltip is
     -- drawn: a timer fit left every 0.2 s action bar rebuild drawn at the
@@ -1215,6 +1301,7 @@ end
 T.TipCanAdd = can_add
 
 local function extra_layout(tt)
+    pcall(fa_font_guard, tt)
     local x = tt.wfaX
     if not x then
         return

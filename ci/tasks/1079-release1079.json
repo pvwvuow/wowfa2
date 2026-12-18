@@ -1,0 +1,8 @@
+{
+ "id": "1079-release1079",
+ "kind": "release",
+ "why": "draft for owner in-game test of task 1078 tooltip glitch and duration line fit, never publish",
+ "args": {
+  "notes": "Fixed\n- Action bar spell tooltips no longer glitch on hover. The tooltip is fitted in the same pass that translates it, before it is drawn, and the settled size is kept for the next rebuild.\n- Aura tooltips keep the time-left line inside the frame. The frame height now counts every row, including the dispel and duration lines.\n- The same fit covers spell, NPC, plain and added-line tooltips, with no relayout Show.\nStill English\n- Anything not translated yet stays English and is reported as before."
+ }
+}

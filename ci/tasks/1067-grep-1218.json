@@ -1,0 +1,1 @@
+{"id": "1067-grep-1218", "kind": "script", "why": "find Lua layer for alert ui and objective lines in 18 Dec owner log", "args": {"module": "src_grep", "args": {"grep": ["Must have a Wand equipped", "Failed attempt", "Trade failed", "GearScore", "Fully explore", "found (Complete)", "Cannot move while using", "objective", "Kill "], "ctx": 2, "limit": 60}}}

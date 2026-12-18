@@ -80,9 +80,6 @@ local function put(tt, fs, text, side, fam)
     -- the original font / text / justify are recorded once by the shared in-place path
     T.TipSet(tt, fs, " ", nil, side, fam)
     fs:SetText(text)
-    -- re-assert Vazirmatn after the text lands (18 Dec: Questie item lines
-    -- showed as diamonds when a later font-object reset took the font away)
-    fs:SetFont(F.FONT, T.Size(), F.Flags(fam))
 end
 
 local busy = false
@@ -183,11 +180,6 @@ local function hook(tt)
             busy = true
             pcall(self.Show, self)
             busy = false
-            -- then tighten the frame to the Persian text (18 Dec: quest and
-            -- item tooltips kept the English frame around shorter lines)
-            if T.Done then
-                pcall(T.Done, self)
-            end
         end
     end)
 end

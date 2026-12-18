@@ -1,0 +1,1 @@
+{"id": "1098-full1095", "kind": "script", "why": "Owner correction: full release not pre-release for 1095", "args": {"module": "steps", "args": {"steps": [{"module": "publish_release", "args": {"tag": "forever-v1.2.2.1095-beta", "full": true}}, {"module": "cf_log", "args": {}}]}}}

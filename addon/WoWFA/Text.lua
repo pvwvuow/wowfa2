@@ -843,6 +843,7 @@ local function restore(tt)
     tt.wfaFitPass = nil
     tt.wfaFitKey = nil
     tt.wfaFitting = nil
+    tt.wfaFitHeightOnly = nil
 end
 
 -- 18 Dec (the owner: item tooltip Persian lines as diamonds, Goretusk Liver
@@ -922,17 +923,53 @@ local function hook_tooltip(tt)
     -- item tooltips never reach T.Done (items stay English), and other
     -- addons add their Persian lines after Show: guard now and twice more
     -- shortly after, so late lines are caught too
+    -- 18 Dec sixth test (the owner, Ice Shards talent: a huge empty rectangle
+    -- under the text, and not only there): tooltips that never reach T.Done
+    -- (item tooltips, another addon's Persian lines) were never fitted at
+    -- all, so they kept the English frame size around shorter Persian text.
+    -- Any shown tooltip that contains Persian text is fitted now. A tooltip
+    -- with a money frame keeps its width (the money row is laid out by the
+    -- game) and only its height is tightened.
+    local function maybe_fit(self)
+        if not T.TipFitSoon or (InCombatLockdown and InCombatLockdown()) then
+            return
+        end
+        local nm = self.GetName and self:GetName()
+        if type(nm) ~= "string" then
+            return
+        end
+        local mf = _G[nm .. "MoneyFrame"]
+        self.wfaFitHeightOnly = (mf and mf.IsShown and mf:IsShown()) or nil
+        local okn, nn = pcall(self.NumLines, self)
+        if not okn or not F.Usable(nn) or type(nn) ~= "number" then
+            return
+        end
+        for i = 1, math.min(nn, 40) do
+            for _, side in ipairs({ "Left", "Right" }) do
+                local fs = _G[nm .. "Text" .. side .. i]
+                local txt = fs and fs.GetText and fs:GetText()
+                if F.Usable(txt) and type(txt) == "string"
+                    and string.find(txt, "[\216-\219\239]") then
+                    T.TipFitSoon(self)
+                    return
+                end
+            end
+        end
+    end
     pcall(tt.HookScript, tt, "OnShow", function(self)
         pcall(fa_font_guard, self)
+        pcall(maybe_fit, self)
         if F.After then
             F.After(0.05, function()
                 if self.IsShown and self:IsShown() then
                     pcall(fa_font_guard, self)
+                    pcall(maybe_fit, self)
                 end
             end)
             F.After(0.25, function()
                 if self.IsShown and self:IsShown() then
                     pcall(fa_font_guard, self)
+                    pcall(maybe_fit, self)
                 end
             end)
         end
@@ -1019,12 +1056,20 @@ local function fit_widest(fs, txt)
     return widest
 end
 
--- the text height of one font string: the client's own measure, with a floor
--- from the line count so spacing the client leaves out is still counted
-local function fit_text_h(fs, txt)
-    local _, fsz = fs:GetFont()
-    if not (F.Usable(fsz) and type(fsz) == "number" and fsz > 0) then
-        fsz = T.Size()
+-- the text height of one font string, measured on the measurer at the
+-- interior width the frame will actually have. 18 Dec sixth test: the old
+-- measure was the font string's own GetStringHeight, which answers for the
+-- box the game laid out around the ENGLISH text (taller, wrapped at the
+-- English width), so the stack kept the English height and the frame kept
+-- a huge empty rectangle under shorter Persian text (Ice Shards talent,
+-- and every tooltip kind the same way). The measurer at the final width
+-- wraps English lines exactly as they will draw and counts pre-wrapped
+-- Persian lines as they are. A floor from the line count keeps spacing
+-- the client leaves out.
+local function fit_text_h(fs, txt, interior)
+    local ff, fsz, fl = fs:GetFont()
+    if not (F.Usable(ff) and type(ff) == "string" and F.Usable(fsz) and type(fsz) == "number" and fsz > 0) then
+        ff, fsz, fl = F.FONT, T.Size(), ""
     end
     local lines = 1
     for _ in string.gmatch(txt, "\n") do
@@ -1032,7 +1077,15 @@ local function fit_text_h(fs, txt)
     end
     local spacing = fit_num(fs.GetSpacing and fs:GetSpacing()) or 0
     local floorH = lines * fsz * 0.85 + (lines - 1) * spacing
-    local sh = fit_num(fs:GetStringHeight())
+    measure:SetFont(ff, fsz, (F.Usable(fl) and type(fl) == "string") and fl or "")
+    measure:SetSpacing(spacing)
+    measure:SetWidth(math.max(interior or 1000, 40))
+    measure:SetWordWrap(true)
+    measure:SetText(txt)
+    local sh = fit_num(measure:GetStringHeight())
+    measure:SetWordWrap(false)
+    measure:SetWidth(0)
+    measure:SetSpacing(0)
     if sh and sh > floorH then
         return sh
     end
@@ -1077,11 +1130,12 @@ local function fit_now(tt)
     -- the game just rebuilt the tooltip at the English size
     local cached = fitCache[key]
     if cached then
-        -- width is grow-only (18 Dec fourth test, 1083: exact tight width
-        -- clipped right-justified Persian at the frame edge, Polymorph and
-        -- Welcoming Campfire lines cut off). Never shrink width below the
-        -- settled size, err wider. Height stays exact and tight.
-        if cached.w > tw + 1 then
+        -- exact restore for stability on rebuilds. The recompute below
+        -- measures the text itself and tightens the cache, so a settled
+        -- size can shrink as well as grow: the old grow-only width (1085)
+        -- is gone because the line boxes are resized with the frame now,
+        -- which is what clipped right-justified Persian in 1083.
+        if math.abs(cached.w - tw) > 1 then
             tt:SetWidth(cached.w)
             tw = cached.w
             changed = true
@@ -1098,8 +1152,7 @@ local function fit_now(tt)
     -- The wrap width is now fixed (the TipSet width), independent of the
     -- frame the game gave us, and the frame is set EXACTLY to the widest
     -- measured line plus padding below, shrinking as well as growing.
-    local interior = tw - 20
-    local wrapW = math.min(T.Size() * 22 * 0.94, math.max(interior - 4, 60))
+    local wrapW = T.Size() * 22 * 0.94
     -- re-wrap the lines we rewrote only when a line really is wider than the
     -- interior (measured): re-wrapping on the recorded wrap width alone made
     -- every rebuild change the text again
@@ -1111,7 +1164,7 @@ local function fit_now(tt)
             local okt, cur = pcall(fs.GetText, fs)
             if okt and F.Usable(cur) and cur == o.set then
                 local widest = fit_widest(fs, cur)
-                if widest > wrap + 1 or o.wrap > wrap + 8 then
+                if widest > wrap + 1 then
                     local lines = T.Lines(o.text, wrap, T.Size(), nil, fs)
                     o.set, o.n, o.wrap = table.concat(lines, "\n"), #lines, wrap
                     fs:SetText(o.set)
@@ -1130,18 +1183,14 @@ local function fit_now(tt)
     tw = fit_num(tt:GetWidth()) or tw
     th = fit_num(tt:GetHeight()) or th
     local lowest, needW = nil, 0
-    local stack, rows, widestAll, boxRight = 0, 0, 0, 0
+    local rowsData, lastContent = {}, 0
     for i = 1, n do
-        local rowH, rowW, sides = 0, 0, 0
+        local row = { sides = {} }
         for _, side in ipairs({ "Left", "Right" }) do
             local fs = _G[name .. "Text" .. side .. i]
             if fs and fs.IsShown and fs:IsShown() then
                 local txt = fs:GetText()
-                if F.Usable(txt) and type(txt) == "string" and txt ~= "" then
-                    local h = fit_text_h(fs, txt)
-                    if h > rowH then
-                        rowH = h
-                    end
+                if F.Usable(txt) and type(txt) == "string" and string.find(txt, "%S") then
                     local b, sh = fit_num(fs:GetBottom()), fit_num(fs:GetStringHeight())
                     if b and sh then
                         local fh = fit_num(fs:GetHeight()) or sh
@@ -1150,50 +1199,65 @@ local function fit_now(tt)
                             lowest = textBottom
                         end
                     end
-                    -- tight width from the text itself, never from font
-                    -- string edges: a right-justified Persian string sits in
-                    -- a narrow box inside a wide frame, and the old edge
-                    -- math read that as overflow and grew the frame again
-                    -- on every rebuild (the stretched frame in the test)
-                    local widest = fit_widest(fs, txt)
-                    if widest > 0 then
-                        rowW = rowW + widest
-                        sides = sides + 1
-                    end
-                    -- right-justified Persian ends at its font string box
-                    -- right edge: the frame must reach past that edge plus
-                    -- padding or the line is clipped at the right (1083)
-                    local fr = fit_num(fs:GetRight())
-                    if fr and fr - tl + 12 > boxRight then
-                        boxRight = fr - tl + 12
-                    end
+                    row.sides[#row.sides + 1] = {
+                        fs = fs, side = side, txt = txt,
+                        widest = fit_widest(fs, txt),
+                    }
                 end
             end
         end
-        if rowH > 0 then
-            rows = rows + 1
-            stack = stack + rowH
+        rowsData[i] = row
+        if #row.sides > 0 then
+            lastContent = i
         end
-        if sides > 1 then
-            rowW = rowW + 24 -- left and right strings share the row
+    end
+    -- width the text needs: a line that wraps (it has spaces and is wider
+    -- than the wrap width) needs the wrap width, not its unwrapped width;
+    -- a title row with a right side needs both sides. No box-edge math:
+    -- the line boxes are resized below, so a right-justified Persian line
+    -- ends inside the shrunken frame instead of at the old English edge.
+    for i = 1, lastContent do
+        local row, rowW = rowsData[i], 0
+        if #row.sides > 1 then
+            for _, s in ipairs(row.sides) do
+                rowW = rowW + s.widest
+            end
+            rowW = rowW + 24
+        elseif #row.sides == 1 then
+            local s = row.sides[1]
+            rowW = s.widest
+            if rowW > wrapW and string.find(s.txt, "%s") then
+                rowW = wrapW
+            end
         end
-        if rowW > widestAll then
-            widestAll = rowW
+        if rowW > needW then
+            needW = rowW
         end
     end
     local finalW, finalH = tw, th
-    -- width never clips: widest measured line with a 6 percent safety
-    -- factor (the measurer can under-read shaped Persian) plus 28 padding,
-    -- at least the wrap width we just wrapped to plus padding, at least
-    -- past every font string box right edge, and never below the cached
-    -- settled width. Err wider, never narrower (1083 clipped lines).
-    if widestAll > 0 then
-        local floorW = math.max(widestAll * 1.06 + 28, boxRight,
-            (cached and cached.w) or 0, 160)
-        if rewrapped then
-            floorW = math.max(floorW, wrapW + 28)
+    if needW > 0 and not tt.wfaFitHeightOnly then
+        -- widest needed line with the 6 percent measurer safety factor
+        -- plus padding, shrinking as well as growing, never clipping
+        finalW = math.ceil(math.min(math.max(needW * 1.06 + 28, 160), 480))
+    end
+    local interiorF = math.max(finalW - 20, 60)
+    local stack, rows = 0, 0
+    local blankH = T.Size() * 0.85 + 2
+    for i = 1, lastContent do
+        local row, rowH = rowsData[i], 0
+        if #row.sides == 0 then
+            rowH = blankH -- a blank row between content keeps its gap
+        else
+            for _, s in ipairs(row.sides) do
+                s.h = fit_text_h(s.fs, s.txt, interiorF)
+                if s.h > rowH then
+                    rowH = s.h
+                end
+            end
         end
-        finalW = math.ceil(math.min(floorW, 480))
+        row.h = rowH
+        rows = rows + 1
+        stack = stack + rowH
     end
     local neededH = nil
     if rows > 0 then
@@ -1209,6 +1273,43 @@ local function fit_now(tt)
         local overflowH = th + math.ceil(math.min(overflow, 36))
         if overflowH > finalH then
             finalH = overflowH
+        end
+    end
+    -- resize the line boxes themselves to the measured text: following
+    -- rows anchor under the box above, so a box left at the English size
+    -- keeps English gaps inside the frame and pushes the last lines down
+    -- (the empty rectangle). Trailing blank/reserved rows collapse.
+    for i = 1, n do
+        local row = rowsData[i]
+        if i <= lastContent and row and #row.sides > 0 then
+            for _, s in ipairs(row.sides) do
+                pcall(s.fs.SetHeight, s.fs, s.h or row.h)
+                if s.side == "Left" and #row.sides == 1 then
+                    pcall(s.fs.SetWidth, s.fs, interiorF)
+                elseif s.side == "Left" then
+                    local rw = 0
+                    for _, o in ipairs(row.sides) do
+                        if o.side == "Right" then
+                            rw = o.widest
+                        end
+                    end
+                    pcall(s.fs.SetWidth, s.fs, math.max(interiorF - rw - 24, 40))
+                elseif s.widest and s.widest > 0 then
+                    pcall(s.fs.SetWidth, s.fs, math.ceil(s.widest * 1.06 + 4))
+                end
+            end
+        elseif i <= lastContent and row then
+            local fs = _G[name .. "TextLeft" .. i]
+            if fs then
+                pcall(fs.SetHeight, fs, blankH)
+            end
+        elseif i > lastContent then
+            for _, side in ipairs({ "Left", "Right" }) do
+                local fs = _G[name .. "Text" .. side .. i]
+                if fs then
+                    pcall(fs.SetHeight, fs, 1)
+                end
+            end
         end
     end
     if math.abs(finalW - tw) > 1 then

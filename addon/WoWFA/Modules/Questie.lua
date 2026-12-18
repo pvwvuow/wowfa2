@@ -183,6 +183,11 @@ local function hook(tt)
             busy = true
             pcall(self.Show, self)
             busy = false
+            -- then tighten the frame to the Persian text (18 Dec: quest and
+            -- item tooltips kept the English frame around shorter lines)
+            if T.Done then
+                pcall(T.Done, self)
+            end
         end
     end)
 end

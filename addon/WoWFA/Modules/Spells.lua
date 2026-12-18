@@ -624,18 +624,17 @@ local function spell_tip(modId, tt, data)
         end
     end
     T.Done(tt)
-    if (showName or showDesc) and not (InCombatLockdown and InCombatLockdown()) then
-        tt:Show() -- relayout only, never from addon code in combat (taint, 17 Dec MultiBar block)
+    -- 18 Dec: never a relayout Show from addon code, in or out of combat (blocked
+    -- UseAction out of combat, tainted MultiBarRightButton UpdateTooltip/action/
+    -- feedback_action, last hook auras through this same function). The game already
+    -- showed the tooltip; Show runs game tooltip code under our taint and assignments
+    -- made then stay tainted. T.Done's fit timer only resizes our text box.
+    if (showName or showDesc) and T.Mode() == 3 and F.After then
         -- one frame after the layout: a string the client re-wrapped after all is wrapped
-        -- again, narrower (T.TipRecheck), then the tooltip lays itself out once more
-        if T.Mode() == 3 and F.After then
-            F.After(0, function()
-                local ok, changed = pcall(T.TipRecheck, tt)
-                if ok and changed then
-                    pcall(tt.Show, tt)
-                end
-            end)
-        end
+        -- again, narrower (T.TipRecheck); no Show after it either
+        F.After(0, function()
+            pcall(T.TipRecheck, tt)
+        end)
     end
 end
 
@@ -810,8 +809,7 @@ local function plain_tip(tt)
         if faTree and not is_item_or_unit(tt) then
             if T.Once(tt, "t" .. T.NameKey(first)) and F.Room.On("namesSpell") then
                 T.TipLine(tt, faTree, C.gold)
-                T.Done(tt)
-                tt:Show()
+                T.Done(tt) -- no relayout Show from addon code (taint, 18 Dec)
             end
             return
         end

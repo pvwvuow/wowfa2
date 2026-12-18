@@ -173,12 +173,10 @@ local function tip(tt)
     end
     pcall(T.TipSet, tt, fs, shown, nil, "Left", "npc")
     T.Done(tt)
-    -- 17 Dec: MultiBar SetPointBase blocked in combat, tainted feedback_action, last hook npc.
-    -- The game already showed this tooltip, Show here is only a relayout, and calling it from
-    -- addon code in combat runs game tooltip code under our taint. Skip it in combat.
-    if not (InCombatLockdown and InCombatLockdown()) then
-        tt:Show()
-    end
+    -- 17 Dec in combat, 18 Dec out of combat too: the game already showed this tooltip,
+    -- a relayout Show from addon code runs game tooltip code under our taint and
+    -- assignments made then stay tainted (MultiBarRightButton UpdateTooltip/action).
+    -- Never Show.
 end
 
 -- the target frame name (a single line: Persian only)

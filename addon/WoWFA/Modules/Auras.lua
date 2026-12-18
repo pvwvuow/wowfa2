@@ -65,9 +65,10 @@ local function extra_lines(tt)
     end
     if changed then
         T.Done(tt)
-        if not (InCombatLockdown and InCombatLockdown()) then
-            tt:Show() -- relayout only, never from addon code in combat (taint, 17 Dec MultiBar block)
-        end
+        -- 18 Dec: blocked UseAction OUT of combat, tainted MultiBarRightButton3/4/5
+        -- UpdateTooltip/action/feedback_action, last hook auras. The game already showed
+        -- this tooltip; a relayout Show from addon code runs game tooltip code under our
+        -- taint in or out of combat, and assignments made then stay tainted. Never Show.
     end
 end
 

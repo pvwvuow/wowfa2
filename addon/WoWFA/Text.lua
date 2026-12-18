@@ -841,6 +841,8 @@ local function restore(tt)
     tt.wfaAdded = nil -- rc9: the lines TipLine added
     tt.wfaFitPend = nil
     tt.wfaFitPass = nil
+    tt.wfaFitKey = nil
+    tt.wfaFitting = nil
 end
 
 local function hook_tooltip(tt)
@@ -887,6 +889,34 @@ end
 -- interior width, and only then is the frame grown for what still does not fit
 -- (a single long word, an English line) and for the extra height. Resizing only:
 -- no Show, never in combat (the 1075 taint lesson).
+--
+-- 18 Dec, second test (the owner: it glitches when the mouse is on an action bar
+-- spell, and the aura duration line still sits below the frame): the fit ran on
+-- a 0.03 s timer, but the game rebuilds an action bar tooltip every 0.2 s at the
+-- English size, so every rebuild drew the last Persian line below the frame for
+-- two frames and then jumped when the timer grew it. And the height came only
+-- from the lowest line's GetBottom, which can still be the pre-rewrap anchor
+-- position on the pass that re-wraps, so an aura tooltip that never rebuilds
+-- kept its duration line outside once the recheck passes ran out. Now:
+--   * T.Done fits SYNCHRONOUSLY, in the same hook execution that rewrote the
+--     text and before the tooltip is drawn, so a rebuild is never seen at the
+--     English size. One timer verification pass remains for layout that only
+--     settles a frame later, and it only ever grows.
+--   * The settled size is cached per tooltip content (all line texts + font
+--     size + mode) and restored synchronously on the next rebuild or hover, so
+--     the size is stable and idempotent: fitting the same content again makes
+--     no change. The cache only grows per content, never shrinks, which is
+--     the hysteresis that stops grow/shrink oscillation.
+--   * The height is the stack of every row (title, header rows, description,
+--     and the aura dispel/duration rows, NPC rows, plain-tip rows and added
+--     TipLine rows alike): each row's text height, the 2 px row gap and the
+--     10+10 padding. That does not depend on anchor positions, so a following
+--     line (the duration) is inside even before the game moves its anchor.
+--     The lowest-line overflow check stays as a safety net under it.
+--   * Re-wrap only on measured overflow, a re-entry guard, and the pass count
+--     resets when the content changes. No Show, never in combat.
+local fitCache, fitCacheN = {}, 0
+
 local function fit_widest(fs, txt)
     local ff, fsz, fl = fs:GetFont()
     if not (F.Usable(ff) and type(ff) == "string" and F.Usable(fsz) and type(fsz) == "number") then
@@ -904,8 +934,31 @@ local function fit_widest(fs, txt)
     return widest
 end
 
+-- the text height of one font string: the client's own measure, with a floor
+-- from the line count so spacing the client leaves out is still counted
+local function fit_text_h(fs, txt)
+    local _, fsz = fs:GetFont()
+    if not (F.Usable(fsz) and type(fsz) == "number" and fsz > 0) then
+        fsz = T.Size()
+    end
+    local lines = 1
+    for _ in string.gmatch(txt, "\n") do
+        lines = lines + 1
+    end
+    local spacing = fit_num(fs.GetSpacing and fs:GetSpacing()) or 0
+    local floorH = lines * fsz * 0.85 + (lines - 1) * spacing
+    local sh = fit_num(fs:GetStringHeight())
+    if sh and sh > floorH then
+        return sh
+    end
+    return floorH
+end
+
 local function fit_now(tt)
     tt.wfaFitPend = nil
+    if tt.wfaFitting then
+        return false -- our own resize must never re-enter the fit
+    end
     local name = tt.GetName and tt:GetName()
     if type(name) ~= "string" or not (tt.IsShown and tt:IsShown()) then
         return false
@@ -917,7 +970,39 @@ local function fit_now(tt)
     if not (tl and tb and tw and th) or tw < 60 then
         return false
     end
+    tt.wfaFitting = true
     local changed = false
+    -- the content key: every line text as rewritten, so a rebuild of the same
+    -- tooltip hits the same settled size and a different spell never does
+    local n = fit_num(tt:NumLines()) or 0
+    local parts = { tostring(T.Size()), tostring(T.Mode()) }
+    for i = 1, n do
+        for _, side in ipairs({ "Left", "Right" }) do
+            local fs = _G[name .. "Text" .. side .. i]
+            local txt = fs and fs.GetText and fs:GetText()
+            parts[#parts + 1] = (F.Usable(txt) and type(txt) == "string") and txt or ""
+        end
+    end
+    local key = table.concat(parts, "\1")
+    if tt.wfaFitKey ~= key then
+        tt.wfaFitKey = key
+        tt.wfaFitPass = 0
+    end
+    -- restore the settled size for this content before anything is drawn:
+    -- the game just rebuilt the tooltip at the English size
+    local cached = fitCache[key]
+    if cached then
+        if cached.w > tw + 1 then
+            tt:SetWidth(cached.w)
+            tw = cached.w
+            changed = true
+        end
+        if cached.h > th + 1 then
+            tt:SetHeight(cached.h)
+            th = cached.h
+            changed = true
+        end
+    end
     -- the interior the text may use: 10 px padding each side
     local interior = tw - 20
     -- a very narrow English box would make a tall Persian column: grow it a
@@ -929,31 +1014,46 @@ local function fit_now(tt)
         interior = desired
         changed = true
     end
-    -- re-wrap the lines we rewrote to the real interior when they are wider
-    -- than it (measured, not only when the client reports a re-wrap)
+    -- re-wrap the lines we rewrote only when a line really is wider than the
+    -- interior (measured): re-wrapping on the recorded wrap width alone made
+    -- every rebuild change the text again
     local ours = tt.wfaOurs
     if ours and T.Mode() == 3 then
         local wrap = math.max(interior - 4, 60)
         for fs, o in pairs(ours) do
             local okt, cur = pcall(fs.GetText, fs)
-            if okt and F.Usable(cur) and cur == o.set
-                and (o.wrap > wrap + 1 or fit_widest(fs, cur) > interior + 1) then
-                local lines = T.Lines(o.text, wrap, T.Size(), nil, fs)
-                o.set, o.n, o.wrap = table.concat(lines, "\n"), #lines, wrap
-                fs:SetText(o.set)
-                T.WrapMemoPut(o.text, wrap)
-                changed = true
+            if okt and F.Usable(cur) and cur == o.set then
+                local widest = fit_widest(fs, cur)
+                if widest > interior + 1 or (widest == 0 and o.wrap > wrap + 8) then
+                    local lines = T.Lines(o.text, wrap, T.Size(), nil, fs)
+                    o.set, o.n, o.wrap = table.concat(lines, "\n"), #lines, wrap
+                    fs:SetText(o.set)
+                    T.WrapMemoPut(o.text, wrap)
+                    changed = true
+                end
             end
         end
     end
-    local n = fit_num(tt:NumLines()) or 0
+    -- re-read the rect after our own resizes, then measure every row: the
+    -- stack height counts the duration and every other following line even
+    -- when its anchor has not moved yet
+    tl = fit_num(tt:GetLeft()) or tl
+    tb = fit_num(tt:GetBottom()) or tb
+    tw = fit_num(tt:GetWidth()) or tw
+    th = fit_num(tt:GetHeight()) or th
     local lowest, needW = nil, 0
+    local stack, rows = 0, 0
     for i = 1, n do
+        local rowH = 0
         for _, side in ipairs({ "Left", "Right" }) do
             local fs = _G[name .. "Text" .. side .. i]
             if fs and fs.IsShown and fs:IsShown() then
                 local txt = fs:GetText()
                 if F.Usable(txt) and type(txt) == "string" and txt ~= "" then
+                    local h = fit_text_h(fs, txt)
+                    if h > rowH then
+                        rowH = h
+                    end
                     local b, sh = fit_num(fs:GetBottom()), fit_num(fs:GetStringHeight())
                     if b and sh then
                         local fh = fit_num(fs:GetHeight()) or sh
@@ -977,17 +1077,69 @@ local function fit_now(tt)
                 end
             end
         end
+        if rowH > 0 then
+            rows = rows + 1
+            stack = stack + rowH
+        end
     end
-    if needW > 1 then
-        tt:SetWidth(tw + math.ceil(needW))
+    local finalW, finalH = tw, th
+    -- stale-anchor guard: if this content already grew for this much width
+    -- or height overflow and the settled size is already applied, the same
+    -- measured overflow is the anchor not having moved yet, not new text.
+    -- Growing again on every rebuild would creep and flicker.
+    if needW > 2 and not (cached and cached.needW and needW <= cached.needW + 2 and tw >= cached.w - 1) then
+        finalW = tw + math.ceil(needW)
+    end
+    if rows > 0 then
+        local neededH = stack + 2 * (rows - 1) + 20
+        if neededH > finalH + 2 then
+            finalH = math.ceil(neededH)
+        end
+    end
+    local overflow = (lowest and lowest < tb + 6) and (tb + 10 - lowest) or 0
+    if overflow > 0 and not (cached and cached.overflow and overflow <= cached.overflow + 2 and th >= cached.h - 1) then
+        local overflowH = th + math.ceil(overflow)
+        if overflowH > finalH then
+            finalH = overflowH
+        end
+    end
+    if finalW > tw + 1 then
+        tt:SetWidth(finalW)
         changed = true
+    else
+        finalW = tw
     end
-    if lowest and lowest < tb + 6 then
-        tt:SetHeight(th + math.ceil(tb + 10 - lowest))
+    if finalH > th + 1 then
+        tt:SetHeight(finalH)
         changed = true
+    else
+        finalH = th
     end
-    -- the game can lay the tooltip out again after our resize (aura refresh):
-    -- check once or twice more, still only resizing and re-wrapping
+    -- remember the settled size for this content, only ever growing it
+    if cached then
+        if finalW > cached.w then
+            cached.w = finalW
+        end
+        if finalH > cached.h then
+            cached.h = finalH
+        end
+        if needW > (cached.needW or 0) then
+            cached.needW = needW
+        end
+        if overflow > (cached.overflow or 0) then
+            cached.overflow = overflow
+        end
+    else
+        if fitCacheN >= 128 then
+            fitCache, fitCacheN = {}, 0
+        end
+        fitCache[key] = { w = finalW, h = finalH, needW = needW, overflow = overflow }
+        fitCacheN = fitCacheN + 1
+    end
+    tt.wfaFitting = nil
+    -- one verification pass after the game lays the tooltip out again (aura
+    -- refresh, anchor moves): it can only grow, and what it grows is cached,
+    -- so the next rebuild applies it synchronously and nothing jumps
     tt.wfaFitPass = (tt.wfaFitPass or 0) + 1
     if changed and tt.wfaFitPass < 3 then
         T.TipFitSoon(tt, true)
@@ -1005,15 +1157,21 @@ function T.TipFitSoon(tt, force)
         local ok = pcall(fit_now, tt)
         if not ok then
             tt.wfaFitPend = nil
+            tt.wfaFitting = nil
         end
     end)
 end
 
 function T.Done(tt)
     tt.wfaLines = tt:NumLines()
+    -- fit now, in the hook that rewrote the text and before the tooltip is
+    -- drawn: a timer fit left every 0.2 s action bar rebuild drawn at the
+    -- English size for two frames, which is the glitch the owner filmed.
+    -- The timer pass stays as one verification for layout that settles late
+    -- (and for a tooltip that was not shown yet when Done ran).
+    pcall(fit_now, tt)
     T.TipFitSoon(tt)
 end
-
 local function style(tt, side)
     hook_tooltip(tt)
     local name = tt:GetName()
@@ -1303,6 +1461,13 @@ function T.TipRecheck(tt)
             T.WrapMemoPut(o.text, o.wrap) -- Brain 63: the next refresh starts here
             fixed = true
         end
+    end
+    if fixed then
+        -- a narrower re-wrap can make the text taller: fit in the same pass
+        -- (and cache the size) instead of leaving the last line below the
+        -- frame until the next rebuild
+        pcall(fit_now, tt)
+        T.TipFitSoon(tt)
     end
     return fixed
 end

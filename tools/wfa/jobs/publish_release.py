@@ -27,13 +27,15 @@ def run(args, rep):
     if not zips:
         rep.fail("the release has no zip: not published")
         return []
-    if not info.get("isDraft"):
+    full = bool(args.get("full"))
+    if not info.get("isDraft") and not full:
         rep.ok("already published, nothing to do")
         return []
-    p = subprocess.run(["gh", "release", "edit", tag, "--repo", REPO, "--draft=false", "--prerelease",
-                        "--tag", tag], env=env, text=True, capture_output=True)
+    cmd = ["gh", "release", "edit", tag, "--repo", REPO, "--draft=false",
+           "--prerelease=false" if full else "--prerelease", "--tag", tag]
+    p = subprocess.run(cmd, env=env, text=True, capture_output=True)
     if p.returncode:
         rep.fail("publish failed: %s" % (p.stderr or "").strip()[:300])
         return []
-    rep.ok("published %s (pre-release); the CurseForge workflow of wowfarsi-addon starts now" % tag)
+    rep.ok("published %s (%s); the CurseForge workflow of wowfarsi-addon starts now" % (tag, "full release" if full else "pre-release"))
     return []

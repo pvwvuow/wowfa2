@@ -142,6 +142,20 @@ local function parse_obj_line(en)
         end
         return "it", it, tonumber(g2), tonumber(n2)
     end
+    -- 18 Dec owner log: the Forever tracker also writes name-first lines
+    -- ("Kill Rockjaw Skullthumper 1/6", "Wendigo Mane 0/8") with no colon
+    local kn, kg, kneed = string.match(s, "^Kill%s+(.-)%s+(%d+)/(%d+)$")
+    if kn and kn ~= "" then
+        return "npc", kn, tonumber(kg), tonumber(kneed)
+    end
+    local nm2, g3, n3 = string.match(s, "^(.+)%s+(%d+)/(%d+)$")
+    if nm2 and nm2 ~= "" and not string.find(nm2, "[|{}]") then
+        local ob2 = F.D.names and F.D.names.obj
+        if ob2 and ob2[T.NameKey(nm2)] then
+            return "ob", nm2, tonumber(g3), tonumber(n3)
+        end
+        return "it", nm2, tonumber(g3), tonumber(n3)
+    end
 end
 
 local function name_fa(fam, en)

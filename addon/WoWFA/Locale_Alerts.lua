@@ -246,4 +246,10 @@ L.ALERTS = {
     -- 1.1.8 (the owner's report 27 Nov, build 71139)
     { "There is nothing to attack.", "چیزی برای حمله وجود ندارد." },
     { "Can't do that while in combat", "در نبرد نمی" .. Z .. "توانید این کار را انجام دهید" },
+    -- 1.2.2 (18 Dec owner log: alerts)
+    { "Must have a Wand equipped", "باید یک چوبدستی مجهز کرده باشی" },
+    { "Failed attempt", "تلاش ناموفق بود" },
+    { "Fully explore Frostmane Hold (Complete)", "دژ یال‌برفی را به‌طور کامل بگرد (انجام شد)" },
+    { "Mountaineer Cornelius found (Complete)", "نگهبان کوهستان کورنلیوس پیدا شد (انجام شد)" },
+    { "Trade failed, target doesn't have enough space.", "معامله ناموفق بود، هدف فضای کافی ندارد." },
 }

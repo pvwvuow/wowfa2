@@ -1,0 +1,1 @@
+{"id": "1096-publish1095", "kind": "script", "why": "Owner tested 1095 OK and said release it", "args": {"module": "steps", "args": {"steps": [{"module": "publish_release", "args": {"tag": "forever-v1.2.2.1095-beta"}}, {"module": "cf_log", "args": {}}]}}}

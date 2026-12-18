@@ -1199,9 +1199,19 @@ local function fit_now(tt)
                             lowest = textBottom
                         end
                     end
+                    -- 18 Dec seventh test (Frost Nova: "25 sec cooldown"
+                    -- ran out of the frame and Rank was clipped): the
+                    -- measurer can under-read an English right-column line
+                    -- (its font is the game font, not ours), so the width
+                    -- need also takes the client's own string width.
+                    local widest = fit_widest(fs, txt)
+                    local cw = fit_num(fs.GetStringWidth and fs:GetStringWidth())
+                    if cw and cw > widest then
+                        widest = cw
+                    end
                     row.sides[#row.sides + 1] = {
                         fs = fs, side = side, txt = txt,
-                        widest = fit_widest(fs, txt),
+                        widest = widest,
                     }
                 end
             end
@@ -1213,14 +1223,20 @@ local function fit_now(tt)
     end
     -- width the text needs: a line that wraps (it has spaces and is wider
     -- than the wrap width) needs the wrap width, not its unwrapped width;
-    -- a title row with a right side needs both sides. No box-edge math:
-    -- the line boxes are resized below, so a right-justified Persian line
-    -- ends inside the shrunken frame instead of at the old English edge.
+    -- a row with a right side needs both sides plus the gap, always, so an
+    -- English cooldown or range line and the Rank title never overflow.
+    -- 18 Dec seventh test (Polymorph: the frame shrank so narrow that the
+    -- Persian description fell to one word per line): a tooltip with a
+    -- long Persian description keeps at least the wrap width the text was
+    -- wrapped at. Shrinking below the wrap width is what made the client
+    -- re-wrap shaped lines word by word. Short tooltips still shrink
+    -- tight, so the empty rectangle from the sixth test stays gone.
+    local hasWrapDesc = false
     for i = 1, lastContent do
         local row, rowW = rowsData[i], 0
         if #row.sides > 1 then
             for _, s in ipairs(row.sides) do
-                rowW = rowW + s.widest
+                rowW = rowW + math.min(s.widest, wrapW)
             end
             rowW = rowW + 24
         elseif #row.sides == 1 then
@@ -1229,16 +1245,25 @@ local function fit_now(tt)
             if rowW > wrapW and string.find(s.txt, "%s") then
                 rowW = wrapW
             end
+            if string.find(s.txt, "[\216-\219\239]")
+                and (string.find(s.txt, "\n") or #s.txt > 90 or s.widest > wrapW * 0.6) then
+                hasWrapDesc = true
+            end
         end
         if rowW > needW then
             needW = rowW
         end
     end
+    if hasWrapDesc and needW < wrapW then
+        needW = wrapW
+    end
     local finalW, finalH = tw, th
     if needW > 0 and not tt.wfaFitHeightOnly then
         -- widest needed line with the 6 percent measurer safety factor
-        -- plus padding, shrinking as well as growing, never clipping
-        finalW = math.ceil(math.min(math.max(needW * 1.06 + 28, 160), 480))
+        -- plus padding, shrinking as well as growing, never clipping and
+        -- never below the readable wrap width for a long description
+        local minW = hasWrapDesc and math.ceil(wrapW * 1.06 + 28) or 160
+        finalW = math.ceil(math.min(math.max(needW * 1.06 + 28, minW), 480))
     end
     local interiorF = math.max(finalW - 20, 60)
     local stack, rows = 0, 0
@@ -1290,12 +1315,12 @@ local function fit_now(tt)
                     local rw = 0
                     for _, o in ipairs(row.sides) do
                         if o.side == "Right" then
-                            rw = o.widest
+                            rw = math.ceil(o.widest * 1.06 + 8)
                         end
                     end
                     pcall(s.fs.SetWidth, s.fs, math.max(interiorF - rw - 24, 40))
                 elseif s.widest and s.widest > 0 then
-                    pcall(s.fs.SetWidth, s.fs, math.ceil(s.widest * 1.06 + 4))
+                    pcall(s.fs.SetWidth, s.fs, math.ceil(s.widest * 1.06 + 8))
                 end
             end
         elseif i <= lastContent and row then

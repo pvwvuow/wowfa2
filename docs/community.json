@@ -333,7 +333,14 @@
     "spell": 3,
     "other": 1
    }
+  },
+  {
+   "d": "2026-12-18",
+   "src": "report (auto)",
+   "c": {
+    "dlg": 2
+   }
   }
  ],
- "auto_through": "2026-12-17T06:33:40Z"
+ "auto_through": "2026-12-18T06:06:27Z"
 }

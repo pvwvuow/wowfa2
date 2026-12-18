@@ -1,0 +1,1 @@
+{"id": "1095-release1095", "kind": "release", "why": "Draft for owner test: display reverted to 1060, translations kept", "args": {"notes": "Reverted: tooltip and display behaviour is back to the 1.2.2.1060-beta release exactly. Translation fixes added since then are kept. No new display changes."}}

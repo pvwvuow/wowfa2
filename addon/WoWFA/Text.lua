@@ -1469,6 +1469,23 @@ function T.ChatText(text, frame, prefixLen)
     return (pre > 0 and "\n" or "") .. table.concat(lines, "\n")
 end
 
+-- 18 Dec fifth test (the owner, Arcane Intellect in combat): out of combat
+-- T.Done fits the frame to the Persian text, in combat the fit must not run
+-- (taint), so the frame stays at the English size and a line wrapped for the
+-- fitted frame runs past the right edge. In combat, and on the secret-text
+-- replay while casting, the text is wrapped to the frame the game actually
+-- laid out instead: the interior width with the same 6 percent safety
+-- margin the measurer needs. Text only, no resize, no Show.
+local function tip_frame_wrap(tt, size)
+    local tw = fit_num(tt and tt.GetWidth and tt:GetWidth())
+    if tw and tw >= 120 then
+        return math.max((tw - 20) * 0.94, 60)
+    end
+    -- frame width unreadable (secret in combat): a conservative wrap well
+    -- under the fitted width still lands inside an English-sized frame
+    return (size or T.Size()) * 19 * 0.94
+end
+
 -- inbox/27 (0.6.0): IN-PLACE tooltip replacement - rewrite an EXISTING tooltip
 -- font string with Persian text instead of adding lines under it. The touched
 -- font string keeps its live colour (never re-coloured) and its original
@@ -1510,6 +1527,18 @@ function T.TipSet(tt, fs, text, width, side, fam)
     if T.Mode() == 3 then
         wrap = T.WrapMemoGet(text, wrap) -- Brain 63: start from the wrap that fitted last time
     end
+    -- in combat the frame cannot be fitted to the text (fit_now returns at
+    -- once, the taint lesson), so wrap to the English-sized frame the game
+    -- laid out or the Persian line runs past its right edge (18 Dec)
+    local combatWrap = nil
+    if InCombatLockdown and InCombatLockdown() then
+        combatWrap = tip_frame_wrap(tt, size)
+        if combatWrap and combatWrap < wrap then
+            wrap = combatWrap
+        else
+            combatWrap = nil
+        end
+    end
     local lines = T.Lines(text, wrap, size, nil, fs)
     fs:SetText(table.concat(lines, "\n"))
     -- lane-b16 two-signal guard (same loop as T.Set): the client must never
@@ -1524,7 +1553,9 @@ function T.TipSet(tt, fs, text, width, side, fam)
             lines = T.Lines(text, wrap, size, nil, fs)
             fs:SetText(table.concat(lines, "\n"))
         end
-        if tries > 0 then
+        if tries > 0 and not combatWrap then
+            -- a combat-narrow wrap must not poison the memo: out of combat
+            -- the frame grows to the text again and the wide wrap is right
             T.WrapMemoPut(text, wrap)
         end
     end
@@ -1544,8 +1575,15 @@ function T.TipSet(tt, fs, text, width, side, fam)
 end
 
 -- set an ALREADY shaped Persian text (the combat cache in Spells.lua):
--- records the original like TipSet so restore() puts the string back
-function T.TipSetShaped(tt, fs, text, side)
+-- records the original like TipSet so restore() puts the string back.
+-- 18 Dec fifth test: replaying the shaped text verbatim kept the wrap of
+-- the fitted out-of-combat frame, so in combat (English-sized frame, no
+-- resize allowed) the line ran past the right edge. When the cache also
+-- holds the logical text it is re-wrapped here to the current frame
+-- interior and shaped again, exactly like TipSet, so no resize is needed.
+-- A shaped-only line is never re-broken (that would scramble the visual
+-- order): its font is scaled down just enough to fit the frame instead.
+function T.TipSetShaped(tt, fs, text, side, logical)
     hook_tooltip(tt)
     tt.wfaFonts = tt.wfaFonts or {}
     local seen = tt.wfaSeen
@@ -1568,7 +1606,41 @@ function T.TipSetShaped(tt, fs, text, side)
     fs:SetSpacing(T.Spacing(size))
     fs:SetWordWrap(true)
     fs:SetNonSpaceWrap(false)
-    fs:SetText(text)
+    if type(logical) == "string" and logical ~= "" and T.Mode() == 3 then
+        local wrap = tip_frame_wrap(tt, size)
+        local lines = T.Lines(logical, wrap, size, nil, fs)
+        local set = table.concat(lines, "\n")
+        fs:SetText(set)
+        -- the same client re-wrap guard as TipSet, secret-safe; no wrap
+        -- memo write, a combat-narrow wrap must not narrow later hovers
+        local tries = 0
+        while tries < 4 and rewrapped(fs, #lines) do
+            wrap = wrap * 0.94
+            tries = tries + 1
+            lines = T.Lines(logical, wrap, size, nil, fs)
+            set = table.concat(lines, "\n")
+            fs:SetText(set)
+        end
+        local ours = tt.wfaOurs
+        if not ours then
+            ours = setmetatable({}, { __mode = "k" })
+            tt.wfaOurs = ours
+        end
+        ours[fs] = { text = logical, wrap = wrap, n = #lines, set = set }
+    else
+        local wrap = tip_frame_wrap(tt, size)
+        if wrap then
+            local widest = fit_widest(fs, text)
+            if widest > wrap + 1 then
+                local ns = math.max(8, math.floor(size * wrap / widest * 2) / 2)
+                if ns < size then
+                    fs:SetFont(F.FONT, ns, F.Flags())
+                    fs:SetSpacing(T.Spacing(ns))
+                end
+            end
+        end
+        fs:SetText(text)
+    end
     if side == "Left" then
         fs:SetJustifyH("RIGHT")
     end

@@ -1,0 +1,1 @@
+{"id": "1103-full1102", "kind": "script", "why": "Owner said release 1102 full after spell tooltip test OK", "args": {"module": "steps", "args": {"steps": [{"module": "publish_release", "args": {"tag": "forever-v1.2.2.1102-beta", "full": true}}, {"module": "cf_log", "args": {}}]}}}

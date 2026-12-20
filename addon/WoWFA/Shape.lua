@@ -225,8 +225,19 @@ local function to_string(cps)
 end
 
 -- logical text -> logical text with presentation forms (no reordering)
+local shape_cache, shape_cache_n = {}, 0
 function M.shape_only(text)
-    return to_string((M.reshape(decode(text))))
+    local hit = shape_cache[text]
+    if hit then
+        return hit
+    end
+    local out = to_string((M.reshape(decode(text))))
+    if shape_cache_n >= 512 then
+        shape_cache, shape_cache_n = {}, 0
+    end
+    shape_cache[text] = out
+    shape_cache_n = shape_cache_n + 1
+    return out
 end
 
 -- ------------------------------------------------------------------- bidi
@@ -484,7 +495,23 @@ local function parse_colors(cps)
 end
 
 -- shape + reorder one line (call after wrapping and after numbers are filled)
+local line_cache, line_cache_n = {}, 0
 function M.line(text)
+    -- 1098: same long line reshaped every redraw hit "script ran too long"
+    local hit = line_cache[text]
+    if hit then
+        return hit
+    end
+    local out = M.line_uncached(text)
+    if line_cache_n >= 512 then
+        line_cache, line_cache_n = {}, 0
+    end
+    line_cache[text] = out
+    line_cache_n = line_cache_n + 1
+    return out
+end
+
+function M.line_uncached(text)
     if not string.find(text, "|c%x%x%x%x%x%x%x%x") then
         return M.bidi((M.reshape(decode(text))))
     end

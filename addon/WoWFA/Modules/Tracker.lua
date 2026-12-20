@@ -134,6 +134,18 @@ local function parse_obj_line(en)
     if nm and nm ~= "" then
         return "npc", nm, tonumber(g1), tonumber(n1)
     end
+    local knm, kg, kn2 = string.match(s, "^[Kk]ill%s+(.-)%s+(%d+)/(%d+)$")
+    if knm and knm ~= "" then
+        return "npc", knm, tonumber(kg), tonumber(kn2)
+    end
+    local inm, ig2, in2 = string.match(s, "^(.-)%s+(%d+)/(%d+)$")
+    if inm and inm ~= "" and not string.find(inm, "[|{}]") and not string.match(s, "^%d") then
+        local ob2 = F.D.names and F.D.names.obj
+        if ob2 and ob2[T.NameKey(inm)] then
+            return "ob", inm, tonumber(ig2), tonumber(in2)
+        end
+        return "it", inm, tonumber(ig2), tonumber(in2)
+    end
     local g2, n2, it = string.match(s, "^(%d+)/(%d+)%s+(.+)$")
     if it and it ~= "" and not string.find(it, "[|{}]") then
         local ob = F.D.names and F.D.names.obj

@@ -217,6 +217,18 @@ function W.Objective(text)
         if not ig then
             iname, ig, ineed = string.match(body, "^(.-):%s*(%d+)/(%d+)$")
         end
+        if not ig then
+            -- Forever tracker form: "Crocolisk Meat 0/5" / "Kill Rabid Thistle Bear 1/20"
+            iname, ig, ineed = string.match(body, "^(.-)%s+(%d+)/(%d+)$")
+            local kn = iname and string.match(iname, "^[Kk]ill%s+(.+)$")
+            if kn then
+                local names = (F.D and F.D.names) or {}
+                local kfa = (names.npc and names.npc[T.NameKey(kn)]) or (names.boss and names.boss[T.NameKey(kn)])
+                if kfa == nil and not has_fa(kn) then F:Miss("npc", T.NameKey(kn), kn, "objective") end
+                local kline = T.Digits(T.Prepare(string.format("{{npc:%s|%s}} %s: %d/%d", kn, kfa or kn, L.tracker_slain or "", tonumber(ig), tonumber(ineed))))
+                return (c or "") .. dash .. T.ShapeLine(kline .. (done or ""), T.Mode()) .. (c and "|r" or "")
+            end
+        end
         local itn = F.D and F.D.names and F.D.names.itn
         local ifa = iname and itn and itn[T.NameKey(iname)]
         if ifa and not string.find(iname, "[|{}]") then
@@ -339,10 +351,15 @@ local function put(fs, out, english)
     eng[fs] = english
     writing[fs] = true
     local sz = F.SizeOf(mine[fs].role)
-    fs:SetFont(F.FONT, sz, F.Flags(OLFAM[mine[fs].role]))
-    fs:SetText(out)
-    F.FitLine(fs, sz)
+    local okw = pcall(function()
+        fs:SetFont(F.FONT, sz, F.Flags(OLFAM[mine[fs].role]))
+        fs:SetText(out)
+        F.FitLine(fs, sz)
+    end)
     writing[fs] = nil
+    if not okw then
+        return
+    end
     last[fs] = out
     cand[fs] = true
     seenT[fs] = out
@@ -444,7 +461,26 @@ local function walk(frame, kind, depth, budget)
     if budget.n <= 0 or depth > 12 then
         return
     end
+    -- 1098: shared/cyclic frame trees (Questie rows) re-walked the same subtree
+    -- until C stack overflow; visit each frame once per scan
+    budget.seen = budget.seen or {}
+    if budget.seen[frame] then
+        return
+    end
+    budget.seen[frame] = true
     budget.n = budget.n - 1
+    -- 1099: never hook/write inside a protected (secure) subtree - GameUI already
+    -- skips these; Walk did not, so tracker/spellbook secure rows could be tainted
+    -- and action/pet buttons blocked in combat (ADDON_ACTION_BLOCKED reports)
+    if depth > 0 then
+        local okp, prot = pcall(function()
+            return (frame.IsForbidden and frame:IsForbidden())
+                or (frame.IsProtected and frame:IsProtected())
+        end)
+        if okp and prot then
+            return
+        end
+    end
     local regions = pack_ok(pcall(frame.GetRegions, frame))
     if regions then
         for _, r in ipairs(regions) do

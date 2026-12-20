@@ -46,7 +46,7 @@
 "shows the location of all nearby undead on the minimap. only one form of tracking can be active at a time":"مکان همهٔ {{tm:Undead|مرده‌متحرک}} نزدیک را روی نقشهٔ کوچک نشان می‌دهد. در هر زمان فقط یک نوع ردیابی می‌تواند فعال باشد.",
 "shred the target, causing #% damage plus # to the target. must be behind the target. awards # combo point":"هدف را می‌دری و {0}% {{tm:damage|آسیب}} به‌علاوهٔ {1} وارد می‌کنی. باید پشت هدف باشی. {2} {{tm:combo points|امتیاز ترکیبی}} می‌گیری.",
 "shred the target, causing #% damage plus # to the target. must be behind the target. awards # combo points":"هدف را می‌دری و {0}% {{tm:damage|آسیب}} به‌علاوهٔ {1} به او وارد می‌کنی. باید پشت هدف باشی. {2} {{tm:combo points|امتیاز ترکیبی}} می‌گیری.",
-"si:# will take things from here. the forge and warship you liberated from the defias have strategic value and we are taking control of them":"از اینجا به بعد SI:{0} کارها را به دست می‌گیرد. کوره و کشتی جنگی‌ای که از دفیاس آزاد کردی ارزش راهبردی دارند و ما کنترلشان را در دست می‌گیریم.",
+"si:# will take things from here. the forge and warship you liberated from the defias have strategic value and we are taking control of them":"از اینجا به بعد اس‌آی:{0} کارها را به دست می‌گیرد. کوره و کشتی جنگی‌ای که از دفیاس آزاد کردی ارزش راهبردی دارند و ما کنترلشان را در دست می‌گیریم.",
 "sic 'em, slug!":"بگیرشون، اسلاگ!",
 "silences the target, preventing them from casting spells for # sec and interrupting their spellcasts for # sec":"هدف را دچار {{tm:silence|سکوت}} می‌کند و او را به مدت {0} ثانیه از اجرای {{tm:spells|اسپل‌ها}} بازمی‌دارد و اجرای اسپل‌هایش را به مدت {1} ثانیه {{tm:interrupt|قطع}} می‌کند.",
 "silverwing is ours!":"سیلور وینگ مال ماست!",

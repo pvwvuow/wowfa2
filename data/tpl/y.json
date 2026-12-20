@@ -32,7 +32,7 @@
 "you are currently worth no honor points to the enemy":"شما در حال حاضر برای دشمن هیچ امتیاز افتخاری ندارید.",
 "you are fluent in the following languages: common darnassian":"تو به این زبان‌ها مسلطی:\nمشترک\nدارنسی",
 "you are no longer away":"دیگر دور از کیبورد نیستی.",
-"you are now away: afk":"اکنون دور از کیبورد هستی: AFK",
+"you are now away: afk":"اکنون دور از کیبورد هستی",
 "you are protected from all physical attacks and spells for # sec, but during that time you cannot attack or use physical abilities yourself":"برای {0} ثانیه از تمام {{tm:physical attacks|حمله‌های فیزیکی}} و {{tm:spells|اسپل‌ها}} محافظت می‌شوی، اما در این مدت نمی‌توانی حمله کنی یا خودت از توانایی‌های فیزیکی استفاده کنی.",
 "you are protected from all physical attacks and spells for # sec, but during that time you cannot attack or use physical abilities yourself. applies forbearance for # min. cannot be cast while forbearance is active":"برای {0} ثانیه از تمام {{tm:physical attacks|حمله‌های فیزیکی}} و {{tm:spells|اسپل‌ها}} محافظت می‌شوی، اما در این مدت نمی‌توانی حمله کنی یا خودت از توانایی‌های فیزیکی استفاده کنی. اثر {{sp:Forbearance|پرهیز}} را به مدت {1} دقیقه اعمال می‌کند. وقتی اثر {{sp:Forbearance|پرهیز}} فعال است، نمی‌توان این {{tm:spell|اسپل}} را اجرا کرد.",
 "you be dead soon!":"به‌زودی می‌میری!",

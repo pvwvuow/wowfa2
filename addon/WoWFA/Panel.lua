@@ -944,6 +944,32 @@ local function build()
         navbtns[id] = b
     end
 
+    -- Polestar Farsi: a distinct button UNDER the About button in the side menu
+    -- (not inside the About page). Gold-tinted with a gold bar + diamond so it
+    -- stands out from every other menu button; it opens "our other add-ons",
+    -- where Polestar Farsi is the first item (what it is / is not + the link).
+    do
+        local pb = UI.Button(panel, L.sec_polestar or "Polestar", NAVW - 8, 36, function()
+            select_page("more")
+        end)
+        pb:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -14, -68 - #SECTIONS * 36 - 6)
+        local tint = pb:CreateTexture(nil, "BACKGROUND")
+        tint:SetAllPoints()
+        tint:SetColorTexture(0.941, 0.780, 0.369, 0.22)
+        local bar = pb:CreateTexture(nil, "OVERLAY")
+        bar:SetSize(3, 28)
+        bar:SetPoint("LEFT", pb, "LEFT", 0, 0)
+        bar:SetColorTexture(0.941, 0.780, 0.369, 1)
+        local dia = UI.Tex(pb, "OVERLAY", "diamond")
+        dia:SetSize(10, 10)
+        dia:SetPoint("RIGHT", pb, "RIGHT", -5, 0)
+        dia:SetVertexColor(1, 0.894, 0.592, 1)
+        if pb.label and pb.label.SetTextColor then
+            pb.label:SetTextColor(1, 0.894, 0.592)
+        end
+        panel.polestarBtn = pb
+    end
+
     rows = {}
     panel.allRows = rows
     panel.room, panel.mods = {}, {}

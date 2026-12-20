@@ -10,6 +10,19 @@ local function fa(s)
 end
 
 local ROWS = {
+    { "%s leaves the party.", "{1} پارتی را ترک کرد." },
+    { "You leave the group.", "گروه را ترک کردی." },
+    { "%s has joined the raid group.", "{1} به گروه رید پیوست." },
+    { "%s has left the raid group.", "{1} گروه رید را ترک کرد." },
+    { "You have joined a raid group. (While in a raid, you cannot earn credit towards most non-raid quests.)", "به یک گروه رید پیوستی. (در رید نمی‌توانی برای بیشتر مأموریت‌های غیررید اعتبار بگیری.)" },
+    { "Party converted to Raid", "پارتی به رید تبدیل شد" },
+    { "%s has initiated a ready check.", "{1} بررسی آمادگی را شروع کرد." },
+    { "%s has joined the guild.", "{1} به گیلد پیوست." },
+    { "%s has been kicked out of the guild by %s.", "{1} توسط {2} از گیلد اخراج شد." },
+    { "Raid Difficulty set to %s.", "درجهٔ سختی رید روی {1} تنظیم شد." },
+    { "You are now Friendly with %s.", "حالا با {1} دوستانه هستی." },
+    { "You are now saved to this instance", "حالا در این اینستنس ذخیره شدی" },
+    { "%s failed.", "{1} ناموفق بود." },
     -- collections
     { "ERR_LEARN_TRANSMOG_S", "{1} به مجموعهٔ ظاهرهای شما اضافه شد." },
     { "ERR_REVOKE_TRANSMOG_S", "{1} از مجموعهٔ ظاهرهای شما حذف شد." },

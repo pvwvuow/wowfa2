@@ -1,0 +1,16 @@
+{
+  "id": "1105-gaps-1221",
+  "kind": "script",
+  "why": "daily check 21 Dec: which lines of the 2 new 1102-beta site reports (plus still-open duplicate nru9hua43v) are still English on main before translating",
+  "args": {
+    "module": "report_gaps",
+    "args": {
+      "ids": [
+        "yfa6jdgikm",
+        "7ssr5b3q7f",
+        "nru9hua43v"
+      ],
+      "max": 400
+    }
+  }
+}

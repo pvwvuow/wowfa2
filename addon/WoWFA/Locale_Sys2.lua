@@ -200,6 +200,14 @@ local ROWS = {
     { "ERR_MOUNT_SHAPESHIFTED", "در این شکل نمی~توانید سوار شوید." },
     { "ERR_MOUNT_FORCEDDISMOUNT", "پیش از ادامه پیاده شدید." },
     { "ERR_TALENT_WIPE_ERROR", "هیچ استعدادی انتخاب نکرده~اید." },
+    -- 1.2.2 (21 Dec owner log and site reports)
+    { "Everyone is Ready", "همه آماده هستند" },
+    { "Starting ready check...", "بررسی آمادگی شروع شد..." },
+    { "Sharing quest with %s...", "در حال اشتراک مأموریت با {1}..." },
+    { "Questaccepted: %s", "مأموریت پذیرفته شد: {1}" },
+    { "%s is now your home.", "{1} حالا خانهٔ توست." },
+    { "%s has defeated %s in a duel", "{1} در دوئل {2} را شکست داد" },
+    { "%s looks tipsy.", "{1} سرخوش به نظر می~رسد." },
 }
 
 L.SYSMSG = L.SYSMSG or {}

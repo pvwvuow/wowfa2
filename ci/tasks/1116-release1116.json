@@ -1,0 +1,8 @@
+{
+ "id": "1116-release1116",
+ "kind": "release",
+ "why": "draft for owner test of 21 Dec log and site report fixes",
+ "args": {
+  "notes": "WoWFA Forever 1.2.2.1116-beta (draft for testing)\n\nFixed\n- Missing NPC and spell names and dialogue lines from the 21 December log and site reports\n- Party, raid and guild system lines were grouped with experience messages, so they stayed English when that switch was off. They now follow the group switch\n- Missing ready check, sharing quest, home and duel system lines\n- Flight path in combat and not enough items alerts, plus three quest objective alerts\n\nStill English\n- Lines cut off in reports, lines with a player name inside, and transmute ready alerts from another addon"
+ }
+}

@@ -48,6 +48,23 @@ local function category(name)
             return 'sysGroup'
         end
     end
+    -- 1.2.2 (21 Dec reports): rows named by their English text (Locale_Sys2) carry no
+    -- constant name, so classify them by their words or every party, raid and guild
+    -- line falls into sysXp and stays English for anyone with that switch off
+    local low = string.lower(name)
+    for _, p in ipairs({ 'party', 'raid', 'guild', 'group', 'offline', 'ready check',
+        'loot master', 'duel', 'trade', 'has died' }) do
+        if string.find(low, p, 1, true) then
+            return 'sysGroup'
+        end
+    end
+    if string.find(low, 'received', 1, true) or string.find(low, 'loot', 1, true) then
+        return 'sysLoot'
+    end
+    if string.find(low, 'learned', 1, true) or string.find(low, 'unlearned', 1, true)
+        or string.find(low, 'friendly with', 1, true) or string.find(low, 'reputation', 1, true) then
+        return 'sysRep'
+    end
     return 'sysXp'
 end
 

@@ -252,4 +252,10 @@ L.ALERTS = {
     { "Fully explore Frostmane Hold (Complete)", "دژ یال‌برفی را به‌طور کامل بگرد (انجام شد)" },
     { "Mountaineer Cornelius found (Complete)", "نگهبان کوهستان کورنلیوس پیدا شد (انجام شد)" },
     { "Trade failed, target doesn't have enough space.", "معامله ناموفق بود، هدف فضای کافی ندارد." },
+    -- 1.2.2 (21 Dec owner log and site reports)
+    { "You cannot take a flight path while you are in combat.", "در نبرد نمی~توانی مسیر پرواز بگیری." },
+    { "Not enough items in this stack.", "در این دسته آیتم کافی نیست." },
+    { "Destroy the command tent and plant the Scourge banner in the camp (Complete)", "چادر فرماندهی را نابود کن و پرچم اسکورج را در اردو بکار (انجام شد)" },
+    { "Face Lunaclaw and earn the strength of body and heart it possesses. (Complete)", "با چنگال~مهتابی روبه~رو شو و قدرت بدن و قلبی را که دارد به~دست بیاور. (انجام شد)" },
+    { "Seek out the Great Bear Spirit and learn what it has to share with you about the nature of the bear. (Complete)", "روح خرس بزرگ را پیدا کن و یاد بگیر چه چیزی دربارهٔ طبیعت خرس با تو در میان می~گذارد. (انجام شد)" },
 }

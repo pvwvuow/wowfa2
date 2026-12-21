@@ -134,6 +134,7 @@
 "i've been working on a way to transport oil underground between major cities, but everyone tells me it's a pipe dream":"مدتیه روی راهی کار می‌کنم که نفت رو زیر زمین بین شهرهای بزرگ جابه‌جا کنه، ولی همه بهم می‌گن این فقط یه رویای دست‌نیافتنیه.",
 "i've got a lot going on out here in desolace, $n. roetten wants us to pick up some reagents for one of our clients as well as fetch some of these lost items. seein' as you're here to help out, why don't we get started?":"این‌جا در دزولیس کارهای زیادی دارم، تو. روتن می‌خواهد برای یکی از مشتری‌هایمان چند مادهٔ اولیه بگیریم و چند تا از این اقلام گمشده را هم پیدا کنیم. حالا که برای کمک این‌جایی، چرا شروع نکنیم؟",
 "i've got all the cooking supplies you'll ever need, mon!":"هر وسیله‌ی آشپزی‌ای که بخواهی دارم، رفیق!",
+"i've got my eye on you, undead":"چشمم به توست، آندد.",
 "i've got plenty of great recipes for you to take a look at, and at discounted prices, too!":"کلی دستور پخت عالی دارم که می‌توانی نگاهشان کنی، آن هم با قیمت تخفیفی!",
 "i've got plenty to do around here, but there's always time for visitors interested in technology. the shop has certainly been more orderly than you see it now, but without my mentor yaely around anymore i don't have anyone to nag me to pick up after myself. ah... to go back to the pre-war days":"این‌جا کلی کار سرم ریخته، ولی برای کسی که به فناوری علاقه داره همیشه وقت دارم. مغازه قبلاً خیلی مرتب‌تر از الان بود، ولی از وقتی استادم یِیلی دیگه این‌جا نیست، کسی نیست که غر بزنه تا دنبال خودم جمع کنم. آه... کاش می‌شد برگشت به روزهای قبل از جنگ.",
 "i've got too much to do and not enough time to do it in, orc! please, get out of my way":"کلی کار دارم و وقت کافی برای انجامش ندارم، اورک! لطفاً از سر راهم برو کنار.",
@@ -516,6 +517,7 @@
 "increases your total intellect by #%":"{0}% {{tm:Intellect|هوش}} کل تو را افزایش می‌دهد.",
 "increases your total stamina by #%":"{0}% {{tm:Stamina|استقامت}} کل تو را افزایش می‌دهد.",
 "incredible power can be found in the spirits or \"muisek\" of the creatures that we battle against. look inside yourself; learn to harness the power of your own spirit, and you will be more powerful than you ever imagined":"قدرتی شگفت‌انگیز در ارواح یا «موئیسک»ِ موجوداتی که باهاشون می‌جنگیم پیدا می‌شه. به درون خودت نگاه کن؛ یاد بگیر قدرت روح خودت رو مهار کنی، اون وقت از اون چیزی که تصور می‌کردی قدرتمندتر می‌شی.",
+"incredible! i know he who wrought these enchantments..":"باورنکردنی است! کسی را که این افسون‌ها را ساخته می‌شناسم...",
 "indeed. the scarlet crusade are an aberration of the order of the silver hand. you must believe me, night elf; taelan is a good man. he needs guidance. he needs to remember... remember what it is to be noble and honorable. i know that in his heart, he knows what he does is wrong. will you help him?":"درست است. صلیبیون سرخ انحرافی از فرقهٔ دست نقره‌ای‌اند. باید حرفم را باور کنی، نایت‌الف. تیلان مرد خوبی است. فقط به راهنمایی نیاز دارد. باید به یاد بیاورد... به یاد بیاورد که نجیب و شرافتمند بودن یعنی چه. می‌دانم در دلش می‌داند کاری که می‌کند اشتباه است. کمکش می‌کنی؟",
 "indexing":"در حال نمایه‌سازی.",
 "inflict # fire damage every # sec":"هر {1} ثانیه {0} {{tm:Fire damage|آسیب آتش}} وارد می‌کند.",
@@ -587,6 +589,8 @@
 "it's all their fault, stupid alliance army. just had to build their towers right behind my farm":"همه‌اش تقصیر آنهاست، ارتش احمق اتحاد. حتماً باید برج‌هایشان را درست پشت مزرعه من می‌ساختند.",
 "it's all their fault, stupid orcs. had to burn my farm to the ground":"همه‌اش تقصیر اوناست، اورک‌های احمق. مجبور شدم مزرعه‌م رو آتیش بزنم و با خاک یکسان کنم.",
 "it's dark times that have come, druid... all too soon will we lose everything... when the light will forsake all but those who truly walk under the light":"روزگار تاریکی آمده است، $C... خیلی زود همه‌چیز را از دست می‌دهیم... وقتی نور همه را رها می‌کند، جز آن‌هایی که راستین در راه نور قدم می‌زنند.",
+"it's done $n, and i think you'll be satisfied with the results":"تمام شد $n، و فکر کنم از نتیجه راضی خواهی بود.",
 "it's quiet here...":"این‌جا ساکت است....",
+"it's simple, really. rob the lich, ras frostwhisper, of his powers. return him to his mortal form and then slay him, once and for all":"واقعاً ساده است. قدرت‌های لیچ، راس نجوای یخی، را از او بگیر. به شکل فناپذیرش برگردان و بعد یک بار برای همیشه بکشش.",
 "it's time for the main event! skarr the unbreakable is in the maul!":"وقت مسابقهٔ اصلیه! اسکارِ شکست‌ناپذیر توی ماوله!"
 }

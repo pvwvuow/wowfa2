@@ -1,0 +1,1 @@
+{"id": "1120-full1116", "kind": "script", "why": "Owner tested 1116 OK and said release it full", "args": {"module": "steps", "args": {"steps": [{"module": "publish_release", "args": {"tag": "forever-v1.2.2.1116-beta", "full": true}}, {"module": "cf_log", "args": {}}]}}}

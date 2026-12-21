@@ -1,0 +1,1 @@
+{"id": "1111-grep-1221sysmsg", "kind": "script", "why": "why Locale_Sys2 patterns for party raid offline quest lines do not apply in game", "args": {"module": "src_grep", "args": {"grep": ["function category", "category(", "sysXp", "Locale_Sys2", "Quest accepted", "is already in a group", "has gone offline", "Received %s", "is now your home", "rolls %"], "ctx": 4, "limit": 80}}}

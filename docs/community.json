@@ -348,7 +348,16 @@
     "dlg": 38,
     "spell": 3
    }
+  },
+  {
+   "d": "2026-12-21",
+   "src": "report (auto)",
+   "c": {
+    "dlg": 38,
+    "npc": 7,
+    "spell": 1
+   }
   }
  ],
- "auto_through": "2026-12-20T09:19:26Z"
+ "auto_through": "2026-12-21T12:01:23Z"
 }

@@ -1,0 +1,8 @@
+{
+ "id": "1122-release1122",
+ "kind": "release",
+ "why": "draft for owner test of quest log Persian search fix",
+ "args": {
+  "notes": "WoWFA Forever 1.2.2.1122-beta (draft for testing)\n\nNew\n- Quest log search (M) now understands Persian: type a quest title in Persian and the quest is found and shown\n- Persian typed in the quest log search box no longer shows as squares\n\nStill to check in game\n- Typing, backspace and clearing the Persian search in the real quest log"
+ }
+}

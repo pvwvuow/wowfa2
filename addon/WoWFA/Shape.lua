@@ -232,7 +232,7 @@ function M.shape_only(text)
         return hit
     end
     local out = to_string((M.reshape(decode(text))))
-    if shape_cache_n >= 512 then
+    if shape_cache_n >= 4096 then -- 1117: 512 was wiped over and over by the wrap probes of one panel build
         shape_cache, shape_cache_n = {}, 0
     end
     shape_cache[text] = out

@@ -338,7 +338,140 @@ local okRc8, errRc8 = pcall(function()
     ls = tip()
     check("a custom section shows its own display", #ls == 2 and non_ascii(ls[1]) and non_ascii(ls[2]), #ls .. " / " .. table.concat(ls, " / "))
 
+    -- 1117 (Ice Armor narrow column, 248 -> 150 -> 90): a briefly narrow tooltip must not narrow that text
+    -- for the rest of the session, a wrap is never forced under the floor while the box can still grow,
+    -- a hold on the box width is released with the tooltip, and an emergency wrap is never remembered.
+    do
+        local T = F.T
+        F.db.mode = 3
+        local function stub_tip(boxW)
+            local tt = CreateFrame("Frame", nil, UIParent)
+            tt:SetSize(boxW, 80)
+            local fs = tt:CreateFontString(nil, "ARTWORK")
+            fs.GetNumLines = function(self)
+                local n = 0
+                for seg in (tostring(self:GetText() or "") .. "\n"):gmatch("([^\n]*)\n") do
+                    local w = #seg * 0.5 * (self.wfaPx or 6) * 0.5
+                    n = n + math.max(1, math.ceil(w / math.max(tt._w or boxW, 1)))
+                end
+                return n
+            end
+            return tt, fs
+        end
+        local words = {}
+        for i = 1, 60 do
+            words[#words + 1] = "\217\133\216\170\217\134" .. i
+        end
+        local text = table.concat(words, " ")
+        local base = T.Size() * 22 * 0.94
+        -- first hover: the box is only 110 px wide and never grows
+        local tt, fs = stub_tip(110)
+        tt.SetWidth = function() end -- a client that ignores our width hold
+        T.TipSet(tt, fs, text, nil, "Left")
+        local o1 = tt.wfaOurs[fs]
+        check("tip wrap: never under the floor in TipSet", o1.wrap >= base * 0.85 - 0.01, o1.wrap)
+        for _ = 1, 4 do
+            T.TipRecheck(tt)
+        end
+        local o2 = tt.wfaOurs[fs]
+        check("tip wrap: an emergency wrap stays above the hard floor", o2.wrap >= base * 0.60 - 0.01, o2.wrap)
+        -- the hold is released with the tooltip
+        T.HoldWidth(tt, 270)
+        check("tip hold: set", tt.wfaHeld == 270)
+        tt._scripts.OnTooltipCleared(tt)
+        check("tip hold: released on OnTooltipCleared", tt.wfaHeld == nil)
+        -- second hover over the same text, tooltip now wide: starts from the normal wrap again
+        local tt2, fs2 = stub_tip(400)
+        T.TipSet(tt2, fs2, text, nil, "Left")
+        local o3 = tt2.wfaOurs[fs2]
+        check("tip wrap: a later wide tooltip is wrapped at the normal width (no stale narrow memo)", math.abs(o3.wrap - base) < 0.01, o3.wrap)
+        -- a wrap that really fitted at the same box width is remembered and reused only at that width
+        T.WrapMemoPut("memo-a", base * 0.9, base, 300)
+        check("memo: reused at the same tooltip width", T.WrapMemoGet("memo-a", base, 301) == base * 0.9)
+        check("memo: ignored at another tooltip width", T.WrapMemoGet("memo-a", base, 140) == base)
+        T.WrapMemoPut("memo-b", base * 0.5, base, 300)
+        check("memo: a wrap under the floor is never stored", T.WrapMemoGet("memo-b", base, 300) == base)
+        F.db.mode = nil
+    end
+
+    -- 1117: the map quest log search box. Typing the Persian title of a quest in the log must find that
+    -- quest (the box carries the English title for the game's own filter), must never show squares (our font
+    -- on the box, the typed Persian drawn shaped in an overlay) and clearing the box resets everything.
+    do
+        local qid2, fa_title
+        for id, raw in pairs(D.quests) do
+            local p = F.Split(raw, "\031")
+            local t = F.QRow(p[2] or "")
+            if t ~= "" and t:find("[\216-\219]") and #t > 8 and #t < 40 and not t:find("[%p%d]") and (not qid2 or id < qid2) then
+                qid2, fa_title = id, t
+            end
+        end
+        check("search: a quest with a plain Persian title exists", qid2 ~= nil)
+        if qid2 then
+            C_QuestLog = C_QuestLog or {}
+            local saved = { C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo }
+            C_QuestLog.GetNumQuestLogEntries = function() return 2 end
+            C_QuestLog.GetInfo = function(i)
+                if i == 1 then
+                    return { isHeader = true, title = "Zone" }
+                end
+                return { questID = qid2, title = "The English Title Of It" }
+            end
+            QuestMapFrame = CreateFrame("Frame", "QuestMapFrame", UIParent)
+            local eb = CreateFrame("EditBox", nil, QuestMapFrame)
+            eb.GetObjectType = function() return "EditBox" end
+            QuestMapFrame.SearchBox = eb
+            FireEvent("ADDON_LOADED", "Blizzard_QuestMapTest")
+            check("search: the box is hooked", eb.wfaSearchHooked == true and eb.wfaSearchOv ~= nil)
+            check("search: our font is on the box (no squares)", eb._font == F.FONT, eb._font)
+            eb:SetText(fa_title)
+            eb._scripts.OnTextChanged(eb)
+            check("search: typed Persian is drawn shaped in the overlay", eb.wfaSearchOv:IsShown() and eb.wfaSearchOv:GetText() ~= fa_title and non_ascii(eb.wfaSearchOv:GetText()))
+            check("search: the raw box text is hidden (alpha 0)", eb._ta == 0, eb._ta)
+            RunTimers()
+            check("search: the Persian title finds the quest (English title in the box)", eb:GetText() == "The English Title Of It", eb:GetText())
+            check("search: the overlay still shows the Persian", eb.wfaSearchOv:IsShown())
+            eb:SetText("")
+            eb._scripts.OnTextChanged(eb)
+            check("search: clearing the box resets the overlay and the colour", not eb.wfaSearchOv:IsShown() and eb._ta == 1, tostring(eb._ta))
+            eb:SetText("hello")
+            eb._scripts.OnTextChanged(eb)
+            check("search: English typing is left alone", not eb.wfaSearchOv:IsShown() and eb:GetText() == "hello")
+            C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo = saved[1], saved[2]
+        end
+    end
+
     F.db.disp = nil
+    -- 1117 ("script ran too long" while the panel was built): with a clock the build runs as a coroutine in
+    -- slices, a fake clock that moves on every read forces many yields. Nothing is built by the open call
+    -- itself, the pending open is done when the build finishes, and a failed yield (a pcall / C frame between
+    -- a checkpoint and the coroutine) would show as a build error here.
+    do
+        local fake, resumes = 0, 0
+        debugprofilestop = function()
+            fake = fake + 0.5
+            return fake
+        end
+        local real_resume = coroutine.resume
+        coroutine.resume = function(co, ...)
+            resumes = resumes + 1
+            return real_resume(co, ...)
+        end
+        F.OpenPanel("spellbook")
+        check("panel build is sliced: not ready right after the open call", F.PanelFrame() == nil)
+        local rounds = 0
+        while not F.PanelFrame() and rounds < 500 do
+            RunTimers()
+            rounds = rounds + 1
+        end
+        coroutine.resume = real_resume
+        debugprofilestop = nil
+        check("panel build is sliced: finishes", F.PanelFrame() ~= nil, rounds)
+        check("panel build is sliced: more than one slice", resumes > 3, resumes)
+        check("panel build is sliced: the pending open ran", F.PanelPage() == "spellbook" and F.PanelFrame() and F.PanelFrame():IsShown(), F.PanelPage())
+        check("panel build is sliced: no error logged", #(WoWFA_FDB.errors or {}) == 0, WoWFA_FDB.errors and WoWFA_FDB.errors[1] and WoWFA_FDB.errors[1].e)
+        check("panel build: T.Building is off again", F.T.Building == false)
+    end
     F.OpenPanel("spellbook")
     RunTimers()
     local PF = F.PanelFrame()

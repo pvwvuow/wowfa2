@@ -526,48 +526,109 @@ T.Rewrapped = rewrapped
 -- pane tooltip flip between two wraps every 0.2 s): the game rebuilds that
 -- tooltip every 0.2 s, so every refresh wrote our first-guess wrap, the client
 -- re-wrapped it, and TipRecheck corrected it a frame later - the correction
--- was visible each time. The wrap that finally fitted is remembered per text
--- (the narrowest one wins), so the NEXT refresh starts from it and the client
--- never re-wraps: only the very first render of a text can still correct once.
+-- was visible each time. The wrap that finally fitted is remembered per text,
+-- so the NEXT refresh starts from it and the client never re-wraps.
+--
+-- 1117 (Ice Armor narrow column, 248 -> 150 -> 90 px): the old memo kept the
+-- narrowest wrap ever seen for a text and never let it grow again, so one
+-- hover over a briefly narrow tooltip made that spell narrow for the whole
+-- session. Now (a) a remembered wrap is only valid for the tooltip width it was
+-- measured at (a different width = a fresh start from the normal wrap), (b) the
+-- entry is REPLACED, never min()-ed, and (c) no wrap below the floor is ever
+-- put in it (a wrap forced under the floor is a one-off emergency, not a fact
+-- about the text).
 local wrapmemo, wrapmemo_n = {}, 0
 
--- 1117 draft (narrow spell tooltip, Ice Armor about 110 px, one word a line):
--- the shrink guards below had no floor and this memo only ever kept the
--- narrowest wrap, so a tooltip that shrank after our in-place rewrite made
--- the client re-wrap, the guard shrank again, and the memo kept that narrow
--- wrap for the whole session (248 to 150 to 90 px). A wrap may now shrink at
--- most to 85 percent of its base (size * 22 * 0.94, about 248 px at size 12,
--- so the floor is about 211 px). Below that the box must get wider instead
--- (the width hold in Modules/Spells.lua), never the text narrower.
+-- A wrap may shrink at most to 85 percent of its base (size * 22 * 0.94, about
+-- 248 px at size 12, so the floor is about 211 px). Below that the box must
+-- get wider instead (T.HoldWidth), never the text narrower. HARD_FLOOR is the
+-- last resort when the client refuses to widen the box at all.
+local FLOOR_K, HARD_FLOOR_K = 0.85, 0.60
 local function wrap_floor(base)
     if type(base) ~= "number" or base <= 0 then
         base = T.Size() * 22 * 0.94
     end
-    return base * 0.85
+    return base * FLOOR_K
+end
+local function hard_floor(base)
+    if type(base) ~= "number" or base <= 0 then
+        base = T.Size() * 22 * 0.94
+    end
+    return base * HARD_FLOOR_K
 end
 
-function T.WrapMemoGet(text, wrap)
+local function usable_num(v)
+    return F.Usable(v) and type(v) == "number" and v > 0
+end
+
+-- the width of a tooltip frame, nil when it can not be read safely
+local function tt_width(tt)
+    if not tt or not tt.GetWidth then
+        return nil
+    end
+    local ok, w = pcall(tt.GetWidth, tt)
+    if ok and usable_num(w) then
+        return w
+    end
+    return nil
+end
+
+local function same_width(a, b)
+    if a == nil or b == nil then
+        return a == b
+    end
+    return math.abs(a - b) <= 6
+end
+
+function T.WrapMemoGet(text, wrap, tw)
     local m = wrapmemo[text]
-    if m and m < wrap then
-        return math.max(m, wrap_floor(wrap))
+    if m and m.wrap < wrap and same_width(m.tw, tw) then
+        return math.max(m.wrap, wrap_floor(wrap))
     end
     return wrap
 end
 
-function T.WrapMemoPut(text, wrap, base)
+function T.WrapMemoPut(text, wrap, base, tw)
     if type(text) ~= "string" or type(wrap) ~= "number" then
         return
     end
-    wrap = math.max(wrap, wrap_floor(base))
+    if wrap < wrap_floor(base) - 0.5 then
+        return -- never remember an emergency wrap below the floor
+    end
     if wrapmemo_n >= 3000 then
         wrapmemo, wrapmemo_n = {}, 0
     end
-    local cur = wrapmemo[text]
-    if cur == nil then
+    if wrapmemo[text] == nil then
         wrapmemo_n = wrapmemo_n + 1
     end
-    if cur == nil or wrap < cur then
-        wrapmemo[text] = wrap
+    wrapmemo[text] = { wrap = wrap, tw = tw }
+end
+
+-- Hold a tooltip at least w px wide (the in-place rewrite of a description can
+-- leave the box as wide as its shortest English line). SetMinimumWidth where
+-- the client has it, SetWidth otherwise. Remembered on the tooltip so the
+-- OnTooltipCleared / OnHide restore lets it go: a hold must never survive into
+-- the next tooltip (a stale hold made unrelated tooltips wider than normal).
+function T.HoldWidth(tt, w)
+    if not tt or not usable_num(w) then
+        return
+    end
+    tt.wfaHeld = w
+    if tt.SetMinimumWidth then
+        pcall(tt.SetMinimumWidth, tt, w)
+    end
+    local cur = tt_width(tt)
+    if not cur or cur < w - 1 then
+        pcall(tt.SetWidth, tt, w)
+    end
+end
+
+function T.ReleaseWidth(tt)
+    if tt and tt.wfaHeld then
+        tt.wfaHeld = nil
+        if tt.SetMinimumWidth then
+            pcall(tt.SetMinimumWidth, tt, 0)
+        end
     end
 end
 
@@ -604,9 +665,20 @@ measure:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", -400, -400)
 measure = measure:CreateFontString(nil, "ARTWORK")
 measure:SetWordWrap(false)
 measure:SetAlpha(0)
+-- 1117 (script ran too long): the hidden measurer is given its font ONCE per
+-- (size) instead of before every probe, and its widths are cached per size
+-- (the old single "m" bucket was wiped every time the size changed, which the
+-- settings panel does on nearly every row). While the settings panel is being
+-- built (T.Building) every probe goes to the hidden measurer: probing on the
+-- real target means a SetText + layout on a live font string per candidate,
+-- which is what made one panel build run for seconds.
+local mfont_size
 local function width_of(s, size, target)
+    if T.Building then
+        target = nil
+    end
     local shaped = Shape.shape_only(s)
-    local key = target or "m"
+    local key = target or ("m" .. tostring(size))
     local b = wcache[key]
     if b and b.size == size then
         local hit = b.m[shaped]
@@ -625,14 +697,17 @@ local function width_of(s, size, target)
         end
         w = nil
     end
-    measure:SetFont(F.FONT, size, "")
+    if mfont_size ~= size then
+        measure:SetFont(F.FONT, size, "")
+        mfont_size = size
+    end
     measure:SetText(shaped)
     w = measure:GetStringWidth()
     if not F.Usable(w) or type(w) ~= "number" or w <= 0 then
         local _, chars = string.gsub(s, "[^\128-\191]", "")
         w = chars * size * 0.5
     end
-    cache_width("m", size, shaped, w)
+    cache_width("m" .. tostring(size), size, shaped, w)
     return w
 end
 
@@ -786,13 +861,53 @@ function T.Set(fs, text, width)
     fs:SetJustifyH(fs.wfaJustify or "RIGHT")
 end
 
-function T.RefreshAll()
-    for fs in pairs(registry) do
-        if fs.wfaText then
-            T.Set(fs, fs.wfaText, fs.wfaWidth)
+-- 1117 ("script ran too long"): a font size / mode change re-sets EVERY registered font string
+-- (hundreds once the settings panel exists). In one call that is the same long script the panel
+-- build was, so with a clock the work is done in slices of about 8 ms, one slice per frame; a new
+-- request cancels the one running. Without a clock (the test mock) it runs in one go.
+local refresh_gen = 0
+local function clock_ms()
+    if type(debugprofilestop) == "function" then
+        local ok, t = pcall(debugprofilestop)
+        if ok and type(t) == "number" then
+            return t
         end
     end
-    F:Fire("text")
+    return nil
+end
+
+function T.RefreshAll()
+    refresh_gen = refresh_gen + 1
+    local gen = refresh_gen
+    local list = {}
+    for fs in pairs(registry) do
+        if fs.wfaText then
+            list[#list + 1] = fs
+        end
+    end
+    local i = 1
+    local function slice()
+        if gen ~= refresh_gen then
+            return -- a newer refresh took over
+        end
+        local t0 = clock_ms()
+        while i <= #list do
+            local fs = list[i]
+            i = i + 1
+            if fs.wfaText then
+                T.Set(fs, fs.wfaText, fs.wfaWidth)
+            end
+            if t0 then
+                local t = clock_ms()
+                if t and t - t0 > 8 and i <= #list then
+                    F.After(0, slice)
+                    return
+                end
+            end
+        end
+        F:Fire("text")
+    end
+    slice()
 end
 
 -- 51-B (Brain review): a string that ALREADY went through the shaper - the
@@ -854,6 +969,7 @@ local function restore(tt)
     tt.wfaSeen = nil
     tt.wfaKey = nil
     tt.wfaOurs = nil -- Brain 59: the post-layout re-wrap records (T.TipRecheck)
+    T.ReleaseWidth(tt) -- 1117: a width hold never outlives its tooltip content
     tt.wfaAdded = nil -- rc9: the lines TipLine added
 end
 
@@ -1204,10 +1320,11 @@ function T.TipSet(tt, fs, text, width, side, fam)
     fs:SetWordWrap(true)
     fs:SetNonSpaceWrap(false)
     local base = (width or (size * 22)) * 0.94
-    local floor = wrap_floor(base) -- 1117 draft: never shrink under 85 percent of base
+    local floor = wrap_floor(base) -- never shrink under 85 percent of base here
+    local tw = tt_width(tt)
     local wrap = base
     if T.Mode() == 3 then
-        wrap = T.WrapMemoGet(text, wrap) -- Brain 63: start from the wrap that fitted last time
+        wrap = T.WrapMemoGet(text, wrap, tw) -- Brain 63: the wrap that fitted last time AT THIS tooltip width
     end
     wrap = math.max(wrap, floor)
     local lines = T.Lines(text, wrap, size)
@@ -1216,9 +1333,11 @@ function T.TipSet(tt, fs, text, width, side, fam)
     -- re-wrap our pre-wrapped lines (that scrambles the manual RTL order)
     -- nor truncate them - re-wrap at -6% steps, max 4 tries.
     -- Brain 59: secret-safe (the owner's Text.lua:495 taint error)
-    -- 1117 draft: the steps stop at the floor. Still re-wrapped at the floor
-    -- means the tooltip box is too narrow for a normal line, so the caller
-    -- holds or grows the box width instead of squeezing the text further.
+    -- 1117: the steps stop at the floor. Still re-wrapped at the floor means
+    -- the tooltip box is too narrow for a normal line: TipRecheck (after the
+    -- tooltip laid itself out) holds / grows the box instead of squeezing the
+    -- text further.
+    local atFloor = false
     if T.Mode() == 3 then
         local tries = 0
         while tries < 4 and wrap > floor and rewrapped(fs, #lines) do
@@ -1227,8 +1346,9 @@ function T.TipSet(tt, fs, text, width, side, fam)
             lines = T.Lines(text, wrap, size)
             fs:SetText(table.concat(lines, "\n"))
         end
-        if tries > 0 and not rewrapped(fs, #lines) then
-            T.WrapMemoPut(text, wrap, base) -- only a wrap that really fitted is remembered
+        atFloor = rewrapped(fs, #lines)
+        if tries > 0 and not atFloor then
+            T.WrapMemoPut(text, wrap, base, tw) -- only a wrap that really fitted is remembered
         end
     end
     if side == "Left" then
@@ -1243,7 +1363,7 @@ function T.TipSet(tt, fs, text, width, side, fam)
         ours = setmetatable({}, { __mode = "k" })
         tt.wfaOurs = ours
     end
-    ours[fs] = { text = text, wrap = wrap, base = base, floor = floor, n = #lines, set = table.concat(lines, "\n") }
+    ours[fs] = { text = text, wrap = wrap, base = base, floor = floor, tw = tw, atFloor = atFloor, n = #lines, set = table.concat(lines, "\n") }
 end
 
 -- Brain 59: one frame after the tooltip laid itself out, every string we
@@ -1259,12 +1379,9 @@ function T.TipRecheck(tt)
         local okt, cur = pcall(fs.GetText, fs)
         if okt and F.Usable(cur) and cur == o.set and rewrapped(fs, o.n) then
             local size = T.Size()
-            -- 1117 draft: same floor as TipSet. The old loop shrank past it
-            -- on every layout and the memo kept the result, which is how a
-            -- normal description ended up one word a line. At the floor the
-            -- box gets wider instead (the caller shows the tooltip again).
             local floor = o.floor or wrap_floor(o.base)
             local tries = 0
+            -- 1) normal steps, never under the floor
             while tries < 4 and o.wrap > floor and rewrapped(fs, o.n) do
                 o.wrap = math.max(floor, o.wrap * 0.94)
                 tries = tries + 1
@@ -1273,12 +1390,27 @@ function T.TipRecheck(tt)
                 fs:SetText(o.set)
             end
             if rewrapped(fs, o.n) then
-                local okw, curw = pcall(tt.GetWidth, tt)
-                if not (okw and F.Usable(curw) and type(curw) == "number" and curw >= o.wrap + 20) then
-                    pcall(tt.SetWidth, tt, o.wrap + 20)
+                -- 2) still too wide for the box: grow the box, once per hover
+                if not o.grew then
+                    o.grew = true
+                    T.HoldWidth(tt, o.wrap + 20)
+                else
+                    -- 3) the client would not widen the box (a held width that
+                    -- was ignored): the Persian order must not be scrambled by a
+                    -- client re-wrap, so go below the floor, but only down to
+                    -- the hard floor and NEVER remember it.
+                    local hard = hard_floor(o.base)
+                    local steps = 0
+                    while steps < 4 and o.wrap > hard and rewrapped(fs, o.n) do
+                        o.wrap = math.max(hard, o.wrap * 0.94)
+                        steps = steps + 1
+                        local lines = T.Lines(o.text, o.wrap, size)
+                        o.set, o.n = table.concat(lines, "\n"), #lines
+                        fs:SetText(o.set)
+                    end
                 end
             elseif tries > 0 then
-                T.WrapMemoPut(o.text, o.wrap, o.base) -- Brain 63: the next refresh starts here
+                T.WrapMemoPut(o.text, o.wrap, o.base, o.tw) -- Brain 63: the next refresh starts here
             end
             fixed = true
         end

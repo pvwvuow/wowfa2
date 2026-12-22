@@ -879,16 +879,27 @@ local function hook_search_box(eb)
     end)
 end
 
+-- 1117: the walk below is cheap but not free (it copies the fields of every frame it visits), and it used to
+-- run again on EVERY ADDON_LOADED of the session (a hundred times at login). Now: once the search box is
+-- hooked it is never walked for again, a Blizzard_ addon load or the first show of the quest log map frame
+-- retries, and one walk visits at most 200 frames, 5 levels deep.
+local search_found = false
+local search_hooked_map = false
+
 local function hook_search()
-    local seen, budget = {}, 500
+    if search_found then
+        return
+    end
+    local seen, budget = {}, 200
     local function consider(f)
         if is_editbox(f) and not seen[f] then
             seen[f] = true
             hook_search_box(f)
+            search_found = true
         end
     end
     local function walk(f, depth)
-        if type(f) ~= "table" or depth > 6 or budget <= 0 or seen[f] then
+        if type(f) ~= "table" or depth > 5 or budget <= 0 or seen[f] then
             return
         end
         seen[f] = true
@@ -897,19 +908,19 @@ local function hook_search()
         local okp, fields = pcall(function()
             local t = {}
             for k, v in pairs(f) do
-                t[#t + 1] = { k, v }
+                if type(k) == "string" and type(v) == "table" then
+                    t[#t + 1] = { k, v }
+                end
             end
             return t
         end)
         if okp and type(fields) == "table" then
             for _, kv in ipairs(fields) do
                 local k, v = kv[1], kv[2]
-                if type(k) == "string" and type(v) == "table" then
-                    if string.find(string.lower(k), "search", 1, true) then
-                        consider(v)
-                    end
-                    walk(v, depth + 1)
+                if string.find(string.lower(k), "search", 1, true) then
+                    consider(v)
                 end
+                walk(v, depth + 1)
             end
         end
         if type(f.GetChildren) == "function" then
@@ -933,6 +944,12 @@ local function hook_search()
     for _, root in ipairs({ QuestMapFrame, QuestLogFrame }) do
         if type(root) == "table" then
             walk(root, 0)
+            if not search_hooked_map and root.HookScript then
+                search_hooked_map = true
+                pcall(root.HookScript, root, "OnShow", function()
+                    F.After(0, hook_search)
+                end)
+            end
         end
     end
 end
@@ -998,8 +1015,11 @@ function M.install()
     end)
     F:On("QUEST_LOG_UPDATE", "tracker", on_log_update)
     hook_search()
-    F:On("ADDON_LOADED", "tracker", function()
-        hook_search()
+    F:On("ADDON_LOADED", "tracker", function(_, name)
+        -- 1117: only a Blizzard_ addon can bring the quest log frame (not every addon of the session)
+        if type(name) == "string" and string.find(name, "^Blizzard_") then
+            hook_search()
+        end
     end)
     F:On("GOSSIP_SHOW", "tracker", on_gossip)
     F:On("QUEST_GREETING", "tracker", on_gossip)

@@ -17,12 +17,36 @@ local L = F.L
 local UI = F.UI
 local C = F.C
 local PN = L.PN or {}
+local T = F.T
 
 local W, H = 700 + (F.PREVIEW_W or 0), 600 -- the window (+ the live preview column)
 local NAVW = 164              -- the side menu
 local PW = 486                -- the scroll page width
 local panel, page, rows, health
 local pages, navbtns, active = {}, {}, nil
+-- 1117 ("script ran too long" while the panel was built): the build is one big function that makes
+-- hundreds of font strings and measures their wrap. It runs as a COROUTINE that gives the time back
+-- to the game every few milliseconds (checkpoint() in place()), so no single Lua call of ours is
+-- ever long. panel_ready is true only when the build has finished.
+local panel_ready, build_co, slice_t0, pending_open = false, nil, nil, nil
+local SLICE_MS = 8
+local function now_ms()
+    if type(debugprofilestop) == "function" then
+        local ok, t = pcall(debugprofilestop)
+        if ok and type(t) == "number" then
+            return t
+        end
+    end
+    return nil
+end
+local function checkpoint()
+    if build_co and slice_t0 and coroutine.running() == build_co then
+        local t = now_ms()
+        if t and t - slice_t0 > SLICE_MS then
+            coroutine.yield()
+        end
+    end
+end
 local SHIPPED = { "quests", "tracker", "dungeons", "npc", "spellbook", "talents" }
 local ROOM_KEYS = { "namesZone", "namesSpell", "namesClass", "namesQuest", "terms", "questText", "npcSay", "faDigits", "namesNpc" }
 local SECTIONS = { "general", "quests", "map", "npc", "chat", "game", "spellbook", "settings", "dub", "more", "health", "about" }
@@ -112,6 +136,7 @@ local y -- the running offset inside page.child (negative = down)
 local pre = 0 -- the gap a section header asked for above the next row
 
 local function place(f, h, gap)
+    checkpoint() -- 1117: never yields outside the build coroutine (a pcall frame never sits between)
     f:SetPoint("TOPRIGHT", page.child, "TOPRIGHT", -8, y)
     y = y - (h or 32) - (gap or 4)
     rows[#rows + 1] = f
@@ -1877,30 +1902,82 @@ local function build()
     select_page("general")
 end
 
-local function ensure()
+local function build_failed(err)
+    F:LogError("ui", err)
+    F.Chat("WoWFA: the settings panel could not be built (" .. string.sub(tostring(err), 1, 160) .. ")")
     if panel then
+        panel:Hide()
+    end
+    panel, pages, navbtns, active = nil, {}, {}, nil
+    panel_ready, build_co, pending_open = false, nil, nil
+    T.Building = false
+end
+
+-- one slice of the build; false = failed, true = finished or yielded
+local function build_step()
+    slice_t0 = now_ms()
+    T.Building = true
+    local ok, err = coroutine.resume(build_co)
+    T.Building = false
+    if not ok then
+        build_failed(err)
+        return false
+    end
+    if coroutine.status(build_co) == "dead" then
+        build_co, panel_ready = nil, true
+        local act = pending_open
+        pending_open = nil
+        if act then
+            local okp, errp = pcall(act)
+            if not okp then
+                F:LogError("ui", errp)
+            end
+        end
+    end
+    return true
+end
+
+local function build_pump()
+    if build_co and build_step() and build_co then
+        F.After(0, build_pump)
+    end
+end
+
+-- true = the panel is built and ready. false = not built (no data yet, a failure) or still being
+-- built over the next frames (the caller then leaves a pending action, see F.OpenPanel)
+local function ensure()
+    if panel_ready then
         return true
+    end
+    if build_co then
+        return false
     end
     if not F.db then
         return false
     end
-    local ok, err = pcall(build)
-    if not ok then
-        F:LogError("ui", err)
-        F.Chat("WoWFA: the settings panel could not be built (" .. string.sub(tostring(err), 1, 160) .. ")")
-        if panel then
-            panel:Hide()
+    build_co = coroutine.create(build)
+    if now_ms() == nil then
+        -- no clock (the test mock): build in one go
+        while build_co do
+            if not build_step() then
+                return false
+            end
         end
-        panel, pages, navbtns, active = nil, {}, {}, nil
-        return false
+        return panel_ready
     end
-    return true
+    build_pump()
+    return panel_ready
 end
 
 -- page: nil = the section that was open last (General the first time); a section id or one of
 -- the older ids (room / mods / display = General, tracker = Quests, talents = Spells)
 function F.OpenPanel(pageId)
     if not ensure() then
+        if build_co then
+            pending_open = function()
+                F.OpenPanel(pageId)
+            end
+        end
         return
     end
     panel:Show()
@@ -1911,6 +1988,9 @@ end
 -- the "how can I help" tour (the report page and the About page open it)
 function F.OpenTour()
     if not ensure() then
+        if build_co then
+            pending_open = F.OpenTour
+        end
         return
     end
     panel:Show()
@@ -1926,7 +2006,7 @@ function F.OpenTour()
 end
 
 function F.TogglePanel()
-    if panel and panel:IsShown() then
+    if panel_ready and panel and panel:IsShown() then
         panel:Hide()
     else
         F.OpenPanel()
@@ -1934,7 +2014,7 @@ function F.TogglePanel()
 end
 
 function F.PanelFrame()
-    return panel
+    return panel_ready and panel or nil
 end
 
 function F.PanelPage()

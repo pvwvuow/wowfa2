@@ -52,8 +52,15 @@ local function category(name)
     -- constant name, so classify them by their words or every party, raid and guild
     -- line falls into sysXp and stays English for anyone with that switch off
     local low = string.lower(name)
-    for _, p in ipairs({ 'party', 'raid', 'guild', 'group', 'offline', 'ready check',
-        'loot master', 'duel', 'trade', 'has died' }) do
+    -- 1117: "You are now %s with %s." is a reputation line whatever the standing word is
+    if string.find(low, '^you are now [%%%w]+ with ') then
+        return 'sysRep'
+    end
+    -- 1117: the social lines the list above missed (checked over every row of Locale_Sys / Sys2): online,
+    -- auction, ready check ("Everyone is Ready"), instance saves, queues, rolls, "is busy", whisper errors
+    for _, p in ipairs({ 'party', 'raid', 'guild', 'group', 'offline', 'online', 'ready check', 'everyone is ready',
+        'loot master', 'duel', 'trade', 'has died', 'auction', 'instance', 'queue', ' rolls ', 'is busy',
+        'afk', 'friend', 'ignore', 'no player named' }) do
         if string.find(low, p, 1, true) then
             return 'sysGroup'
         end

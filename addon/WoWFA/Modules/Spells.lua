@@ -292,14 +292,14 @@ local function tip_w(tt)
     return nil
 end
 
--- 1117 draft (narrow spell tooltip, Ice Armor about 110 px, one word a line):
--- replacing the long English description in place removed the line that was
--- holding the tooltip width, so on Show the box shrank to the Persian lines,
--- the client re-wrapped them, and the shrink guards in Text.lua chased the
+-- 1117 (narrow spell tooltip, Ice Armor about 110 px, one word a line):
+-- replacing the long English description in place removes the line that was
+-- holding the tooltip width, so on Show the box can shrink to the Persian
+-- lines, the client re-wraps them and the shrink guards in Text.lua chased the
 -- box down. The width the English tooltip already had is captured before the
--- rewrite and held across Show, at least the normal wrap width plus padding
--- (size * 22 * 0.94 + 20, about 268 px at size 12), so the box keeps its
--- upstream-normal width and the Persian stays flush right inside it.
+-- rewrite and held (T.HoldWidth: at least the normal wrap width plus padding,
+-- size * 22 * 0.94 + 20, about 268 px at size 12). The hold is released with the
+-- tooltip (OnTooltipCleared / OnHide) so it never leaks into the next one.
 local function hold_width(tt, w)
     if type(w) ~= "number" or w <= 0 then
         return
@@ -308,7 +308,7 @@ local function hold_width(tt, w)
     if inner and inner + 18 > w then
         w = inner + 18
     end
-    pcall(tt.SetWidth, tt, w)
+    T.HoldWidth(tt, w)
 end
 
 -- 1.2.5 (the owner 2 Dec: "this buff changes all the time, it can hold several texts at once, also ones we
@@ -486,7 +486,7 @@ local function spell_tip(modId, tt, data)
     if not T.Once(tt, "s" .. name) then
         return
     end
-    -- 1117 draft: the English tooltip width, captured before any rewrite
+    -- 1117: the English tooltip width, captured before any rewrite
     local innerW = tip_w(tt)
     local holdW = math.max((innerW and innerW + 18) or 0, T.Size() * 22 * 0.94 + 20)
     local names = F.D.names and F.D.names.spell or {}
@@ -647,7 +647,7 @@ local function spell_tip(modId, tt, data)
     end
     T.Done(tt)
     if showName or showDesc then
-        -- 1117 draft: only the in-place description replacement can shrink
+        -- 1117: only the in-place description replacement can shrink
         -- the box (the additive display keeps the English line holding the
         -- width), so only that path holds the captured width across Show.
         -- Auras come through this same function and get the same hold.
@@ -657,17 +657,28 @@ local function spell_tip(modId, tt, data)
         end
         tt:Show()
         -- one frame after the layout: a string the client re-wrapped after all is wrapped
-        -- again, narrower (T.TipRecheck), then the tooltip lays itself out once more
+        -- again, narrower (T.TipRecheck), then the tooltip lays itself out once more.
+        -- At most 3 rounds (hold the box, then the hard floor), each one frame apart.
         if T.Mode() == 3 and F.After then
-            F.After(0, function()
+            local round = 0
+            local token = tt.wfaKey
+            local function recheck()
+                if tt.wfaKey ~= token then
+                    return -- another tooltip content since: this hover is over
+                end
+                round = round + 1
                 local ok, changed = pcall(T.TipRecheck, tt)
                 if ok and changed then
                     if doHold then
                         hold_width(tt, holdW)
                     end
                     pcall(tt.Show, tt)
+                    if round < 3 then
+                        F.After(0, recheck)
+                    end
                 end
-            end)
+            end
+            F.After(0, recheck)
         end
     end
 end

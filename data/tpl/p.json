@@ -71,5 +71,6 @@
 "put your back into it, lass. hard work and determination--that's the way! don't let anyone tell you book learnin' is all ye need":"با تمام زورت کار کن، دخترجان. سخت‌کوشی و اراده، راهش همین است! نگذار کسی بگوید فقط درس کتابی کافی است.",
 "puts the enemy target in a state of meditation, incapacitating them for up to # sec":"هدف دشمن را در حالت مراقبه قرار می‌دهد و تا {0} ثانیه از کار می‌اندازد.",
 "puts the enemy target in a state of meditation, incapacitating them for up to # sec. any damage caused will awaken the target. only works against humanoids":"هدف دشمن را در حالت مراقبه قرار می‌دهد و تا {0} ثانیه از کار می‌اندازد. هر {{tm:Damage|آسیب}} واردشده، هدف را بیدار می‌کند. فقط روی {{tm:Humanoids|انسان‌نماها}} کار می‌کند.",
-"puts your pet in stealth mode, but slows its movement speed by #%. the first attack from stealth receives a #% bonus to damage. lasts until cancelled":"پتت را در حالت پنهان‌کاری می‌گذارد، ولی سرعت حرکتش را {0}% کم می‌کند. اولین حمله از حالت پنهان‌کاری {1}% آسیب اضافه دارد. تا وقتی لغوش کنی می‌ماند."
+"puts your pet in stealth mode, but slows its movement speed by #%. the first attack from stealth receives a #% bonus to damage. lasts until cancelled":"پتت را در حالت پنهان‌کاری می‌گذارد، ولی سرعت حرکتش را {0}% کم می‌کند. اولین حمله از حالت پنهان‌کاری {1}% آسیب اضافه دارد. تا وقتی لغوش کنی می‌ماند.",
+"putting in twelve centers of focus might allow the magical energies to form more solidly, adding the necessary stability":"گذاشتن دوازده مرکز تمرکز شاید بگذارد انرژی‌های جادویی محکم‌تر شکل بگیرند و پایداری لازم را اضافه کند."
 }

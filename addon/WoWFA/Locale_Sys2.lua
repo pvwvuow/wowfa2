@@ -12,6 +12,7 @@ end
 local ROWS = {
     { "%s leaves the party.", "{1} پارتی را ترک کرد." },
     { "You leave the group.", "گروه را ترک کردی." },
+    { "Your group has been disbanded.", "گروهت منحل شد." },
     { "%s has joined the raid group.", "{1} به گروه رید پیوست." },
     { "%s has left the raid group.", "{1} گروه رید را ترک کرد." },
     { "You have joined a raid group. (While in a raid, you cannot earn credit towards most non-raid quests.)", "به یک گروه رید پیوستی. (در رید نمی‌توانی برای بیشتر مأموریت‌های غیررید اعتبار بگیری.)" },

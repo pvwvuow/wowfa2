@@ -1,0 +1,1 @@
+{"id": "1141-full1140", "kind": "script", "why": "owner ordered release 23 Dec, publish 1140 and check CurseForge", "args": {"module": "steps", "args": {"steps": [{"module": "publish_release", "args": {"tag": "forever-v1.2.2.1140-beta"}}, {"module": "cf_log", "args": {}}]}}}

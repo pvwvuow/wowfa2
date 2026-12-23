@@ -1,0 +1,1 @@
+{"id": "1133-full1132", "kind": "script", "why": "Owner ordered release of this build full", "args": {"module": "steps", "args": {"steps": [{"module": "publish_release", "args": {"tag": "forever-v1.2.2.1132-beta", "full": true}}, {"module": "cf_log", "args": {}}]}}}

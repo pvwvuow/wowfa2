@@ -1,0 +1,1 @@
+{"id": "1138-grep-sysmsg", "kind": "script", "why": "inspect system message category matching, translated rows not applying in game", "args": {"module": "src_grep", "args": {"grep": ["category", "Locale_Sys2", "SYS2", "party", "raid"], "ctx": 3, "limit": 80}}}

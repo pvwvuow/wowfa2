@@ -168,7 +168,7 @@
 "requires journeyman riding skill":"به مهارت سوارکاری شاگردِکاردان نیاز دارد.",
 "requires melee weapon":"نیازمند سلاح {{tm:melee|نزدیک‌زن}} است.",
 "requires night claw druid-friendly":"نیازمند جایگاه {{tm:friendly|دوستانه}} نزد درویدهای چنگال شب.",
-"requires one-handed axes, one-handed maces, one-handed swords":"نیازمند {{sp:One-handed Axes|تبر یک‌دستی}}، گرز یک‌دستی یا شمشیر یک‌دستی.",
+"requires one-handed axes, one-handed maces, one-handed swords":"نیازمند {{it:One-handed Axes|تبر یک‌دستی}}، {{it:One-handed Maces|گرز یک‌دستی}} یا {{it:One-handed Swords|شمشیر یک‌دستی}}.",
 "requires ranged weapon":"نیازمند {{tm:Ranged Weapon|سلاح دوربرد}}",
 "requires shields":"نیازمند {{tm:Shield|سپر}}",
 "requires silver dawn-respect":"نیازمند شهرت گرامی نزد سپیدهٔ نقره‌ای.",

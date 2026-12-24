@@ -1,0 +1,18 @@
+{
+  "id": "1143-gaps-1224",
+  "kind": "script",
+  "why": "daily check 24 Dec: which lines of the three new 1102-beta site reports c8qgvqg9a7, za5fuc3r8v, zqhdtsyr4u (plus still-open nru9hua43v and bztt53w4th) are still English on main after the 1140 release, before translating",
+  "args": {
+    "module": "report_gaps",
+    "args": {
+      "ids": [
+        "c8qgvqg9a7",
+        "za5fuc3r8v",
+        "zqhdtsyr4u",
+        "nru9hua43v",
+        "bztt53w4th"
+      ],
+      "max": 400
+    }
+  }
+}

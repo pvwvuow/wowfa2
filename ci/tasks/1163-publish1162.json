@@ -1,0 +1,22 @@
+{
+ "id": "1163-publish1162",
+ "kind": "script",
+ "why": "owner explicitly ordered release of this version publish draft and show curseforge upload log",
+ "args": {
+  "module": "steps",
+  "args": {
+   "steps": [
+    {
+     "module": "publish_release",
+     "args": {
+      "tag": "forever-v1.2.2.1162-beta"
+     }
+    },
+    {
+     "module": "cf_log",
+     "args": {}
+    }
+   ]
+  }
+ }
+}

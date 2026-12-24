@@ -1,0 +1,18 @@
+{
+ "id": "1157-tplfind-drift",
+ "kind": "script",
+ "why": "exact drifted buff rows and weapon requirement rows",
+ "args": {
+  "module": "tpl_find",
+  "args": {
+   "grep": [
+    "increases critical chance of all spells",
+    "camp chair: critical",
+    "increases chance for a melee",
+    "requires one-handed",
+    "critical strike chance with all spells"
+   ],
+   "limit": 10
+  }
+ }
+}

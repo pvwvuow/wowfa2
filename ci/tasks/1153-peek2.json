@@ -1,0 +1,51 @@
+{
+ "id": "1153-peek2",
+ "kind": "script",
+ "why": "peek say alert weapon requirement and camp chair rows and marker lint families",
+ "args": {
+  "module": "steps",
+  "args": {
+   "steps": [
+    {
+     "module": "data_peek",
+     "args": {
+      "words": [
+       "hurries to",
+       "transmute",
+       "requires one-handed",
+       "camp chair",
+       "melee, ranged",
+       "wisp upon death",
+       "befouled"
+      ],
+      "limit": 8
+     }
+    },
+    {
+     "module": "src_grep",
+     "args": {
+      "grep": [
+       "Transmute:",
+       "is ready.",
+       "MARKER_KEY"
+      ],
+      "ctx": 3,
+      "limit": 20
+     }
+    },
+    {
+     "module": "py_grep",
+     "args": {
+      "grep": [
+       "FAMILIES",
+       "marker_fam",
+       "unknown marker"
+      ],
+      "ctx": 2,
+      "limit": 25
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "1152-peek-weapons",
+ "kind": "script",
+ "why": "peek buff and weapon rows and grep marker switches and tip usage",
+ "args": {
+  "module": "steps",
+  "args": {
+   "steps": [
+    {
+     "module": "data_peek",
+     "args": {
+      "words": [
+       "spell damage",
+       "critical chance",
+       "attack power",
+       "sword",
+       "axe",
+       "mace",
+       "weapon"
+      ],
+      "limit": 10
+     }
+    },
+    {
+     "module": "src_grep",
+     "args": {
+      "grep": [
+       "namesItem",
+       ".tip",
+       "{{it:",
+       "showTerms",
+       "terms"
+      ],
+      "ctx": 2,
+      "limit": 30
+     }
+    }
+   ]
+  }
+ }
+}

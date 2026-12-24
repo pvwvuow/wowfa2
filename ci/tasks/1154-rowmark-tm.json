@@ -1,0 +1,86 @@
+{
+ "id": "1154-rowmark-tm",
+ "kind": "script",
+ "why": "report unmarked multiword learned terms in templates",
+ "args": {
+  "module": "row_mark",
+  "args": {
+   "apply": false,
+   "fams": [
+    "tm"
+   ],
+   "top": 250,
+   "sample": 2,
+   "tm_extra": [
+    [
+     "spell damage",
+     "\u0622\u0633\u06cc\u0628 \u0627\u0633\u067e\u0644"
+    ],
+    [
+     "critical strike chance",
+     "\u0634\u0627\u0646\u0633 \u0636\u0631\u0628\u0647\u0654 \u0628\u062d\u0631\u0627\u0646\u06cc"
+    ],
+    [
+     "critical chance",
+     "\u0634\u0627\u0646\u0633 \u0636\u0631\u0628\u0647\u0654 \u0628\u062d\u0631\u0627\u0646\u06cc"
+    ],
+    [
+     "attack power",
+     "\u0642\u062f\u0631\u062a \u062d\u0645\u0644\u0647"
+    ],
+    [
+     "sword",
+     "\u0634\u0645\u0634\u06cc\u0631"
+    ],
+    [
+     "axe",
+     "\u062a\u0628\u0631"
+    ],
+    [
+     "mace",
+     "\u06af\u0631\u0632"
+    ],
+    [
+     "weapon",
+     "\u0633\u0644\u0627\u062d"
+    ],
+    [
+     "dagger",
+     "\u062e\u0646\u062c\u0631"
+    ],
+    [
+     "bow",
+     "\u06a9\u0645\u0627\u0646"
+    ],
+    [
+     "staff",
+     "\u0639\u0635\u0627"
+    ],
+    [
+     "wand",
+     "\u0686\u0648\u0628\u062f\u0633\u062a\u06cc"
+    ],
+    [
+     "shield",
+     "\u0633\u067e\u0631"
+    ],
+    [
+     "gun",
+     "\u062a\u0641\u0646\u06af"
+    ]
+   ],
+   "single": [
+    "tm:sword",
+    "tm:axe",
+    "tm:mace",
+    "tm:weapon",
+    "tm:dagger",
+    "tm:bow",
+    "tm:staff",
+    "tm:wand",
+    "tm:shield",
+    "tm:gun"
+   ]
+  }
+ }
+}

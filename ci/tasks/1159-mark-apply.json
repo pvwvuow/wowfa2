@@ -1,0 +1,223 @@
+{
+ "id": "1159-mark-apply",
+ "kind": "script",
+ "why": "mark unmarked learned terms and names in templates and bind weapon words to item family so they stay English in recommended preset",
+ "args": {
+  "module": "steps",
+  "args": {
+   "steps": [
+    {
+     "module": "row_mark",
+     "args": {
+      "apply": true,
+      "fams": [
+       "tm"
+      ],
+      "only": [
+       "tm:weapon",
+       "tm:movement speed",
+       "tm:sword",
+       "tm:axe",
+       "tm:mace",
+       "tm:all resistances",
+       "tm:attack power",
+       "tm:cast time",
+       "tm:frost damage",
+       "tm:critical strike chance",
+       "tm:nature damage",
+       "tm:holy damage",
+       "tm:fire damage",
+       "tm:staff",
+       "tm:spell damage",
+       "tm:critical strike",
+       "tm:critical chance",
+       "tm:physical damage",
+       "tm:ranged attack power",
+       "tm:all stats",
+       "tm:bow",
+       "tm:spell",
+       "tm:armor",
+       "tm:damage",
+       "tm:health",
+       "tm:raid",
+       "tm:mana",
+       "tm:pet",
+       "tm:intellect",
+       "tm:resistance",
+       "tm:party",
+       "tm:agility",
+       "tm:melee",
+       "tm:stamina",
+       "tm:healing",
+       "tm:haste",
+       "tm:threat"
+      ],
+      "top": 80,
+      "sample": 1,
+      "tm_extra": [
+       [
+        "spell damage",
+        "\u0622\u0633\u06cc\u0628 \u0627\u0633\u067e\u0644"
+       ],
+       [
+        "critical strike chance",
+        "\u0634\u0627\u0646\u0633 \u0636\u0631\u0628\u0647\u0654 \u0628\u062d\u0631\u0627\u0646\u06cc"
+       ],
+       [
+        "critical chance",
+        "\u0634\u0627\u0646\u0633 \u0636\u0631\u0628\u0647\u0654 \u0628\u062d\u0631\u0627\u0646\u06cc"
+       ],
+       [
+        "attack power",
+        "\u0642\u062f\u0631\u062a \u062d\u0645\u0644\u0647"
+       ],
+       [
+        "sword",
+        "\u0634\u0645\u0634\u06cc\u0631"
+       ],
+       [
+        "axe",
+        "\u062a\u0628\u0631"
+       ],
+       [
+        "mace",
+        "\u06af\u0631\u0632"
+       ],
+       [
+        "weapon",
+        "\u0633\u0644\u0627\u062d"
+       ],
+       [
+        "bow",
+        "\u06a9\u0645\u0627\u0646"
+       ],
+       [
+        "staff",
+        "\u0639\u0635\u0627"
+       ]
+      ]
+     }
+    },
+    {
+     "module": "row_mark",
+     "args": {
+      "apply": true,
+      "fams": [
+       "sp",
+       "cls",
+       "zn"
+      ],
+      "only": [
+       "zn:dun morogh",
+       "zn:mage quarter",
+       "zn:blackrock spire",
+       "zn:mount hyjal",
+       "sp:holy power",
+       "sp:first aid",
+       "zn:craftsmen's terrace",
+       "zn:trade zone",
+       "sp:read leyline",
+       "sp:blessing of kings",
+       "sp:mark of the wild",
+       "sp:strength of earth totem",
+       "zn:tarren mill",
+       "zn:old town",
+       "zn:razorfen kraul",
+       "zn:alterac valley",
+       "zn:elwynn forest",
+       "sp:healing wave",
+       "sp:chain heal",
+       "zn:stormwind keep",
+       "zn:eastern kingdoms",
+       "zn:temple of the moon",
+       "sp:nature resistance",
+       "zn:arathi highlands",
+       "sp:holy light",
+       "sp:holy shock",
+       "sp:feral charge (bear)",
+       "zn:mystral lake",
+       "sp:white kodo",
+       "sp:green wing macaw",
+       "sp:worg pup",
+       "zn:valley of trials",
+       "zn:slaughtered lamb",
+       "zn:tower of azora",
+       "zn:booty bay",
+       "zn:revantusk village"
+      ],
+      "top": 80,
+      "sample": 1
+     }
+    },
+    {
+     "module": "marker_fix",
+     "args": {
+      "apply": true,
+      "rules": [
+       {
+        "fam": "tm",
+        "key": "weapon",
+        "to": "it:Weapon"
+       },
+       {
+        "fam": "tm",
+        "key": "weapons",
+        "to": "it:Weapons"
+       },
+       {
+        "fam": "tm",
+        "key": "sword",
+        "to": "it:Sword"
+       },
+       {
+        "fam": "tm",
+        "key": "swords",
+        "to": "it:Swords"
+       },
+       {
+        "fam": "tm",
+        "key": "axe",
+        "to": "it:Axe"
+       },
+       {
+        "fam": "tm",
+        "key": "axes",
+        "to": "it:Axes"
+       },
+       {
+        "fam": "tm",
+        "key": "mace",
+        "to": "it:Mace"
+       },
+       {
+        "fam": "tm",
+        "key": "maces",
+        "to": "it:Maces"
+       },
+       {
+        "fam": "tm",
+        "key": "staff",
+        "to": "it:Staff"
+       },
+       {
+        "fam": "tm",
+        "key": "staves",
+        "to": "it:Staves"
+       },
+       {
+        "fam": "tm",
+        "key": "bow",
+        "to": "it:Bow"
+       },
+       {
+        "fam": "tm",
+        "key": "bows",
+        "to": "it:Bows"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

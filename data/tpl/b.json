@@ -46,7 +46,7 @@
 "beyond this corridor, naralex lies in fitful sleep. let us go awaken him before it is too late":"آن سوی این راهرو، نارالکس در خوابی آشفته است. بیایید قبل از اینکه دیر شود بیدارش کنیم.",
 "bijou knows where treasures are hidden":"بیژو می‌داند گنج‌ها کجا پنهان شده‌اند.",
 "biscuit!? well i'll be!":"بیسکویت؟! عجب!",
-"bite the enemy, causing # to # damage":"دشمن را گاز می‌گیرد و {0} تا {1} آسیب وارد می‌کند.",
+"bite the enemy, causing # to # damage":"دشمن را گاز می‌گیرد و {0} تا {1} {{tm:damage|آسیب}} وارد می‌کند.",
 "bite the target, dealing #% normal damage plus # and generating a high amount of threat":"هدف را گاز می‌گیری و {0}% {{tm:damage|آسیب}} عادی به‌علاوهٔ {1} وارد می‌کنی و {{tm:threat|تهدید}} بسیار بالا ایجاد می‌کنی.",
 "blast these kobolds. i can't get any work done with them running back and forth, getting in my way. well, i've got nothing better to do. would you like to learn about mining techniques? or perhaps you just need some new tools?":"لعنت به این کوبولدها. با این رفت‌وآمدشان و جلوی دست و پا بودنشان هیچ کاری نمی‌توانم بکنم. خب، کار بهتری هم ندارم. می‌خواهی تکنیک‌های معدنکاری یاد بگیری؟ یا شاید فقط ابزار تازه لازم داری؟",
 "blasts enemies near the caster for # to # frost damage and freezes them in place for up to # sec. damage caused may interrupt the effect":"به دشمنان نزدیک اجراکننده {0} تا {1} {{tm:Frost damage|آسیب یخ}} وارد می‌کند و آن‌ها را تا {2} ثانیه در جای خود منجمد می‌سازد. {{tm:Damage|آسیب}} واردشده ممکن است اثر را {{tm:interrupt|قطع}} کند.",

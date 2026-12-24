@@ -1,0 +1,8 @@
+{
+ "id": "1147-release1147",
+ "kind": "release",
+ "why": "draft beta with 24 Dec report translations for owner in-game test, not a publish",
+ "args": {
+  "notes": "Fixed\n- Translated report lines still English after 1140: starter area dialogue, Kobold and Defias lines, Ruthless and The Human Spirit, camp and aura templates, and two alert lines.\nStill English\n- Other addon lines, cut report lines, lines with player names, and quest text without quest ids were left as they are."
+ }
+}

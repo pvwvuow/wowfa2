@@ -1,0 +1,16 @@
+{
+ "id": "1150-gaps-1224b",
+ "kind": "script",
+ "why": "gap check for three new player reports before fix and release round",
+ "args": {
+  "module": "report_gaps",
+  "args": {
+   "ids": [
+    "i3iq6hg265",
+    "he35qc9b3w",
+    "3dncftbv6i"
+   ],
+   "max": 400
+  }
+ }
+}

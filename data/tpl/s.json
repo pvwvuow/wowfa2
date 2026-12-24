@@ -57,6 +57,8 @@
 "since the fall of dalaran and the destruction of quel'thalas, wares of this sort have been hard to come by. but lucan cordell and some of our other tradesman have been doing a fine job of filling our orders with quality merchandise":"از وقتی دالاران سقوط کرد و کوئل‌تالاس ویران شد، چنین کالاهایی سخت گیر می‌آیند. ولی لوکان کوردل و چند تا از تاجرهای دیگرمان سفارش‌هایمان را با کالای باکیفیت خوب پر کرده‌اند.",
 "sink your teeth into a fresh, ripe apple":"دندان‌هایت را در یک سیب تازه و رسیده فرو کن.",
 "sit and listen to my story, night elf":"بنشین و به داستانم گوش کن، نایت‌الف.",
+"sit by the fire for # min to learn what this gives":"{0} دقیقه کنار آتش بنشین تا بفهمی این چه می‌دهد",
+"sit by the fire: +#% all stats (at level #)":"کنار آتش بنشین: +{0}٪ همهٔ ویژگی‌ها (در سطح {1})",
 "skill not high enough":"مهارت به اندازهٔ کافی بالا نیست",
 "skin, glorious skin. it holds your insides... in. you might've noticed my skin's not doing so well. to think i used to worry about my pores. hardly any skin left to worry about these days. in a way, it's very freeing":"پوست، پوست باشکوه. دل و روده‌ات را... داخل نگه می‌دارد. شاید دیده باشی پوست من حال خوبی ندارد. فکرش را بکن، یک زمانی نگران منافذ پوستم بودم. این روزها دیگر پوستی نمانده که نگرانش باشم. یک جورهایی خیلی رهایی‌بخش است.",
 "slam the target with your shield, causing # to # damage, increased by your block value, and has a #% chance of dispelling # magic effect on the target":"با {{tm:Shield|سپر}} به هدف {{sp:Slam|کوبش}} می‌زنی و {0} تا {1} {{tm:damage|آسیب}} وارد می‌کنی؛ این مقدار با {{tm:Block Value|مقدار بلوک}} {{tm:Shield|سپرت}} افزایش می‌یابد. با شانس {2}%، {3} اثر جادویی را از هدف رفع می‌کند.",

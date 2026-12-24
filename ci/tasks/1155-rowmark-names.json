@@ -1,0 +1,18 @@
+{
+ "id": "1155-rowmark-names",
+ "kind": "script",
+ "why": "report unmarked spell class zone names in templates",
+ "args": {
+  "module": "row_mark",
+  "args": {
+   "apply": false,
+   "fams": [
+    "sp",
+    "cls",
+    "zn"
+   ],
+   "top": 250,
+   "sample": 1
+  }
+ }
+}

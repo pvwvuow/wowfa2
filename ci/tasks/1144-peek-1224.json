@@ -1,0 +1,63 @@
+{
+ "id": "1144-peek-1224",
+ "kind": "script",
+ "why": "peek existing spellings and quest rows before translating 24 Dec report lines",
+ "args": {
+  "module": "steps",
+  "args": {
+   "steps": [
+    {
+     "module": "data_peek",
+     "args": {
+      "words": [
+       "kobold",
+       "ruthless",
+       "songflower",
+       "shinyfinder",
+       "steadysight",
+       "transmogrifier",
+       "purification",
+       "mistletoe",
+       "fish bowl",
+       "human spirit",
+       "stormwind guard",
+       "defias",
+       "shadowglen",
+       "cenarion"
+      ],
+      "limit": 8
+     }
+    },
+    {
+     "module": "quest_peek",
+     "args": {
+      "words": [
+       "stolen freewind",
+       "hunting kobolds",
+       "scribbled letter",
+       "net disaster",
+       "bottles and baubles",
+       "camping 101",
+       "lost in the shadows",
+       "never coming back",
+       "void path",
+       "arnak grimtotem"
+      ],
+      "limit": 6
+     }
+    },
+    {
+     "module": "src_grep",
+     "args": {
+      "grep": [
+       "Only Skinning can be placed",
+       "Light the Sacred Fire"
+      ],
+      "ctx": 2,
+      "limit": 20
+     }
+    }
+   ]
+  }
+ }
+}

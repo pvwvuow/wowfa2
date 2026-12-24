@@ -173,6 +173,9 @@ L.ALERTS = {
     { "You are already on that quest.", "از قبل در آن مأموریت هستی." },
     { "Escort Pal'juh out of Kolkar Crag. (Complete)", "پال‌جو را از کولکار کرگ بیرون ببر. (کامل شد)" },
     { "Vorsha the Lasher failed.", "ورشا شلاق‌زن ناموفق شد." },
+    -- 1.2.2 (24 Dec reports)
+    { "Only Skinning can be placed in that.", "فقط پوست‌کنی را می‌توان در آن گذاشت." },
+    { "Light the Sacred Fire of Life (Complete)", "آتش مقدس زندگی را روشن کن. (کامل شد)" },
     { "You are now Away: AFK", "حالا دور از کیبوردی: AFK" },
     { "Your group has been disbanded.", "گروهت منحل شد." },
     { "You don't meet the requirements for that quest.", "شرایط لازم برای آن مأموریت را نداری." },

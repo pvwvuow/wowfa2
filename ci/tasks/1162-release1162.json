@@ -1,0 +1,8 @@
+{
+ "id": "1162-release1162",
+ "kind": "release",
+ "why": "owner ordered fix and release round for unmarked buff terms weapon words and new player reports",
+ "args": {
+  "notes": "Fixed\n- Buff and tooltip terms such as spell damage and critical strike chance now carry markers and follow the terms switch and colour\n- Weapon type words now follow the item name switch and stay English in the recommended preset\nNew\n- Translations from the latest player reports including a critical strike aura line and Darnassus dialogue\nStill English\n- Quest texts reported without quest ids and a cooldown alert carrying a character name"
+ }
+}

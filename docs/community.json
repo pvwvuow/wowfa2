@@ -391,7 +391,16 @@
     "npc": 1,
     "other": 1
    }
+  },
+  {
+   "d": "2026-12-25",
+   "src": "report (auto)",
+   "c": {
+    "dlg": 16,
+    "npc": 3,
+    "spell": 1
+   }
   }
  ],
- "auto_through": "2026-12-24T18:08:29Z"
+ "auto_through": "2026-12-25T06:20:19Z"
 }

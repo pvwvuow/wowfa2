@@ -1,0 +1,15 @@
+{
+  "id": "1165-gaps-1225",
+  "kind": "script",
+  "why": "daily check 25 Dec: which lines of the two new 1102-beta site reports ai799ewsz5 and j3g8m4p8tn are still English on main after the 1162 release, before translating",
+  "args": {
+    "module": "report_gaps",
+    "args": {
+      "ids": [
+        "ai799ewsz5",
+        "j3g8m4p8tn"
+      ],
+      "max": 400
+    }
+  }
+}

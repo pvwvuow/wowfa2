@@ -1,0 +1,81 @@
+{
+ "id": "1169-tooltip-width",
+ "kind": "edit",
+ "why": "fix narrow one-word-a-line spell tooltip wrap ratchet and hold tooltip width",
+ "args": {
+  "ops": [
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "local wrapmemo, wrapmemo_n = {}, 0\n\nfunction T.WrapMemoGet(text, wrap)\n    local m = wrapmemo[text]\n    if m and m < wrap then\n        return m\n    end\n    return wrap\nend\n\nfunction T.WrapMemoPut(text, wrap)\n    if type(text) ~= \"string\" or type(wrap) ~= \"number\" then\n        return\n    end\n",
+    "new": "local wrapmemo, wrapmemo_n = {}, 0\n\n-- Narrow spell tooltip (Ice Armor, then Conjure Water one word a line): the\n-- shrink guards had no floor and this memo only kept the narrowest wrap, so\n-- every hover could shrink further and the memo kept it for the session.\n-- A wrap may shrink at most to 85 percent of its base. Below that the box\n-- gets wider instead, never the text narrower.\nlocal function wrap_floor(base)\n    if type(base) ~= \"number\" or base <= 0 then\n        base = T.Size() * 22 * 0.94\n    end\n    return base * 0.85\nend\n\nfunction T.WrapMemoGet(text, wrap)\n    local m = wrapmemo[text]\n    if m and m < wrap then\n        return math.max(m, wrap_floor(wrap))\n    end\n    return wrap\nend\n\nfunction T.WrapMemoPut(text, wrap, base)\n    if type(text) ~= \"string\" or type(wrap) ~= \"number\" then\n        return\n    end\n    wrap = math.max(wrap, wrap_floor(base))\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "            if r.spacing then\n                pcall(r.fs.SetSpacing, r.fs, r.spacing)\n            end\n",
+    "new": "            if r.spacing then\n                pcall(r.fs.SetSpacing, r.fs, r.spacing)\n            end\n            if r.width ~= nil then\n                pcall(r.fs.SetWidth, r.fs, r.width)\n            end\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "            justify = fs:GetJustifyH(),\n            spacing = fs.GetSpacing and fs:GetSpacing() or nil,\n        })\n",
+    "new": "            justify = fs:GetJustifyH(),\n            spacing = fs.GetSpacing and fs:GetSpacing() or nil,\n            width = fs.GetWidth and fs:GetWidth() or nil,\n        })\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "    local wrap = (width or (size * 22)) * 0.94\n    if T.Mode() == 3 then\n        wrap = T.WrapMemoGet(text, wrap) -- Brain 63: start from the wrap that fitted last time\n    end\n    local lines = T.Lines(text, wrap, size)\n",
+    "new": "    local base = (width or (size * 22)) * 0.94\n    local floor = wrap_floor(base)\n    local wrap = base\n    if T.Mode() == 3 then\n        wrap = T.WrapMemoGet(text, wrap) -- Brain 63: start from the wrap that fitted last time\n    end\n    wrap = math.max(wrap, floor)\n    if width and fs.SetWidth then\n        -- Explicit box width: a pooled line can carry a stale narrow box\n        -- that squeezes the Persian into one word a line inside a wide frame.\n        pcall(fs.SetWidth, fs, wrap)\n    end\n    local lines = T.Lines(text, wrap, size)\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "        local tries = 0\n        while tries < 4 and rewrapped(fs, #lines) do\n            wrap = wrap * 0.94\n            tries = tries + 1\n            lines = T.Lines(text, wrap, size)\n            fs:SetText(table.concat(lines, \"\\n\"))\n        end\n        if tries > 0 then\n            T.WrapMemoPut(text, wrap)\n        end\n",
+    "new": "        local tries = 0\n        while tries < 4 and wrap > floor and rewrapped(fs, #lines) do\n            wrap = math.max(floor, wrap * 0.94)\n            tries = tries + 1\n            lines = T.Lines(text, wrap, size)\n            fs:SetText(table.concat(lines, \"\\n\"))\n        end\n        if tries > 0 and not rewrapped(fs, #lines) then\n            T.WrapMemoPut(text, wrap, base)\n        end\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "    ours[fs] = { text = text, wrap = wrap, n = #lines, set = table.concat(lines, \"\\n\") }\n",
+    "new": "    ours[fs] = { text = text, wrap = wrap, base = base, floor = floor, n = #lines, set = table.concat(lines, \"\\n\") }\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "            local size = T.Size()\n            local tries = 0\n            repeat\n                o.wrap = o.wrap * 0.94\n                tries = tries + 1\n                local lines = T.Lines(o.text, o.wrap, size)\n                o.set, o.n = table.concat(lines, \"\\n\"), #lines\n                fs:SetText(o.set)\n            until tries >= 4 or not rewrapped(fs, o.n)\n            T.WrapMemoPut(o.text, o.wrap) -- Brain 63: the next refresh starts here\n",
+    "new": "            local size = T.Size()\n            local floor = o.floor or wrap_floor(o.base)\n            local tries = 0\n            while tries < 4 and o.wrap > floor and rewrapped(fs, o.n) do\n                o.wrap = math.max(floor, o.wrap * 0.94)\n                tries = tries + 1\n                local lines = T.Lines(o.text, o.wrap, size)\n                o.set, o.n = table.concat(lines, \"\\n\"), #lines\n                fs:SetText(o.set)\n            end\n            if rewrapped(fs, o.n) then\n                if fs.SetWidth then pcall(fs.SetWidth, fs, o.wrap) end\n                local okw, curw = pcall(tt.GetWidth, tt)\n                if not (okw and F.Usable(curw) and type(curw) == \"number\" and curw >= o.wrap + 20) then\n                    pcall(tt.SetWidth, tt, o.wrap + 20)\n                end\n            elseif tries > 0 then\n                T.WrapMemoPut(o.text, o.wrap, o.base) -- Brain 63: the next refresh starts here\n            end\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Spells.lua",
+    "old": "    return nil\nend\n\n-- 1.2.5",
+    "new": "    return nil\nend\n\n-- Narrow spell tooltip: replacing the long English description in place\n-- removed the line holding the tooltip width, the box shrank on Show, the\n-- client re-wrapped and the shrink guards chased it down. Hold the captured\n-- English width, at least the normal wrap width plus padding, across Show.\nlocal function hold_width(tt, w)\n    if type(w) ~= \"number\" or w <= 0 then\n        return\n    end\n    local inner = tip_w(tt)\n    if inner and inner + 18 > w then\n        w = inner + 18\n    end\n    pcall(tt.SetWidth, tt, w)\nend\n\n-- 1.2.5",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Spells.lua",
+    "old": "    if not T.Once(tt, \"s\" .. name) then\n        return\n    end\n",
+    "new": "    if not T.Once(tt, \"s\" .. name) then\n        return\n    end\n    local innerW = tip_w(tt)\n    local holdW = math.max((innerW and innerW + 18) or 0, T.Size() * 22 * 0.94 + 20)\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Spells.lua",
+    "old": "                if fs then\n                    ok = pcall(T.TipSet, tt, fs, txt, nil, \"Left\")\n                end\n",
+    "new": "                if fs then\n                    ok = pcall(T.TipSet, tt, fs, txt, holdW - 18, \"Left\")\n                end\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Spells.lua",
+    "old": "    T.Done(tt)\n    if showName or showDesc then\n        tt:Show()\n",
+    "new": "    T.Done(tt)\n    if showName or showDesc then\n        local doHold = showDesc and dmode == 1\n        if doHold then\n            hold_width(tt, holdW)\n        end\n        tt:Show()\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Spells.lua",
+    "old": "                local ok, changed = pcall(T.TipRecheck, tt)\n                if ok and changed then\n                    pcall(tt.Show, tt)\n                end\n",
+    "new": "                local ok, changed = pcall(T.TipRecheck, tt)\n                if ok and changed then\n                    if doHold then\n                        hold_width(tt, holdW)\n                    end\n                    pcall(tt.Show, tt)\n                end\n",
+    "count": 1
+   }
+  ]
+ }
+}

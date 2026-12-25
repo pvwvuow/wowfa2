@@ -76,6 +76,7 @@
 "something i can help you with, $n? there's a shipment i've got to see to otherwise":"کاری از دستم برمی‌آید، $N؟ وگرنه محموله‌ای دارم که باید به آن برسم.",
 "something popped open in the crate!":"چیزی درون جعبه ناگهان باز شد!",
 "something's wrong... where's the explosion?":"یک جای کار می‌لنگد... انفجار کجاست؟",
+"sometimes i think there's a big gray cloud in the sky, just raining down bad luck upon us. first, we're driven off our land, and now we can't even get out of westfall. everything's a mess. something needs to be done":"گاهی فکر می‌کنم یک ابر خاکستری بزرگ در آسمان است که فقط بدشانسی روی سرمان می‌بارد. اول از زمینمان بیرونمان کردند و حالا حتی نمی‌توانیم از وست‌فال بیرون برویم. همه چیز به هم ریخته است. باید کاری کرد.",
 "soothes the target beast, reducing the range at which it will attack you by # yards. only affects beast targets level # or lower. lasts # sec":"{{npc:beast}} هدف را آرام می‌کند و فاصله‌ای را که از آن به تو حمله می‌کند {0} یارد کاهش می‌دهد. فقط روی جانورانِ لِوِل {1} یا پایین‌تر اثر دارد. مدت اثر: {2} ثانیه.",
 "soothes the target, reducing the range at which it will attack you by # yards. only affects humanoid targets level # or lower. lasts # sec":"هدف را آرام می‌کند و بردی را که از آن به تو حمله می‌کند {0} یارد کاهش می‌دهد. فقط روی هدف‌های {{tm:Humanoid|انسان‌نما}} با سطح {1} یا پایین‌تر اثر دارد. به‌مدت {2} ثانیه باقی می‌ماند.",
 "sorry, but my services are only of use to warlocks":"متأسفم، ولی خدمات من فقط به درد {{cls:Warlock|وارلاک‌ها}} می‌خورد.",

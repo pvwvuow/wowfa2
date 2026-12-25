@@ -531,18 +531,31 @@ T.Rewrapped = rewrapped
 -- never re-wraps: only the very first render of a text can still correct once.
 local wrapmemo, wrapmemo_n = {}, 0
 
+-- Narrow spell tooltip (Ice Armor, then Conjure Water one word a line): the
+-- shrink guards had no floor and this memo only kept the narrowest wrap, so
+-- every hover could shrink further and the memo kept it for the session.
+-- A wrap may shrink at most to 85 percent of its base. Below that the box
+-- gets wider instead, never the text narrower.
+local function wrap_floor(base)
+    if type(base) ~= "number" or base <= 0 then
+        base = T.Size() * 22 * 0.94
+    end
+    return base * 0.85
+end
+
 function T.WrapMemoGet(text, wrap)
     local m = wrapmemo[text]
     if m and m < wrap then
-        return m
+        return math.max(m, wrap_floor(wrap))
     end
     return wrap
 end
 
-function T.WrapMemoPut(text, wrap)
+function T.WrapMemoPut(text, wrap, base)
     if type(text) ~= "string" or type(wrap) ~= "number" then
         return
     end
+    wrap = math.max(wrap, wrap_floor(base))
     if wrapmemo_n >= 3000 then
         wrapmemo, wrapmemo_n = {}, 0
     end
@@ -823,6 +836,9 @@ local function restore(tt)
             end
             if r.spacing then
                 pcall(r.fs.SetSpacing, r.fs, r.spacing)
+            end
+            if r.width ~= nil then
+                pcall(r.fs.SetWidth, r.fs, r.width)
             end
             list[i] = nil
         end
@@ -1179,6 +1195,7 @@ function T.TipSet(tt, fs, text, width, side, fam)
             fobj = (fs.GetFontObject and fs:GetFontObject()) or nil,
             justify = fs:GetJustifyH(),
             spacing = fs.GetSpacing and fs:GetSpacing() or nil,
+            width = fs.GetWidth and fs:GetWidth() or nil,
         })
     end
     local size = T.Size()
@@ -1187,9 +1204,17 @@ function T.TipSet(tt, fs, text, width, side, fam)
     fs:SetSpacing(T.Spacing(size))
     fs:SetWordWrap(true)
     fs:SetNonSpaceWrap(false)
-    local wrap = (width or (size * 22)) * 0.94
+    local base = (width or (size * 22)) * 0.94
+    local floor = wrap_floor(base)
+    local wrap = base
     if T.Mode() == 3 then
         wrap = T.WrapMemoGet(text, wrap) -- Brain 63: start from the wrap that fitted last time
+    end
+    wrap = math.max(wrap, floor)
+    if width and fs.SetWidth then
+        -- Explicit box width: a pooled line can carry a stale narrow box
+        -- that squeezes the Persian into one word a line inside a wide frame.
+        pcall(fs.SetWidth, fs, wrap)
     end
     local lines = T.Lines(text, wrap, size)
     fs:SetText(table.concat(lines, "\n"))
@@ -1199,14 +1224,14 @@ function T.TipSet(tt, fs, text, width, side, fam)
     -- Brain 59: secret-safe (the owner's Text.lua:495 taint error)
     if T.Mode() == 3 then
         local tries = 0
-        while tries < 4 and rewrapped(fs, #lines) do
-            wrap = wrap * 0.94
+        while tries < 4 and wrap > floor and rewrapped(fs, #lines) do
+            wrap = math.max(floor, wrap * 0.94)
             tries = tries + 1
             lines = T.Lines(text, wrap, size)
             fs:SetText(table.concat(lines, "\n"))
         end
-        if tries > 0 then
-            T.WrapMemoPut(text, wrap)
+        if tries > 0 and not rewrapped(fs, #lines) then
+            T.WrapMemoPut(text, wrap, base)
         end
     end
     if side == "Left" then
@@ -1221,7 +1246,7 @@ function T.TipSet(tt, fs, text, width, side, fam)
         ours = setmetatable({}, { __mode = "k" })
         tt.wfaOurs = ours
     end
-    ours[fs] = { text = text, wrap = wrap, n = #lines, set = table.concat(lines, "\n") }
+    ours[fs] = { text = text, wrap = wrap, base = base, floor = floor, n = #lines, set = table.concat(lines, "\n") }
 end
 
 -- Brain 59: one frame after the tooltip laid itself out, every string we
@@ -1237,15 +1262,24 @@ function T.TipRecheck(tt)
         local okt, cur = pcall(fs.GetText, fs)
         if okt and F.Usable(cur) and cur == o.set and rewrapped(fs, o.n) then
             local size = T.Size()
+            local floor = o.floor or wrap_floor(o.base)
             local tries = 0
-            repeat
-                o.wrap = o.wrap * 0.94
+            while tries < 4 and o.wrap > floor and rewrapped(fs, o.n) do
+                o.wrap = math.max(floor, o.wrap * 0.94)
                 tries = tries + 1
                 local lines = T.Lines(o.text, o.wrap, size)
                 o.set, o.n = table.concat(lines, "\n"), #lines
                 fs:SetText(o.set)
-            until tries >= 4 or not rewrapped(fs, o.n)
-            T.WrapMemoPut(o.text, o.wrap) -- Brain 63: the next refresh starts here
+            end
+            if rewrapped(fs, o.n) then
+                if fs.SetWidth then pcall(fs.SetWidth, fs, o.wrap) end
+                local okw, curw = pcall(tt.GetWidth, tt)
+                if not (okw and F.Usable(curw) and type(curw) == "number" and curw >= o.wrap + 20) then
+                    pcall(tt.SetWidth, tt, o.wrap + 20)
+                end
+            elseif tries > 0 then
+                T.WrapMemoPut(o.text, o.wrap, o.base) -- Brain 63: the next refresh starts here
+            end
             fixed = true
         end
     end

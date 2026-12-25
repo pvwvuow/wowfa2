@@ -292,6 +292,21 @@ local function tip_w(tt)
     return nil
 end
 
+-- Narrow spell tooltip: replacing the long English description in place
+-- removed the line holding the tooltip width, the box shrank on Show, the
+-- client re-wrapped and the shrink guards chased it down. Hold the captured
+-- English width, at least the normal wrap width plus padding, across Show.
+local function hold_width(tt, w)
+    if type(w) ~= "number" or w <= 0 then
+        return
+    end
+    local inner = tip_w(tt)
+    if inner and inner + 18 > w then
+        w = inner + 18
+    end
+    pcall(tt.SetWidth, tt, w)
+end
+
 -- 1.2.5 (the owner 2 Dec: "this buff changes all the time, it can hold several texts at once, also ones we
 -- translated one by one; many things can be like this"): a text with no row as a whole is put together from
 -- its parts.
@@ -467,6 +482,8 @@ local function spell_tip(modId, tt, data)
     if not T.Once(tt, "s" .. name) then
         return
     end
+    local innerW = tip_w(tt)
+    local holdW = math.max((innerW and innerW + 18) or 0, T.Size() * 22 * 0.94 + 20)
     local names = F.D.names and F.D.names.spell or {}
     local tpl = F.D.tpl or {}
     local faName = names[T.NameKey(name)] -- lane-28 §A3: NameKey on both sides
@@ -611,7 +628,7 @@ local function spell_tip(modId, tt, data)
                 local fs = (i > 0 and not addOnly[i]) and line_fs(tt, i, lines[i]) or nil
                 local ok = false
                 if fs then
-                    ok = pcall(T.TipSet, tt, fs, txt, nil, "Left")
+                    ok = pcall(T.TipSet, tt, fs, txt, holdW - 18, "Left")
                 end
                 if not ok then
                     T.TipLine(tt, txt, DESC)
@@ -625,6 +642,10 @@ local function spell_tip(modId, tt, data)
     end
     T.Done(tt)
     if showName or showDesc then
+        local doHold = showDesc and dmode == 1
+        if doHold then
+            hold_width(tt, holdW)
+        end
         tt:Show()
         -- one frame after the layout: a string the client re-wrapped after all is wrapped
         -- again, narrower (T.TipRecheck), then the tooltip lays itself out once more
@@ -632,6 +653,9 @@ local function spell_tip(modId, tt, data)
             F.After(0, function()
                 local ok, changed = pcall(T.TipRecheck, tt)
                 if ok and changed then
+                    if doHold then
+                        hold_width(tt, holdW)
+                    end
                     pcall(tt.Show, tt)
                 end
             end)

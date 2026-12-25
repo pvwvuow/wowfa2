@@ -1,0 +1,1 @@
+{"id":"1170-release1170","kind":"release","why":"draft for owner test of narrow spell tooltip fix","args":{"notes":"Fixed: spell and aura tooltips could squeeze the Persian description into a narrow one-word-a-line column. The wrap now has a floor, the tooltip width is held across layout, and the description line box is set explicitly. Draft for testing, not released."}}

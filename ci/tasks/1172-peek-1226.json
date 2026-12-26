@@ -1,0 +1,6 @@
+{
+  "id": "1172-peek-1226",
+  "kind": "script",
+  "why": "26 Dec reports: family spellings before translating new names and zones",
+  "args": {"module": "data_peek", "args": {"words": ["anvilmar", "dark iron", "pig and whistle", "botika", "josephine", "aendaril", "stormwind city", "carrion", "religu... ", "reliquary"], "limit": 8}}
+}

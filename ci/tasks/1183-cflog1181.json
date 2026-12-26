@@ -1,0 +1,6 @@
+{
+ "id": "1183-cflog1181",
+ "kind": "script",
+ "why": "verify CurseForge upload of 1181",
+ "args": {"module": "cf_log", "args": {}}
+}

@@ -94,6 +94,16 @@ end
 -- inbox/29 C: the line gap - recorded so tests can assert the spacing rule
 function Obj.SetSpacing(s, sp) s._spacing = sp end
 function Obj.GetSpacing(s) return s._spacing or 0 end
+-- the client errors when a method is called without self (fs.GetMaxLines()):
+-- the mock must too, or that bug class stays invisible to the tests
+function Obj.GetMaxLines(s)
+    if type(s) ~= "table" then error("GetMaxLines needs self") end
+    return s._maxLines or 0
+end
+function Obj.SetMaxLines(s, n)
+    if type(s) ~= "table" then error("SetMaxLines needs self") end
+    s._maxLines = n
+end
 -- lane-b16: the real client rule this class of bug comes from - a font string
 -- with word wrap OFF draws only the FIRST line of a multi-line text and
 -- ellipsizes it; with wrap ON every "\n" line renders, and a line wider than

@@ -1,0 +1,14 @@
+{
+ "id": "1182-publish1181",
+ "kind": "script",
+ "why": "owner said release the new WoWFA version",
+ "args": {
+  "module": "steps",
+  "args": {
+   "steps": [
+    {"module": "publish_release", "args": {"tag": "forever-v1.2.2.1181-beta"}},
+    {"module": "cf_log", "args": {}}
+   ]
+  }
+ }
+}

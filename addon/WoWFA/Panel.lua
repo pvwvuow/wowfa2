@@ -141,6 +141,14 @@ local function need_of(f)
         if f.desc then
             n = n + 2 + sh(f.desc)
         end
+        -- the value / state text on the other side can wrap taller than the
+        -- label: the row must fit the tallest of them, not only the label
+        if f.val then
+            n = math.max(n, sh(f.val) + 12)
+        end
+        if f.state then
+            n = math.max(n, sh(f.state) + 10)
+        end
         return n
     end
     if f.text and f.text.GetStringHeight then

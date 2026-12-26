@@ -760,6 +760,10 @@ function T.Set(fs, text, width)
     -- the line breaks. Non-space wrap stays off (never break inside a word).
     fs:SetWordWrap(true)
     fs:SetNonSpaceWrap(false)
+    -- a reused game-window string can carry a pinned height or max-lines cap
+    -- from its English text: the longer Persian was cut with ... (auto both)
+    if fs.SetMaxLines then pcall(fs.SetMaxLines, fs, 0) end
+    if fs.SetHeight then pcall(fs.SetHeight, fs, 0) end
     -- lane-b12/inbox-29-C: wrap 4px inside the width, measured on the target
     -- string itself; if the real string STILL misbehaves, re-wrap at -6%
     -- steps, max 4 tries (same loop as the b12 IsTruncated guard).
@@ -848,7 +852,9 @@ local function restore(tt)
                 pcall(r.fs.SetHeight, r.fs, pooled and 0 or r.height)
             end
             if r.maxLines ~= nil and r.fs.SetMaxLines then
-                pcall(r.fs.SetMaxLines, r.fs, r.maxLines)
+                local nm2 = r.fs.GetName and r.fs:GetName()
+                local pooled2 = type(nm2) == "string" and string.find(nm2, "Text%a+%d+$") ~= nil
+                pcall(r.fs.SetMaxLines, r.fs, pooled2 and 0 or r.maxLines)
             end
             list[i] = nil
         end
@@ -1006,12 +1012,16 @@ local function style(tt, side)
     tt.wfaFonts = tt.wfaFonts or {}
     local font, size, flags = F.GameFontTriple(fs)
     table.insert(tt.wfaFonts, { fs = fs, font = font, size = size, flags = flags, justify = fs:GetJustifyH(), spacing = fs.GetSpacing and fs:GetSpacing() or nil,
+        width = fs.GetWidth and fs:GetWidth() or nil,
         height = fs.GetHeight and fs:GetHeight() or nil, maxLines = fs.GetMaxLines and fs:GetMaxLines() or nil })
     -- talent ellipsis: a pooled line can carry a pinned height or a max-lines
     -- cap from an earlier tooltip, so a longer Persian line was cut with ...
     -- instead of wrapping. Auto height and no cap while our text is on it.
     if fs.SetMaxLines then pcall(fs.SetMaxLines, fs, 0) end
     if fs.SetHeight then pcall(fs.SetHeight, fs, 0) end
+    -- a pooled line can also carry a narrow pinned width from an earlier
+    -- tooltip: the next text then wraps one word per line (vertical text)
+    if fs.SetWidth then pcall(fs.SetWidth, fs, 0) end
     fs:SetFont(F.FONT, T.Size(), F.Flags())
     -- inbox/29 C: the same line gap on the spell/talent (TipLine) strings
     fs:SetSpacing(T.Spacing(T.Size()))
@@ -1099,6 +1109,8 @@ local function extra_add(tt, text, color, size)
         x.lines[x.n] = fs
     end
     fs:SetFont(F.FONT, size, F.Flags())
+    if fs.SetMaxLines then pcall(fs.SetMaxLines, fs, 0) end
+    if fs.SetHeight then pcall(fs.SetHeight, fs, 0) end
     fs:SetSpacing(T.Spacing(size))
     fs:SetJustifyH("RIGHT")
     fs:SetTextColor(color[1], color[2], color[3])
@@ -1244,10 +1256,11 @@ function T.TipSet(tt, fs, text, width, side, fam)
         wrap = T.WrapMemoGet(text, wrap) -- Brain 63: start from the wrap that fitted last time
     end
     wrap = math.max(wrap, floor)
-    if width and fs.SetWidth then
-        -- Explicit box width: a pooled line can carry a stale narrow box
-        -- that squeezes the Persian into one word a line inside a wide frame.
-        pcall(fs.SetWidth, fs, wrap)
+    if fs.SetWidth then
+        -- Explicit box width, or auto when none was asked: a pooled line can
+        -- carry a stale narrow box that squeezes the Persian into one word a
+        -- line inside a wide frame (vertical text).
+        pcall(fs.SetWidth, fs, width and wrap or 0)
     end
     local lines = T.Lines(text, wrap, size)
     fs:SetText(table.concat(lines, "\n"))

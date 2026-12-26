@@ -437,6 +437,28 @@ local okRc9, errRc9 = pcall(function()
     T.TipLine(GameTooltip, "A fairly long description line for the tooltip", F.C.text)
     check("the same long line is not added twice", GameTooltip:NumLines() == n1, n1 .. " vs " .. GameTooltip:NumLines())
     GameTooltip:Hide()
+    -- pooled tooltip lines: TipSet must replace in place (no error, English
+    -- gone), and clear must leave width/height/max-lines AUTO, never pinned
+    GameTooltip:ClearLines()
+    GameTooltip:AddLine("English description line")
+    local pooled = GameTooltipTextLeft1
+    pooled:SetWidth(60)
+    pooled:SetHeight(14)
+    pooled:SetMaxLines(1)
+    local okSet = pcall(T.TipSet, GameTooltip, pooled, "Persian replacement text here", nil, "Left")
+    check("TipSet replaces in place without error", okSet and pooled:GetText() ~= "English description line", pooled:GetText())
+    check("TipSet clears the pinned width/height/max-lines", pooled:GetWidth() == 0 and pooled:GetHeight() == 0 and pooled:GetMaxLines() == 0,
+        tostring(pooled:GetWidth()) .. "/" .. tostring(pooled:GetHeight()) .. "/" .. tostring(pooled:GetMaxLines()))
+    GameTooltip:ClearLines()
+    check("clear leaves the pooled line auto-sized", pooled:GetWidth() == 0 and pooled:GetHeight() == 0 and pooled:GetMaxLines() == 0,
+        tostring(pooled:GetWidth()) .. "/" .. tostring(pooled:GetHeight()) .. "/" .. tostring(pooled:GetMaxLines()))
+    GameTooltip:AddLine("Next tooltip English")
+    T.TipLine(GameTooltip, "A fairly long description line for the tooltip", F.C.text)
+    local added = _G["GameTooltipTextLeft" .. GameTooltip:NumLines()]
+    check("TipLine line is auto-sized too", added:GetWidth() == 0 and added:GetHeight() == 0 and added:GetMaxLines() == 0,
+        tostring(added:GetWidth()) .. "/" .. tostring(added:GetHeight()) .. "/" .. tostring(added:GetMaxLines()))
+    GameTooltip:Hide()
+    GameTooltip:ClearLines()
 end)
 check("rc9 tests ran", okRc9, errRc9)
 -- ------------------------------------------------------------------ rc11: NPC names, share codes

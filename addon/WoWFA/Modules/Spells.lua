@@ -636,7 +636,9 @@ local function spell_tip(modId, tt, data)
             end
         else
             for _, fa in ipairs(found) do
-                T.TipLine(tt, T.Prepare(fa), DESC)
+                -- talent ellipsis: wrap at the tooltip's real inner width,
+                -- never wider than the box the client will draw
+                T.TipLine(tt, T.Prepare(fa), DESC, innerW)
             end
         end
     end

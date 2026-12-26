@@ -1,0 +1,201 @@
+{
+ "id": "1173-quest-obj-split",
+ "kind": "edit",
+ "why": "split quest body text and quest objective lines into separate switches questText and questObj so turning off quest text no longer turns off objectives like slain lines, plus four alert rows from 26 Dec reports",
+ "args": {
+  "ops": [
+   {
+    "file": "addon/WoWFA/Core.lua",
+    "old": "local SURF_ROOM = {\n    questPane = \"questText\", questLog = \"questText\", gossip = \"npcSay\",\n    trackerTitle = \"questText\", trackerObj = \"questText\", qobj = \"questText\",\n    zoneArrival = \"namesZone\", zoneMinimap = \"namesZone\", zoneMap = \"namesZone\", zoneTip = \"namesZone\",\n    npcTip = \"namesNpc\", objTip = \"namesObj\",\n",
+    "new": "local SURF_ROOM = {\n    questPane = \"questText\", questLog = \"questText\", gossip = \"npcSay\",\n    trackerTitle = \"namesQuest\", trackerObj = \"questObj\", qobj = \"questObj\",\n    zoneArrival = \"namesZone\", zoneMinimap = \"namesZone\", zoneMap = \"namesZone\", zoneTip = \"namesZone\",\n    npcTip = \"namesNpc\", objTip = \"namesObj\",\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Locale.lua",
+    "old": "    quest = {\n        { k = \"questText\", lbl = \"\u0645\u062a\u0646 \u06a9\u0648\u0626\u0633\u062a\u200c\u0647\u0627\" },\n        { k = \"npcSay\", lbl = \"\u06af\u0641\u062a\u06af\u0648\u06cc NPC\" },\n    },\n",
+    "new": "    quest = {\n        { k = \"questText\", lbl = \"\u0645\u062a\u0646 \u06a9\u0648\u0626\u0633\u062a\u200c\u0647\u0627\" },\n        { k = \"questObj\", lbl = \"\u0647\u062f\u0641 \u06a9\u0648\u0626\u0633\u062a\u200c\u0647\u0627\" },\n        { k = \"npcSay\", lbl = \"\u06af\u0641\u062a\u06af\u0648\u06cc NPC\" },\n    },\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Locale.lua",
+    "old": "    textFlavor = \"\u0647\u06cc\u0686\u200c\u06a9\u0633 \u0646\u062f\u0627\u0646\u0633\u062a \u0627\u06cc\u0646 \u062a\u06cc\u063a\u0647 \u0627\u0632 \u06a9\u062c\u0627 \u0622\u0645\u062f\u2026\",\n    textSet = \"(\u06f2) \u0633\u062a: +\u06f5 \u0645\u0642\u0627\u0648\u0645\u062a \u062f\u0631 \u0628\u0631\u0627\u0628\u0631 \u0627\u0633\u0631\u0627\u0631\",\n    questText = \"\u0627\u0647\u062f\u0627\u0641: \u06f0 \u0627\u0632 \u06f1 \u0627\u0646\u062c\u0627\u0645 \u0634\u062f\",\n    npcSay = \"\u0639\u0646\u0648\u0627\u0646 \u06a9\u0648\u0626\u0633\u062a\u200c\u0647\u0627 \u062f\u0631 \u067e\u0646\u062c\u0631\u0647\u0654 \u06af\u0641\u062a\u06af\u0648\u06cc NPC\",\n    faDigits = \"\u06f7\u06f3 \u0632\u0631\u0647 \u0628\u0647\u200c\u062c\u0627\u06cc 73 Armor\",\n",
+    "new": "    textFlavor = \"\u0647\u06cc\u0686\u200c\u06a9\u0633 \u0646\u062f\u0627\u0646\u0633\u062a \u0627\u06cc\u0646 \u062a\u06cc\u063a\u0647 \u0627\u0632 \u06a9\u062c\u0627 \u0622\u0645\u062f\u2026\",\n    textSet = \"(\u06f2) \u0633\u062a: +\u06f5 \u0645\u0642\u0627\u0648\u0645\u062a \u062f\u0631 \u0628\u0631\u0627\u0628\u0631 \u0627\u0633\u0631\u0627\u0631\",\n    questText = \"\u0645\u062a\u0646 \u06a9\u0627\u0645\u0644 \u06a9\u0648\u0626\u0633\u062a \u062f\u0631 \u067e\u0646\u0644 \u0641\u0627\u0631\u0633\u06cc\",\n    questObj = \"\u0627\u0647\u062f\u0627\u0641: \u06f0 \u0627\u0632 \u06f1 \u0627\u0646\u062c\u0627\u0645 \u0634\u062f\",\n    npcSay = \"\u0639\u0646\u0648\u0627\u0646 \u06a9\u0648\u0626\u0633\u062a\u200c\u0647\u0627 \u062f\u0631 \u067e\u0646\u062c\u0631\u0647\u0654 \u06af\u0641\u062a\u06af\u0648\u06cc NPC\",\n    faDigits = \"\u06f7\u06f3 \u0632\u0631\u0647 \u0628\u0647\u200c\u062c\u0627\u06cc 73 Armor\",\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Locale_Panel.lua",
+    "old": "    namesQuest = fa(\"\u0639\u0646\u0648\u0627\u0646 \u06a9\u0648\u0626\u0633\u062a~\u0647\u0627\"),\n    namesQuest_d = fa(\"\u067e\u0646\u062c\u0631\u0647\u0654 \u06a9\u0648\u0626\u0633\u062a\u060c \u0631\u062f\u06cc\u0627\u0628\u060c \u0644\u06cc\u0633\u062a \u06a9\u0646\u0627\u0631 \u0646\u0642\u0634\u0647\u060c \u06af\u0641\u062a\u06af\u0648\"),\n    questText = fa(\"\u0645\u062a\u0646 \u0648 \u0647\u062f\u0641 \u06a9\u0648\u0626\u0633\u062a~\u0647\u0627\"),\n    questText_d = fa(\"\u0645\u062a\u0646 \u06a9\u0627\u0645\u0644 \u062f\u0631 \u067e\u0646\u0644 \u0641\u0627\u0631\u0633\u06cc\u060c \u0647\u062f\u0641~\u0647\u0627 \u062f\u0631 \u0631\u062f\u06cc\u0627\u0628\"),\n    h_pane = fa(\"\u067e\u0646\u0644 \u0641\u0627\u0631\u0633\u06cc \u06a9\u0648\u0626\u0633\u062a\"),\n    quests = fa(\"\u067e\u0646\u0644 \u0641\u0627\u0631\u0633\u06cc \u06a9\u0646\u0627\u0631 \u067e\u0646\u062c\u0631\u0647\u0654 \u06a9\u0648\u0626\u0633\u062a\"),\n",
+    "new": "    namesQuest = fa(\"\u0639\u0646\u0648\u0627\u0646 \u06a9\u0648\u0626\u0633\u062a~\u0647\u0627\"),\n    namesQuest_d = fa(\"\u067e\u0646\u062c\u0631\u0647\u0654 \u06a9\u0648\u0626\u0633\u062a\u060c \u0631\u062f\u06cc\u0627\u0628\u060c \u0644\u06cc\u0633\u062a \u06a9\u0646\u0627\u0631 \u0646\u0642\u0634\u0647\u060c \u06af\u0641\u062a\u06af\u0648\"),\n    questText = fa(\"\u0645\u062a\u0646 \u06a9\u0648\u0626\u0633\u062a~\u0647\u0627\"),\n    questText_d = fa(\"\u0645\u062a\u0646 \u06a9\u0627\u0645\u0644 \u062f\u0631 \u067e\u0646\u0644 \u0641\u0627\u0631\u0633\u06cc \u06a9\u0646\u0627\u0631 \u067e\u0646\u062c\u0631\u0647\u0654 \u06a9\u0648\u0626\u0633\u062a\"),\n    questObj = fa(\"\u0647\u062f\u0641 \u06a9\u0648\u0626\u0633\u062a~\u0647\u0627\"),\n    questObj_d = fa(\"\u062e\u0637~\u0647\u0627\u06cc \u0647\u062f\u0641 \u0645\u062b\u0644 \u00ab\u06a9\u0634\u062a\u0647~\u0634\u062f\u0647\u00bb \u062f\u0631 \u0631\u062f\u06cc\u0627\u0628 \u0648 \u067e\u0646\u0644 \u0641\u0627\u0631\u0633\u06cc\"),\n    h_pane = fa(\"\u067e\u0646\u0644 \u0641\u0627\u0631\u0633\u06cc \u06a9\u0648\u0626\u0633\u062a\"),\n    quests = fa(\"\u067e\u0646\u0644 \u0641\u0627\u0631\u0633\u06cc \u06a9\u0646\u0627\u0631 \u067e\u0646\u062c\u0631\u0647\u0654 \u06a9\u0648\u0626\u0633\u062a\"),\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Locale_Alerts.lua",
+    "old": "    { \"You have joined the queue for Arathi Basin.\", \"\u0648\u0627\u0631\u062f \u0635\u0641 \u062d\u0648\u0636\u0647\u0654 \u0622\u0631\u0627\u062a\u06cc \u0634\u062f\u06cc.\" },\n    -- 1.2.2 (13 Dec reports and owner log: alerts)\n    { \"Can't attack while frozen.\", \"\u0648\u0642\u062a\u06cc \u06cc\u062e \u0632\u062f\u0647~\u0627\u06cc \u0646\u0645\u06cc~\u062a\u0648\u0627\u0646\u06cc \u062d\u0645\u0644\u0647 \u06a9\u0646\u06cc.\" },\n    { \"You have joined the queue for Alterac Valley.\", \"\u0648\u0627\u0631\u062f \u0635\u0641 \u062f\u0631\u0647 \u0622\u0644\u062a\u0631\u0627\u06a9 \u0634\u062f\u06cc.\" },\n    { \"You have joined the queue for Warsong Gulch.\", \"\u0648\u0627\u0631\u062f \u0635\u0641 \u062f\u0631\u0647 \u0648\u0627\u0631\u0633\u0648\u0646\u06af \u0634\u062f\u06cc.\" },\n    { \"Ground mounts are not allowed here\", \"\u0627\u06cc\u0646\u062c\u0627 \u0645\u0627\u0646\u062a \u0632\u0645\u06cc\u0646\u06cc \u0645\u062c\u0627\u0632 \u0646\u06cc\u0633\u062a\" },\n    { \"Insignia Taken - You can only resurrect at the graveyard\", \"\u0646\u0634\u0627\u0646 \u06af\u0631\u0641\u062a\u0647 \u0634\u062f - \u0641\u0642\u0637 \u062f\u0631 \u0642\u0628\u0631\u0633\u062a\u0627\u0646 \u0645\u06cc~\u062a\u0648\u0627\u0646\u06cc \u0632\u0646\u062f\u0647 \u0634\u0648\u06cc\" },\n    { \"Can't do that while sapped\", \"\u0648\u0642\u062a\u06cc \u0633\u064e\u067e \u0634\u062f\u0647~\u0627\u06cc \u0646\u0645\u06cc~\u062a\u0648\u0627\u0646\u06cc \u0627\u06cc\u0646 \u06a9\u0627\u0631 \u0631\u0627 \u0628\u06a9\u0646\u06cc\" },\n    { \"You are no longer queued.\", \"\u062f\u06cc\u06af\u0631 \u062f\u0631 \u0635\u0641 \u0646\u06cc\u0633\u062a\u06cc.\" },\n    { \"You are not in control of your actions\", \"\u06a9\u0646\u062a\u0631\u0644 \u06a9\u0627\u0631\u0647\u0627\u06cc\u062a \u062f\u0633\u062a \u062e\u0648\u062f\u062a \u0646\u06cc\u0633\u062a\" },\n    { \"You can't chat when you're dead!\", \"\u0648\u0642\u062a\u06cc \u0645\u0631\u062f\u0647~\u0627\u06cc \u0646\u0645\u06cc~\u062a\u0648\u0627\u0646\u06cc \u0686\u062a \u06a9\u0646\u06cc!\" },\n    { \"You can't do that while in the barber shop\", \"\u0648\u0642\u062a\u06cc \u062f\u0631 \u0622\u0631\u0627\u06cc\u0634\u06af\u0627\u0647 \u0647\u0633\u062a\u06cc \u0646\u0645\u06cc~\u062a\u0648\u0627\u0646\u06cc \u0627\u06cc\u0646 \u06a9\u0627\u0631 \u0631\u0627 \u0628\u06a9\u0646\u06cc\" },\n    { \"Get Me Out of Here! failed.\", \"\u00ab\u0645\u0646 \u0631\u0627 \u0627\u0632 \u0627\u06cc\u0646\u062c\u0627 \u0628\u06cc\u0631\u0648\u0646 \u0628\u0628\u0631!\u00bb \u0646\u0627\u0645\u0648\u0641\u0642 \u0628\u0648\u062f.\" },\n    -- 1.2.2 (14 Dec reports: alerts)\n",
+    "new": "    { \"You have joined the queue for Arathi Basin.\", \"\u0648\u0627\u0631\u062f \u0635\u0641 \u062d\u0648\u0636\u0647\u0654 \u0622\u0631\u0627\u062a\u06cc \u0634\u062f\u06cc.\" },\n    -- 1.2.2 (13 Dec reports and owner log: alerts)\n    { \"Can't attack while frozen.\", \"\u0648\u0642\u062a\u06cc \u06cc\u062e \u0632\u062f\u0647~\u0627\u06cc \u0646\u0645\u06cc\u200c\u062a\u0648\u0627\u0646\u06cc \u062d\u0645\u0644\u0647 \u06a9\u0646\u06cc.\" },\n    { \"You have joined the queue for Alterac Valley.\", \"\u0648\u0627\u0631\u062f \u0635\u0641 \u062f\u0631\u0647 \u0622\u0644\u062a\u0631\u0627\u06a9 \u0634\u062f\u06cc.\" },\n    { \"You have joined the queue for Warsong Gulch.\", \"\u0648\u0627\u0631\u062f \u0635\u0641 \u062f\u0631\u0647 \u0648\u0627\u0631\u0633\u0648\u0646\u06af \u0634\u062f\u06cc.\" },\n    { \"Ground mounts are not allowed here\", \"\u0627\u06cc\u0646\u062c\u0627 \u0645\u0627\u0646\u062a \u0632\u0645\u06cc\u0646\u06cc \u0645\u062c\u0627\u0632 \u0646\u06cc\u0633\u062a\" },\n    { \"Insignia Taken - You can only resurrect at the graveyard\", \"\u0646\u0634\u0627\u0646 \u06af\u0631\u0641\u062a\u0647 \u0634\u062f - \u0641\u0642\u0637 \u062f\u0631 \u0642\u0628\u0631\u0633\u062a\u0627\u0646 \u0645\u06cc~\u062a\u0648\u0627\u0646\u06cc \u0632\u0646\u062f\u0647 \u0634\u0648\u06cc\" },\n    { \"Can't do that while sapped\", \"\u0648\u0642\u062a\u06cc \u0633\u064e\u067e \u0634\u062f\u0647~\u0627\u06cc \u0646\u0645\u06cc\u200c\u062a\u0648\u0627\u0646\u06cc \u0627\u06cc\u0646 \u06a9\u0627\u0631 \u0631\u0627 \u0628\u06a9\u0646\u06cc\" },\n    { \"You are no longer queued.\", \"\u062f\u06cc\u06af\u0631 \u062f\u0631 \u0635\u0641 \u0646\u06cc\u0633\u062a\u06cc.\" },\n    { \"You are not in control of your actions\", \"\u06a9\u0646\u062a\u0631\u0644 \u06a9\u0627\u0631\u0647\u0627\u06cc\u062a \u062f\u0633\u062a \u062e\u0648\u062f\u062a \u0646\u06cc\u0633\u062a\" },\n    { \"You can't chat when you're dead!\", \"\u0648\u0642\u062a\u06cc \u0645\u0631\u062f\u0647~\u0627\u06cc \u0646\u0645\u06cc\u200c\u062a\u0648\u0627\u0646\u06cc \u0686\u062a \u06a9\u0646\u06cc!\" },\n    { \"You can't do that while in the barber shop\", \"\u0648\u0642\u062a\u06cc \u062f\u0631 \u0622\u0631\u0627\u06cc\u0634\u06af\u0627\u0647 \u0647\u0633\u062a\u06cc \u0646\u0645\u06cc\u200c\u062a\u0648\u0627\u0646\u06cc \u0627\u06cc\u0646 \u06a9\u0627\u0631 \u0631\u0627 \u0628\u06a9\u0646\u06cc\" },\n    { \"Get Me Out of Here! failed.\", \"\u00ab\u0645\u0646 \u0631\u0627 \u0627\u0632 \u0627\u06cc\u0646\u062c\u0627 \u0628\u06cc\u0631\u0648\u0646 \u0628\u0628\u0631!\u00bb \u0646\u0627\u0645\u0648\u0641\u0642 \u0628\u0648\u062f.\" },\n    -- 1.2.2 (14 Dec reports: alerts)\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Locale_Alerts.lua",
+    "old": "    -- 1.2.2 (24 Dec reports)\n    { \"Only Skinning can be placed in that.\", \"\u0641\u0642\u0637 \u067e\u0648\u0633\u062a\u200c\u06a9\u0646\u06cc \u0631\u0627 \u0645\u06cc\u200c\u062a\u0648\u0627\u0646 \u062f\u0631 \u0622\u0646 \u06af\u0630\u0627\u0634\u062a.\" },\n    { \"Light the Sacred Fire of Life (Complete)\", \"\u0622\u062a\u0634 \u0645\u0642\u062f\u0633 \u0632\u0646\u062f\u06af\u06cc \u0631\u0627 \u0631\u0648\u0634\u0646 \u06a9\u0646. (\u06a9\u0627\u0645\u0644 \u0634\u062f)\" },\n    { \"You are now Away: AFK\", \"\u062d\u0627\u0644\u0627 \u062f\u0648\u0631 \u0627\u0632 \u06a9\u06cc\u0628\u0648\u0631\u062f\u06cc: AFK\" },\n",
+    "new": "    -- 1.2.2 (24 Dec reports)\n    { \"Only Skinning can be placed in that.\", \"\u0641\u0642\u0637 \u067e\u0648\u0633\u062a\u200c\u06a9\u0646\u06cc \u0631\u0627 \u0645\u06cc\u200c\u062a\u0648\u0627\u0646 \u062f\u0631 \u0622\u0646 \u06af\u0630\u0627\u0634\u062a.\" },\n    { \"Only Bullets can be placed in that.\", \"\u0641\u0642\u0637 \u06af\u0644\u0648\u0644\u0647 \u0631\u0627 \u0645\u06cc\u200c\u0634\u0648\u062f \u062f\u0631 \u0627\u06cc\u0646 \u06af\u0630\u0627\u0634\u062a.\" },\n    { \"Can't put non-empty bags in other bags.\", \"\u06a9\u06cc\u0641 \u063a\u06cc\u0631\u062e\u0627\u0644\u06cc \u0631\u0627 \u0646\u0645\u06cc\u200c\u0634\u0648\u062f \u062f\u0627\u062e\u0644 \u06a9\u06cc\u0641 \u062f\u06cc\u06af\u0631\u06cc \u06af\u0630\u0627\u0634\u062a.\" },\n    { \"Equipment swap failed. Inventory is full.\", \"\u062a\u0639\u0648\u06cc\u0636 \u062a\u062c\u0647\u06cc\u0632\u0627\u062a \u0646\u0634\u062f. \u06a9\u06cc\u0641 \u067e\u0631 \u0627\u0633\u062a.\" },\n    { \"Can't attack while invulnerable.\", \"\u0648\u0642\u062a\u06cc \u0622\u0633\u06cc\u0628\u200c\u0646\u0627\u067e\u0630\u06cc\u0631\u06cc \u0646\u0645\u06cc\u200c\u062a\u0648\u0627\u0646\u06cc \u062d\u0645\u0644\u0647 \u06a9\u0646\u06cc.\" },\n    { \"Light the Sacred Fire of Life (Complete)\", \"\u0622\u062a\u0634 \u0645\u0642\u062f\u0633 \u0632\u0646\u062f\u06af\u06cc \u0631\u0627 \u0631\u0648\u0634\u0646 \u06a9\u0646. (\u06a9\u0627\u0645\u0644 \u0634\u062f)\" },\n    { \"You are now Away: AFK\", \"\u062d\u0627\u0644\u0627 \u062f\u0648\u0631 \u0627\u0632 \u06a9\u06cc\u0628\u0648\u0631\u062f\u06cc: AFK\" },\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Locale_Alerts.lua",
+    "old": "    { \"Trade failed, target doesn't have enough space.\", \"\u0645\u0639\u0627\u0645\u0644\u0647 \u0646\u0627\u0645\u0648\u0641\u0642 \u0628\u0648\u062f\u060c \u0647\u062f\u0641 \u0641\u0636\u0627\u06cc \u06a9\u0627\u0641\u06cc \u0646\u062f\u0627\u0631\u062f.\" },\n    -- 1.2.2 (21 Dec owner log and site reports)\n    { \"You cannot take a flight path while you are in combat.\", \"\u062f\u0631 \u0646\u0628\u0631\u062f \u0646\u0645\u06cc~\u062a\u0648\u0627\u0646\u06cc \u0645\u0633\u06cc\u0631 \u067e\u0631\u0648\u0627\u0632 \u0628\u06af\u06cc\u0631\u06cc.\" },\n    { \"Not enough items in this stack.\", \"\u062f\u0631 \u0627\u06cc\u0646 \u062f\u0633\u062a\u0647 \u0622\u06cc\u062a\u0645 \u06a9\u0627\u0641\u06cc \u0646\u06cc\u0633\u062a.\" },\n    { \"Destroy the command tent and plant the Scourge banner in the camp (Complete)\", \"\u0686\u0627\u062f\u0631 \u0641\u0631\u0645\u0627\u0646\u062f\u0647\u06cc \u0631\u0627 \u0646\u0627\u0628\u0648\u062f \u06a9\u0646 \u0648 \u067e\u0631\u0686\u0645 \u0627\u0633\u06a9\u0648\u0631\u062c \u0631\u0627 \u062f\u0631 \u0627\u0631\u062f\u0648 \u0628\u06a9\u0627\u0631 (\u0627\u0646\u062c\u0627\u0645 \u0634\u062f)\" },\n",
+    "new": "    { \"Trade failed, target doesn't have enough space.\", \"\u0645\u0639\u0627\u0645\u0644\u0647 \u0646\u0627\u0645\u0648\u0641\u0642 \u0628\u0648\u062f\u060c \u0647\u062f\u0641 \u0641\u0636\u0627\u06cc \u06a9\u0627\u0641\u06cc \u0646\u062f\u0627\u0631\u062f.\" },\n    -- 1.2.2 (21 Dec owner log and site reports)\n    { \"You cannot take a flight path while you are in combat.\", \"\u062f\u0631 \u0646\u0628\u0631\u062f \u0646\u0645\u06cc\u200c\u062a\u0648\u0627\u0646\u06cc \u0645\u0633\u06cc\u0631 \u067e\u0631\u0648\u0627\u0632 \u0628\u06af\u06cc\u0631\u06cc.\" },\n    { \"Not enough items in this stack.\", \"\u062f\u0631 \u0627\u06cc\u0646 \u062f\u0633\u062a\u0647 \u0622\u06cc\u062a\u0645 \u06a9\u0627\u0641\u06cc \u0646\u06cc\u0633\u062a.\" },\n    { \"Destroy the command tent and plant the Scourge banner in the camp (Complete)\", \"\u0686\u0627\u062f\u0631 \u0641\u0631\u0645\u0627\u0646\u062f\u0647\u06cc \u0631\u0627 \u0646\u0627\u0628\u0648\u062f \u06a9\u0646 \u0648 \u067e\u0631\u0686\u0645 \u0627\u0633\u06a9\u0648\u0631\u062c \u0631\u0627 \u062f\u0631 \u0627\u0631\u062f\u0648 \u0628\u06a9\u0627\u0631 (\u0627\u0646\u062c\u0627\u0645 \u0634\u062f)\" },\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Panel.lua",
+    "old": "local pages, navbtns, active = {}, {}, nil\nlocal SHIPPED = { \"quests\", \"tracker\", \"dungeons\", \"npc\", \"spellbook\", \"talents\" }\nlocal ROOM_KEYS = { \"namesZone\", \"namesSpell\", \"namesClass\", \"namesQuest\", \"terms\", \"questText\", \"npcSay\", \"faDigits\", \"namesNpc\" }\nlocal SECTIONS = { \"general\", \"quests\", \"map\", \"npc\", \"chat\", \"game\", \"spellbook\", \"settings\", \"dub\", \"more\", \"health\", \"about\" }\n-- the ids of the older panels still work (F.OpenPanel(\"health\"), the tests)\n",
+    "new": "local pages, navbtns, active = {}, {}, nil\nlocal SHIPPED = { \"quests\", \"tracker\", \"dungeons\", \"npc\", \"spellbook\", \"talents\" }\nlocal ROOM_KEYS = { \"namesZone\", \"namesSpell\", \"namesClass\", \"namesQuest\", \"terms\", \"questText\", \"questObj\", \"npcSay\", \"faDigits\", \"namesNpc\" }\nlocal SECTIONS = { \"general\", \"quests\", \"map\", \"npc\", \"chat\", \"game\", \"spellbook\", \"settings\", \"dub\", \"more\", \"health\", \"about\" }\n-- the ids of the older panels still work (F.OpenPanel(\"health\"), the tests)\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Panel.lua",
+    "old": "-- a room switch (one of the name / text families)\n-- what the red pulse of the preview marks for a row (Preview.lua: a word family / a quest part)\nlocal ROOM_HI = { namesClass = \"cls\", terms = \"tm\", faDigits = \"dig\", namesQuest = \"qtitle\", questText = \"qobj\" }\nlocal function room_tog(k, eye)\n    local t = tog(PN[k] or k, PN[k .. \"_d\"],\n",
+    "new": "-- a room switch (one of the name / text families)\n-- what the red pulse of the preview marks for a row (Preview.lua: a word family / a quest part)\nlocal ROOM_HI = { namesClass = \"cls\", terms = \"tm\", faDigits = \"dig\", namesQuest = \"qtitle\", questText = \"qpane\", questObj = \"qobj\" }\nlocal function room_tog(k, eye)\n    local t = tog(PN[k] or k, PN[k .. \"_d\"],\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Panel.lua",
+    "old": "    room_tog(\"namesQuest\", \"quest\")\n    room_tog(\"questText\", \"quest\")\n    header(PN.h_pane)\n    panel.mods.quests = tog(PN.quests, nil,\n",
+    "new": "    room_tog(\"namesQuest\", \"quest\")\n    room_tog(\"questText\", \"quest\")\n    room_tog(\"questObj\", \"quest\")\n    header(PN.h_pane)\n    panel.mods.quests = tog(PN.quests, nil,\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Room.lua",
+    "old": "    \"terms\", \"textDesc\", \"textStats\", \"textReq\", \"textBind\", \"textDetail\", \"textFlavor\", \"uiLabels\",\n    \"namesClass\" } -- 15 FROZEN bits (bit 14 = namesClass, v4.1, never re-ordered)\nRoom.GAME_KEYS = { \"questText\", \"npcSay\", \"faDigits\", \"greyNotes\", \"namesSet\", \"textSet\" } -- game only\n-- faPlace is a choice (1 = in place, 2 = below), never a share-code bit.\n\nRoom.GAME_DEFAULT = { questText = true, npcSay = true, faDigits = true, greyNotes = true,\n    namesSet = true, textSet = true }\n\n",
+    "new": "    \"terms\", \"textDesc\", \"textStats\", \"textReq\", \"textBind\", \"textDetail\", \"textFlavor\", \"uiLabels\",\n    \"namesClass\" } -- 15 FROZEN bits (bit 14 = namesClass, v4.1, never re-ordered)\nRoom.GAME_KEYS = { \"questText\", \"questObj\", \"npcSay\", \"faDigits\", \"greyNotes\", \"namesSet\", \"textSet\" } -- game only\n-- faPlace is a choice (1 = in place, 2 = below), never a share-code bit.\n\nRoom.GAME_DEFAULT = { questText = true, questObj = true, npcSay = true, faDigits = true, greyNotes = true,\n    namesSet = true, textSet = true }\n\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Room.lua",
+    "old": "-- ------------------------------------------------------------ storage\nlocal migrate -- forward: db() runs it when the room is missing\n\nlocal function db()\n",
+    "new": "-- ------------------------------------------------------------ storage\nlocal migrate -- forward: db() runs it when the room is missing\nlocal fill_split -- forward: db() runs it for existing rooms\n\nlocal function db()\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Room.lua",
+    "old": "        r.d = {}\n    end\n    return r\nend\n",
+    "new": "        r.d = {}\n    end\n    fill_split(r.d)\n    return r\nend\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Room.lua",
+    "old": "-- from 0.6.1 has neither): the set names follow the item names, the set\n-- bonus gate starts on - the output is exactly what it was before the split\nlocal function fill_split(d)\n    if d.namesSet == nil then\n        d.namesSet = d.namesItem ~= false\n",
+    "new": "-- from 0.6.1 has neither): the set names follow the item names, the set\n-- bonus gate starts on - the output is exactly what it was before the split\nfill_split = function(d)\n    -- quest text / objectives split: an existing room follows the old combined switch once\n    if d.questObj == nil then\n        d.questObj = d.questText ~= false\n    end\n    if d.namesSet == nil then\n        d.namesSet = d.namesItem ~= false\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Room.lua",
+    "old": "    end\n    if m == \"en\" then\n        r.d.questText, r.d.npcSay = false, false\n    elseif m == \"fa\" then\n        r.d.questText, r.d.npcSay = true, true\n    elseif m == 'story' then\n        r.d.questText, r.d.npcSay = true, true\n    elseif m == 'spells' then\n        r.d.questText, r.d.npcSay = false, false\n    end\n    -- Brain 59: the set names are a split of the item names - every preset\n",
+    "new": "    end\n    if m == \"en\" then\n        r.d.questText, r.d.questObj, r.d.npcSay = false, false, false\n    elseif m == \"fa\" then\n        r.d.questText, r.d.questObj, r.d.npcSay = true, true, true\n    elseif m == 'story' then\n        r.d.questText, r.d.questObj, r.d.npcSay = true, true, true\n    elseif m == 'spells' then\n        r.d.questText, r.d.questObj, r.d.npcSay = false, false, false\n    end\n    -- Brain 59: the set names are a split of the item names - every preset\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Room.lua",
+    "old": "    -- the game-only bits merge the old where-flags (AND inside each family)\n    local surf = fdb.surf or {}\n    d.questText = surf.questPane ~= false and surf.questLog ~= false and surf.qobj ~= false\n    d.npcSay = surf.gossip ~= false\n    d.greyNotes = fdb.itemNotes ~= false\n",
+    "new": "    -- the game-only bits merge the old where-flags (AND inside each family)\n    local surf = fdb.surf or {}\n    d.questText = surf.questPane ~= false and surf.questLog ~= false\n    d.questObj = surf.qobj ~= false\n    d.npcSay = surf.gossip ~= false\n    d.greyNotes = fdb.itemNotes ~= false\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Room.lua",
+    "old": "Room.MIGRATION_DOC = {\n    { \"names.it/sp/cls/npc/zn/qs/ob/tm\", \"namesItem/namesSpell/namesClass/namesNpc/namesZone/namesQuest/namesObj/terms\" },\n    { \"surf.questPane/questLog/qobj\", \"questText (AND)\" },\n    { \"surf.gossip\", \"npcSay\" },\n    { \"surf.npcTip/objTip\", \"namesNpc/namesObj (the name switches own the name tooltips)\" },\n",
+    "new": "Room.MIGRATION_DOC = {\n    { \"names.it/sp/cls/npc/zn/qs/ob/tm\", \"namesItem/namesSpell/namesClass/namesNpc/namesZone/namesQuest/namesObj/terms\" },\n    { \"surf.questPane/questLog\", \"questText (AND)\" },\n    { \"surf.qobj/trackerObj\", \"questObj\" },\n    { \"surf.gossip\", \"npcSay\" },\n    { \"surf.npcTip/objTip\", \"namesNpc/namesObj (the name switches own the name tooltips)\" },\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Preview.lua",
+    "old": "        f.qt:SetText(title)\n        local p = quest_row(title)\n        if p and active(\"quests\") and on(\"questText\") then\n            f.fp:Show()\n            local tt = on(\"namesQuest\") and T.Prepare(p[2]) or title\n",
+    "new": "        f.qt:SetText(title)\n        local p = quest_row(title)\n        if p and active(\"quests\") and (on(\"questText\") or on(\"questObj\")) then\n            f.fp:Show()\n            local tt = on(\"namesQuest\") and T.Prepare(p[2]) or title\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Quests.lua",
+    "old": "    for i, s in ipairs(SECTIONS[ctx] or SECTIONS.log) do\n        local text = entry[s[2]]\n        if (not text or text == \"\") and s[2] == \"obj\" then\n            text = entry.desc\n        end\n        local sec = pane.sec[i]\n        if text and text ~= \"\" then\n            used = used + 1\n            if used > 1 then\n                y = y + 12 -- section header top margin (inbox/29 C)\n",
+    "new": "    for i, s in ipairs(SECTIONS[ctx] or SECTIONS.log) do\n        local text = entry[s[2]]\n        if s[2] == \"obj\" then\n            if not F.Room.On(\"questObj\") then text = nil end\n        elseif not F.Room.On(\"questText\") then\n            text = nil\n        end\n        if (not text or text == \"\") and s[2] == \"obj\" and F.Room.On(\"questObj\") then\n            text = entry.desc\n        end\n        if text and text ~= \"\" then\n            used = used + 1\n            local sec = pane.sec[used]\n            if used > 1 then\n                y = y + 12 -- section header top margin (inbox/29 C)\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Quests.lua",
+    "old": "        end\n    end\n    for i = 1, 3 do\n        if i > used then\n            pane.sec[i].h:Hide()\n            pane.sec[i].b:Hide()\n        end\n    end\n    pane.scroll.child:SetHeight(math.max(y, 10))\n",
+    "new": "        end\n    end\n    for i = used + 1, 3 do\n        pane.sec[i].h:Hide()\n        pane.sec[i].b:Hide()\n    end\n    pane.scroll.child:SetHeight(math.max(y, 10))\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Quests.lua",
+    "old": "        build()\n    end\n    if not F.Room.On(\"questText\") then -- 51-B: the room owns the quest text\n        pane:Hide()\n        if faBtn then\n",
+    "new": "        build()\n    end\n    if not F.Room.On(\"questText\") and not F.Room.On(\"questObj\") then\n        pane:Hide()\n        if faBtn then\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Quests.lua",
+    "old": "            return -- only the pane surface belongs to this module\n        end\n        if not F.Room.On(\"questText\") then -- 51-B: the room owns the quest text\n            if pane then\n                pane:Hide()\n",
+    "new": "            return -- only the pane surface belongs to this module\n        end\n        if not F.Room.On(\"questText\") and not F.Room.On(\"questObj\") then\n            if pane then\n                pane:Hide()\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Tracker.lua",
+    "old": "-- reputation / event / log objectives: the Persian text we already have\nlocal function line_from_qobj(qid, idx)\n    local list = F.Room.On(\"questText\") and F.D.qobj and F.D.qobj[qid] -- 51-B\n    local fa = list and list[idx]\n    if type(fa) ~= \"string\" or fa == \"\" then\n",
+    "new": "-- reputation / event / log objectives: the Persian text we already have\nlocal function line_from_qobj(qid, idx)\n    local list = F.Room.On(\"questObj\") and F.D.qobj and F.D.qobj[qid] -- 51-B\n    local fa = list and list[idx]\n    if type(fa) ~= \"string\" or fa == \"\" then\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Tracker.lua",
+    "old": "                -- inbox/29 D2: titles switched off - objectives still ride\n                -- the same lines, so only the title render is skipped\n                if F.Room.On(\"questText\") then -- 51-B\n                    local fa = title_fa(qid)\n                    if wasComplete and fa then\n",
+    "new": "                -- inbox/29 D2: titles switched off - objectives still ride\n                -- the same lines, so only the title render is skipped\n                do\n                    local fa = title_fa(qid)\n                    if wasComplete and fa then\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Tracker.lua",
+    "old": "                local status = status_fa(body)\n                if status then\n                    if F.Room.On(\"questText\") then -- 51-B -- a status line belongs to the title surface\n                        apply(fs_of(fs), status, prefix, 'obj')\n                    end\n",
+    "new": "                local status = status_fa(body)\n                if status then\n                    if F.Room.On(\"questObj\") then -- a status line belongs to the objective surface\n                        apply(fs_of(fs), status, prefix, 'obj')\n                    end\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Tracker.lua",
+    "old": "                    local fam, en, got, need = parse_obj_line(body)\n                    local line\n                    if F.Room.On(\"questText\") then -- inbox/29 D2: the objective surface\n                        if fam then\n                            oidx = oidx + 1\n",
+    "new": "                    local fam, en, got, need = parse_obj_line(body)\n                    local line\n                    if F.Room.On(\"questObj\") then -- the objective surface\n                        if fam then\n                            oidx = oidx + 1\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Tracker.lua",
+    "old": "                    if line then\n                        apply(fs_of(fs), line, prefix, 'obj')\n                    elseif F.Room.On(\"questText\") and string.find(body, \"%a\") and not string.find(body, \"[\\216-\\219\\239]\") then\n                        F:Miss(\"obj\", string.lower((string.gsub(body, \"%d+\", \"#\"))), body, qid and (\"q\" .. tostring(qid)) or \"tracker\") -- 1.0.5\n                    end\n",
+    "new": "                    if line then\n                        apply(fs_of(fs), line, prefix, 'obj')\n                    elseif F.Room.On(\"questObj\") and string.find(body, \"%a\") and not string.find(body, \"[\\216-\\219\\239]\") then\n                        F:Miss(\"obj\", string.lower((string.gsub(body, \"%d+\", \"#\"))), body, qid and (\"q\" .. tostring(qid)) or \"tracker\") -- 1.0.5\n                    end\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Tracker.lua",
+    "old": "                id = title_id_of(block.HeaderText:GetText())\n            end\n            if id and F.Room.On(\"questText\") then -- inbox/29 D2\n                local fa = title_fa(id)\n                if fa then\n",
+    "new": "                id = title_id_of(block.HeaderText:GetText())\n            end\n            if id and F.Room.On(\"namesQuest\") then\n                local fa = title_fa(id)\n                if fa then\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Tracker.lua",
+    "old": "            end\n        end\n        if block.lines and F.Room.On(\"questText\") then -- inbox/29 D2\n            for _, e in pairs(block.lines) do\n                render_objectives({ { fs = fs_of(e), qid = block.id } })\n",
+    "new": "            end\n        end\n        if block.lines and F.Room.On(\"questObj\") then\n            for _, e in pairs(block.lines) do\n                render_objectives({ { fs = fs_of(e), qid = block.id } })\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Tracker.lua",
+    "old": "        end\n        local txt = b.GetText and b:GetText()\n        if F.Usable(txt) and txt ~= \"\" and txt ~= \"...\" and F.Room.On(\"questText\") then -- inbox/29 D2\n            local id = title_id_of(txt)\n            if id and F.db.listTitles ~= false then -- rc36: the list title switch\n",
+    "new": "        end\n        local txt = b.GetText and b:GetText()\n        if F.Usable(txt) and txt ~= \"\" and txt ~= \"...\" and F.Room.On(\"namesQuest\") then\n            local id = title_id_of(txt)\n            if id and F.db.listTitles ~= false then -- rc36: the list title switch\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Walk.lua",
+    "old": "-- \"0/8 Skeletal Warrior slain\" / \"Skeletal Warrior slain: 0/8\"\nfunction W.Objective(text)\n    if not F.Room.On(\"questText\") then\n        return nil\n    end\n",
+    "new": "-- \"0/8 Skeletal Warrior slain\" / \"Skeletal Warrior slain: 0/8\"\nfunction W.Objective(text)\n    if not F.Room.On(\"questObj\") then\n        return nil\n    end\n",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Walk.lua",
+    "old": "        li = li + 1\n    end\n    F.Chat(string.format(\"WoWFA why: tracker=%s listTitles=%s namesQuest=%s questText=%s hooked=%d written=%d log=%d\",\n        kind_active(\"quest\") and \"on\" or \"off\", tostring(F.db and F.db.listTitles),\n        tostring(F.Room.On(\"namesQuest\")), tostring(F.Room.On(\"questText\")), n, w, li))\n    local shown = 0\n    for fs, kind in pairs(hooked) do\n",
+    "new": "        li = li + 1\n    end\n    F.Chat(string.format(\"WoWFA why: tracker=%s listTitles=%s namesQuest=%s questText=%s questObj=%s hooked=%d written=%d log=%d\",\n        kind_active(\"quest\") and \"on\" or \"off\", tostring(F.db and F.db.listTitles),\n        tostring(F.Room.On(\"namesQuest\")), tostring(F.Room.On(\"questText\")), tostring(F.Room.On(\"questObj\")), n, w, li))\n    local shown = 0\n    for fs, kind in pairs(hooked) do\n",
+    "count": 1
+   }
+  ]
+ }
+}

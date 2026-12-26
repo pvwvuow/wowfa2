@@ -840,6 +840,12 @@ local function restore(tt)
             if r.width ~= nil then
                 pcall(r.fs.SetWidth, r.fs, r.width)
             end
+            if r.height ~= nil and r.fs.SetHeight then
+                pcall(r.fs.SetHeight, r.fs, r.height)
+            end
+            if r.maxLines ~= nil and r.fs.SetMaxLines then
+                pcall(r.fs.SetMaxLines, r.fs, r.maxLines)
+            end
             list[i] = nil
         end
     end
@@ -995,7 +1001,13 @@ local function style(tt, side)
     end
     tt.wfaFonts = tt.wfaFonts or {}
     local font, size, flags = F.GameFontTriple(fs)
-    table.insert(tt.wfaFonts, { fs = fs, font = font, size = size, flags = flags, justify = fs:GetJustifyH(), spacing = fs.GetSpacing and fs:GetSpacing() or nil })
+    table.insert(tt.wfaFonts, { fs = fs, font = font, size = size, flags = flags, justify = fs:GetJustifyH(), spacing = fs.GetSpacing and fs:GetSpacing() or nil,
+        height = fs.GetHeight and fs:GetHeight() or nil, maxLines = fs.GetMaxLines and fs:GetMaxLines() or nil })
+    -- talent ellipsis: a pooled line can carry a pinned height or a max-lines
+    -- cap from an earlier tooltip, so a longer Persian line was cut with ...
+    -- instead of wrapping. Auto height and no cap while our text is on it.
+    if fs.SetMaxLines then pcall(fs.SetMaxLines, fs, 0) end
+    if fs.SetHeight then pcall(fs.SetHeight, fs, 0) end
     fs:SetFont(F.FONT, T.Size(), F.Flags())
     -- inbox/29 C: the same line gap on the spell/talent (TipLine) strings
     fs:SetSpacing(T.Spacing(T.Size()))
@@ -1097,8 +1109,19 @@ function T.TipLine(tt, text, color, wrapWidth)
     local mode = T.Mode()
     local size = T.Size()
     -- lane-b12: tooltips keep size*22 as the width, but with the same 94%
-    -- safety margin so the shaped lines never come out wider than the line
-    local wrap = (wrapWidth or (size * 22)) * 0.94
+    -- safety margin so the shaped lines never come out wider than the line.
+    -- Talent ellipsis: a talent tooltip can be NARROWER than size*22 (its
+    -- English is short), and a Persian line wrapped wider than the box was
+    -- ellipsised by the client, cutting the amount at the end. Wrap at the
+    -- tooltip's real inner width when it is the smaller one.
+    local base = wrapWidth or (size * 22)
+    if not wrapWidth and tt.GetWidth then
+        local okw, tw = pcall(tt.GetWidth, tt)
+        if okw and F.Usable(tw) and type(tw) == "number" and tw >= 140 and tw - 20 < base then
+            base = tw - 20
+        end
+    end
+    local wrap = base * 0.94
     -- rc9: the same long line is never added twice to one tooltip content (the
     -- owner saw talent descriptions twice in Persian); reset when the tooltip clears
     local seen = tt.wfaAdded
@@ -1196,6 +1219,8 @@ function T.TipSet(tt, fs, text, width, side, fam)
             justify = fs:GetJustifyH(),
             spacing = fs.GetSpacing and fs:GetSpacing() or nil,
             width = fs.GetWidth and fs:GetWidth() or nil,
+            height = fs.GetHeight and fs:GetHeight() or nil,
+            maxLines = fs.GetMaxLines and fs.GetMaxLines() or nil,
         })
     end
     local size = T.Size()
@@ -1204,6 +1229,10 @@ function T.TipSet(tt, fs, text, width, side, fam)
     fs:SetSpacing(T.Spacing(size))
     fs:SetWordWrap(true)
     fs:SetNonSpaceWrap(false)
+    -- talent ellipsis: the English line's pinned height / max-lines cap must
+    -- not cut the longer Persian text with ... (restored on clear above)
+    if fs.SetMaxLines then pcall(fs.SetMaxLines, fs, 0) end
+    if fs.SetHeight then pcall(fs.SetHeight, fs, 0) end
     local base = (width or (size * 22)) * 0.94
     local floor = wrap_floor(base)
     local wrap = base

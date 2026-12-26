@@ -1,0 +1,21 @@
+{
+ "id": "1179-tooltip-lines",
+ "kind": "edit",
+ "why": "1) TipSet called fs.GetMaxLines() without self: it errored in game, so Persian was added under the English instead of replacing it. 2) pooled tooltip lines got their old width/height pinned back on clear: later texts wrapped one word per line or ended in ...",
+ "args": {
+  "ops": [
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "maxLines = fs.GetMaxLines and fs.GetMaxLines() or nil,",
+    "new": "maxLines = fs.GetMaxLines and fs:GetMaxLines() or nil,",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "            if r.width ~= nil then\n                pcall(r.fs.SetWidth, r.fs, r.width)\n            end\n            if r.height ~= nil and r.fs.SetHeight then\n                pcall(r.fs.SetHeight, r.fs, r.height)\n            end",
+    "new": "            -- pooled tooltip lines (...TextLeft3) go back to AUTO size: a pinned old\n            -- width wrapped the next text one word per line, a pinned height cut it\n            local nm = r.fs.GetName and r.fs:GetName()\n            local pooled = type(nm) == \"string\" and string.find(nm, \"Text%a+%d+$\") ~= nil\n            if r.width ~= nil then\n                pcall(r.fs.SetWidth, r.fs, pooled and 0 or r.width)\n            end\n            if r.height ~= nil and r.fs.SetHeight then\n                pcall(r.fs.SetHeight, r.fs, pooled and 0 or r.height)\n            end",
+    "count": 1
+   }
+  ]
+ }
+}

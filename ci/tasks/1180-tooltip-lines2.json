@@ -1,0 +1,63 @@
+{
+ "id": "1180-tooltip-lines2",
+ "kind": "edit",
+ "why": "finish the tooltip line fixes: additive lines record and clear width too, pooled max-lines back to auto on clear, game-window T.Set and the extra box clear pinned height/max-lines, TipSet without a width clears a stale narrow box, panel rows fit the value text height too, mock Get/SetMaxLines self-checked plus regression tests",
+ "args": {
+  "ops": [
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "    table.insert(tt.wfaFonts, { fs = fs, font = font, size = size, flags = flags, justify = fs:GetJustifyH(), spacing = fs.GetSpacing and fs:GetSpacing() or nil,\n        height = fs.GetHeight and fs:GetHeight() or nil, maxLines = fs.GetMaxLines and fs:GetMaxLines() or nil })",
+    "new": "    table.insert(tt.wfaFonts, { fs = fs, font = font, size = size, flags = flags, justify = fs:GetJustifyH(), spacing = fs.GetSpacing and fs:GetSpacing() or nil,\n        width = fs.GetWidth and fs:GetWidth() or nil,\n        height = fs.GetHeight and fs:GetHeight() or nil, maxLines = fs.GetMaxLines and fs:GetMaxLines() or nil })",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "    if fs.SetMaxLines then pcall(fs.SetMaxLines, fs, 0) end\n    if fs.SetHeight then pcall(fs.SetHeight, fs, 0) end\n    fs:SetFont(F.FONT, T.Size(), F.Flags())\n    -- inbox/29 C: the same line gap on the spell/talent (TipLine) strings",
+    "new": "    if fs.SetMaxLines then pcall(fs.SetMaxLines, fs, 0) end\n    if fs.SetHeight then pcall(fs.SetHeight, fs, 0) end\n    -- a pooled line can also carry a narrow pinned width from an earlier\n    -- tooltip: the next text then wraps one word per line (vertical text)\n    if fs.SetWidth then pcall(fs.SetWidth, fs, 0) end\n    fs:SetFont(F.FONT, T.Size(), F.Flags())\n    -- inbox/29 C: the same line gap on the spell/talent (TipLine) strings",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "            if r.maxLines ~= nil and r.fs.SetMaxLines then\n                pcall(r.fs.SetMaxLines, r.fs, r.maxLines)\n            end",
+    "new": "            if r.maxLines ~= nil and r.fs.SetMaxLines then\n                local nm2 = r.fs.GetName and r.fs:GetName()\n                local pooled2 = type(nm2) == \"string\" and string.find(nm2, \"Text%a+%d+$\") ~= nil\n                pcall(r.fs.SetMaxLines, r.fs, pooled2 and 0 or r.maxLines)\n            end",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "    fs:SetWordWrap(true)\n    fs:SetNonSpaceWrap(false)\n    -- lane-b12/inbox-29-C:",
+    "new": "    fs:SetWordWrap(true)\n    fs:SetNonSpaceWrap(false)\n    -- a reused game-window string can carry a pinned height or max-lines cap\n    -- from its English text: the longer Persian was cut with ... (auto both)\n    if fs.SetMaxLines then pcall(fs.SetMaxLines, fs, 0) end\n    if fs.SetHeight then pcall(fs.SetHeight, fs, 0) end\n    -- lane-b12/inbox-29-C:",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "    if width and fs.SetWidth then\n        -- Explicit box width: a pooled line can carry a stale narrow box\n        -- that squeezes the Persian into one word a line inside a wide frame.\n        pcall(fs.SetWidth, fs, wrap)\n    end",
+    "new": "    if fs.SetWidth then\n        -- Explicit box width, or auto when none was asked: a pooled line can\n        -- carry a stale narrow box that squeezes the Persian into one word a\n        -- line inside a wide frame (vertical text).\n        pcall(fs.SetWidth, fs, width and wrap or 0)\n    end",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "    fs:SetFont(F.FONT, size, F.Flags())\n    fs:SetSpacing(T.Spacing(size))\n    fs:SetJustifyH(\"RIGHT\")",
+    "new": "    fs:SetFont(F.FONT, size, F.Flags())\n    if fs.SetMaxLines then pcall(fs.SetMaxLines, fs, 0) end\n    if fs.SetHeight then pcall(fs.SetHeight, fs, 0) end\n    fs:SetSpacing(T.Spacing(size))\n    fs:SetJustifyH(\"RIGHT\")",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Panel.lua",
+    "old": "local function need_of(f)\n    if f.label and f.label.GetStringHeight then\n        local n = sh(f.label) + 10\n        if f.desc then\n            n = n + 2 + sh(f.desc)\n        end\n        return n\n    end",
+    "new": "local function need_of(f)\n    if f.label and f.label.GetStringHeight then\n        local n = sh(f.label) + 10\n        if f.desc then\n            n = n + 2 + sh(f.desc)\n        end\n        -- the value / state text on the other side can wrap taller than the\n        -- label: the row must fit the tallest of them, not only the label\n        if f.val then\n            n = math.max(n, sh(f.val) + 12)\n        end\n        if f.state then\n            n = math.max(n, sh(f.state) + 10)\n        end\n        return n\n    end",
+    "count": 1
+   },
+   {
+    "file": "tests/lua/wow_mock.lua",
+    "old": "function Obj.GetSpacing(s) return s._spacing or 0 end",
+    "new": "function Obj.GetSpacing(s) return s._spacing or 0 end\n-- the client errors when a method is called without self (fs.GetMaxLines()):\n-- the mock must too, or that bug class stays invisible to the tests\nfunction Obj.GetMaxLines(s)\n    if type(s) ~= \"table\" then error(\"GetMaxLines needs self\") end\n    return s._maxLines or 0\nend\nfunction Obj.SetMaxLines(s, n)\n    if type(s) ~= \"table\" then error(\"SetMaxLines needs self\") end\n    s._maxLines = n\nend",
+    "count": 1
+   },
+   {
+    "file": "tests/run.lua",
+    "old": "    check(\"the same long line is not added twice\", GameTooltip:NumLines() == n1, n1 .. \" vs \" .. GameTooltip:NumLines())\n    GameTooltip:Hide()",
+    "new": "    check(\"the same long line is not added twice\", GameTooltip:NumLines() == n1, n1 .. \" vs \" .. GameTooltip:NumLines())\n    GameTooltip:Hide()\n    -- pooled tooltip lines: TipSet must replace in place (no error, English\n    -- gone), and clear must leave width/height/max-lines AUTO, never pinned\n    GameTooltip:ClearLines()\n    GameTooltip:AddLine(\"English description line\")\n    local pooled = GameTooltipTextLeft1\n    pooled:SetWidth(60)\n    pooled:SetHeight(14)\n    pooled:SetMaxLines(1)\n    local okSet = pcall(T.TipSet, GameTooltip, pooled, \"Persian replacement text here\", nil, \"Left\")\n    check(\"TipSet replaces in place without error\", okSet and pooled:GetText() ~= \"English description line\", pooled:GetText())\n    check(\"TipSet clears the pinned width/height/max-lines\", pooled:GetWidth() == 0 and pooled:GetHeight() == 0 and pooled:GetMaxLines() == 0,\n        tostring(pooled:GetWidth()) .. \"/\" .. tostring(pooled:GetHeight()) .. \"/\" .. tostring(pooled:GetMaxLines()))\n    GameTooltip:ClearLines()\n    check(\"clear leaves the pooled line auto-sized\", pooled:GetWidth() == 0 and pooled:GetHeight() == 0 and pooled:GetMaxLines() == 0,\n        tostring(pooled:GetWidth()) .. \"/\" .. tostring(pooled:GetHeight()) .. \"/\" .. tostring(pooled:GetMaxLines()))\n    GameTooltip:AddLine(\"Next tooltip English\")\n    T.TipLine(GameTooltip, \"A fairly long description line for the tooltip\", F.C.text)\n    local added = _G[\"GameTooltipTextLeft\" .. GameTooltip:NumLines()]\n    check(\"TipLine line is auto-sized too\", added:GetWidth() == 0 and added:GetHeight() == 0 and added:GetMaxLines() == 0,\n        tostring(added:GetWidth()) .. \"/\" .. tostring(added:GetHeight()) .. \"/\" .. tostring(added:GetMaxLines()))\n    GameTooltip:Hide()\n    GameTooltip:ClearLines()",
+    "count": 1
+   }
+  ]
+ }
+}

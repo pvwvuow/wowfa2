@@ -1,0 +1,45 @@
+{
+ "id": "1177-talent-ellipsis",
+ "kind": "edit",
+ "why": "talent descriptions ellipsised with the amount cut off: additive Persian lines wrapped at a fixed width wider than a narrow talent tooltip, and pooled tooltip lines kept a pinned height and max-lines cap. Wrap at the real inner width and clear height and max-lines while Persian text is on the line, restoring both on clear",
+ "args": {
+  "ops": [
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "            if r.width ~= nil then\n                pcall(r.fs.SetWidth, r.fs, r.width)\n            end",
+    "new": "            if r.width ~= nil then\n                pcall(r.fs.SetWidth, r.fs, r.width)\n            end\n            if r.height ~= nil and r.fs.SetHeight then\n                pcall(r.fs.SetHeight, r.fs, r.height)\n            end\n            if r.maxLines ~= nil and r.fs.SetMaxLines then\n                pcall(r.fs.SetMaxLines, r.fs, r.maxLines)\n            end",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "    table.insert(tt.wfaFonts, { fs = fs, font = font, size = size, flags = flags, justify = fs:GetJustifyH(), spacing = fs.GetSpacing and fs:GetSpacing() or nil })\n    fs:SetFont(F.FONT, T.Size(), F.Flags())",
+    "new": "    table.insert(tt.wfaFonts, { fs = fs, font = font, size = size, flags = flags, justify = fs:GetJustifyH(), spacing = fs.GetSpacing and fs:GetSpacing() or nil,\n        height = fs.GetHeight and fs:GetHeight() or nil, maxLines = fs.GetMaxLines and fs:GetMaxLines() or nil })\n    -- talent ellipsis: a pooled line can carry a pinned height or a max-lines\n    -- cap from an earlier tooltip, so a longer Persian line was cut with ...\n    -- instead of wrapping. Auto height and no cap while our text is on it.\n    if fs.SetMaxLines then pcall(fs.SetMaxLines, fs, 0) end\n    if fs.SetHeight then pcall(fs.SetHeight, fs, 0) end\n    fs:SetFont(F.FONT, T.Size(), F.Flags())",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "    -- lane-b12: tooltips keep size*22 as the width, but with the same 94%\n    -- safety margin so the shaped lines never come out wider than the line\n    local wrap = (wrapWidth or (size * 22)) * 0.94",
+    "new": "    -- lane-b12: tooltips keep size*22 as the width, but with the same 94%\n    -- safety margin so the shaped lines never come out wider than the line.\n    -- Talent ellipsis: a talent tooltip can be NARROWER than size*22 (its\n    -- English is short), and a Persian line wrapped wider than the box was\n    -- ellipsised by the client, cutting the amount at the end. Wrap at the\n    -- tooltip's real inner width when it is the smaller one.\n    local base = wrapWidth or (size * 22)\n    if not wrapWidth and tt.GetWidth then\n        local okw, tw = pcall(tt.GetWidth, tt)\n        if okw and F.Usable(tw) and type(tw) == \"number\" and tw >= 140 and tw - 20 < base then\n            base = tw - 20\n        end\n    end\n    local wrap = base * 0.94",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "            spacing = fs.GetSpacing and fs:GetSpacing() or nil,\n            width = fs.GetWidth and fs:GetWidth() or nil,\n        })",
+    "new": "            spacing = fs.GetSpacing and fs:GetSpacing() or nil,\n            width = fs.GetWidth and fs:GetWidth() or nil,\n            height = fs.GetHeight and fs:GetHeight() or nil,\n            maxLines = fs.GetMaxLines and fs.GetMaxLines() or nil,\n        })",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Text.lua",
+    "old": "    fs:SetWordWrap(true)\n    fs:SetNonSpaceWrap(false)\n    local base = (width or (size * 22)) * 0.94",
+    "new": "    fs:SetWordWrap(true)\n    fs:SetNonSpaceWrap(false)\n    -- talent ellipsis: the English line's pinned height / max-lines cap must\n    -- not cut the longer Persian text with ... (restored on clear above)\n    if fs.SetMaxLines then pcall(fs.SetMaxLines, fs, 0) end\n    if fs.SetHeight then pcall(fs.SetHeight, fs, 0) end\n    local base = (width or (size * 22)) * 0.94",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Spells.lua",
+    "old": "        else\n            for _, fa in ipairs(found) do\n                T.TipLine(tt, T.Prepare(fa), DESC)\n            end\n        end",
+    "new": "        else\n            for _, fa in ipairs(found) do\n                -- talent ellipsis: wrap at the tooltip's real inner width,\n                -- never wider than the box the client will draw\n                T.TipLine(tt, T.Prepare(fa), DESC, innerW)\n            end\n        end",
+    "count": 1
+   }
+  ]
+ }
+}

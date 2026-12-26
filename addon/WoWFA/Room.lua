@@ -32,10 +32,10 @@ local T -- Text (F.T), bound lazily (Boot / Changed)
 Room.SITE_KEYS = { "namesItem", "namesSpell", "namesNpc", "namesZone", "namesQuest", "namesObj",
     "terms", "textDesc", "textStats", "textReq", "textBind", "textDetail", "textFlavor", "uiLabels",
     "namesClass" } -- 15 FROZEN bits (bit 14 = namesClass, v4.1, never re-ordered)
-Room.GAME_KEYS = { "questText", "npcSay", "faDigits", "greyNotes", "namesSet", "textSet" } -- game only
+Room.GAME_KEYS = { "questText", "questObj", "npcSay", "faDigits", "greyNotes", "namesSet", "textSet" } -- game only
 -- faPlace is a choice (1 = in place, 2 = below), never a share-code bit.
 
-Room.GAME_DEFAULT = { questText = true, npcSay = true, faDigits = true, greyNotes = true,
+Room.GAME_DEFAULT = { questText = true, questObj = true, npcSay = true, faDigits = true, greyNotes = true,
     namesSet = true, textSet = true }
 
 -- the site's exact preset bitmaps (tr.js REC / STATSONLY) + the game additions
@@ -93,6 +93,7 @@ local listeners = {}
 
 -- ------------------------------------------------------------ storage
 local migrate -- forward: db() runs it when the room is missing
+local fill_split -- forward: db() runs it for existing rooms
 
 local function db()
     if not F.db then
@@ -111,13 +112,18 @@ local function db()
     if type(r.d) ~= "table" then
         r.d = {}
     end
+    fill_split(r.d)
     return r
 end
 
 -- Brain 59: the two split bits are written explicitly once (an existing room
 -- from 0.6.1 has neither): the set names follow the item names, the set
 -- bonus gate starts on - the output is exactly what it was before the split
-local function fill_split(d)
+fill_split = function(d)
+    -- quest text / objectives split: an existing room follows the old combined switch once
+    if d.questObj == nil then
+        d.questObj = d.questText ~= false
+    end
     if d.namesSet == nil then
         d.namesSet = d.namesItem ~= false
     end
@@ -225,13 +231,13 @@ function Room.Apply(m) -- a preset button
         r.d.faPlace = old.faPlace
     end
     if m == "en" then
-        r.d.questText, r.d.npcSay = false, false
+        r.d.questText, r.d.questObj, r.d.npcSay = false, false, false
     elseif m == "fa" then
-        r.d.questText, r.d.npcSay = true, true
+        r.d.questText, r.d.questObj, r.d.npcSay = true, true, true
     elseif m == 'story' then
-        r.d.questText, r.d.npcSay = true, true
+        r.d.questText, r.d.questObj, r.d.npcSay = true, true, true
     elseif m == 'spells' then
-        r.d.questText, r.d.npcSay = false, false
+        r.d.questText, r.d.questObj, r.d.npcSay = false, false, false
     end
     -- Brain 59: the set names are a split of the item names - every preset
     -- sets them the way it sets the item names
@@ -377,7 +383,8 @@ migrate = function(r)
     d.terms = names.tm ~= false
     -- the game-only bits merge the old where-flags (AND inside each family)
     local surf = fdb.surf or {}
-    d.questText = surf.questPane ~= false and surf.questLog ~= false and surf.qobj ~= false
+    d.questText = surf.questPane ~= false and surf.questLog ~= false
+    d.questObj = surf.qobj ~= false
     d.npcSay = surf.gossip ~= false
     d.greyNotes = fdb.itemNotes ~= false
     d.faDigits = fdb.faDigits ~= false
@@ -884,7 +891,8 @@ end
 
 Room.MIGRATION_DOC = {
     { "names.it/sp/cls/npc/zn/qs/ob/tm", "namesItem/namesSpell/namesClass/namesNpc/namesZone/namesQuest/namesObj/terms" },
-    { "surf.questPane/questLog/qobj", "questText (AND)" },
+    { "surf.questPane/questLog", "questText (AND)" },
+    { "surf.qobj/trackerObj", "questObj" },
     { "surf.gossip", "npcSay" },
     { "surf.npcTip/objTip", "namesNpc/namesObj (the name switches own the name tooltips)" },
     { "surf.zone*", "namesZone (the family drives every zone surface)" },

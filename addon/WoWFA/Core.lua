@@ -383,7 +383,7 @@ F.SURF_MOD = SURF_MOD
 -- namesObj), not to the gossip switch (npcSay)
 local SURF_ROOM = {
     questPane = "questText", questLog = "questText", gossip = "npcSay",
-    trackerTitle = "questText", trackerObj = "questText", qobj = "questText",
+    trackerTitle = "namesQuest", trackerObj = "questObj", qobj = "questObj",
     zoneArrival = "namesZone", zoneMinimap = "namesZone", zoneMap = "namesZone", zoneTip = "namesZone",
     npcTip = "namesNpc", objTip = "namesObj",
 }

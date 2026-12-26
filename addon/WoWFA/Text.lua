@@ -837,11 +837,15 @@ local function restore(tt)
             if r.spacing then
                 pcall(r.fs.SetSpacing, r.fs, r.spacing)
             end
+            -- pooled tooltip lines (...TextLeft3) go back to AUTO size: a pinned old
+            -- width wrapped the next text one word per line, a pinned height cut it
+            local nm = r.fs.GetName and r.fs:GetName()
+            local pooled = type(nm) == "string" and string.find(nm, "Text%a+%d+$") ~= nil
             if r.width ~= nil then
-                pcall(r.fs.SetWidth, r.fs, r.width)
+                pcall(r.fs.SetWidth, r.fs, pooled and 0 or r.width)
             end
             if r.height ~= nil and r.fs.SetHeight then
-                pcall(r.fs.SetHeight, r.fs, r.height)
+                pcall(r.fs.SetHeight, r.fs, pooled and 0 or r.height)
             end
             if r.maxLines ~= nil and r.fs.SetMaxLines then
                 pcall(r.fs.SetMaxLines, r.fs, r.maxLines)
@@ -1220,7 +1224,7 @@ function T.TipSet(tt, fs, text, width, side, fam)
             spacing = fs.GetSpacing and fs:GetSpacing() or nil,
             width = fs.GetWidth and fs:GetWidth() or nil,
             height = fs.GetHeight and fs:GetHeight() or nil,
-            maxLines = fs.GetMaxLines and fs.GetMaxLines() or nil,
+            maxLines = fs.GetMaxLines and fs:GetMaxLines() or nil,
         })
     end
     local size = T.Size()

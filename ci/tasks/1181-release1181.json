@@ -1,0 +1,8 @@
+{
+ "id": "1181-release1181",
+ "kind": "release",
+ "why": "draft with tooltip line fixes 1179 and 1180 for owner in-game test",
+ "args": {
+  "notes": "Fixed\n- Persian-only spell and talent tooltips replace the English again instead of adding Persian under it\n- Tooltip text no longer wraps one word per line or ends with ... after hovering other tooltips\n- Settings panel rows fit taller value text\n\nStill English\n- Lines with only a partial translation keep their English so nothing is lost"
+ }
+}

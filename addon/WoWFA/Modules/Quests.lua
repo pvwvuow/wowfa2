@@ -296,12 +296,17 @@ local function layout(entry, ctx)
     local used = 0
     for i, s in ipairs(SECTIONS[ctx] or SECTIONS.log) do
         local text = entry[s[2]]
-        if (not text or text == "") and s[2] == "obj" then
+        if s[2] == "obj" then
+            if not F.Room.On("questObj") then text = nil end
+        elseif not F.Room.On("questText") then
+            text = nil
+        end
+        if (not text or text == "") and s[2] == "obj" and F.Room.On("questObj") then
             text = entry.desc
         end
-        local sec = pane.sec[i]
         if text and text ~= "" then
             used = used + 1
+            local sec = pane.sec[used]
             if used > 1 then
                 y = y + 12 -- section header top margin (inbox/29 C)
             end
@@ -321,11 +326,9 @@ local function layout(entry, ctx)
             sec.b:Show()
         end
     end
-    for i = 1, 3 do
-        if i > used then
-            pane.sec[i].h:Hide()
-            pane.sec[i].b:Hide()
-        end
+    for i = used + 1, 3 do
+        pane.sec[i].h:Hide()
+        pane.sec[i].b:Hide()
     end
     pane.scroll.child:SetHeight(math.max(y, 10))
     pane.scroll:SetVerticalScroll(0)
@@ -390,7 +393,7 @@ local function show(id, enTitle, ctx, anchor)
     if not pane then
         build()
     end
-    if not F.Room.On("questText") then -- 51-B: the room owns the quest text
+    if not F.Room.On("questText") and not F.Room.On("questObj") then
         pane:Hide()
         if faBtn then
             faBtn:Hide()
@@ -660,7 +663,7 @@ function M.install()
         if name and name ~= "questPane" then
             return -- only the pane surface belongs to this module
         end
-        if not F.Room.On("questText") then -- 51-B: the room owns the quest text
+        if not F.Room.On("questText") and not F.Room.On("questObj") then
             if pane then
                 pane:Hide()
             end

@@ -347,7 +347,7 @@ S.quest = {
         f.o2:Set(b or ("- " .. o2), b ~= nil, true)
         f.qt:SetText(title)
         local p = quest_row(title)
-        if p and active("quests") and on("questText") then
+        if p and active("quests") and (on("questText") or on("questObj")) then
             f.fp:Show()
             local tt = on("namesQuest") and T.Prepare(p[2]) or title
             if on("namesQuest") then

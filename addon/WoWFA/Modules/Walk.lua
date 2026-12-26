@@ -173,7 +173,7 @@ end
 
 -- "0/8 Skeletal Warrior slain" / "Skeletal Warrior slain: 0/8"
 function W.Objective(text)
-    if not F.Room.On("questText") then
+    if not F.Room.On("questObj") then
         return nil
     end
     local plain, c = plain_of(text)
@@ -632,9 +632,9 @@ function W.Why()
     for _ in pairs(logIdx) do
         li = li + 1
     end
-    F.Chat(string.format("WoWFA why: tracker=%s listTitles=%s namesQuest=%s questText=%s hooked=%d written=%d log=%d",
+    F.Chat(string.format("WoWFA why: tracker=%s listTitles=%s namesQuest=%s questText=%s questObj=%s hooked=%d written=%d log=%d",
         kind_active("quest") and "on" or "off", tostring(F.db and F.db.listTitles),
-        tostring(F.Room.On("namesQuest")), tostring(F.Room.On("questText")), n, w, li))
+        tostring(F.Room.On("namesQuest")), tostring(F.Room.On("questText")), tostring(F.Room.On("questObj")), n, w, li))
     local shown = 0
     for fs, kind in pairs(hooked) do
         if kind == "quest" and shown < 6 then

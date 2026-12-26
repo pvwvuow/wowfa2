@@ -150,16 +150,16 @@ L.ALERTS = {
     -- 1.2.2 (report 884, 10 Dec)
     { "You have joined the queue for Arathi Basin.", "وارد صف حوضهٔ آراتی شدی." },
     -- 1.2.2 (13 Dec reports and owner log: alerts)
-    { "Can't attack while frozen.", "وقتی یخ زده~ای نمی~توانی حمله کنی." },
+    { "Can't attack while frozen.", "وقتی یخ زده~ای نمی‌توانی حمله کنی." },
     { "You have joined the queue for Alterac Valley.", "وارد صف دره آلتراک شدی." },
     { "You have joined the queue for Warsong Gulch.", "وارد صف دره وارسونگ شدی." },
     { "Ground mounts are not allowed here", "اینجا مانت زمینی مجاز نیست" },
     { "Insignia Taken - You can only resurrect at the graveyard", "نشان گرفته شد - فقط در قبرستان می~توانی زنده شوی" },
-    { "Can't do that while sapped", "وقتی سَپ شده~ای نمی~توانی این کار را بکنی" },
+    { "Can't do that while sapped", "وقتی سَپ شده~ای نمی‌توانی این کار را بکنی" },
     { "You are no longer queued.", "دیگر در صف نیستی." },
     { "You are not in control of your actions", "کنترل کارهایت دست خودت نیست" },
-    { "You can't chat when you're dead!", "وقتی مرده~ای نمی~توانی چت کنی!" },
-    { "You can't do that while in the barber shop", "وقتی در آرایشگاه هستی نمی~توانی این کار را بکنی" },
+    { "You can't chat when you're dead!", "وقتی مرده~ای نمی‌توانی چت کنی!" },
+    { "You can't do that while in the barber shop", "وقتی در آرایشگاه هستی نمی‌توانی این کار را بکنی" },
     { "Get Me Out of Here! failed.", "«من را از اینجا بیرون ببر!» ناموفق بود." },
     -- 1.2.2 (14 Dec reports: alerts)
     { "The door is locked.", "در قفل است." },
@@ -175,6 +175,10 @@ L.ALERTS = {
     { "Vorsha the Lasher failed.", "ورشا شلاق‌زن ناموفق شد." },
     -- 1.2.2 (24 Dec reports)
     { "Only Skinning can be placed in that.", "فقط پوست‌کنی را می‌توان در آن گذاشت." },
+    { "Only Bullets can be placed in that.", "فقط گلوله را می‌شود در این گذاشت." },
+    { "Can't put non-empty bags in other bags.", "کیف غیرخالی را نمی‌شود داخل کیف دیگری گذاشت." },
+    { "Equipment swap failed. Inventory is full.", "تعویض تجهیزات نشد. کیف پر است." },
+    { "Can't attack while invulnerable.", "وقتی آسیب‌ناپذیری نمی‌توانی حمله کنی." },
     { "Light the Sacred Fire of Life (Complete)", "آتش مقدس زندگی را روشن کن. (کامل شد)" },
     { "You are now Away: AFK", "حالا دور از کیبوردی: AFK" },
     { "Your group has been disbanded.", "گروهت منحل شد." },
@@ -264,7 +268,7 @@ L.ALERTS = {
     { "Mountaineer Cornelius found (Complete)", "نگهبان کوهستان کورنلیوس پیدا شد (انجام شد)" },
     { "Trade failed, target doesn't have enough space.", "معامله ناموفق بود، هدف فضای کافی ندارد." },
     -- 1.2.2 (21 Dec owner log and site reports)
-    { "You cannot take a flight path while you are in combat.", "در نبرد نمی~توانی مسیر پرواز بگیری." },
+    { "You cannot take a flight path while you are in combat.", "در نبرد نمی‌توانی مسیر پرواز بگیری." },
     { "Not enough items in this stack.", "در این دسته آیتم کافی نیست." },
     { "Destroy the command tent and plant the Scourge banner in the camp (Complete)", "چادر فرماندهی را نابود کن و پرچم اسکورج را در اردو بکار (انجام شد)" },
     { "Face Lunaclaw and earn the strength of body and heart it possesses. (Complete)", "با چنگال~مهتابی روبه~رو شو و قدرت بدن و قلبی را که دارد به~دست بیاور. (انجام شد)" },

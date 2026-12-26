@@ -195,7 +195,7 @@ end
 
 -- reputation / event / log objectives: the Persian text we already have
 local function line_from_qobj(qid, idx)
-    local list = F.Room.On("questText") and F.D.qobj and F.D.qobj[qid] -- 51-B
+    local list = F.Room.On("questObj") and F.D.qobj and F.D.qobj[qid] -- 51-B
     local fa = list and list[idx]
     if type(fa) ~= "string" or fa == "" then
         return nil
@@ -464,7 +464,7 @@ local function update_watch()
                 qid, oidx = id, 0
                 -- inbox/29 D2: titles switched off - objectives still ride
                 -- the same lines, so only the title render is skipped
-                if F.Room.On("questText") then -- 51-B
+                do
                     local fa = title_fa(qid)
                     if wasComplete and fa then
                         fa = fa .. " (" .. (L.tracker_complete or "تکمیل‌شده") .. ")"
@@ -478,13 +478,13 @@ local function update_watch()
             else
                 local status = status_fa(body)
                 if status then
-                    if F.Room.On("questText") then -- 51-B -- a status line belongs to the title surface
+                    if F.Room.On("questObj") then -- a status line belongs to the objective surface
                         apply(fs_of(fs), status, prefix, 'obj')
                     end
                 else
                     local fam, en, got, need = parse_obj_line(body)
                     local line
-                    if F.Room.On("questText") then -- inbox/29 D2: the objective surface
+                    if F.Room.On("questObj") then -- the objective surface
                         if fam then
                             oidx = oidx + 1
                             line = line_from_obj(fam, en, got, need) or line_from_qobj(qid, oidx)
@@ -495,7 +495,7 @@ local function update_watch()
                     end
                     if line then
                         apply(fs_of(fs), line, prefix, 'obj')
-                    elseif F.Room.On("questText") and string.find(body, "%a") and not string.find(body, "[\216-\219\239]") then
+                    elseif F.Room.On("questObj") and string.find(body, "%a") and not string.find(body, "[\216-\219\239]") then
                         F:Miss("obj", string.lower((string.gsub(body, "%d+", "#"))), body, qid and ("q" .. tostring(qid)) or "tracker") -- 1.0.5
                     end
                 end
@@ -522,14 +522,14 @@ local function update_modern()
             if not id and block.HeaderText.GetText then
                 id = title_id_of(block.HeaderText:GetText())
             end
-            if id and F.Room.On("questText") then -- inbox/29 D2
+            if id and F.Room.On("namesQuest") then
                 local fa = title_fa(id)
                 if fa then
                     apply(fs_of(block.HeaderText), fa)
                 end
             end
         end
-        if block.lines and F.Room.On("questText") then -- inbox/29 D2
+        if block.lines and F.Room.On("questObj") then
             for _, e in pairs(block.lines) do
                 render_objectives({ { fs = fs_of(e), qid = block.id } })
             end
@@ -549,7 +549,7 @@ local function update_questlog()
             break
         end
         local txt = b.GetText and b:GetText()
-        if F.Usable(txt) and txt ~= "" and txt ~= "..." and F.Room.On("questText") then -- inbox/29 D2
+        if F.Usable(txt) and txt ~= "" and txt ~= "..." and F.Room.On("namesQuest") then
             local id = title_id_of(txt)
             if id and F.db.listTitles ~= false then -- rc36: the list title switch
                 local fa = title_fa(id)

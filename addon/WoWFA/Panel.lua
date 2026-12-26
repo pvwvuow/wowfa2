@@ -24,7 +24,7 @@ local PW = 486                -- the scroll page width
 local panel, page, rows, health
 local pages, navbtns, active = {}, {}, nil
 local SHIPPED = { "quests", "tracker", "dungeons", "npc", "spellbook", "talents" }
-local ROOM_KEYS = { "namesZone", "namesSpell", "namesClass", "namesQuest", "terms", "questText", "npcSay", "faDigits", "namesNpc" }
+local ROOM_KEYS = { "namesZone", "namesSpell", "namesClass", "namesQuest", "terms", "questText", "questObj", "npcSay", "faDigits", "namesNpc" }
 local SECTIONS = { "general", "quests", "map", "npc", "chat", "game", "spellbook", "settings", "dub", "more", "health", "about" }
 -- the ids of the older panels still work (F.OpenPanel("health"), the tests)
 local ALIAS = { room = "general", mods = "general", display = "general", home = "general", welcome = "general",
@@ -515,7 +515,7 @@ end
 
 -- a room switch (one of the name / text families)
 -- what the red pulse of the preview marks for a row (Preview.lua: a word family / a quest part)
-local ROOM_HI = { namesClass = "cls", terms = "tm", faDigits = "dig", namesQuest = "qtitle", questText = "qobj" }
+local ROOM_HI = { namesClass = "cls", terms = "tm", faDigits = "dig", namesQuest = "qtitle", questText = "qpane", questObj = "qobj" }
 local function room_tog(k, eye)
     local t = tog(PN[k] or k, PN[k .. "_d"],
         function() return F.Room.On(k) end,
@@ -1029,6 +1029,7 @@ local function build()
     begin_page("quests")
     room_tog("namesQuest", "quest")
     room_tog("questText", "quest")
+    room_tog("questObj", "quest")
     header(PN.h_pane)
     panel.mods.quests = tog(PN.quests, nil,
         function() return mods_on("quests") end,

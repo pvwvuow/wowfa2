@@ -1,0 +1,12 @@
+{
+  "id": "1171-gaps-1226",
+  "kind": "script",
+  "why": "26 Dec check: which lines of the new site reports esx98nu8zc, 7tmtmdhauz, 9nixxs8bdc and uvsfn6rcqk are still English on main after draft 1170, before translating",
+  "args": {
+    "module": "report_gaps",
+    "args": {
+      "ids": ["esx98nu8zc", "7tmtmdhauz", "9nixxs8bdc", "uvsfn6rcqk"],
+      "max": 400
+    }
+  }
+}

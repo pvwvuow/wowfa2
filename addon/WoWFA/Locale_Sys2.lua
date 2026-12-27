@@ -208,7 +208,9 @@ local ROWS = {
     { "Questaccepted: %s", "مأموریت پذیرفته شد: {1}" },
     { "%s is now your home.", "{1} حالا خانهٔ توست." },
     { "%s has defeated %s in a duel", "{1} در دوئل {2} را شکست داد" },
-    { "%s looks tipsy.", "{1} سرخوش به نظر می~رسد." },
+    { "%s looks tipsy.", "{1} سرخوش به نظر می~رسد." },    -- 1.2.2 (27 Dec owner log)
+    { "The party leader has attempted to reset the instance you are in.  Please zone out to allow the instance to reset.", "رهبر پارتی تلاش کرده است اینستنسی را که در آن هستی ریست کند. لطفاً از منطقه بیرون برو تا اینستنس ریست شود." },
+    { "You are already on that quest.", "از قبل در آن مأموریت هستی." },
 }
 
 L.SYSMSG = L.SYSMSG or {}

@@ -152,7 +152,7 @@ local function translate(text, frame)
     local row = exact[text]
     if row then
         if F.db[row[2]] == false then
-            return nil
+            return nil, 'off' -- 1.2.2 (27 Dec log): switch off is not a miss
         end
         return render(row[1], {}, frame)
     end
@@ -164,7 +164,7 @@ local function translate(text, frame)
         end
         if caps and caps[1] ~= nil then
             if F.db[rules[i][3]] == false then
-                return nil
+                return nil, 'off'
             end
             return render(rules[i][2], caps, frame)
         end
@@ -216,11 +216,11 @@ local function filter(cf, event, msg, ...)
     if not on() or not F.Usable(msg) or type(msg) ~= 'string' or msg == '' then
         return false
     end
-    local ok, shaped = pcall(translate, msg, cf)
+    local ok, shaped, why = pcall(translate, msg, cf)
     if ok and type(shaped) == 'string' and shaped ~= '' then
         return false, shaped, ...
     end
-    if event == 'CHAT_MSG_SYSTEM' then
+    if event == 'CHAT_MSG_SYSTEM' and why ~= 'off' then
         pcall(note, msg)
     end
     return false

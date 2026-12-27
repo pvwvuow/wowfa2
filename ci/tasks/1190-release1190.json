@@ -1,0 +1,8 @@
+{
+ "id": "1190-release1190",
+ "kind": "release",
+ "why": "owner ordered release of the NPC speech bubble line order fix",
+ "args": {
+  "notes": "Fixed\n- NPC speech bubbles now read top to bottom in the right order. A wrapped Persian line in the bubble above an NPC no longer puts the start of the sentence on the last line\n- The chat box is unchanged\n\nرفع اشکال\n- حباب صحبت بالای سر NPC حالا از بالا به پایین با ترتیب درست خوانده می‌شود و ابتدای جمله دیگر روی خط آخر نمی‌افتد\n- چت‌باکس بدون تغییر مانده است"
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "id": "1187-release1187",
+ "kind": "release",
+ "why": "draft with the 27 Dec owner log and 26 Dec site report fixes for owner in-game test",
+ "args": {
+  "notes": "New\n- Dialogues and say lines from the marsh, Stormwind and Westfall in Persian\n- Mining and Engineering profession lines and the Revenge and Enrage templates\n- Two book pages of Civil War in the Plaguelands\n- Shoot Gun and Shoot Crossbow, Stormwind Barracks and five NPC names\nFixed\n- Bank full, secret phrase, Beat Bartleby and full mana alerts in Persian\n- Instance reset and already on that quest system lines in Persian\n- A system line whose category switch is off no longer returns in the miss log\nStill English\n- Book pages cut off in the log and quest texts that need their quest id"
+ }
+}

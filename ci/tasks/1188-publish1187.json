@@ -1,0 +1,22 @@
+{
+ "id": "1188-publish1187",
+ "kind": "script",
+ "why": "owner ordered release of 1187",
+ "args": {
+  "module": "steps",
+  "args": {
+   "steps": [
+    {
+     "module": "publish_release",
+     "args": {
+      "tag": "forever-v1.2.2.1187-beta"
+     }
+    },
+    {
+     "module": "cf_log",
+     "args": {}
+    }
+   ]
+  }
+ }
+}

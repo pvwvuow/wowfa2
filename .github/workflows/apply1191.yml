@@ -1,0 +1,27 @@
+name: apply1191
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/apply1191.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.WOWFA_BOT_TOKEN }}
+          ref: main
+      - name: unpack
+        run: |
+          set -e
+          unzip -o wowfa-bubble-fix-changed.zip 'ci/tasks/1191-publish1190.json'
+          cat ci/tasks/1191-publish1190.json
+          rm wowfa-bubble-fix-changed.zip .github/workflows/apply1191.yml
+          git config user.name 'wowfa-bot'
+          git config user.email 'wowfa-bot@users.noreply.github.com'
+          git add ci/tasks/1191-publish1190.json wowfa-bubble-fix-changed.zip .github/workflows/apply1191.yml
+          git status --porcelain
+          git commit -m 'ci: task 1191 publish 1.2.2.1190-beta'
+          git push origin HEAD:main

@@ -733,6 +733,27 @@ function T.Lines(text, width, size, mode, target)
     return out
 end
 
+-- 1.2.2.1188 (the owner's 27 Dec screenshots: a two-line NPC speech bubble read
+-- last-part-first, the start of the sentence on the bottom line, while the same
+-- line in the chat box was fine): a surface that wraps BY ITSELF (the bubble
+-- font string) must never be handed one shaped visual-order string, because it
+-- wraps that string left to right and the logical start lands on the last
+-- line. Wrap the LOGICAL text here first, shape every line on its own, and
+-- hand over explicit line breaks - the T.ChatText rule, for every mode (in
+-- modes 1/2 the client still orders each line, it just must not wrap).
+-- Only the bubble calls this; chat/quest/tooltip paths are untouched.
+function T.WrapLines(text, width, size, mode)
+    mode = mode or T.Mode()
+    size = size or T.Size()
+    local wrapped = T.Wrap(T.Clean(text), width or 260, size)
+    carry_colors(wrapped)
+    local out = {}
+    for _, ln in ipairs(wrapped) do
+        out[#out + 1] = (ln == "") and " " or T.ShapeLine(ln, mode)
+    end
+    return out
+end
+
 -- ------------------------------------------------------- UI font strings
 local registry = setmetatable({}, { __mode = "k" })
 

@@ -25,12 +25,6 @@ local function fix_fs(fs)
         end
         txt = fa
     end
-    local okS, shaped = pcall(function()
-        return T.ShapeLine(T.Clean(txt), T.Mode())
-    end)
-    if not okS or type(shaped) ~= "string" or shaped == "" then
-        return
-    end
     -- rc36: the size of the first sight of this bubble string, never the size we set
     local base = fs.wfaBubbleBase
     if not base then
@@ -38,7 +32,40 @@ local function fix_fs(fs)
         base = { size = type(size) == "number" and size or 12, flags = flags or "" }
         fs.wfaBubbleBase = base
     end
-    pcall(fs.SetFont, fs, F.FONT, math.floor(base.size * 0.9 * 10 + 0.5) / 10, base.flags)
+    local size = math.floor(base.size * 0.9 * 10 + 0.5) / 10
+    -- 1.2.2.1188 (the owner's 27 Dec screenshots): the bubble font string wraps
+    -- by itself, left to right. One shaped visual-order string wrapped that way
+    -- puts the start of the sentence on the LAST line (the chat box was fine -
+    -- T.ChatText pre-wraps). So wrap the logical text ourselves at the bubble's
+    -- own width and shape line by line (T.WrapLines). A line holding a link /
+    -- texture escape keeps the old whole-string shaping: word wrapping could
+    -- cut the escape in two.
+    local okS, shaped = pcall(function()
+        local clean = T.Clean(txt)
+        if string.find(clean, "|[HTA]") then
+            return T.ShapeLine(clean, T.Mode())
+        end
+        local w
+        local okw, fw = pcall(fs.GetWidth, fs)
+        if okw and F.Usable(fw) and type(fw) == "number" and fw > 60 then
+            w = fw
+        end
+        if not w and fs.GetParent then
+            local okp, parent = pcall(fs.GetParent, fs)
+            if okp and parent and parent.GetWidth then
+                local okpw, pw = pcall(parent.GetWidth, parent)
+                if okpw and F.Usable(pw) and type(pw) == "number" and pw > 80 then
+                    w = pw - 20 -- bubble padding around the text
+                end
+            end
+        end
+        local lines = T.WrapLines(clean, (w or 260) * 0.94, size, T.Mode())
+        return table.concat(lines, "\n")
+    end)
+    if not okS or type(shaped) ~= "string" or shaped == "" then
+        return
+    end
+    pcall(fs.SetFont, fs, F.FONT, size, base.flags)
     pcall(fs.SetText, fs, shaped)
 end
 

@@ -272,5 +272,9 @@ L.ALERTS = {
     { "Not enough items in this stack.", "در این دسته آیتم کافی نیست." },
     { "Destroy the command tent and plant the Scourge banner in the camp (Complete)", "چادر فرماندهی را نابود کن و پرچم اسکورج را در اردو بکار (انجام شد)" },
     { "Face Lunaclaw and earn the strength of body and heart it possesses. (Complete)", "با چنگال~مهتابی روبه~رو شو و قدرت بدن و قلبی را که دارد به~دست بیاور. (انجام شد)" },
-    { "Seek out the Great Bear Spirit and learn what it has to share with you about the nature of the bear. (Complete)", "روح خرس بزرگ را پیدا کن و یاد بگیر چه چیزی دربارهٔ طبیعت خرس با تو در میان می~گذارد. (انجام شد)" },
+    { "Seek out the Great Bear Spirit and learn what it has to share with you about the nature of the bear. (Complete)", "روح خرس بزرگ را پیدا کن و یاد بگیر چه چیزی دربارهٔ طبیعت خرس با تو در میان می~گذارد. (انجام شد)" },    -- 1.2.2 (27 Dec owner log and site reports)
+    { "Your bank is full", "بانکت پر است" },
+    { "Secret phrase found (Complete)", "عبارت مخفی پیدا شد (کامل شد)" },
+    { "Beat Bartleby (Complete)", "بارتلبی را شکست بده (کامل شد)" },
+    { "You are already at full Mana", "مانایت همین حالا پر است" },
 }

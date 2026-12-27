@@ -410,7 +410,17 @@
     "other": 4,
     "spell": 1
    }
+  },
+  {
+   "d": "2026-12-27",
+   "src": "report (auto)",
+   "c": {
+    "dlg": 16,
+    "npc": 2,
+    "spell": 2,
+    "other": 1
+   }
   }
  ],
- "auto_through": "2026-12-26T05:43:47Z"
+ "auto_through": "2026-12-27T06:09:42Z"
 }

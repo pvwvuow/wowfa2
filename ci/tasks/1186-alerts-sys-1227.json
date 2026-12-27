@@ -1,0 +1,39 @@
+{
+ "id": "1186-alerts-sys-1227",
+ "kind": "edit",
+ "why": "27 Dec owner log alerts and system lines plus root fix. A system line whose category switch is off was recorded as a miss, so party lines already translated kept coming back in the log",
+ "args": {
+  "ops": [
+   {
+    "file": "addon/WoWFA/Locale_Alerts.lua",
+    "old": "    { \"Seek out the Great Bear Spirit and learn what it has to share with you about the nature of the bear. (Complete)\", \"\u0631\u0648\u062d \u062e\u0631\u0633 \u0628\u0632\u0631\u06af \u0631\u0627 \u067e\u06cc\u062f\u0627 \u06a9\u0646 \u0648 \u06cc\u0627\u062f \u0628\u06af\u06cc\u0631 \u0686\u0647 \u0686\u06cc\u0632\u06cc \u062f\u0631\u0628\u0627\u0631\u0647\u0654 \u0637\u0628\u06cc\u0639\u062a \u062e\u0631\u0633 \u0628\u0627 \u062a\u0648 \u062f\u0631 \u0645\u06cc\u0627\u0646 \u0645\u06cc~\u06af\u0630\u0627\u0631\u062f. (\u0627\u0646\u062c\u0627\u0645 \u0634\u062f)\" },\n}",
+    "new": "    { \"Seek out the Great Bear Spirit and learn what it has to share with you about the nature of the bear. (Complete)\", \"\u0631\u0648\u062d \u062e\u0631\u0633 \u0628\u0632\u0631\u06af \u0631\u0627 \u067e\u06cc\u062f\u0627 \u06a9\u0646 \u0648 \u06cc\u0627\u062f \u0628\u06af\u06cc\u0631 \u0686\u0647 \u0686\u06cc\u0632\u06cc \u062f\u0631\u0628\u0627\u0631\u0647\u0654 \u0637\u0628\u06cc\u0639\u062a \u062e\u0631\u0633 \u0628\u0627 \u062a\u0648 \u062f\u0631 \u0645\u06cc\u0627\u0646 \u0645\u06cc~\u06af\u0630\u0627\u0631\u062f. (\u0627\u0646\u062c\u0627\u0645 \u0634\u062f)\" },    -- 1.2.2 (27 Dec owner log and site reports)\n    { \"Your bank is full\", \"\u0628\u0627\u0646\u06a9\u062a \u067e\u0631 \u0627\u0633\u062a\" },\n    { \"Secret phrase found (Complete)\", \"\u0639\u0628\u0627\u0631\u062a \u0645\u062e\u0641\u06cc \u067e\u06cc\u062f\u0627 \u0634\u062f (\u06a9\u0627\u0645\u0644 \u0634\u062f)\" },\n    { \"Beat Bartleby (Complete)\", \"\u0628\u0627\u0631\u062a\u0644\u0628\u06cc \u0631\u0627 \u0634\u06a9\u0633\u062a \u0628\u062f\u0647 (\u06a9\u0627\u0645\u0644 \u0634\u062f)\" },\n    { \"You are already at full Mana\", \"\u0645\u0627\u0646\u0627\u06cc\u062a \u0647\u0645\u06cc\u0646 \u062d\u0627\u0644\u0627 \u067e\u0631 \u0627\u0633\u062a\" },\n}",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Locale_Sys2.lua",
+    "old": "    { \"%s looks tipsy.\", \"{1} \u0633\u0631\u062e\u0648\u0634 \u0628\u0647 \u0646\u0638\u0631 \u0645\u06cc~\u0631\u0633\u062f.\" },\n}",
+    "new": "    { \"%s looks tipsy.\", \"{1} \u0633\u0631\u062e\u0648\u0634 \u0628\u0647 \u0646\u0638\u0631 \u0645\u06cc~\u0631\u0633\u062f.\" },    -- 1.2.2 (27 Dec owner log)\n    { \"The party leader has attempted to reset the instance you are in.  Please zone out to allow the instance to reset.\", \"\u0631\u0647\u0628\u0631 \u067e\u0627\u0631\u062a\u06cc \u062a\u0644\u0627\u0634 \u06a9\u0631\u062f\u0647 \u0627\u0633\u062a \u0627\u06cc\u0646\u0633\u062a\u0646\u0633\u06cc \u0631\u0627 \u06a9\u0647 \u062f\u0631 \u0622\u0646 \u0647\u0633\u062a\u06cc \u0631\u06cc\u0633\u062a \u06a9\u0646\u062f. \u0644\u0637\u0641\u0627\u064b \u0627\u0632 \u0645\u0646\u0637\u0642\u0647 \u0628\u06cc\u0631\u0648\u0646 \u0628\u0631\u0648 \u062a\u0627 \u0627\u06cc\u0646\u0633\u062a\u0646\u0633 \u0631\u06cc\u0633\u062a \u0634\u0648\u062f.\" },\n    { \"You are already on that quest.\", \"\u0627\u0632 \u0642\u0628\u0644 \u062f\u0631 \u0622\u0646 \u0645\u0623\u0645\u0648\u0631\u06cc\u062a \u0647\u0633\u062a\u06cc.\" },\n}",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Sysmsg.lua",
+    "old": "    local row = exact[text]\n    if row then\n        if F.db[row[2]] == false then\n            return nil\n        end",
+    "new": "    local row = exact[text]\n    if row then\n        if F.db[row[2]] == false then\n            return nil, 'off' -- 1.2.2 (27 Dec log): switch off is not a miss\n        end",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Sysmsg.lua",
+    "old": "        if caps and caps[1] ~= nil then\n            if F.db[rules[i][3]] == false then\n                return nil\n            end",
+    "new": "        if caps and caps[1] ~= nil then\n            if F.db[rules[i][3]] == false then\n                return nil, 'off'\n            end",
+    "count": 1
+   },
+   {
+    "file": "addon/WoWFA/Modules/Sysmsg.lua",
+    "old": "    local ok, shaped = pcall(translate, msg, cf)\n    if ok and type(shaped) == 'string' and shaped ~= '' then\n        return false, shaped, ...\n    end\n    if event == 'CHAT_MSG_SYSTEM' then",
+    "new": "    local ok, shaped, why = pcall(translate, msg, cf)\n    if ok and type(shaped) == 'string' and shaped ~= '' then\n        return false, shaped, ...\n    end\n    if event == 'CHAT_MSG_SYSTEM' and why ~= 'off' then",
+    "count": 1
+   }
+  ]
+ }
+}

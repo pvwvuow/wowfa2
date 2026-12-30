@@ -1,0 +1,20 @@
+{
+ "id": "1203-grep-alerts",
+ "kind": "script",
+ "why": "find alert lines in Lua before translating",
+ "args": {
+  "module": "src_grep",
+  "args": {
+   "grep": [
+    "You can't track any more quests",
+    "pending invite request",
+    "too fast",
+    "Must be in Battle Stance",
+    "Only Mining Supplies",
+    "invites you to join"
+   ],
+   "ctx": 2,
+   "limit": 60
+  }
+ }
+}

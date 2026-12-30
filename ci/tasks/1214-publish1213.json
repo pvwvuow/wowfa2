@@ -1,0 +1,22 @@
+{
+ "args": {
+  "args": {
+   "steps": [
+    {
+     "args": {
+      "tag": "forever-v1.2.2.1213-beta"
+     },
+     "module": "publish_release"
+    },
+    {
+     "args": {},
+     "module": "cf_log"
+    }
+   ]
+  },
+  "module": "steps"
+ },
+ "id": "1214-publish1213",
+ "kind": "script",
+ "why": "owner ordered release of draft 1.2.2.1213-beta on 30 Dec"
+}

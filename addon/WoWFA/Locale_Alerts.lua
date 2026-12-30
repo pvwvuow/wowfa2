@@ -284,4 +284,8 @@ L.ALERTS = {
     { "Secret phrase found (Complete)", "عبارت مخفی پیدا شد (کامل شد)" },
     { "Beat Bartleby (Complete)", "بارتلبی را شکست بده (کامل شد)" },
     { "You are already at full Mana", "مانایت همین حالا پر است" },
+    { "No valid targets.", "هدف معتبری وجود ندارد." },
+    { "Target is unfriendly.", "هدف با تو دشمن است." },
+    { "That item doesn't go in that container.", "آن آیتم را نمی‌توان در آن محفظه گذاشت." },
+    { "Wait for Grimshade to finish (Complete)", "منتظر بمان گریم‌شید کارش را تمام کند (انجام شد)" },
 }

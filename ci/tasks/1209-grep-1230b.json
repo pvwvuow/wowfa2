@@ -1,0 +1,20 @@
+{
+ "id": "1209-grep-1230b",
+ "kind": "script",
+ "why": "find where alert and system lines of pasted 1199-test log live in Lua",
+ "args": {
+  "module": "src_grep",
+  "args": {
+   "grep": [
+    "No valid targets",
+    "Target is unfriendly",
+    "go in that container",
+    "Wait for Grimshade",
+    "invites you to join",
+    "Blue Mechanostrider"
+   ],
+   "ctx": 2,
+   "limit": 60
+  }
+ }
+}

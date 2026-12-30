@@ -1,0 +1,33 @@
+{
+ "id": "1207-peek-1230b",
+ "kind": "script",
+ "why": "peek existing terms before translating pasted 1199-test log lines",
+ "args": {
+  "module": "data_peek",
+  "args": {
+   "words": [
+    "mechanostrider",
+    "gryphon",
+    "elune",
+    "mithril",
+    "recluse",
+    "smokywood",
+    "reindeer",
+    "truesong",
+    "cliffbrew",
+    "dustfizz",
+    "brassbolts",
+    "sentinel",
+    "aquementas",
+    "sandfury",
+    "southsea",
+    "dalaran",
+    "gnome",
+    "mage",
+    "ritual",
+    "streams"
+   ],
+   "limit": 8
+  }
+ }
+}

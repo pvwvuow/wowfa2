@@ -17,6 +17,16 @@ local function fix_fs(fs)
     if not ok or not F.Usable(txt) or type(txt) ~= "string" or txt == "" then
         return
     end
+    -- 1194: never touch our own output. The 0.1/0.4 rescans saw the shaped
+    -- text again; shaped lines still hold some logical-range bytes, so the
+    -- raw-Persian test below passed and the shaped lines were wrapped and
+    -- shaped a second time (scrambled, overlapping, cut lines in game).
+    if txt == fs.wfaBubbleShaped then
+        return
+    end
+    if string.find(txt, "\239[\173-\187]") then
+        return -- presentation forms: already shaped, by us or anyone
+    end
     if not string.find(txt, "[\216-\219]") then
         -- 1.0.7: an NPC line the data has in Persian (Modules/Dialog.lua)
         local fa = F.Dialog and F.Dialog.BubbleFa and F.Dialog.BubbleFa(txt)
@@ -65,6 +75,12 @@ local function fix_fs(fs)
     if not okS or type(shaped) ~= "string" or shaped == "" then
         return
     end
+    fs.wfaBubble = true -- Polestar engine: hands off (isPlayerText)
+    fs.wfaBubbleShaped = shaped
+    if fs.SetWordWrap then pcall(fs.SetWordWrap, fs, true) end
+    if fs.SetNonSpaceWrap then pcall(fs.SetNonSpaceWrap, fs, false) end
+    if fs.SetMaxLines then pcall(fs.SetMaxLines, fs, 0) end
+    if fs.SetJustifyH then pcall(fs.SetJustifyH, fs, "RIGHT") end
     pcall(fs.SetFont, fs, F.FONT, size, base.flags)
     pcall(fs.SetText, fs, shaped)
 end

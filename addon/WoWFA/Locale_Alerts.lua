@@ -172,6 +172,8 @@ L.ALERTS = {
     { "Unable to zone in while an encounter is in progress.", "وقتی نبردی در جریان است، نمی‌توانی وارد منطقه شوی." },
     { "You are already on that quest.", "از قبل در آن مأموریت هستی." },
     { "Escort Pal'juh out of Kolkar Crag. (Complete)", "پال‌جو را از کولکار کرگ بیرون ببر. (کامل شد)" },
+    { "Escort the lost horse to Wheeler's Grange. (Complete)", "اسب گمشده را تا مزرعهٔ ویلر همراهی کن. (کامل شد)" },
+    { "Fight G45-B4G in a stress test of Sleebo's engine. (Complete)", "در آزمایش فشار موتور سلیبو با G45-B4G بجنگ. (کامل شد)" },
     { "Vorsha the Lasher failed.", "ورشا شلاق‌زن ناموفق شد." },
     -- 1.2.2 (24 Dec reports)
     { "Only Skinning can be placed in that.", "فقط پوست‌کنی را می‌توان در آن گذاشت." },

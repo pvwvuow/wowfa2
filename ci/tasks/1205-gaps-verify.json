@@ -1,0 +1,19 @@
+{
+ "id": "1205-gaps-verify",
+ "kind": "script",
+ "why": "verify remaining English after 1202 and 1204 merges",
+ "args": {
+  "module": "report_gaps",
+  "args": {
+   "ids": [
+    "tb64uqtcz6",
+    "jw9ffcegqx",
+    "bjreiyiq9n",
+    "uhppzhphn3",
+    "vt9prghq98",
+    "8g2ga7rppx"
+   ],
+   "max": 400
+  }
+ }
+}

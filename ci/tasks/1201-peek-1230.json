@@ -1,0 +1,30 @@
+{
+ "id": "1201-peek-1230",
+ "kind": "script",
+ "why": "peek existing terms before translating six-report gaps",
+ "args": {
+  "module": "data_peek",
+  "args": {
+   "words": [
+    "elixir",
+    "heartweaver",
+    "bandaged",
+    "spirit",
+    "charge",
+    "victory rush",
+    "transmute",
+    "stance",
+    "well fed",
+    "recently",
+    "mistletoe",
+    "mus'hale",
+    "blackworg",
+    "kodo",
+    "boneset",
+    "health increased",
+    "magical damage"
+   ],
+   "limit": 8
+  }
+ }
+}

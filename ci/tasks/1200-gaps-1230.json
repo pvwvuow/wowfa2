@@ -1,0 +1,19 @@
+{
+ "args": {
+  "args": {
+   "ids": [
+    "tb64uqtcz6",
+    "jw9ffcegqx",
+    "bjreiyiq9n",
+    "uhppzhphn3",
+    "vt9prghq98",
+    "8g2ga7rppx"
+   ],
+   "max": 400
+  },
+  "module": "report_gaps"
+ },
+ "id": "1200-gaps-1230",
+ "kind": "script",
+ "why": "daily check 30 Dec: which lines of six unprocessed site reports (tb64uqtcz6 1190-beta, jw9ffcegqx/bjreiyiq9n 1187-beta, uhppzhphn3/vt9prghq98 1197-beta, 8g2ga7rppx 1196-beta) are still English on main, before translating; supersedes prepared 1198"
+}

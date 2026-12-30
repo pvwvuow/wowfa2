@@ -1,0 +1,8 @@
+{
+ "id": "1213-release1213",
+ "kind": "release",
+ "why": "Draft beta after translating pasted 1199-test log (tasks 1207-1212, checked lines 33 missing to 0). Draft only, owner tests in game.",
+ "args": {
+  "notes": "WoWFA Forever 1.2.2.1213-beta (draft for testing)\n\nFixed\n- 28 dialogue and say lines from the latest player log\n- 4 NPC names and the Blue Mechanostrider spell name\n- Alert lines for no valid targets, unfriendly target, container and Grimshade wait\n\nStill English\n- One cut dialogue line, lines with player or guild names, and companion addon lines are not in WoWFA data"
+ }
+}

@@ -420,7 +420,15 @@
     "spell": 2,
     "other": 1
    }
+  },
+  {
+   "d": "2026-12-30",
+   "src": "report (auto)",
+   "c": {
+    "dlg": 84,
+    "npc": 4
+   }
   }
  ],
- "auto_through": "2026-12-27T06:09:42Z"
+ "auto_through": "2026-12-30T06:25:05Z"
 }

@@ -952,13 +952,13 @@ local function build()
         navbtns[id] = b
     end
 
-    -- Polestar Farsi: a distinct button UNDER the About button in the side menu
-    -- (not inside the About page). Gold-tinted with a gold bar + diamond so it
-    -- stands out from every other menu button; it opens "our other add-ons",
-    -- where Polestar Farsi is the first item (what it is / is not + the link).
+    -- Polestar Farsi: its own gold button UNDER the About button, opening
+    -- its own page (1.2.2.1193: built into WoWFA; the page holds ONLY
+    -- Polestar Farsi: the on/off switch and every name/text setting that
+    -- used to live inside Polestar's Setup>General>فارسی. No ads here.)
     do
         local pb = UI.Button(panel, L.sec_polestar or "Polestar", NAVW - 8, 36, function()
-            select_page("more")
+            select_page("polestar")
         end)
         pb:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -14, -68 - #SECTIONS * 36 - 6)
         local tint = pb:CreateTexture(nil, "BACKGROUND")
@@ -1777,6 +1777,51 @@ local function build()
             centered(d.small, 12, C.muted, 24)
         end
     end
+    end_page()
+
+
+    -- ===================================================== Polestar Farsi
+    -- Built into WoWFA since 1.2.2.1193. Only Polestar Farsi things:
+    -- on/off (immediate, like the «فا» button) and every setting that
+    -- used to be in Polestar's Setup>General>فارسی, same db fields.
+    begin_page("polestar")
+    header(L.sec_polestar or "Polestar")
+    note(L.polestar_what)
+    panel.polestarOn = tog(L.polestar_on, L.polestar_on_d,
+        function() return F.Polestar and F.Polestar.IsOn() end,
+        function(v) if F.Polestar then F.Polestar.SetOn(v) end end)
+    if F.Polestar and not F.Polestar.Loaded() then
+        note(L.polestar_need)
+    elseif F.Polestar and F.Polestar.Standalone() then
+        note(L.polestar_standalone)
+    end
+    header(L.polestar_h_names)
+    local function pmode(kind) return function() return F.Polestar and F.Polestar.Mode(kind) or 1 end end
+    local function pset(key) return function(v) if F.Polestar then F.Polestar.SetSetting(key, v) end end end
+    choice(PN.npcName, PN.npcName_d, PN.three_name, pmode("npc"), pset("npc"))
+    choice(L.polestar_zone, L.polestar_zone_d, L.polestar_two,
+        function() return (F.Polestar and F.Polestar.Mode("zone") == 3) and 2 or 1 end,
+        function(v) if F.Polestar then F.Polestar.SetSetting("zone", v == 2 and 3 or 1) end end)
+    choice(L.polestar_zonemap, L.polestar_zonemap_d, PN.three_name,
+        function() return tonumber(F.db.zoneMap) or 2 end, pset("zoneMap"))
+    choice(L.polestar_spelltitle, nil, PN.three_name,
+        function()
+            local v = type(F.db.disp) == "table" and tonumber(F.db.disp.title) or nil
+            return (v == 1 or v == 3) and v or 2
+        end, pset("spellTitle"))
+    local function ptog(label, desc, kind, key)
+        return tog(label, desc,
+            function() return F.Polestar and F.Polestar.Mode(kind) ~= 3 end,
+            function(v) if F.Polestar then F.Polestar.SetSetting(key, v and true or false) end end)
+    end
+    ptog(L.polestar_questnames, nil, "quest", "quest")
+    tog(L.polestar_questtext, L.polestar_questtext_d,
+        function() return F.Polestar and F.Polestar.TextOn("questText") end,
+        function(v) if F.Polestar then F.Polestar.SetSetting("questText", v and true or false) end end)
+    ptog(L.polestar_objects, nil, "object", "object")
+    ptog(L.polestar_spells, nil, "spell", "spell")
+    ptog(L.polestar_classes, nil, "class", "class")
+    ptog(L.polestar_terms, L.polestar_terms_d, "skill", "terms")
     end_page()
 
     begin_page("more")

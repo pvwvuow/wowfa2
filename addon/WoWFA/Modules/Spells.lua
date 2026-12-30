@@ -825,6 +825,18 @@ local function plain_tip(tt)
     end
     local names = F.D.names and F.D.names.spell or {}
     if names[T.NameKey(first)] == nil then
+        -- 1194: a plain talent-frame tooltip whose line is in tpl (Undo
+        -- Pending Changes, You can't change talents in combat) showed
+        -- English and logged a tip miss although the row existed
+        local tplFa = F.D.tpl and F.D.tpl[T.NameKey(first)]
+        if type(tplFa) == "string" and tplFa ~= "" and not is_item_or_unit(tt) then
+            if T.Once(tt, "p" .. T.NameKey(first)) then
+                T.TipLine(tt, T.Prepare(tplFa), C.gold)
+                T.Done(tt)
+                tt:Show()
+            end
+            return
+        end
         local path = owner_path(tt)
         local low = string.lower(path)
         -- rc19: the micro menu buttons (SpellbookMicroButton, TalentMicroButton) are no spell

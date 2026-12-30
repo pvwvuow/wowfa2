@@ -39,14 +39,8 @@ L.PROMO = {
     },
     more = {
         title = fa("اد~آن~های دیگر ما"),
-        intro = fa("سه تا اد~آنِ رایگانِ دیگر که خودمان ساخته~ایم. فقط برای آشنایی گذاشتیمشان اینجا؛ هر کدام جدا نصب می~شود."),
+        intro = fa("اد~آن~های رایگانِ دیگر که خودمان ساخته~ایم. فقط برای آشنایی گذاشتیمشان اینجا."),
         items = {
-            {
-                name = "Polestar Farsi — پولستار فارسی",
-                text = fa("اد~آنِ تازهٔ ما و رفیقِ WoWFA! راهنمایی~های لولینگِ Polestar را فارسی می~کند: مسیرها و قدم~به~قدمِ راهنمایی، پنجره و فلشِ راهنما، حرفه~ها، دانجن~ها و تنظیمات، همه فارسی و راست~به~چپ و تمیز. اسمِ NPC، منطقه، کوئست و اسپل دقیقاً از تنظیماتِ WoWFA پیروی می~کند؛ هر چه اینجا انتخاب کرده~ای، آنجا هم همان است و برعکس. چی هست و چی نیست: خودش راهنمایی نیست و جای Polestar را نمی~گیرد، فارسی~اش می~کند؛ پس خودِ Polestar پیش~نیازش است و بدون آن اصلاً لود نمی~شود. WoWFA اجباری نیست، ولی کنارش بهترین تجربه را داری. اسمِ آیتم~ها عمداً انگلیسی می~ماند تا توی بازی راحت پیدایشان کنی. دانلودش از CurseForge است؛ اگر از اپِ CurseForge بگیری، خودِ Polestar را هم خودکار نصب می~کند:"),
-                url = "https://www.curseforge.com/wow/addons/polestar-farsi",
-                imgs = {},
-            },
             {
                 name = "Aurelia: Emote Wheel",
                 text = fa("یک چرخِ ایموتِ ساده و خوشگل. کلید را (پیش~فرض: Alt+G) نگه می~داری، ماوس را سمت ایموتی که می~خواهی می~بری و ول می~کنی؛ تمام! برای هر کدام از ۲۵۸ تا ایموت یک آیکن جدا دارد، پس لازم نیست اسمشان را یادت باشد. روی همهٔ نسخه~های بازی کار می~کند. تنظیماتش: /aur"),
@@ -62,3 +56,39 @@ L.PROMO = {
         },
     },
 }
+
+-- Polestar Farsi built into WoWFA (1.2.2.1193): its own panel page,
+-- one switch, and the one-time notice. ~ is a half-space (ZWNJ).
+L.polestar_on = fa("Polestar فارسی باشد")
+L.polestar_on_d = fa("روشن: راهنمایی~های Polestar فارسی. خاموش: انگلیسی. همان لحظه اعمال می~شود")
+L.polestar_what = fa("فارسی~ساز Polestar از این نسخه داخل خود WoWFA است و دیگر اد~آن جدا نمی~خواهد. مسیرها و قدم~به~قدم راهنمایی، پنجره و فلش راهنما، حرفه~ها و دانجن~ها فارسی می~شوند. اسم NPC، منطقه، کوئست و اسپل از تنظیمات همین WoWFA پیروی می~کند و اسم آیتم~ها همیشه انگلیسی می~ماند. دکمهٔ کوچک «فا» زیر پنجرهٔ راهنما هم سر جایش است.")
+L.polestar_need = fa("خود Polestar نصب یا فعال نیست. هر وقت نصبش کردی، فارسی~اش همین~جا آماده است و لازم نیست چیزی دانلود کنی.")
+L.polestar_standalone = fa("نسخهٔ جداگانۀ Polestar Farsi هم نصب و فعال است، پس همان کار می~کند و نسخۀ داخل WoWFA خاموش می~ماند تا متن دو بار شکل نگیرد. اگر نسخهٔ جدا را غیرفعال یا حذف کنی، از ورود بعدی نسخۀ داخل WoWFA خودش ادامه می~دهد و تنظیماتت هم می~ماند.")
+L.polestar_no_polestar = fa("Polestar نصب یا فعال نیست، پس چیزی برای فارسی کردن نیست.")
+L.polestar_standalone_note = fa("نسخهٔ جداگانۀ Polestar Farsi فعال است؛ روشن و خاموش کردنش از دکمهٔ «فا» زیر پنجرهٔ راهنماست.")
+L.polestar_combat = fa("وسط نبرد نمی~شود زبان Polestar را عوض کرد؛ بعد از نبرد دوباره بزن.")
+-- English chat twins for the three lines above (Persian goes to the toast)
+L.en = L.en or {}
+L.en.polestar_no_polestar = "WoWFA: Polestar is not installed or not enabled, so there is nothing to translate."
+L.en.polestar_standalone = "WoWFA: the standalone Polestar Farsi addon is active, use its fa button under the guide window to switch language."
+L.en.polestar_combat = "WoWFA: Polestar language can not change in combat, try again after the fight."
+L.polestar_notice_title = fa("Polestar فارسی آمد")
+L.polestar_notice = fa("از این نسخه، فارسی~ساز Polestar داخل خود WoWFA است و دیگر اد~آن جدا نمی~خواهد. روشن و خاموش کردنش از تنظیمات WoWFA، بخش «Polestar فارسی» است؛ دکمهٔ «فا» زیر پنجرهٔ راهنما هم کار می~کند.")
+L.polestar_notice_nopolestar = fa("از این نسخه، فارسی~ساز Polestar داخل خود WoWFA است و دیگر اد~آن جدا نمی~خواهد. خود Polestar را که نصب کنی، فارسی~اش آماده است؛ روشن و خاموش کردنش از تنظیمات WoWFA، بخش «Polestar فارسی» است.")
+L.polestar_notice_ok = fa("فهمیدم")
+
+L.polestar_h_names = fa("اسم~ها و متن~ها در Polestar")
+L.polestar_zone = fa("اسم مناطق")
+L.polestar_zone_d = fa("منطقه و ناحیه و زیرناحیه و دانجن و مسیر پرواز در Polestar")
+L.polestar_zonemap = fa("نقشهٔ بزرگ")
+L.polestar_zonemap_d = fa("فقط برچسب نقشهٔ بزرگ WoWFA")
+L.polestar_spelltitle = fa("عنوان اسپل")
+L.polestar_questnames = fa("اسم کوئست~ها")
+L.polestar_questtext = fa("متن و هدف کوئست~ها")
+L.polestar_questtext_d = fa("خلاصهٔ هدف~ها در Polestar فارسی باشد")
+L.polestar_objects = fa("اسم آبجکت~ها")
+L.polestar_spells = fa("اسم اسپل~ها")
+L.polestar_classes = fa("اسم کلاس~ها")
+L.polestar_terms = fa("اصطلاح و مهارت")
+L.polestar_terms_d = fa("اصطلاح~های بازی و اسم مهارت~ها و حرفه~ها")
+L.polestar_two = { fa("فارسی"), fa("انگلیسی") }

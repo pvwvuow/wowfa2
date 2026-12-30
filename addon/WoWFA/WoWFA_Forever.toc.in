@@ -5,7 +5,8 @@
 ## Version: @VERSION@
 ## AllowLoadGameType: forever
 ## ExcludeLoadGameType: standard, classic
-## SavedVariables: WoWFA_FDB, WoWFA_Dump, WoWFA_Harvest, WoWFA_DumpUI
+## OptionalDeps: Polestar
+## SavedVariables: WoWFA_FDB, WoWFA_Dump, WoWFA_Harvest, WoWFA_DumpUI, PolestarFarsiDB
 ## IconTexture: Interface\AddOns\WoWFA\Media\icon
 ## AddonCompartmentFunc: WoWFA_F_Compartment
 ## AddonCompartmentFuncOnEnter: WoWFA_F_CompartmentEnter
@@ -64,6 +65,12 @@ Modules\Options.lua
 Modules\Preview.lua
 Modules\Auras.lua
 Modules\Beacon.lua
+Modules\PolestarShape.lua
+Modules\PolestarData_Interface.lua
+Modules\PolestarData_Names.lua
+Modules\PolestarData_Texts.lua
+Modules\PolestarEngine.lua
+Modules\Polestar.lua
 Panel.lua
 Dump.lua
 UIDump.lua

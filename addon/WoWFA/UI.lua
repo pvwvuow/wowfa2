@@ -525,6 +525,7 @@ end
 -- inbox/47 C: a ranged setting row (itemDetail / itemStyle) - the click
 -- cycles through the values; the current value renders as gold text
 function UI.Choice(parent, width, label, desc, labels, get, set)
+    if type(labels) ~= "table" or #labels == 0 then labels = { " " } end -- 1194: a missing locale table must never kill the whole panel
     local row = CreateFrame("Button", nil, parent)
     row:SetSize(width, desc and 50 or 32)
     hover(row)

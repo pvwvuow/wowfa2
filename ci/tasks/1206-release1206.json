@@ -1,0 +1,8 @@
+{
+ "id": "1206-release1206",
+ "kind": "release",
+ "why": "Draft beta after importing built-in Polestar source from tested 1199 and translating six site reports (tasks 1200-1205, English lines 153 to 60). Draft only, owner tests in game.",
+ "args": {
+  "notes": "WoWFA Forever 1.2.2.1206-beta (draft for testing)\n\nNew\n- Built-in Polestar Farsi source is now in the repo, same tested code as 1199\n\nFixed\n- 103 report lines translated from six player reports\n- Alert lines for quest tracking, pending invite, too fast, mining supplies and stances\n\nStill English\n- 60 report lines, mostly quest text without quest ids and lines with player names"
+ }
+}

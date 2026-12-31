@@ -1,0 +1,8 @@
+{
+ "id": "1218-release1218",
+ "kind": "release",
+ "why": "draft for owner in-game test from 31 Dec log translations task 1217, not a publish",
+ "args": {
+  "notes": "New: Persian dialogue and NPC names from the Theramore and Zul'Farrak log lines. Still English: cut lines, player-name variants and other-addon strings from that log."
+ }
+}

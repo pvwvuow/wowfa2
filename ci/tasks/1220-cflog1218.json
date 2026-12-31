@@ -1,0 +1,6 @@
+{
+ "id": "1220-cflog1218",
+ "kind": "script",
+ "why": "verify CurseForge upload for 1.2.2.1218-beta",
+ "args": {"module": "cf_log", "args": {}}
+}

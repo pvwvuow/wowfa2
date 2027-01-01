@@ -1,0 +1,8 @@
+{
+ "id": "1225-release1225",
+ "kind": "release",
+ "why": "owner ordered release 1 Jan after checking site reports and fixing them, includes report k63k35kpvp lines and 1 Jan owner log lines",
+ "args": {
+  "notes": "New: Persian dialogue, emote and alert lines from the 1 Jan log, plus Forsaken Skill aura names and descriptions and Arugal's Gift from a player report. Still English: quest text rows from that report without a quest id, one Orcish line, and cut or player-name lines from the log."
+ }
+}

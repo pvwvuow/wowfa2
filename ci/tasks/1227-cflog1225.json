@@ -1,0 +1,9 @@
+{
+ "id": "1227-cflog1225",
+ "kind": "script",
+ "why": "show CurseForge upload result for published 1225",
+ "args": {
+  "module": "cf_log",
+  "args": {}
+ }
+}

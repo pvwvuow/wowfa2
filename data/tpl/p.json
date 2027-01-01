@@ -8,6 +8,7 @@
 "perhaps a bit more grease will do the trick":"شاید کمی گریس بیشتر کار را راه بیندازد.",
 "perhaps it is time we seek knowledge from others, to broaden our own. if $n is any indication, we have much to learn from a mage outside of our halls":"شاید وقتش رسیده از دیگران دانش بجوییم تا دانش خودمان را گسترش دهیم. اگر تو نمونه‌اش باشی، از یک جادوگر بیرون از تالارهایمان خیلی چیزها برای یاد گرفتن داریم.",
 "perhaps we will get a moment to rest. but i will not give up until we have faced off against vorsha!":"شاید لحظه‌ای برای استراحت پیدا کنیم. اما تا با ورشا روبه‌رو نشویم تسلیم نمی‌شوم!",
+"periodic skill reduction":"کاهش دوره‌ای مهارت.",
 "physical damage caused by the target is reduced by # for # min. only one curse per warlock can be active on any one target":"{{tm:Physical damage|آسیب فیزیکی}} هدف را به مدت {1} دقیقه {0} کم می‌کند. هر {{cls:Warlock}} فقط می‌تواند یک {{tm:Curse|نفرین}} را روی هر هدف فعال داشته باشد.",
 "physical damage dealt is reduced by #":"{{tm:damage|آسیب}} فیزیکی وارد‌شده {0} واحد کم می‌شود.",
 "physical damage done reduced by #":"{{tm:Physical damage|آسیب فیزیکی}} واردشده {0} واحد کم شده است.",

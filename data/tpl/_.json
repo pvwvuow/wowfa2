@@ -109,6 +109,7 @@
 "# sec remaining":"{0} ثانیه مانده",
 "# sec to blast! stand back!!!":"{0} ثانیه تا انفجار! عقب بایستید!!!",
 "# sec until detonation!!!!!":"{0} ثانیه تا انفجار!!!!!",
+"# to # shadow damage inflicted every # sec":"هر {2} ثانیه {0} تا {1} آسیب سایه وارد می‌شود.",
 "# yards instead of # yards, # min instead of # min":"شعاع {0} یارد به‌جای {1} یارد و مدت {2} دقیقه به‌جای {3} دقیقه.",
 "#% chance on melee attack of restoring # energy":"هر حملهٔ نزدیک {0}% شانس دارد {1} {{tm:energy|انرژی}} برگرداند.",
 "#% chance to spread wandering plague on hit":"{0}% شانس دارد هنگام ضربه، {{sp:Wandering Plague}} را پخش کند.",

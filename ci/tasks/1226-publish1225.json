@@ -1,0 +1,22 @@
+{
+ "id": "1226-publish1225",
+ "kind": "script",
+ "why": "owner ordered release 1 Jan, publish draft 1225 and show CurseForge upload log",
+ "args": {
+  "module": "steps",
+  "args": {
+   "steps": [
+    {
+     "module": "publish_release",
+     "args": {
+      "tag": "forever-v1.2.2.1225-beta"
+     }
+    },
+    {
+     "module": "cf_log",
+     "args": {}
+    }
+   ]
+  }
+ }
+}

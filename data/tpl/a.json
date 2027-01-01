@@ -71,6 +71,7 @@
 "absorbs # shadow damage":"{0} {{tm:shadow damage|آسیب سایه}} را جذب می‌کند.",
 "absorbs # shadow damage. lasts # sec":"{0} {{tm:shadow damage|آسیب سایه}} را جذب می‌کند. به مدت {1} ثانیه ادامه دارد.",
 "absorbs # to # shadow damage. lasts # min":"بین {0} تا {1} {{tm:Shadow damage|آسیب سایه}} را جذب می‌کند. {2} دقیقه دوام دارد.",
+"ach! thank you so much, $n! i'm free! finally!":"آخ! خیلی ممنونم! آزاد شدم! بالاخره!",
 "ach, it's hard enough keeping order around here without all these new troubles popping up! i hope you have good news, $n..":"آخ، همین‌جوری هم نگه داشتن نظم اینجا سخت است، چه برسد به این دردسرهای تازه! امیدوارم خبر خوبی داشته باشی...",
 "across the lands our fires burn strong and true!":"در سراسر این سرزمین‌ها آتش ما پرقدرت و پایدار می‌سوزد!",
 "activate to slip into the shadows, reducing the chance for enemies to detect your presence. lasts until cancelled or upon moving. using this ability in combat discourages enemies from attacking you, but increases the cooldown to # min":"با فعال کردن، در سایه‌ها فرو می‌روی و احتمال اینکه دشمنان حضورت را تشخیص دهند کم می‌شود. تا وقتی لغوش کنی یا حرکت کنی ادامه دارد. استفاده از این توانایی در نبرد دشمنان را از حمله به تو منصرف می‌کند، اما زمان آماده‌سازی آن را به {0} دقیقه افزایش می‌دهد.",
